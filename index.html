@@ -40,7 +40,32 @@
 <section class="section" id="process"><div class="wrap"><div class="heading"><h2>እንዴት እንሰራለን?</h2><p>ከመጀመሪያ ጥያቄ እስከ ድረ-ገጽዎ ርክክብ</p></div><div class="steps"><div class="step"><b>1. ፍላጎትዎን ይንገሩን</b><div>የሚፈልጉትን ድረ-ገጽ እና ባህሪያት ይግለጹ።</div></div><div class="step"><b>2. ዋጋና እቅድ እንስማማ</b><div>የስራ ወሰን፣ ጊዜና ዋጋ እንወስናለን።</div></div><div class="step"><b>3. እንገነባና እናስረክባለን</b><div>ድረ-ገጹን እንሞክራለን፣ ከዚያም እናስረክባለን።</div></div></div></div></section>
 <section class="section" id="order"><div class="wrap"><div class="heading"><h2>የድረ-ገጽ ትዕዛዝ ያቅርቡ</h2><p>የሚፈልጉትን አገልግሎት ይምረጡ፤ እንገናኝ።</p></div><form class="formbox" id="orderForm"><div class="formgrid"><div><label for="name">ሙሉ ስም</label><input id="name" required placeholder="ስምዎ"></div><div><label for="phone">ስልክ ቁጥር</label><input id="phone" required type="tel" placeholder="09... / +251..."></div><div><label for="kind">የሚፈልጉት ድረ-ገጽ</label><select id="kind"><option>የኩባንያ ድረ-ገጽ</option><option>የኦንላይን ሱቅ</option><option>የሆቴል ድረ-ገጽ</option><option>የትምህርት ተቋም</option><option>የመንግሥት/ተቋም ድረ-ገጽ</option><option>ብጁ ድረ-ገጽ</option></select></div><div><label for="budget">የበጀት ክልል</label><select id="budget"><option>ገና አልወሰንኩም</option><option>ዝቅተኛ</option><option>መካከለኛ</option><option>ከፍተኛ</option></select></div><div class="full"><label for="details">ተጨማሪ መረጃ</label><textarea id="details" placeholder="ድረ-ገጹ ምን ማድረግ እንዲችል ይፈልጋሉ?"></textarea></div><div class="full"><button class="btn" type="submit">ትዕዛዜን በWhatsApp ላክ</button><p class="note">ማስታወሻ፦ ይህ የመጀመሪያ የፊት ገጽ ሙከራ ነው። WhatsApp ቁጥር ከመላክ በፊት በኮዱ ውስጥ መጨመር ያስፈልጋል። ገና ክፍያ አይቀበልም።</p></div></div></form></div></section>
 </main>
-<footer class="footer"><div class="wrap footerin"><a class="logo" href="#home">Asham<span>Web</span></a><div>© 2026 AshamWeb. መብቱ የተጠበቀ ነው።</div><div>የድረ-ገጽ ግንባታ • ዲዛይን • ድጋፍ</div></div></footer>
+<script>
+  const orderForm = document.getElementById('orderForm');
+  if (orderForm) {
+    orderForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const inputs = this.querySelectorAll('input, select, textarea');
+      const name = inputs[0] ? inputs[0].value.trim() : '';
+      const phone = inputs[1] ? inputs[1].value.trim() : '';
+      const service = inputs[2] ? inputs[2].value.trim() : '';
+      const note = inputs[3] ? inputs[3].value.trim() : '';
+
+      // የራስህን WhatsApp ስልክ ቁጥር (ያለ '+' እና ያለ ክፍተት፣ ለምሳሌ 251911223344) እዚህ አስገባ
+      const myWhatsApp = '251900000000';
+
+      const msg =
+        'ሰላም AshamWeb! አዲስ የትዕዛዝ / የመረጃ ጥያቄ:\n' +
+        '• ስም / ተቋም: ' + name + '\n' +
+        '• ስልክ: ' + phone + '\n' +
+        '• አገልግሎት: ' + service + '\n' +
+        (note ? '• ማስታወሻ: ' + note : '');
+
+      const url = 'https://wa.me/' + myWhatsApp + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    });
+  }
+</script><footer class="footer"><div class="wrap footerin"><a class="logo" href="#home">Asham<span>Web</span></a><div>© 2026 AshamWeb. መብቱ የተጠበቀ ነው።</div><div>የድረ-ገጽ ግንባታ • ዲዛይን • ድጋፍ</div></div></footer>
 <script>
 document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();const phone='YOUR_WHATSAPP_NUMBER';if(phone==='YOUR_WHATSAPP_NUMBER'){alert('የWhatsApp ቁጥር ገና አልተጨመረም። ቁጥርዎን በኮዱ ውስጥ ያስገቡ።');return;}const msg=`የAshamWeb ትዕዛዝ%0Aስም: ${encodeURIComponent(document.getElementById('name').value)}%0Aስልክ: ${encodeURIComponent(document.getElementById('phone').value)}%0Aዓይነት: ${encodeURIComponent(document.getElementById('kind').value)}%0Aበጀት: ${encodeURIComponent(document.getElementById('budget').value)}%0Aዝርዝር: ${encodeURIComponent(document.getElementById('details').value)}`;window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');});
 </script>
