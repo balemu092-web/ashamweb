@@ -1,0 +1,23 @@
+{
+  "name": "AshamWeb",
+  "short_name": "AshamWeb",
+  "description": "AshamWeb - የድረ-ገጽ ግንባታ እና ዲጂታል ሲስተም",
+  "start_url": "/ashamweb/",
+  "scope": "/ashamweb/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://balemu092-web.github.io/ashamweb/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://balemu092-web.github.io/ashamweb/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
