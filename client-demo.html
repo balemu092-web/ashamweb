@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>የሙከራ ተቋም ድረ-ገጽ | AshamWeb</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar a { color: var(--sky); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 36px 18px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 25px; margin-bottom: 10px; }
+    .hero p { font-size: 15px; opacity: 0.92; max-width: 580px; margin: 0 auto 20px; }
+    .btn {
+      display: inline-block;
+      background: #f59e0b;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    .card h3 { color: var(--blue); margin-bottom: 6px; font-size: 17px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 22px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+    }
+    .box h2 { font-size: 19px; margin-bottom: 12px; color: var(--navy); }
+    label { display: block; font-size: 14px; font-weight: 600; margin-top: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+    .msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="brand">አሻም ቢዝነስ እና አማካሪ ተቋም</span>
+    <a href="index.html">← ወደ AshamWeb</a>
+  </div>
+
+  <section class="hero">
+    <div class="badge">የሙከራ የተቋም ድረ-ገጽ (AshamWeb Demo)</div>
+    <h1>የተቋማዊ አስተዳደር እና የአገልግሎት ድረ-ገጽ</h1>
+    <p>ለንግድ ድርጅቶች፣ ለትምህርት ተቋማት እና ለመስሪያ ቤቶች የተዘጋጀ ዘመናዊ ድረ-ገጽ እና የመረጃ መለዋወጫ ናሙና።</p>
+    <a href="#inquiry" class="btn">መልዕክት ይላኩ</a>
+  </section>
+
+  <div class="container">
+    <h2>የተቋሙ ዋና ክፍሎች</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>🏢 የቢሮ አስተዳደር</h3>
+        <p>ዕለታዊ የስራ መርሃ ግብሮች፣ የቢሮ መረጃዎች እና የውስጥ ማስታወቂያዎች በአንድ ቦታ የሚደራጁበት።</p>
+      </div>
+      <div class="card">
+        <h3>📑 የሪፖርት እና ክትትል ሲስተም</h3>
+        <p>የክፍል ኃላፊዎች እና ሰራተኞች የስራ አፈጻጸምና ሪፖርት የሚያቀርቡበት ግልጽ አሰራር።</p>
+      </div>
+      <div class="card">
+        <h3>🤝 የደንበኞች አገልግሎት</h3>
+        <p>ደንበኞች በቀላሉ ጥያቄ የሚጠይቁበት፣ አገልግሎት የሚያገኙበት እና መረጃ የሚያገኙበት።</p>
+      </div>
+    </div>
+
+    <div class="box" id="inquiry">
+      <h2>የሙከራ መልዕክት / የትዕዛዝ ቅጽ</h2>
+      <form id="demoForm">
+        <label>የተቋሙ ወይም የግለሰቡ ስም</label>
+        <input type="text" id="cname" placeholder="ለምሳሌ፦ ቡታጅራ ጄኔራል ትሬዲንግ" required>
+
+        <label>ስልክ ቁጥር</label>
+        <input type="tel" id="cphone" placeholder="09..." required>
+
+        <label>ማስታወሻ / ፍላጎት</label>
+        <textarea id="cnote" rows="3" placeholder="የሚፈልጉትን ድረ-ገጽ ወይም ሲስተም ዓይነት ይጻፉ..."></textarea>
+
+        <button type="submit" class="btn" style="margin-top:14px; width:100%;">ሙከራ ላክ</button>
+      </form>
+      <div class="msg" id="okMsg">መልዕክትዎ በሙከራ ሁኔታ ተቀባይነት አግኝቷል! እንዲህ ዓይነት ገጽ ለደንበኞችዎ በ AshamWeb መስራት ይችላሉ።</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('okMsg').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
