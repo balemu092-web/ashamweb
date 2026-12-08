@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://balemu092-web.github.io/ashamweb/sitemap.xml
