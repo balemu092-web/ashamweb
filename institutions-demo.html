@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>የተቋማት ናሙና ገጾች | AshamWeb</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --sky: #38bdf8;
+      --gold: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 48px; }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar .brand { font-weight: 800; font-size: 16px; }
+    .topbar a { color: var(--sky); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 34px 18px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 24px; margin-bottom: 8px; }
+    .hero p { font-size: 14px; opacity: 0.92; max-width: 640px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .preview-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .preview-card h2 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+    .preview-card .desc { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .feat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+    }
+    .feat strong { display: block; color: var(--navy); margin-bottom: 4px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      background: #eff6ff;
+      color: var(--blue);
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .all-list {
+      margin-top: 24px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .all-list h3 { font-size: 17px; margin-bottom: 12px; color: var(--navy); }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .sector-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--blue);
+      font-size: 14px;
+    }
+    .sector-item span { display: block; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span class="brand">AshamWeb የተቋማት ናሙናዎች</span>
+    <a href="index.html">← ወደ ዋናው ገጽ</a>
+  </div>
+
+  <section class="hero">
+    <h1>ለሁሉም ዓይነት ተቋማት የሚሆኑ የድረ-ገጽ እና የሲስተም ናሙናዎች</h1>
+    <p>ከታች ያሉትን 9 የተቋም ዓይነቶች በመጫን እያንዳንዱ ተቋም ምን ዓይነት ገጽ እና አገልግሎት ማግኘት እንደሚችል ይመልከቱ።</p>
+  </section>
+
+  <div class="container">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="preview-card" id="preview"></div>
+
+    <div class="all-list">
+      <h3>በ AshamWeb የሚሰሩ 9 የተቋማት ዘርፎች ዝርዝር</h3>
+      <div class="sector-grid">
+        <div class="sector-item"><strong>🏛️ የመንግስት መስሪያ ቤቶች</strong><span>የሪፖርት፣ የበጀት እና የቢሮ አስተዳደር ሲስተም</span></div>
+        <div class="sector-item"><strong>🎓 ትምህርት ቤቶች እና ኮሌጆች</strong><span>የተማሪ ምዝገባ፣ ማስታወቂያ እና ፖርታል</span></div>
+        <div class="sector-item"><strong>🏨 ሆቴሎች፣ ሎጅ እና ቱሪዝም</strong><span>የክፍል ማስተዋወቂያ፣ ቦታ እና ቀጥታ ትዕዛዝ</span></div>
+        <div class="sector-item"><strong>🏢 የንግድ እና ጀኔራል ትሬዲንግ ድርጅቶች</strong><span>የምርት/አገልግሎት ካታሎግ እና የደንበኛ ጥያቄ</span></div>
+        <div class="sector-item"><strong>🏥 ጤና ተቋማት፣ ክሊኒክ እና ፋርማሲ</strong><span>የአገልግሎት ሰዓት፣ ክፍሎች እና የቀጠሮ መረጃ</span></div>
+        <div class="sector-item"><strong>🏦 ህብረት ስራ ማህበራት፣ ቁጠባ እና ብድር</strong><span>የአባላት መረጃ፣ ሪፖርት እና ግልጽ አሰራር</span></div>
+        <div class="sector-item"><strong>🏗️ ኮንስትራክሽን እና ሪል እስቴት</strong><span>የፕሮጀክት ማሳያ፣ የማሽነሪ/ግንባታ መረጃ እና ጥያቄ</span></div>
+        <div class="sector-item"><strong>🚚 ትራንስፖርት እና ሎጂስቲክስ</strong><span>የመስመር፣ የጭነት/ተሳፋሪ አገልግሎት እና መረጃ</span></div>
+        <div class="sector-item"><strong>💼 አማካሪ፣ ሚዲያ እና የአይቲ አገልግሎት</strong><span>የፕሮጀክት ፖርትፎሊዮ፣ የአገልግሎት ጥቅል እና ትዕዛዝ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sectors = [
+      {
+        id: 'gov',
+        tab: '🏛️ መንግስት / ቢሮ',
+        tag: 'የመንግስት እና የህዝብ አገልግሎት ተቋማት',
+        title: 'የቢሮ አስተዳደር፣ የሪፖርት እና የበጀት ክትትል ፖርታል',
+        desc: 'የክልል፣ የዞን፣ የወረዳ እና የከተማ መስሪያ ቤቶች የአመራር ስራ ሪፖርት፣ የሰራተኛ ቢሮ ክትትል፣ የውሎ አበል እና የበጀት አጠቃቀም በዲጂታል መንገድ የሚያደራጁበት ሲስተም።',
+        f1Title: 'የስራ አፈጻጸም ሪፖርት',
+        f1Text: 'ሳምንታዊ እና ወርሃዊ የክፍል ሪፖርቶችን በፍጥነት መሰብሰብ እና መገምገም።',
+        f2Title: 'የበጀት እና ውሎ አበል ክትትል',
+        f2Text: 'የክፍያ እና የበጀት እንቅስቃሴን በግልጽ መከታተል እና ማጠቃለል።',
+        f3Title: 'የህዝብ መረጃ እና አገልግሎት',
+        f3Text: 'ማስታወቂያዎችን እና የአገልግሎት መመሪያዎችን በቀላሉ ማድረስ።'
+      },
+      {
+        id: 'edu',
+        tab: '🎓 ትምህርት / ኮሌጅ',
+        tag: 'ትምህርት ቤቶች፣ ኮሌጆች እና ማሰልጠኛ ተቋማት',
+        title: 'የትምህርት ፖርታል እና የኦንላይን ምዝገባ ድረ-ገጽ',
+        desc: 'ወላጆች፣ ተማሪዎች እና አስተማሪዎች ስለ ትምህርት ቤቱ ወይም ኮሌጁ ፕሮግራሞች፣ ምዝገባ እና ማስታወቂያዎች በቀላሉ መረጃ የሚያገኙበት ገጽ።',
+        f1Title: 'የኦንላይን ምዝገባ ቅጽ',
+        f1Text: 'አዲስ ተማሪዎች በስልካቸው የመመዝገቢያ ጥያቄ እንዲልኩ ማስቻል።',
+        f2Title: 'የትምህርት ፕሮግራሞች',
+        f2Text: 'ዲፓርትመንቶችን፣ የትምህርት ዓይነቶችን እና መስፈርቶችን ማሳየት።',
+        f3Title: 'የዜና እና ማስታወቂያ ሰሌዳ',
+        f3Text: 'የፈተና፣ የክፍያ እና የበዓል ማስታወቂያዎችን በፍጥነት ማሳወቅ።'
+      },
+      {
+        id: 'hotel',
+        tab: '🏨 ሆቴል / ቱሪዝም',
+        tag: 'ሆቴሎች፣ ሪዞርቶች፣ ሬስቶራንቶች እና ቱሪዝም',
+        title: 'የሆቴል እና የእንግዳ መስተንግዶ ማስተዋወቂያ ገጽ',
+        desc: 'እንግዶች ክፍሎችን፣ የምግብና መጠጥ አገልግሎቶችን፣ የስብሰባ አዳራሾችን እና የቦታ አድራሻን አይተው በቀላሉ የሚያነጋግሩበት ድረ-ገጽ።',
+        f1Title: 'የክፍል እና አገልግሎት ማሳያ',
+        f1Text: 'የክፍል ዓይነቶችን፣ አገልግሎቶችን እና ዋጋ መረጃ ማቅረብ።',
+        f2Title: 'ቀጥታ የቦታ ጥያቄ',
+        f2Text: 'እንግዶች በስልክ ወይም በቅጽ በኩል በቀጥታ እንዲያናግሩ ማድረግ።',
+        f3Title: 'የአካባቢ እና የመንገድ መረጃ',
+        f3Text: 'ተቋሙ የሚገኝበትን ቦታ እና የመገናኛ መንገዶች ግልጽ ማድረግ።'
+      },
+      {
+        id: 'biz',
+        tab: '🏢 ንግድ / ድርጅት',
+        tag: 'የንግድ ድርጅቶች፣ አስመጪ/ላኪ እና ኮንትራክተሮች',
+        title: 'የድርጅት መገለጫ (Company Profile) እና የትዕዛዝ ገጽ',
+        desc: 'የንግድ ድርጅቶች ምርቶቻቸውን እና አገልግሎቶቻቸውን በዓለም አቀፍና በአገር ውስጥ ደረጃ በተአማኒነት የሚያቀርቡበት ድረ-ገጽ።',
+        f1Title: 'የድርጅት ተአማኒነት',
+        f1Text: 'የድርጅቱን ራዕይ፣ ተልዕኮ፣ የተሰሩ ስራዎች እና ልምድ ማሳየት።',
+        f2Title: 'የምርት እና አገልግሎት ዝርዝር',
+        f2Text: 'ደንበኞች የሚፈልጉትን ምርት ወይም አገልግሎት በቀላሉ እንዲመርጡ ማገዝ።',
+        f3Title: 'የትዕዛዝ እና የጥያቄ መቀበያ',
+        f3Text: 'ከደንበኞች የሚመጡ የዋጋ እና የግዢ ጥያቄዎችን በቀላሉ ማስተናገድ።'
+      },
+      {
+        id: 'health',
+        tab: '🏥 ጤና / ክሊኒክ',
+        tag: 'ክሊኒኮች፣ ሆስፒታሎች፣ ላቦራቶሪ እና ፋርማሲ',
+        title: 'የጤና ተቋም መረጃ እና የአገልግሎት ፖርታል',
+        desc: 'ታካሚዎች እና ቤተሰቦች የጤና አገልግሎቶችን፣ የስራ ሰዓታትን እና የመገናኛ መረጃዎችን በግልጽ የሚያገኙበት ገጽ።',
+        f1Title: 'የህክምና ክፍሎች',
+        f1Text: 'የተሰጡ የህክምና እና የምርመራ አገልግሎቶችን በግልጽ መዘርዘር።',
+        f2Title: 'የስራ ሰዓት እና ድንገተኛ መረጃ',
+        f2Text: 'የ 24 ሰዓት ወይም የመደበኛ ስራ ሰዓታትን በግልጽ ማሳየት።',
+        f3Title: 'ቀላል የመገናኛ መንገድ',
+        f3Text: 'ለጥያቄ እና ለአጠቃላይ መረጃ ቀጥታ የመገናኛ መንገድ መስጠት።'
+      },
+      {
+        id: 'sacco',
+        tab: '🏦 ህብረት ስራ / ቁጠባ',
+        tag: 'የቁጠባና ብድር እና የህብረት ስራ ማህበራት',
+        title: 'የአባላት መረጃ እና የአሰራር ሪፖርት ድረ-ገጽ',
+        desc: 'የህብረት ስራ እና የቁጠባና ብድር ማህበራት ለአባላት ግልጽ የሆነ መረጃ፣ ማስታወቂያ እና የአገልግሎት መመሪያ የሚሰጡበት ገጽ።',
+        f1Title: 'የቁጠባ እና ብድር አገልግሎቶች',
+        f1Text: 'የአባላት መብት፣ ግዴታ እና የአገልግሎት ዓይነቶችን ማስረዳት።',
+        f2Title: 'ግልጽ የሪፖርት መረጃ',
+        f2Text: 'ዓመታዊ እና ወርሃዊ የስራ ማጠቃለያዎችን እና ማስታወቂያዎችን ማጋራት።',
+        f3Title: 'የአባላት መጠየቂያ',
+        f3Text: 'አባላት ጥያቄ የሚያቀርቡበት እና መረጃ የሚያገኙበት ቀላል መንገድ።'
+      },
+      {
+        id: 'const',
+        tab: '🏗️ ኮንስትራክሽን',
+        tag: 'ኮንስትራክሽን፣ ሪል እስቴት እና ምህንድስና ድርጅቶች',
+        title: 'የፕሮጀክት ማሳያ እና የግንባታ አገልግሎት ድረ-ገጽ',
+        desc: 'የኮንስትራክሽን እና የሪል እስቴት ድርጅቶች የተጠናቀቁ እና በሂደት ላይ ያሉ ፕሮጀክቶችን፣ አቅማቸውን እና የመገናኛ መረጃን የሚያቀርቡበት ገጽ።',
+        f1Title: 'የፕሮጀክት ጋለሪ እና መግለጫ',
+        f1Text: 'የተሰሩ ህንጻዎችን፣ መንገዶችን ወይም ፕሮጀክቶችን በስርዓት ማሳየት።',
+        f2Title: 'የአገልግሎት እና የማሽነሪ አቅም',
+        f2Text: 'የድርጅቱን ሙያዊ ብቃት እና የስራ አቅም ለደንበኞች ማሳየት።',
+        f3Title: 'የዋጋ እና የጨረታ/ፕሮጀክት ጥያቄ',
+        f3Text: 'ደንበኞች የስራ ጥያቄ ወይም መልዕክት በቀላሉ እንዲልኩ ማድረግ።'
+      },
+      {
+        id: 'trans',
+        tab: '🚚 ትራንስፖርት',
+        tag: 'ትራንስፖርት፣ ሎጂስቲክስ እና ጉዞ አገልግሎት',
+        title: 'የትራንስፖርት እና የሎጂስቲክስ አገልግሎት ድረ-ገጽ',
+        desc: 'የጭነት፣ የመንገደኛ ወይም የሎጂስቲክስ ድርጅቶች መስመሮችን፣ አገልግሎቶችን እና የቀጥታ መገናኛ መንገዶችን ለደንበኞች የሚያቀርቡበት ገጽ።',
+        f1Title: 'የመስመር እና የአገልግሎት ዝርዝር',
+        f1Text: 'የሚሰጡ የማጓጓዣ ወይም የጉዞ አገልግሎቶችን ግልጽ ማድረግ።',
+        f2Title: 'የአስተማማኝነት ማረጋገጫ',
+        f2Text: 'የአሰራር ፍጥነትን፣ ጥንቃቄን እና የደንበኛ እንክብካቤን ማሳየት።',
+        f3Title: 'ፈጣን የትዕዛዝ / የመረጃ ጥያቄ',
+        f3Text: 'ደንበኞች በፍጥነት እንዲደውሉ ወይም ጥያቄ እንዲልኩ ማመቻቸት።'
+      },
+      {
+        id: 'agency',
+        tab: '💼 አማካሪ / ሚዲያ / አይቲ',
+        tag: 'የማማከር፣ ሚዲያ፣ ማርኬቲንግ እና ቴክኖሎጂ ድርጅቶች',
+        title: 'የሙያዊ አገልግሎት እና የፕሮጀክት ማሳያ ድረ-ገጽ',
+        desc: 'አማካሪዎች፣ የማርኬቲንግ/ሚዲያ ቡድኖች እና የቴክኖሎጂ ድርጅቶች አገልግሎቶቻቸውን እና ልምዳቸውን በዘመናዊ መልክ የሚያቀርቡበት ገጽ።',
+        f1Title: 'የአገልግሎት ፓኬጆች',
+        f1Text: 'የሚሰጡ የምክር፣ የዲዛይን ወይም የዲጂታል አገልግሎቶችን ማስረዳት።',
+        f2Title: 'የስራ ውጤቶች እና ልምድ',
+        f2Text: 'የተሰሩ ስራዎችን እና የደንበኞችን ጥቅም በግልጽ ማሳየት።',
+        f3Title: 'የቀጠሮ እና የትዕዛዝ ቅጽ',
+        f3Text: 'አዳዲስ ደንበኞች በቀላሉ እንዲያገኙህ እና እንዲያዙ ማድረግ።'
+      }
+    ];
+
+    const tabsEl = document.getElementById('tabs');
+    const previewEl = document.getElementById('preview');
+
+    function render(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      const item = sectors[index];
+      previewEl.innerHTML = `
+        <div class="tag">${item.tag}</div>
+        <h2>${item.title}</h2>
+        <p class="desc">${item.desc}</p>
+        <div class="features">
+          <div class="feat"><strong>${item.f1Title}</strong>${item.f1Text}</div>
+          <div class="feat"><strong>${item.f2Title}</strong>${item.f2Text}</div>
+          <div class="feat"><strong>${item.f3Title}</strong>${item.f3Text}</div>
+        </div>
+        <div class="cta-row">
+          <a href="index.html#order" class="btn-primary">ይህን ዓይነት ድረ-ገጽ ለማዘዝ</a>
+          <a href="index.html" class="btn-secondary">ወደ AshamWeb ዋና ገጽ</a>
+        </div>
+      `;
+    }
+
+    sectors.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.className = 'tab-btn';
+      b.textContent = s.tab;
+      b.onclick = () => render(idx);
+      tabsEl.appendChild(b);
+    });
+
+    render(0);
+  </script>
+
+</body>
+</html>
