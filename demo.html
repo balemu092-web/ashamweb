@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ናሙና ድረ-ገጽ | በ AshamWeb የተገነባ</title>
+  <style>
+    :root { --primary: #1d4ed8; --dark: #0f172a; --light: #f8fafc; --accent: #f59e0b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--light); color: #1e293b; line-height: 1.6; }
+    .demo-banner { background: var(--accent); color: #111827; text-align: center; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+    .demo-banner a { color: #1d4ed8; text-decoration: underline; margin-left: 6px; }
+    header { background: var(--dark); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 800; }
+    .logo span { color: #38bdf8; }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 48px 20px; text-align: center; }
+    .hero h1 { font-size: 28px; margin-bottom: 12px; }
+    .hero p { max-width: 600px; margin: 0 auto 24px; opacity: 0.92; }
+    .btn { display: inline-block; background: var(--accent); color: #0f172a; padding: 12px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 36px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; margin-top: 16px; }
+    .stat-box { background: #eff6ff; padding: 14px; border-radius: 10px; }
+    .stat-box strong { display: block; font-size: 22px; color: var(--primary); }
+    form { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); margin-top: 16px; }
+    input, select { width: 100%; padding: 12px; margin: 8px 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
+    footer { background: var(--dark); color: #cbd5e1; text-align: center; padding: 24px 16px; font-size: 14px; margin-top: 32px; }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    ይህ በ AshamWeb የተዘጋጀ የተቋም ናሙና ድረ-ገጽ ነው —
+    <a href="index.html">የራስዎን ድረ-ገጽ ለማዘዝ ይህን ይጫኑ</a>
+  </div>
+
+  <header>
+    <div class="logo">ቡታጅራ <span>ቴክ እና ቢዝነስ</span> ኮሌጅ</div>
+    <a href="#register" class="btn" style="padding:8px 14px; font-size:14px;">ይመዝገቡ</a>
+  </header>
+
+  <section class="hero">
+    <h1>ዘመናዊ የትምህርት እና የቢሮ አስተዳደር ፖርታል</h1>
+    <p>ተማሪዎች፣ ሰራተኞች እና አመራሮች መረጃን በፍጥነት የሚያገኙበት፣ ሪፖርት የሚልኩበት እና አገልግሎት የሚያገኙበት ዲጂታል ድረ-ገጽ።</p>
+    <a href="#services" class="btn">አገልግሎቶችን ይመልከቱ</a>
+  </section>
+
+  <div class="wrap" id="services">
+    <h2>ዋና ዋና አገልግሎቶች</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>📊 የአመራር ስራ ሪፖርት</h3>
+        <p>የክፍል ኃላፊዎች እና ሰራተኞች ዕለታዊ እና ወርሃዊ የስራ አፈጻጸም ሪፖርት በኦንላይን የሚያስገቡበት ሲስተም።</p>
+      </div>
+      <div class="card">
+        <h3>🎓 የኦንላይን ምዝገባ</h3>
+        <p>አዲስ አመልካቾች በስልካቸው ብቻ ቅጽ ሞልተው የሚመዘገቡበት እና ማረጋገጫ የሚያገኙበት አሰራር።</p>
+      </div>
+      <div class="card">
+        <h3>💰 የበጀት እና ክፍያ ክትትል</h3>
+        <p>ወርሃዊ የስራ ማስኬጃ፣ የውሎ አበል እና የክፍያ መረጃዎችን በግልጽነት ለመከታተል የሚያስችል ዳሽቦርድ።</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px;">
+      <h3>የተቋሙ የቀጥታ መረጃ (ናሙና ዳሽቦርድ)</h3>
+      <div class="stats">
+        <div class="stat-box"><strong>1,240+</strong>ንቁ ተጠቃሚዎች</div>
+        <div class="stat-box"><strong>98%</strong>የሪፖርት አፈጻጸም</div>
+        <div class="stat-box"><strong>24/7</strong>የኦንላይን አገልግሎት</div>
+      </div>
+    </div>
+
+    <div id="register" style="margin-top: 32px;">
+      <h2>የኦንላይን መመዝገቢያ / መጠየቂያ ፎርም</h2>
+      <form onsubmit="event.preventDefault(); alert('ምዝገባዎ በናሙና ሲስተሙ በተሳካ ሁኔታ ተመዝግቧል! የራስዎን ድረ-ገጽ ለማሰራት AshamWeb ን ያግኙ።');">
+        <label>ሙሉ ስም</label>
+        <input type="text" placeholder="ለምሳሌ፦ አበበ ከበደ" required>
+        <label>ስልክ ቁጥር</label>
+        <input type="tel" placeholder="09..." required>
+        <label>የሚፈልጉት አገልግሎት</label>
+        <select>
+          <option>የተቋም ድረ-ገጽ</option>
+          <option>የቢሮ እና ሰራተኛ ክትትል ሲስተም</option>
+          <option>የትምህርት ቤት / ኮሌጅ ፖርታል</option>
+        </select>
+        <button type="submit" class="btn" style="width:100%;">መረጃውን ላክ</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>ይህ ድረ-ገጽ የተገነባው በ <a href="index.html">AshamWeb</a> ነው | ለድርጅትዎ ዘመናዊ ድረ-ገጽ እና ሲስተም ያሰሩ!</p>
+  </footer>
+
+</body>
+</html>
