@@ -42,7 +42,7 @@
   የተቋሙ ዓይነት ይምረጡ (12 ዘርፎች)
 </label>
 <select id="institutionType" name="institutionType" required style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; background:#ffffff; color:#0f172a;">
-  <option value="">-- የተቋምዎን ዘርፍ ይምረጡ --
+  <option value="">--<select> የተቋምዎን ዘርፍ ይምረጡ --
   <option value="government">1. የመንግስት መስሪያ ቤት እና ቢሮ አስተዳደር (ክልል፣ ዞን፣ ወረዳ፣ ከተማ)</option>
   <option value="education">2. ትምህርት ቤት፣ ኮሌጅ እና የስልጠና ተቋም</option>
   <option value="hotel">3. ሆቴል፣ ሪዞርት፣ ሎጅ እና ሬስቶራንት</option>
@@ -54,7 +54,8 @@
   <option value="agency">9. የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት</option>
   <option value="agriculture">10. የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ</option>
   <option value="legal">11. የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ</option>
-  <option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option></select>
+  <option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option>
+  </select>
 </main>
 <script>
   const orderForm = document.getElementById('orderForm');
@@ -82,9 +83,6 @@
     });
   }
 </script><footer class="footer"><div class="wrap footerin"><a class="logo" href="#home">Asham<span>Web</span></a><div>© 2026 AshamWeb. መብቱ የተጠበቀ ነው።</div><div>የድረ-ገጽ ግንባታ • ዲዛይን • ድጋፍ</div></div></footer>
-
-  <script>
-document.getElementById('orderForm').addEventListener('...
 
 <script>
   if ('serviceWorker' in navigator) {
