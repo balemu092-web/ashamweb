@@ -83,16 +83,9 @@
   }
 </script><footer class="footer"><div class="wrap footerin"><a class="logo" href="#home">Asham<span>Web</span></a><div>© 2026 AshamWeb. መብቱ የተጠበቀ ነው።</div><div>የድረ-ገጽ ግንባታ • ዲዛይን • ድጋፍ</div></div></footer>
 
-</select>document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();const phone='YOUR_WHATSAPP_NUMBER';if(phone==='YOUR_WHATSAPP_NUMBER'){alert('የWhatsApp ቁጥር ገና አልተጨመረም። ቁጥርዎን በኮዱ ውስጥ ያስገቡ።');return;}const msg=`የAshamWeb ትዕዛዝ%0Aስም: ${encodeURIComponent(document.getElementById('name').value)}%0Aስልክ: ${encodeURIComponent(document.getElementById('phone').value)}%0Aዓይነት: ${encodeURIComponent(document.getElementById('kind').value)}%0Aበጀት: ${encodeURIComponent(document.getElementById('budget').value)}%0Aዝርዝር: ${encodeURIComponent(document.getElementById('details').value)}`;window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');});
-</script>
   <script>
 document.getElementById('orderForm').addEventListener('...
 
-</body></html>
-```
-
-
-```html
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
