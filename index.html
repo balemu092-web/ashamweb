@@ -54,7 +54,7 @@
   <option value="agency">9. የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት</option>
   <option value="agriculture">10. የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ</option>
   <option value="legal">11. የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ</option>
-  <select id="institutionType"...><option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option></select>
+  <option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option></select>
 </main>
 <script>
   const orderForm = document.getElementById('orderForm');
@@ -82,16 +82,15 @@
     });
   }
 </script><footer class="footer"><div class="wrap footerin"><a class="logo" href="#home">Asham<span>Web</span></a><div>© 2026 AshamWeb. መብቱ የተጠበቀ ነው።</div><div>የድረ-ገጽ ግንባታ • ዲዛይን • ድጋፍ</div></div></footer>
-<script>
+
 document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();const phone='YOUR_WHATSAPP_NUMBER';if(phone==='YOUR_WHATSAPP_NUMBER'){alert('የWhatsApp ቁጥር ገና አልተጨመረም። ቁጥርዎን በኮዱ ውስጥ ያስገቡ።');return;}const msg=`የAshamWeb ትዕዛዝ%0Aስም: ${encodeURIComponent(document.getElementById('name').value)}%0Aስልክ: ${encodeURIComponent(document.getElementById('phone').value)}%0Aዓይነት: ${encodeURIComponent(document.getElementById('kind').value)}%0Aበጀት: ${encodeURIComponent(document.getElementById('budget').value)}%0Aዝርዝር: ${encodeURIComponent(document.getElementById('details').value)}`;window.open(`https://wa.me/${phone}?text=${msg}`,'_blank');});
 </script>
   <script>
 document.getElementById('orderForm').addEventListener('...
-</script>
+
 </body></html>
 ```
 
-ከ **`</script>`** በታች (`</body>` ከመዘጋቱ በፊት) ይህን ኮድ ለጥፍ፦
 
 ```html
 <script>
