@@ -40,20 +40,33 @@
 <section class="section" id="process"><div class="wrap"><div class="heading"><h2>እንዴት እንሰራለን?</h2><p>ከመጀመሪያ ጥያቄ እስከ ድረ-ገጽዎ ርክክብ</p></div><div class="steps"><div class="step"><b>1. ፍላጎትዎን ይንገሩን</b><div>የሚፈልጉትን ድረ-ገጽ እና ባህሪያት ይግለጹ።</div></div><div class="step"><b>2. ዋጋና እቅድ እንስማማ</b><div>የስራ ወሰን፣ ጊዜና ዋጋ እንወስናለን።</div></div><div class="step"><b>3. እንገነባና እናስረክባለን</b><div>ድረ-ገጹን እንሞክራለን፣ ከዚያም እናስረክባለን።</div></div></div></div></section>
 <section class="section" id="order"><div class="wrap"><div class="heading"><h2>የድረ-ገጽ ትዕዛዝ ያቅርቡ</h2><p>የሚፈልጉትን አገልግሎት ይምረጡ፤ እንገናኝ።</p></div><form class="formbox" id="orderForm"><div class="formgrid"><div><label for="name">ሙሉ ስም</label><input id="name" required placeholder="ስምዎ"></div><div><label for="phone">ስልክ ቁጥር</label><input id="phone" required type="tel" placeholder="09... / +251..."></div><div><label for="kind">የሚፈልጉት ድረ-ገጽ</label><select id="kind"><label for="institutionType" style="display:block; margin-bottom:6px; font-weight:700; color:#0f172a;">
 </label>
-<select id="institutionType" name="institutionType" required style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; background:#ffffff; color:#0f172a;">
-  <option value=""> የተቋምዎን ዘርፍ ይምረጡ --</option>
-  <option value="government">1. የመንግስት መስሪያ ቤት እና ቢሮ አስተዳደር (ክልል፣ ዞን፣ ወረዳ፣ ከተማ)</option>
-  <option value="education">2. ትምህርት ቤት፣ ኮሌጅ እና የስልጠና ተቋም</option>
-  <option value="hotel">3. ሆቴል፣ ሪዞርት፣ ሎጅ እና ሬስቶራንት</option>
-  <option value="business">4. የንግድ ድርጅት እና ኩባንያ (PLC / አክሲዮን ማህበር)</option>
-  <option value="health">5. ሆስፒታል፣ ክሊኒክ፣ ላቦራቶሪ እና ፋርማሲ</option>
-  <option value="sacco">6. የገንዘብ ቁጠባ እና ብድር ህብረት ስራ ማህበር (SACCO / ማይክሮፋይናንስ)</option>
-  <option value="construction">7. የኮንስትራክሽን፣ ሪል እስቴት እና ምህንድስና ድርጅት</option>
-  <option value="transport">8. የትራንስፖርት፣ ሎጂስቲክስ እና አስመጪ/ላኪ ድርጅት</option>
-  <option value="agency">9. የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት</option>
-  <option value="agriculture">10. የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ</option>
-  <option value="legal">11. የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ</option>
-  <option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option></select>
+  <!-- 1ኛ የምርጫ ሳጥን: ዋና የተቋማት ዘርፎች (1 - 6) -->
+<div style="margin-bottom:15px;">
+  <label style="display:block; font-weight:bold; margin-bottom:5px;">የተቋም ዘርፍ ይምረጡ (መደብ 1)</label>
+  <select id="sectorGroup1" name="sectorGroup1" style="width:100%; max-width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">
+    <option value="">-- ዘርፍ ይምረጡ --</option>
+    <option value="የመንግስት መስሪያ ቤት እና ቢሮ አስተዳደር">1. የመንግስት መስሪያ ቤት እና ቢሮ አስተዳደር (ክልል፣ ዞን፣ ወረዳ፣ ከተማ)</option>
+    <option value="ትምህርት ቤት፣ ኮሌጅ እና የስልጠና ተቋም">2. ትምህርት ቤት፣ ኮሌጅ እና የስልጠና ተቋም</option>
+    <option value="ሆቴል፣ ሪዞርት፣ ሎጅ እና ሬስቶራንት">3. ሆቴል፣ ሪዞርት፣ ሎጅ እና ሬስቶራንት</option>
+    <option value="የንግድ ድርጅት እና ኩባንያ">4. የንግድ ድርጅት እና ኩባንያ (PLC / አክሲዮን ማህበር)</option>
+    <option value="ሆስፒታል፣ ክሊኒክ፣ ላቦራቶሪ እና ፋርማሲ">5. ሆስፒታል፣ ክሊኒክ፣ ላቦራቶሪ እና ፋርማሲ</option>
+    <option value="የገንዘብ ቁጠባ እና ብድር ህብረት ስራ ማህበር (SACCO)">6. የገንዘብ ቁጠባ እና ብድር ህብረት ስራ ማህበር (SACCO / ማይክሮፋይናንስ)</option>
+  </select>
+</div>
+
+<!-- 2ኛ የምርጫ ሳጥን: ተጨማሪ የተቋማት ዘርፎች (7 - 12) -->
+<div style="margin-bottom:15px;">
+  <label style="display:block; font-weight:bold; margin-bottom:5px;">ተጨማሪ የተቋም ዘርፍ ይምረጡ (መደብ 2)</label>
+  <select id="sectorGroup2" name="sectorGroup2" style="width:100%; max-width:100%; box-sizing:border-box; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">
+    <option value="">-- ዘርፍ ይምረጡ --</option>
+    <option value="የኮንስትራክሽን፣ ሪል እስቴት እና ምህንድስና ድርጅት">7. የኮንስትራክሽን፣ ሪል እስቴት እና ምህንድስና ድርጅት</option>
+    <option value="የትራንስፖርት፣ ሎጂስቲክስ እና አስመጪ/ላኪ ድርጅት">8. የትራንስፖርት፣ ሎጂስቲክስ እና አስመጪ/ላኪ ድርጅት</option>
+    <option value="የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት">9. የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት</option>
+    <option value="የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ">10. የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ</option>
+    <option value="የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ">11. የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ</option>
+    <option value="ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option>
+  </select>
+</div>
 </main>
 <script>
   const orderForm = document.getElementById('orderForm');
@@ -63,7 +76,9 @@
       const inputs = this.querySelectorAll('input, select, textarea');
       const name = inputs[0] ? inputs[0].value.trim() : '';
       const phone = inputs[1] ? inputs[1].value.trim() : '';
-      const service = inputs[2] ? inputs[2].value.trim() : '';
+      const g1 = document.getElementById('sectorGroup1') ? document.getElementById('sectorGroup1').value : '';
+const g2 = document.getElementById('sectorGroup2') ? document.getElementById('sectorGroup2').value : '';
+const service = [g1, g2].filter(Boolean).join(' | ');
       const note = inputs[3] ? inputs[3].value.trim() : '';
 
       // የራስህን WhatsApp ስልክ ቁጥር (ያለ '+' እና ያለ ክፍተት፣ ለምሳሌ 251911223344) እዚህ አስገባ
