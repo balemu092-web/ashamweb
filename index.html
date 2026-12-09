@@ -38,7 +38,24 @@
 <article class="card"><div class="ico">✨</div><h3>ብጁ ድረ-ገጽ</h3><p>በእርስዎ ሀሳብና ፍላጎት መሰረት ከመጀመሪያ የሚገነባ።</p><a class="tag" href="#order">ፍላጎቴን አቅርብ →</a></article>
 </div></div></section>
 <section class="section" id="process"><div class="wrap"><div class="heading"><h2>እንዴት እንሰራለን?</h2><p>ከመጀመሪያ ጥያቄ እስከ ድረ-ገጽዎ ርክክብ</p></div><div class="steps"><div class="step"><b>1. ፍላጎትዎን ይንገሩን</b><div>የሚፈልጉትን ድረ-ገጽ እና ባህሪያት ይግለጹ።</div></div><div class="step"><b>2. ዋጋና እቅድ እንስማማ</b><div>የስራ ወሰን፣ ጊዜና ዋጋ እንወስናለን።</div></div><div class="step"><b>3. እንገነባና እናስረክባለን</b><div>ድረ-ገጹን እንሞክራለን፣ ከዚያም እናስረክባለን።</div></div></div></div></section>
-<section class="section" id="order"><div class="wrap"><div class="heading"><h2>የድረ-ገጽ ትዕዛዝ ያቅርቡ</h2><p>የሚፈልጉትን አገልግሎት ይምረጡ፤ እንገናኝ።</p></div><form class="formbox" id="orderForm"><div class="formgrid"><div><label for="name">ሙሉ ስም</label><input id="name" required placeholder="ስምዎ"></div><div><label for="phone">ስልክ ቁጥር</label><input id="phone" required type="tel" placeholder="09... / +251..."></div><div><label for="kind">የሚፈልጉት ድረ-ገጽ</label><select id="kind"><option>የኩባንያ ድረ-ገጽ</option><option>የኦንላይን ሱቅ</option><option>የሆቴል ድረ-ገጽ</option><option>የትምህርት ተቋም</option><option>የመንግሥት/ተቋም ድረ-ገጽ</option><option>ብጁ ድረ-ገጽ</option></select></div><div><label for="budget">የበጀት ክልል</label><select id="budget"><option>ገና አልወሰንኩም</option><option>ዝቅተኛ</option><option>መካከለኛ</option><option>ከፍተኛ</option></select></div><div class="full"><label for="details">ተጨማሪ መረጃ</label><textarea id="details" placeholder="ድረ-ገጹ ምን ማድረግ እንዲችል ይፈልጋሉ?"></textarea></div><div class="full"><button class="btn" type="submit">ትዕዛዜን በWhatsApp ላክ</button><p class="note">ማስታወሻ፦ ይህ የመጀመሪያ የፊት ገጽ ሙከራ ነው። WhatsApp ቁጥር ከመላክ በፊት በኮዱ ውስጥ መጨመር ያስፈልጋል። ገና ክፍያ አይቀበልም።</p></div></div></form></div></section>
+<section class="section" id="order"><div class="wrap"><div class="heading"><h2>የድረ-ገጽ ትዕዛዝ ያቅርቡ</h2><p>የሚፈልጉትን አገልግሎት ይምረጡ፤ እንገናኝ።</p></div><form class="formbox" id="orderForm"><div class="formgrid"><div><label for="name">ሙሉ ስም</label><input id="name" required placeholder="ስምዎ"></div><div><label for="phone">ስልክ ቁጥር</label><input id="phone" required type="tel" placeholder="09... / +251..."></div><div><label for="kind">የሚፈልጉት ድረ-ገጽ</label><select id="kind"><label for="institutionType" style="display:block; margin-bottom:6px; font-weight:700; color:#0f172a;">
+  የተቋሙ ዓይነት ይምረጡ (12 ዘርፎች)
+</label>
+<select id="institutionType" name="institutionType" required style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; background:#ffffff; color:#0f172a;">
+  <option value="">-- የተቋምዎን ዘርፍ ይምረጡ --</option>
+  <option value="government">1. የመንግስት መስሪያ ቤት እና ቢሮ አስተዳደር (ክልል፣ ዞን፣ ወረዳ፣ ከተማ)</option>
+  <option value="education">2. ትምህርት ቤት፣ ኮሌጅ እና የስልጠና ተቋም</option>
+  <option value="hotel">3. ሆቴል፣ ሪዞርት፣ ሎጅ እና ሬስቶራንት</option>
+  <option value="business">4. የንግድ ድርጅት እና ኩባንያ (PLC / አክሲዮን ማህበር)</option>
+  <option value="health">5. ሆስፒታል፣ ክሊኒክ፣ ላቦራቶሪ እና ፋርማሲ</option>
+  <option value="sacco">6. የገንዘብ ቁጠባ እና ብድር ህብረት ስራ ማህበር (SACCO / ማይክሮፋይናንስ)</option>
+  <option value="construction">7. የኮንስትራክሽን፣ ሪል እስቴት እና ምህንድስና ድርጅት</option>
+  <option value="transport">8. የትራንስፖርት፣ ሎጂስቲክስ እና አስመጪ/ላኪ ድርጅት</option>
+  <option value="agency">9. የስራ ስምሪት ኤጀንሲ፣ የጉዞ ወኪል እና የማማከር አገልግሎት</option>
+  <option value="agriculture">10. የግብርና፣ የህብረት ስራ ማህበራት እና አግሮ-ኢንዱስትሪ</option>
+  <option value="legal">11. የህግ አማካሪ፣ የኦዲት እና የሂሳብ ቢሮ</option>
+  <option value="retail">12. ሱፐርማርኬት፣ ጅምላ እና ችርቻሮ መሸጫ ማዕከል</option>
+</select> <option>የኩባንያ ድረ-ገጽ</option><option>የኦንላይን ሱቅ</option><option>የሆቴል ድረ-ገጽ</option><option>የትምህርት ተቋም</option><option>የመንግሥት/ተቋም ድረ-ገጽ</option><option>ብጁ ድረ-ገጽ</option></select></div><div><label for="budget">የበጀት ክልል</label><select id="budget"><option>ገና አልወሰንኩም</option><option>ዝቅተኛ</option><option>መካከለኛ</option><option>ከፍተኛ</option></select></div><div class="full"><label for="details">ተጨማሪ መረጃ</label><textarea id="details" placeholder="ድረ-ገጹ ምን ማድረግ እንዲችል ይፈልጋሉ?"></textarea></div><div class="full"><button class="btn" type="submit">ትዕዛዜን በWhatsApp ላክ</button><p class="note">ማስታወሻ፦ ይህ የመጀመሪያ የፊት ገጽ ሙከራ ነው። WhatsApp ቁጥር ከመላክ በፊት በኮዱ ውስጥ መጨመር ያስፈልጋል። ገና ክፍያ አይቀበልም።</p></div></div></form></div></section>
 </main>
 <script>
   const orderForm = document.getElementById('orderForm');
