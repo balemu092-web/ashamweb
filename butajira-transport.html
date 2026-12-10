@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት | ዲጂታል ፖርታል</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --accent: #eab308;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: var(--blue); text-decoration: none; }
+
+    /* Top & Header */
+    .topbar { background: var(--navy); color: #e2e8f0; font-size: 13px; padding: 8px 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .topbar-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    header { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: #fff; padding: 20px 0; }
+    .header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .brand h1 { font-size: 21px; line-height: 1.3; }
+    .brand p { font-size: 13px; color: #dbeafe; margin-top: 4px; }
+
+    nav { background: var(--navy); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .nav-links { display: flex; overflow-x: auto; gap: 4px; padding: 10px 0; }
+    .nav-links a { color: #e2e8f0; padding: 7px 13px; border-radius: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .nav-links a:hover { background: var(--blue); color: #fff; }
+
+    /* Hero */
+    .hero { background: linear-gradient(rgba(15,23,42,0.82), rgba(30,58,138,0.88)), var(--navy); color: #fff; padding: 44px 0; }
+    .hero h2 { font-size: 26px; margin-bottom: 12px; }
+    .hero p { max-width: 720px; color: #e2e8f0; margin-bottom: 20px; }
+    .btn { display: inline-block; background: var(--accent); color: var(--navy); padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); margin-left: 8px; }
+
+    /* Sections & Cards */
+    section { padding: 38px 0; }
+    .sec-head { margin-bottom: 20px; }
+    .sec-head h2 { font-size: 22px; color: var(--navy); border-left: 4px solid var(--blue); padding-left: 12px; }
+    .sec-head p { color: var(--muted); font-size: 14px; margin-top: 4px; padding-left: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+    .card h3 { font-size: 17px; color: var(--blue-dark); margin-bottom: 10px; }
+    .badge { display: inline-block; background: #dbeafe; color: var(--blue-dark); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+
+    ul.clean-list { padding-left: 18px; }
+    ul.clean-list li { margin-bottom: 8px; font-size: 14.5px; }
+
+    /* Tariff Table */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; min-width: 220px; }
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+    tr:hover td { background: #f8fafc; }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; color: var(--navy); }
+    input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    input[type="file"] { width: 100%; padding: 8px; background: #f8fafc; border: 1px dashed var(--blue); border-radius: 8px; font-size: 13px; }
+    .preview-box { margin-top: 10px; display: none; }
+    .preview-box img { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid var(--border); }
+    .alert-ok { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #dcfce7; color: var(--success); font-weight: 600; font-size: 14px; }
+
+    footer { background: var(--navy); color: #cbd5e1; padding: 28px 0; font-size: 14px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap topbar-flex">
+      <span>የቡታጅራ ከተማ አስተዳደር — የመንገድ ትራንስፖርት ጽሕፈት ቤት</span>
+      <span>የጥቆማ ስልክ: +251 939 369 749</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap header-flex">
+      <div class="brand">
+        <h1>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</h1>
+        <p>ደህንነቱ የተጠበቀ፣ ፍትሃዊ ታሪፍ ያለው እና ዘመናዊ የትራንስፖርት አገልግሎት ለህዝብ</p>
+      </div>
+      <a href="#complaint" class="btn">ፈጣን ጥቆማ / ቅሬታ ያቅርቡ</a>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap nav-links">
+      <a href="#news">ዜና</a>
+      <a href="#tariff">የትራንስፖርት ታሪፍ</a>
+      <a href="#safety">የመንገድ ደህንነት</a>
+      <a href="#requirements">የአገልግሎት ቅድመ ሁኔታ</a>
+      <a href="#complaint">የህዝብ ጥቆማ</a>
+      <a href="#registry">ሹፌር እና ተሽከርካሪ መዝገብ</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <h2>የመረጃ፣ የደህንነት እና የአገልግሎት ዲጂታል ማዕከል</h2>
+      <p>ከቡታጅራ ወደ ተለያዩ ከተሞች እና ወረዳዎች የሚደረግ የህዝብ ትራንስፖርት ታሪፍ፣ የመንጃ ፈቃድ እና የቦሎ መስፈርቶች፣ የትራፊክ ደህንነት መመሪያዎች፣ ቀጥታ የፎቶ ጥቆማ እና የተሽከርካሪ/ሹፌር ምዝገባ በአንድ ስፍራ ያግኙ።</p>
+      <a href="#tariff" class="btn">ታሪፍ ይመልከቱ</a>
+      <a href="#registry" class="btn btn-outline">መረጃ ይመዝግቡ</a>
+    </div>
+  </section>
+
+  <!-- 1. ዜና እና ማስታወቂያ -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>ወቅታዊ ዜናዎች እና ማስታወቂያዎች</h2>
+        <p>ከጽሕፈት ቤቱ የሚወጡ አዳዲስ መረጃዎች</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">ታሪፍ እና ቁጥጥር</span>
+          <h3>የከተማ እና የክልል አቋራጭ የታሪፍ ክትትል ተጠናክሯል</h3>
+          <p>በቡታጅራ መናኸሪያ እና በመስመሮች ላይ ተሳፋሪዎች ከተወሰነው ታሪፍ ውጭ እንዳይከፍሉ የቁጥጥር ቡድን ተሰማርቷል።</p>
+        </div>
+        <div class="card">
+          <span class="badge">ደህንነት</span>
+          <h3>የተሽከርካሪ ቴክኒካል ምርመራ (ቦሎ) ወቅታዊ ጥሪ</h3>
+          <p>ባለንብረቶች ተሽከርካሪዎቻቸውን በወቅቱ በማስመርመር እና የመንጃ ፈቃዳቸውን በማሳደስ አደጋን እንዲከላከሉ እናሳስባለን።</p>
+        </div>
+        <div class="card">
+          <span class="badge">የህዝብ ተሳትፎ</span>
+          <h3>በፎቶ እና በጽሑፍ ቀጥታ ጥቆማ ማቅረቢያ ተጀምሯል</h3>
+          <p>የትራፊክ ህግ ጥሰት ወይም የታሪፍ ብልሹ አሰራር ሲያጋጥምዎ በስልክዎ ፎቶ በማንሳት ወዲያውኑ ሪፖርት ያድርጉ።</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. የትራንስፖርት ታሪፍ ዝርዝር -->
+  <section id="tariff" style="background:#e2e8f0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የህዝብ ትራንስፖርት ታሪፍ ዝርዝር (ከቡታጅራ መነሻ)</h2>
+        <p>መዳረሻ ከተማን ወይም ወረዳን በመፈለግ የታሪፍ መረጃውን በስልክዎ ይመልከቱ (*የክትትል ናሙና ዋጋዎች — በመንግስት የታሪፍ ተመን መሰረት የሚዘመን)</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="tariffSearch" placeholder="መዳረሻ ፈልግ (ለምሳሌ፡ አዲስ አበባ፣ ሀዋሳ፣ ቡኢ)..." onkeyup="filterTariff()" />
+        <select id="routeTypeFilter" onchange="filterTariff()">
+          <option value="all">ሁሉም መስመሮች</option>
+          <option value="ዋና ከተሞች">ዋና ከተሞች</option>
+          <option value="አቅራቢያ እና ወረዳዎች">አቅራቢያ እና ወረዳዎች</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tariffTable">
+          <thead>
+            <tr>
+              <th>ተ.ቁ</th>
+              <th>መዳረሻ (ከቡታጅራ)</th>
+              <th>የመስመር አይነት</th>
+              <th>ግምታዊ ርቀት</th>
+              <th>የታሪፍ ሁኔታ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>አዲስ አበባ</td><td>ዋና ከተሞች</td><td>~130 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>2</td><td>ሀዋሳ</td><td>ዋና ከተሞች</td><td>~185 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>3</td><td>ወልቂጤ</td><td>ዋና ከተሞች</td><td>~38 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>4</td><td>ሆሳዕና</td><td>ዋና ከተሞች</td><td>~95 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>5</td><td>ዝዋይ</td><td>ዋና ከተሞች</td><td>~75 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>6</td><td>ሻሸመኔ</td><td>ዋና ከተሞች</td><td>~160 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>7</td><td>ወራቤ</td><td>ዋና ከተሞች</td><td>~42 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>8</td><td>ኢንሴኖ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~22 ኪ.ሜ</td><td>የአካባቢ መስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>9</td><td>ቡኢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~28 ኪ.ሜ</td><td>የአካባቢ መስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>10</td><td>ኬላ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>የአካባቢ መስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>11</td><td>ስልጢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>የአካባቢ መስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>12</td><td>አገና</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>የአካባቢ መስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>13</td><td>ሀላባ</td><td>ዋና ከተሞች</td><td>~120 ኪ.ሜ</td><td>የተወሰነ የመስመር ታሪፍ (ይረጋገጥ)</td></tr>
+            <tr><td>14</td><td>ሌሎች አካባቢ ወረዳዎች</td><td>አቅራቢያ እና ወረዳዎች</td><td>በመስመር ልዩነት</td><td>በመናኸሪያ ታሪፍ ሰንጠረዥ መሰረት</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. የመንገድ ደህንነት እና ትራፊክ ህጎች -->
+  <section id="safety">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የመንገድ ደህንነት እና ትራፊክ ህጎች ማስተማሪያ</h2>
+        <p>ለአሽከርካሪዎች እና ለእግረኞች የተዘጋጁ ዝርዝር መመሪያዎች</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">ለአሽከርካሪዎች</span>
+          <h3>የአሽከርካሪዎች የመንገድ ደህንነት ግዴታዎች</h3>
+          <ul class="clean-list">
+            <li><strong>የፍጥነት ገደብ ማክበር፡</strong> በከተማ ውስጥ፣ በትምህርት ቤት አካባቢ እና በገበያ ቦታዎች ፍጥነትን በጥብቅ መቀነስ።</li>
+            <li><strong>ቅድመ-ጉዞ ፍተሻ፡</strong> ፍሬን፣ መብራት፣ ጎማ፣ መሪ እና ዘይት ከመንቀሳቀስ በፊት ማረጋገጥ።</li>
+            <li><strong>የደህንነት ቀበቶ እና የተሳፋሪ ብዛት፡</strong> የደህንነት ቀበቶ ማሰር እና ከተፈቀደው የተሳፋሪ መጠን በላይ አለመጫን።</li>
+            <li><strong>አደገኛ ልማዶችን መራቅ፡</strong> በሚያሽከረክሩበት ጊዜ ስልክ አለመጠቀም፣ ከአልኮል ወይም ከአደንዛዥ ዕፅ ጋር ፈጽሞ አለማሽከርከር።</li>
+            <li><strong>የታሪፍ እና የሰነድ ታማኝነት፡</strong> የተፈቀደ ታሪፍ ብቻ ማስከፈል እና የመንጃ ፈቃድ፣ ቦሎና ኢንሹራንስ በእጅ መያዝ።</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge">ለእግረኞች</span>
+          <h3>የእግረኞች የመንገድ ደህንነት መመሪያዎች</h3>
+          <ul class="clean-list">
+            <li><strong>የእግረኛ መንገድ መጠቀም፡</strong> ባለበት ሁሉ የእግረኛ መንገድ (Sidewalk) መጠቀም፤ ከሌለ በመንገድ ጠርዝ ተሽከርካሪዎችን እያዩ መራመድ።</li>
+            <li><strong>የዚብራ / ማቋረጫ መስመር፡</strong> መንገድ ሲያቋርጡ በተዘጋጀ የእግረኛ ማቋረጫ ወይም በትራፊክ ፖሊስ ምልክት መሰረት ማቋረጥ።</li>
+            <li><strong>ግራ-ቀኝ-ግራ ማየት፡</strong> መንገድ ከመሻገርዎ በፊት በሁለቱም አቅጣጫ የሚመጡ ተሽከርካሪዎችን ማየት እና የመንገድ ርቀትን መገመት።</li>
+            <li><strong>ህጻናት እና አረጋውያንን መጠበቅ፡</strong> ህጻናት በመንገድ ዳር እንዳይጫወቱ መከታተል እና ሲያቋርጡ እጃቸውን ይዞ ማሻገር።</li>
+            <li><strong>በምሽት ጥንቃቄ፡</strong> በምሽት ወይም በጭጋጋማ አየር ብሩህ ልብስ መልበስ እና በድንገት ወደ መንገድ መሃል አለመግባት።</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. የአገልግሎት ቅድመ ሁኔታዎች -->
+  <section id="requirements" style="background:#e2e8f0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የአገልግሎት ቅድመ ሁኔታዎች እና መስፈርቶች</h2>
+        <p>የመንጃ ፈቃድ፣ የተሽከርካሪ ምርመራ (ቦሎ) እና የንግድ ፈቃድ አሰጣጥ ዝርዝር</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. የመንጃ ፈቃድ አገልግሎት</h3>
+          <ul class="clean-list">
+            <li>አግባብ ያለው የትምህርት ማስረጃ እና የእድሜ መስፈርት ማሟላት።</li>
+            <li>ከዕውቅና ባለው የአሽከርካሪ ማሰልጠኛ የሰለጠነበት ማስረጃ።</li>
+            <li>የህክምና ምርመራ (የዓይን እና አጠቃላይ ጤንነት) ውጤት።</li>
+            <li>የንድፈ-ሀሳብ እና የተግባር ፈተና ማለፍ።</li>
+            <li>ለእድሳት፡ ነባር መንጃ ፈቃድ እና አስፈላጊ ክፍያዎች።</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. የተሽከርካሪ ምርመራ (ቦሎ)</h3>
+          <ul class="clean-list">
+            <li>የተሽከርካሪ የባለቤትነት ደብተር (Libre) ዋና እና ቅጂ።</li>
+            <li>የቀደመ የዓመታዊ ምርመራ (ቦሎ) ወረቀት ወይም አዲስ ምዝገባ ሰነድ።</li>
+            <li>የፍሬን፣ የመብራት፣ የጭስ ልቀት እና የደህንነት ቴክኒካል ፍተሻ።</li>
+            <li>የአገልግሎት ክፍያ ደረሰኝ ማቅረብ።</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. የንግድ እና ትራንስፖርት ፈቃድ</h3>
+          <ul class="clean-list">
+            <li>የንግድ ስም ምዝገባ እና የንግድ ፈቃድ ሰነድ።</li>
+            <li>የግብር ከፋይ መለያ ቁጥር (TIN) እና ህጋዊ መታወቂያ።</li>
+            <li>የተሽከርካሪ ባለቤትነት/የውል ማስረጃ እና የኢንሹራንስ ሽፋን።</li>
+            <li>የመስመር ስምምነት እና የአገልግሎት ደንብ ተገዢነት።</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. የህዝብ ጥቆማ እና ቅሬታ መቀበያ (በፎቶ እና በጽሑፍ) -->
+  <section id="complaint">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>ፈጣን የህዝብ ጥቆማ እና ቅሬታ ማቅረቢያ</h2>
+        <p>ከታሪፍ በላይ የሚያስከፍሉ ወይም የትራፊክ ህግ የሚጥሱ አሽከርካሪዎችን በገጹ ፎቶ አንስተው እና ጽፈው ሪፖርት ያድርጉ</p>
+      </div>
+
+      <div class="card" style="max-width: 720px; margin: 0 auto;">
+        <form id="complaintForm" onsubmit="submitComplaint(event)">
+          <div class="form-group">
+            <label for="violationType">የጥሰቱ / የቅሬታው አይነት</label>
+            <select id="violationType" required>
+              <option value="">-- ምክንያት ይምረጡ --</option>
+              <option value="ከታሪፍ በላይ ማስከፈል">ከተወሰነው ታሪፍ በላይ ማስከፈል</option>
+              <option value="የትራፊክ ህግ መጣስ / አደገኛ ማሽከርከር">የትራፊክ ህግ መጣስ / አደገኛ ማሽከርከር</option>
+              <option value="ከተፈቀደው ሰው በላይ መጫን">ከተፈቀደው ሰው በላይ መጫን</option>
+              <option value="መስመር አቋርጦ መቆም ወይም ተሳፋሪ መምረጥ">መስመር አቋርጦ መቆም ወይም ተሳፋሪ መምረጥ</option>
+              <option value="ሌላ የአገልግሎት ቅሬታ">ሌላ የአገልግሎት ቅሬታ</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="plateNo">የተሽከርካሪ ታርጋ ቁጥር (ካለ)</label>
+              <input type="text" id="plateNo" placeholder="ለምሳሌ፡ 3-A12345 ET" />
+            </div>
+            <div class="form-group">
+              <label for="locationSpot">የተፈጸመበት ቦታ / መስመር</label>
+              <input type="text" id="locationSpot" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መስመር" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="photoEvidence">ፎቶ ያንሱ ወይም ይምረጡ (ማስረጃ)</label>
+            <input type="file" id="photoEvidence" accept="image/*" capture="environment" onchange="previewPhoto(event)" />
+            <div class="preview-box" id="previewBox">
+              <img id="photoPreview" alt="የተነሳ ፎቶ ቅድመ እይታ" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="complaintMsg">ዝርዝር መልዕክት ይጻፉ</label>
+            <textarea id="complaintMsg" rows="4" required placeholder="የተፈጸመውን ሁኔታ፣ ሰዓት እና አስፈላጊ መረጃ በግልጽ ይጻፉ..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="reporterPhone">ስልክ ቁጥርዎ (ለክትትል — አማራጭ)</label>
+            <input type="tel" id="reporterPhone" placeholder="09... / +251..." />
+          </div>
+
+          <button type="submit" class="btn btn-blue" style="width:100%; padding:13px; font-size:15px;">ጥቆማውን ይላኩ (ወደ WhatsApp / ይመዝግቡ)</button>
+          <div class="alert-ok" id="complaintSuccess">ጥቆማዎ ተመዝግቧል። ተጨማሪ ዝርዝር በ WhatsApp እንዲልክ ተከፍቷል።</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ -->
+  <section id="registry" style="background:#e2e8f0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ</h2>
+        <p>የሹፌር ስም፣ የመንጃ ፈቃድ ደረጃ፣ የተሽከርካሪ ታርጋ እና ቦሎ ሁኔታ መመዝገቢያ እና መፈተሻ</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>አዲስ ሹፌር እና ተሽከርካሪ መዝግብ</h3>
+          <form id="registryForm" onsubmit="addRegistryEntry(event)">
+            <div class="form-group">
+              <label for="driverName">የሹፌሩ ሙሉ ስም</label>
+              <input type="text" id="driverName" required placeholder="ሙሉ ስም ያስገቡ" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="licenseLevel">የመንጃ ፈቃድ ደረጃ</label>
+                <select id="licenseLevel" required>
+                  <option value="">-- ይምረጡ --</option>
+                  <option value="ደረጃ 1 (ደረቅ ጭነት / ህዝብ)">ደረጃ 1 (ህዝብ / ጭነት)</option>
+                  <option value="ደረጃ 2">ደረጃ 2</option>
+                  <option value="ደረጃ 3">ደረጃ 3</option>
+                  <option value="ደረጃ 4">ደረጃ 4</option>
+                  <option value="አውቶሞቢል / ባጃጅ">አውቶሞቢል / ባጃጅ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="vehiclePlate">የተሽከርካሪ ታርጋ</label>
+                <input type="text" id="vehiclePlate" required placeholder="ምሳሌ፡ 3-45678 ET" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="vehicleType">የተሽከርካሪ አይነት</label>
+                <input type="text" id="vehicleType" required placeholder="ባስ / ሚኒባስ / ዶልፊን / ባጃጅ" />
+              </div>
+              <div class="form-group">
+                <label for="boloStatus">የቦሎ / ምርመራ ሁኔታ</label>
+                <select id="boloStatus" required>
+                  <option value="የታደሰ (Valid)">የታደሰ (Valid)</option>
+                  <option value="ጊዜው ያለፈበት">ጊዜው ያለፈበት</option>
+                  <option value="በምርመራ ላይ">በምርመራ ላይ</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-blue" style="width:100%;">በመዝገብ አስቀምጥ</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>የተመዘገቡ ሹፌሮች እና ተሽከርካሪዎች ዝርዝር</h3>
+          <div class="filter-bar">
+            <input type="text" id="registrySearch" placeholder="በታርጋ ወይም በሹፌር ስም ፈልግ..." onkeyup="renderRegistry()" />
+            <button type="button" class="btn" onclick="exportRegistryCSV()">CSV አውርድ</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ሹፌር</th>
+                  <th>ፈቃድ</th>
+                  <th>ታርጋ</th>
+                  <th>ቦሎ</th>
+                </tr>
+              </thead>
+              <tbody id="registryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap topbar-flex">
+      <div>
+        <strong>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</strong>
+        <p style="font-size:13px; color:#94a3b8;">ቡታጅራ ከተማ አስተዳደር | የመረጃ እና አገልግሎት ፖርታል</p>
+      </div>
+      <div style="font-size:13px; color:#94a3b8;">
+        በ AshamWeb የተዘጋጀ | © 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. የታሪፍ ማጣሪያ
+    function filterTariff() {
+      const q = document.getElementById('tariffSearch').value.toLowerCase();
+      const type = document.getElementById('routeTypeFilter').value;
+      const rows = document.querySelectorAll('#tariffTable tbody tr');
+      rows.forEach(row => {
+        const dest = row.cells[1].textContent.toLowerCase();
+        const rType = row.cells[2].textContent.trim();
+        const matchText = dest.includes(q);
+        const matchType = (type === 'all') || (rType === type);
+        row.style.display = (matchText && matchType) ? '' : 'none';
+      });
+    }
+
+    // 2. የፎቶ ቅድመ እይታ
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const box = document.getElementById('previewBox');
+      const img = document.getElementById('photoPreview');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    // 3. የጥቆማ መላኪያ
+    function submitComplaint(e) {
+      e.preventDefault();
+      const vType = document.getElementById('violationType').value;
+      const plate =
