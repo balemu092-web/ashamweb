@@ -36,9 +36,9 @@
     .nav-links a { color: #e2e8f0; padding: 7px 13px; border-radius: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
     .nav-links a:hover { background: var(--blue); color: #fff; }
 
-    .hero { background: linear-gradient(rgba(15,23,42,0.85), rgba(30,58,138,0.9)), var(--navy); color: #fff; padding: 42px 0; }
+    .hero { background: linear-gradient(rgba(15,23,42,0.86), rgba(30,58,138,0.9)), var(--navy); color: #fff; padding: 42px 0; }
     .hero h2 { font-size: 25px; margin-bottom: 12px; }
-    .hero p { max-width: 720px; color: #e2e8f0; margin-bottom: 20px; }
+    .hero p { max-width: 740px; color: #e2e8f0; margin-bottom: 20px; }
     .btn { display: inline-block; background: var(--accent); color: var(--navy); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); margin-left: 8px; }
@@ -54,6 +54,7 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
     .card h3 { font-size: 17px; color: var(--blue-dark); margin-bottom: 10px; }
     .badge { display: inline-block; background: #dbeafe; color: var(--blue-dark); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .quote-box { border-left: 4px solid var(--accent); padding-left: 14px; color: var(--text); font-style: italic; margin-top: 8px; }
 
     ul.clean-list { padding-left: 18px; }
     ul.clean-list li { margin-bottom: 8px; font-size: 14.5px; }
@@ -77,7 +78,7 @@
     .preview-box img { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid var(--border); }
     .alert-ok { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #dcfce7; color: var(--success); font-weight: 600; font-size: 14px; }
 
-    footer { background: var(--navy); color: #cbd5e1; padding: 26px 0; font-size: 14px; margin-top: 16px; }
+    footer { background: var(--navy); color: #cbd5e1; padding: 28px 0; font-size: 14px; margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -85,7 +86,7 @@
   <div class="topbar">
     <div class="wrap topbar-flex">
       <span>የቡታጅራ ከተማ አስተዳደር — የመንገድ ትራንስፖርት ጽሕፈት ቤት</span>
-      <span>የጥቆማ ስልክ: +251 939 369 749</span>
+      <span>የጥቆማ እና መረጃ ስልክ: +251 939 369 749</span>
     </div>
   </div>
 
@@ -101,6 +102,7 @@
 
   <nav>
     <div class="wrap nav-links">
+      <a href="#office-info">ስለ ጽሕፈት ቤቱ</a>
       <a href="#news">ዜና</a>
       <a href="#tariff">የትራንስፖርት ታሪፍ</a>
       <a href="#safety">የመንገድ ደህንነት</a>
@@ -119,8 +121,37 @@
     </div>
   </section>
 
+  <!-- ስለ ጽሕፈት ቤቱ፣ የኃላፊ መልዕክት እና የአገልግሎት ሰዓት -->
+  <section id="office-info">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የጽሕፈት ቤቱ መግቢያ እና የአገልግሎት መረጃ</h2>
+        <p>የቡታጅራ ከተማ አስተዳደር የመንገድ ትራንስፖርት አገልግሎት ማዕከል</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">የጽሕፈት ቤቱ መልዕክት</span>
+          <h3>ግልጽ፣ ደህንነቱ የተጠበቀ እና ህዝብን ያማከለ አገልግሎት</h3>
+          <p class="quote-box">
+            "ዓላማችን በቡታጅራ ከተማ እና በአካባቢው መስመሮች የተሳፋሪዎችን ደህንነት ማረጋገጥ፣ የታሪፍ ስርዓትን ማስከበር፣ የመንጃ ፈቃድ እና የተሽከርካሪ ምርመራ (ቦሎ) አገልግሎቶችን በቅልጥፍና መስጠት ነው። ህብረተሰቡ በመረጃ እና በቀጥታ ጥቆማ እንዲሳተፍ ጥሪ እናቀርባለን።"
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">የአገልግሎት ሰዓት እና አድራሻ</span>
+          <h3>ወደ ቢሮ ከመምጣትዎ በፊት የሚያስፈልጉ መረጃዎች</h3>
+          <ul class="clean-list">
+            <li><strong>አድራሻ፡</strong> ቡታጅራ ከተማ አስተዳደር — የመንገድ ትራንስፖርት ጽሕፈት ቤት</li>
+            <li><strong>የሥራ ቀናት፡</strong> ሰኞ እስከ ዓርብ (በመንግስት የሥራ ቀናት)</li>
+            <li><strong>የሥራ ሰዓት፡</strong> ጠዋት 2:30 – 6:30 | ከሰዓት 7:30 – 11:30</li>
+            <li><strong>የጥቆማ መስመር፡</strong> በገጹ ፎርም ወይም በስልክ +251 939 369 749</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. ዜና -->
-  <section id="news">
+  <section id="news" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
         <h2>ወቅታዊ ዜናዎች እና ማስታወቂያዎች</h2>
@@ -147,7 +178,7 @@
   </section>
 
   <!-- 2. የትራንስፖርት ታሪፍ -->
-  <section id="tariff" style="background:#e2e8f0;">
+  <section id="tariff">
     <div class="wrap">
       <div class="sec-head">
         <h2>የህዝብ ትራንስፖርት ታሪፍ ዝርዝር (ከቡታጅራ መነሻ)</h2>
@@ -196,7 +227,7 @@
   </section>
 
   <!-- 3. የመንገድ ደህንነት -->
-  <section id="safety">
+  <section id="safety" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
         <h2>የመንገድ ደህንነት እና ትራፊክ ህጎች ማስተማሪያ</h2>
@@ -231,7 +262,7 @@
   </section>
 
   <!-- 4. የአገልግሎት ቅድመ ሁኔታዎች -->
-  <section id="requirements" style="background:#e2e8f0;">
+  <section id="requirements">
     <div class="wrap">
       <div class="sec-head">
         <h2>የአገልግሎት ቅድመ ሁኔታዎች እና መስፈርቶች</h2>
@@ -273,7 +304,7 @@
   </section>
 
   <!-- 5. የህዝብ ጥቆማ እና ቅሬታ መቀበያ -->
-  <section id="complaint">
+  <section id="complaint" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
         <h2>ፈጣን የህዝብ ጥቆማ እና ቅሬታ ማቅረቢያ</h2>
@@ -331,7 +362,7 @@
   </section>
 
   <!-- 6. የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ -->
-  <section id="registry" style="background:#e2e8f0;">
+  <section id="registry">
     <div class="wrap">
       <div class="sec-head">
         <h2>የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ</h2>
@@ -400,147 +431,3 @@
               </thead>
               <tbody id="registryBody"></tbody>
             </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap topbar-flex">
-      <div>
-        <strong>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</strong>
-        <p style="font-size:13px; color:#94a3b8;">ቡታጅራ ከተማ አስተዳደር | የመረጃ እና አገልግሎት ፖርታል</p>
-      </div>
-      <div style="font-size:13px; color:#94a3b8;">
-        በ AshamWeb የተዘጋጀ | © 2026
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    function filterTariff() {
-      const q = document.getElementById('tariffSearch').value.toLowerCase();
-      const type = document.getElementById('routeTypeFilter').value;
-      const rows = document.querySelectorAll('#tariffTable tbody tr');
-      rows.forEach(row => {
-        const dest = row.cells[1].textContent.toLowerCase();
-        const rType = row.cells[2].textContent.trim();
-        const matchText = dest.includes(q);
-        const matchType = (type === 'all') || (rType === type);
-        row.style.display = (matchText && matchType) ? '' : 'none';
-      });
-    }
-
-    function previewPhoto(event) {
-      const file = event.target.files[0];
-      const box = document.getElementById('previewBox');
-      const img = document.getElementById('photoPreview');
-      if (file) {
-        img.src = URL.createObjectURL(file);
-        box.style.display = 'block';
-      } else {
-        box.style.display = 'none';
-      }
-    }
-
-    function submitComplaint(e) {
-      e.preventDefault();
-      const vType = document.getElementById('violationType').value;
-      const plate = document.getElementById('plateNo').value || 'አልተጠቀሰም';
-      const spot = document.getElementById('locationSpot').value;
-      const msgText = document.getElementById('complaintMsg').value;
-      const phone = document.getElementById('reporterPhone').value || 'አልተጠቀሰም';
-      const hasPhoto = document.getElementById('photoEvidence').files.length > 0 ? 'አዎ (በስልክ የተያዘ ፎቶ አለ)' : 'የለም';
-
-      const text =
-        '🚨 የቡታጅራ መንገድ ትራንስፖርት ጥቆማ / ቅሬታ\n' +
-        '• አይነት: ' + vType + '\n' +
-        '• ታርጋ: ' + plate + '\n' +
-        '• ቦታ: ' + spot + '\n' +
-        '• ፎቶ: ' + hasPhoto + '\n' +
-        '• መልዕክት: ' + msgText + '\n' +
-        '• ስልክ: ' + phone;
-
-      document.getElementById('complaintSuccess').style.display = 'block';
-      window.open('https://wa.me/251939369749?text=' + encodeURIComponent(text), '_blank');
-    }
-
-    const STORAGE_KEY = 'butajira_transport_registry_v1';
-    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (records.length === 0) {
-      records = [
-        { driver: 'አበበ ታደሰ', license: 'ደረጃ 1 (ህዝብ / ጭነት)', plate: '3-10245 ET', type: 'ሚኒባስ', bolo: 'የታደሰ (Valid)' },
-        { driver: 'ሰላማዊት ብርሃኑ', license: 'ደረጃ 2', plate: '3-22891 ET', type: 'አውቶሞቢል', bolo: 'የታደሰ (Valid)' }
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function saveRecords() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function addRegistryEntry(e) {
-      e.preventDefault();
-      records.unshift({
-        driver: document.getElementById('driverName').value.trim(),
-        license: document.getElementById('licenseLevel').value,
-        plate: document.getElementById('vehiclePlate').value.trim().toUpperCase(),
-        type: document.getElementById('vehicleType').value.trim(),
-        bolo: document.getElementById('boloStatus').value
-      });
-      saveRecords();
-      document.getElementById('registryForm').reset();
-      renderRegistry();
-    }
-
-    function deleteRegistryEntry(index) {
-      records.splice(index, 1);
-      saveRecords();
-      renderRegistry();
-    }
-
-    function renderRegistry() {
-      const q = (document.getElementById('registrySearch').value || '').toLowerCase();
-      const tbody = document.getElementById('registryBody');
-      const rows = records
-        .map((r, idx) => ({ r, idx }))
-        .filter(({ r }) => r.driver.toLowerCase().includes(q) || r.plate.toLowerCase().includes(q));
-
-      tbody.innerHTML = rows.map(({ r, idx }) =>
-        '<tr>' +
-          '<td><strong>' + escapeHtml(r.driver) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.type) + '</small></td>' +
-          '<td>' + escapeHtml(r.license) + '</td>' +
-          '<td>' + escapeHtml(r.plate) + '</td>' +
-          '<td>' + escapeHtml(r.bolo) + '</td>' +
-          '<td><button type="button" class="btn-sm" onclick="deleteRegistryEntry(' + idx + ')">ሰርዝ</button></td>' +
-        '</tr>'
-      ).join('') || '<tr><td colspan="5">ምንም የተመዘገበ መረጃ አልተገኘም።</td></tr>';
-    }
-
-    function exportRegistryCSV() {
-      const headers = ['Driver Name,License Level,Plate Number,Vehicle Type,Bolo Status'];
-      const lines = records.map(r =>
-        [r.driver, r.license, r.plate, r.type, r.bolo]
-          .map(v => '"' + String(v).replace(/"/g, '""') + '"')
-          .join(',')
-      );
-      const blob = new Blob([headers.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'butajira-drivers-vehicles.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    renderRegistry();
-  </script>
-</body>
-</html>
