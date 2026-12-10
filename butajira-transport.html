@@ -16,14 +16,16 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --success: #15803d;
+      --success-bg: #dcfce7;
       --danger: #b91c1c;
+      --danger-bg: #fee2e2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.65; }
     a { color: var(--blue); text-decoration: none; }
 
     .topbar { background: var(--navy); color: #e2e8f0; font-size: 13px; padding: 8px 16px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
     .topbar-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     header { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: #fff; padding: 20px 0; }
@@ -36,20 +38,24 @@
     .nav-links a { color: #e2e8f0; padding: 7px 13px; border-radius: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
     .nav-links a:hover { background: var(--blue); color: #fff; }
 
-    .hero { background: linear-gradient(rgba(15,23,42,0.86), rgba(30,58,138,0.9)), var(--navy); color: #fff; padding: 42px 0; }
-    .hero h2 { font-size: 25px; margin-bottom: 12px; }
-    .hero p { max-width: 740px; color: #e2e8f0; margin-bottom: 20px; }
+    .hero { background: linear-gradient(rgba(15,23,42,0.86), rgba(30,58,138,0.9)), var(--navy); color: #fff; padding: 38px 0; }
+    .hero h2 { font-size: 24px; margin-bottom: 10px; }
+    .hero p { max-width: 760px; color: #e2e8f0; margin-bottom: 18px; }
+
     .btn { display: inline-block; background: var(--accent); color: var(--navy); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); margin-left: 8px; }
+    .btn-secondary { background: #e2e8f0; color: var(--navy); }
+    .btn-green { background: var(--success); color: #fff; padding: 6px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .btn-red { background: var(--danger); color: #fff; padding: 6px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; background: #fee2e2; color: var(--danger); border: none; cursor: pointer; font-weight: 700; }
 
-    section { padding: 36px 0; }
+    section { padding: 34px 0; }
     .sec-head { margin-bottom: 18px; }
     .sec-head h2 { font-size: 21px; color: var(--navy); border-left: 4px solid var(--blue); padding-left: 12px; }
     .sec-head p { color: var(--muted); font-size: 14px; margin-top: 4px; padding-left: 16px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
     .card h3 { font-size: 17px; color: var(--blue-dark); margin-bottom: 10px; }
@@ -57,28 +63,52 @@
     .quote-box { border-left: 4px solid var(--accent); padding-left: 14px; color: var(--text); font-style: italic; margin-top: 8px; }
     .stat-line { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
 
+    /* Status indicators: Red (Pending/Unpaid) & Green (Paid/Revenue to Office) */
+    .status-red {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--danger-bg); color: var(--danger);
+      border: 1px solid #fca5a5; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+    }
+    .status-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--success-bg); color: var(--success);
+      border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+    }
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #eff6ff; border: 1px solid #93c5fd; color: var(--blue-dark);
+      padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .locked-note {
+      background: #fff7ed; border: 1px solid #fdba74; color: #9a3412;
+      padding: 12px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 14px;
+    }
+
     ul.clean-list { padding-left: 18px; }
     ul.clean-list li { margin-bottom: 8px; font-size: 14.5px; }
 
     .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; flex: 1; min-width: 190px; }
+    .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; flex: 1; min-width: 180px; }
     .table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; vertical-align: top; }
     th { background: var(--navy); color: #fff; font-weight: 700; }
     tr:hover td { background: #f8fafc; }
     .tariff-rate { font-weight: 700; color: var(--blue-dark); }
 
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; color: var(--navy); }
-    input[type="text"], input[type="tel"], select, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
+    input[type="text"], input[type="password"], input[type="tel"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff;
     }
     input[type="file"] { width: 100%; padding: 9px; background: #f8fafc; border: 1px dashed var(--blue); border-radius: 8px; font-size: 13px; }
     .preview-box { margin-top: 10px; display: none; }
     .preview-box img { max-width: 100%; max-height: 240px; border-radius: 8px; border: 1px solid var(--border); }
     .photo-meta { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
     .alert-ok { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #dcfce7; color: var(--success); font-weight: 600; font-size: 14px; }
+    .alert-err { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); font-weight: 700; font-size: 13.5px; }
 
     footer { background: var(--navy); color: #cbd5e1; padding: 28px 0; font-size: 14px; margin-top: 16px; }
   </style>
@@ -88,7 +118,7 @@
   <div class="topbar">
     <div class="wrap topbar-flex">
       <span>የቡታጅራ ከተማ አስተዳደር — የመንገድ ትራንስፖርት ጽሕፈት ቤት</span>
-      <span>የጥቆማ እና መረጃ ስልክ: +251 939 369 749</span>
+      <span id="topUserStatus">እንግዳ / ህዝብ እይታ | ጥቆማ ስልክ: +251 939 369 749</span>
     </div>
   </div>
 
@@ -98,93 +128,279 @@
         <h1>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</h1>
         <p>ደህንነቱ የተጠበቀ፣ ፍትሃዊ ታሪፍ ያለው እና ዘመናዊ የትራንስፖርት አገልግሎት ለህዝብ</p>
       </div>
-      <a href="#complaint" class="btn">ፈጣን ጥቆማ / ቅሬታ ያቅርቡ</a>
+      <div>
+        <a href="#staff-portal" class="btn">የባለሙያ / ትራፊክ መግቢያ (User)</a>
+        <a href="#complaint" class="btn btn-outline">የህዝብ ጥቆማ</a>
+      </div>
     </div>
   </header>
 
   <nav>
     <div class="wrap nav-links">
-      <a href="#office-info">ስለ ጽሕፈት ቤቱ</a>
-      <a href="#news">ዜና</a>
+      <a href="#staff-portal">ባለሙያ / ትራፊክ (User)</a>
+      <a href="#penalties">የቅጣት መዝገብ (ቀይ/አረንጓዴ)</a>
+      <a href="#work-reports">የሥራ ሪፖርት</a>
       <a href="#tariff">የትራንስፖርት ታሪፍ</a>
       <a href="#safety">የመንገድ ደህንነት</a>
-      <a href="#requirements">የአገልግሎት ቅድመ ሁኔታ</a>
+      <a href="#requirements">ቅድመ ሁኔታ</a>
       <a href="#complaint">የህዝብ ጥቆማ</a>
-      <a href="#registry">ሹፌር እና ተሽከርካሪ መዝገብ</a>
+      <a href="#registry">ሹፌር እና ተሽከርካሪ</a>
     </div>
   </nav>
 
   <section class="hero">
     <div class="wrap">
-      <h2>የመረጃ፣ የደህንነት እና የአገልግሎት ዲጂታል ማዕከል</h2>
-      <p>ከቡታጅራ ወደ ተለያዩ ከተሞች እና ወረዳዎች የሚደረግ የህዝብ ትራንስፖርት ታሪፍ፣ የመንጃ ፈቃድ እና የቦሎ መስፈርቶች፣ የትራፊክ ደህንነት መመሪያዎች፣ ቀጥታ የፎቶ ጥቆማ እና የተሽከርካሪ/ሹፌር ምዝገባ በአንድ ስፍራ ያግኙ።</p>
-      <a href="#tariff" class="btn">ታሪፍ ይመልከቱ</a>
-      <a href="#registry" class="btn btn-outline">መረጃ ይመዝግቡ</a>
+      <h2>የመረጃ፣ የደህንነት፣ የቁጥጥር እና የአገልግሎት ማዕከል</h2>
+      <p>ለመንገድ ደህንነት ባለሙያዎች እና ለትራፊኮች የራሳቸው User መለያ፣ የሥራ ሪፖርት፣ የቅጣት ምዝገባ በታርጋ እና በመንጃ ፈቃድ ቁጥር (በቀይ 🔴 እና በአረንጓዴ 🟢 ምልክት)፣ እንዲሁም የህዝብ ታሪፍ፣ መመሪያ፣ ፎቶ ጥቆማ እና የተሽከርካሪ ምዝገባ በአንድ ስፍራ።</p>
+      <a href="#staff-portal" class="btn">ወደ User ይግቡ</a>
+      <a href="#penalties" class="btn btn-outline">የቅጣት ዝርዝር ይመልከቱ</a>
     </div>
   </section>
 
-  <!-- ስለ ጽሕፈት ቤቱ -->
-  <section id="office-info">
+  <!-- የመንገድ ደህንነት ባለሙያዎች እና ትራፊኮች User መግቢያ እና መፍጠሪያ -->
+  <section id="staff-portal" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
-        <h2>የጽሕፈት ቤቱ መግቢያ እና የአገልግሎት መረጃ</h2>
-        <p>የቡታጅራ ከተማ አስተዳደር የመንገድ ትራንስፖርት አገልግሎት ማዕከል</p>
+        <h2>የመንገድ ደህንነት ባለሙያዎች እና ትራፊኮች (User Portal)</h2>
+        <p>እያንዳንዱ ባለሙያ ወይም ትራፊክ በራሱ User ገብቶ የሥራ ሪፖርት እና የቅጣት መረጃ ይመዘግባል፤ ሁሉም ባለሙያዎች የቅጣት ዝርዝርን በጋራ ያያሉ</p>
       </div>
+
       <div class="grid-2">
+        <!-- Login Card -->
         <div class="card">
-          <span class="badge">የጽሕፈት ቤቱ መልዕክት</span>
-          <h3>ግልጽ፣ ደህንነቱ የተጠበቀ እና ህዝብን ያማከለ አገልግሎት</h3>
-          <p class="quote-box">
-            "ዓላማችን በቡታጅራ ከተማ እና በአካባቢው መስመሮች የተሳፋሪዎችን ደህንነት ማረጋገጥ፣ የታሪፍ ስርዓትን ማስከበር፣ የመንጃ ፈቃድ እና የተሽከርካሪ ምርመራ (ቦሎ) አገልግሎቶችን በቅልጥፍና መስጠት ነው። ህብረተሰቡ በመረጃ እና በቀጥታ ጥቆማ እንዲሳተፍ ጥሪ እናቀርባለን።"
-          </p>
+          <span class="badge">የባለሙያ መግቢያ (Login)</span>
+          <h3>በ User ስም እና በይለፍ ቃል ይግቡ</h3>
+
+          <div id="activeSessionBox" style="display:none;">
+            <div class="user-pill" id="activeUserBanner"></div>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
+              አሁን ገብተዋል። የሥራ ሪፖርት ማስገባት፣ አዲስ ቅጣት በታርጋ እና በመንጃ ፈቃድ ቁጥር መመዝገብ፣ እንዲሁም ቅጣት ለቢሮ ገቢ መሆኑን በአረንጓዴ ምልክት ማረጋገጥ ይችላሉ።
+            </p>
+            <button type="button" class="btn btn-secondary" onclick="logoutStaff()">ውጣ (Logout)</button>
+          </div>
+
+          <form id="loginForm" onsubmit="loginStaff(event)">
+            <div class="form-group">
+              <label for="loginUsername">የተጠቃሚ ስም (Username)</label>
+              <input type="text" id="loginUsername" required placeholder="ለምሳሌ፡ traffic1 ወይም safety1" />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">የይለፍ ቃል (Password)</label>
+              <input type="password" id="loginPassword" required placeholder="የይለፍ ቃል ያስገቡ" />
+            </div>
+            <button type="submit" class="btn btn-blue" style="width:100%;">ግባ (Login)</button>
+            <div class="alert-err" id="loginError">የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።</div>
+          </form>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; font-size:12.5px; color:var(--muted);">
+            <strong>የሙከራ ናሙና User መለያዎች፡</strong><br>
+            • ትራፊክ፡ User: <code>traffic1</code> | Pass: <code>1234</code><br>
+            • የመንገድ ደህንነት፡ User: <code>safety1</code> | Pass: <code>1234</code>
+          </div>
         </div>
+
+        <!-- Create New User Card -->
         <div class="card">
-          <span class="badge">የአገልግሎት ሰዓት እና አድራሻ</span>
-          <h3>ወደ ቢሮ ከመምጣትዎ በፊት የሚያስፈልጉ መረጃዎች</h3>
+          <span class="badge">አዲስ User መፍጠር</span>
+          <h3>ለአዲስ ትራፊክ ወይም የመንገድ ደህንነት ባለሙያ User ይፍጠሩ</h3>
+          <form id="createUserForm" onsubmit="createStaffUser(event)">
+            <div class="form-group">
+              <label for="newStaffName">የባለሙያው ሙሉ ስም</label>
+              <input type="text" id="newStaffName" required placeholder="ለምሳሌ፡ ዳዊት በቀለ" />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="newStaffRole">የሥራ ዘርፍ / ምድብ</label>
+                <select id="newStaffRole" required>
+                  <option value="ትራፊክ ፖሊስ / ባለሙያ">ትራፊክ ፖሊስ / ባለሙያ</option>
+                  <option value="የመንገድ ደህንነት ባለሙያ">የመንገድ ደህንነት ባለሙያ</option>
+                  <option value="የትራንስፖርት ተቆጣጣሪ">የትራንስፖርት ተቆጣጣሪ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="newStaffUsername">Username</label>
+                <input type="text" id="newStaffUsername" required placeholder="ለምሳሌ፡ dawit.t" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newStaffPass">የይለፍ ቃል (Password)</label>
+              <input type="password" id="newStaffPass" required minlength="4" placeholder="ቢያንስ 4 ፊደል/ቁጥር" />
+            </div>
+            <button type="submit" class="btn" style="width:100%;">አዲስ User መዝግብ</button>
+            <div class="alert-ok" id="createUserSuccess">አዲስ User ተፈጥሯል። በግራ በኩል ባለው ፎርም መግባት ይችላሉ።</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- የቅጣት መመዝገቢያ እና የሁሉም ባለሙያዎች ዝርዝር (ቀይ 🔴 እና አረንጓዴ 🟢 ምልክት) -->
+  <section id="penalties">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>የቅጣት መመዝገቢያ እና የሁሉም ባለሙያዎች ዝርዝር</h2>
+        <p>
+          <span class="status-red">🔴 ጥፋት ተመዝግቧል / ገቢ ያልሆነ</span> &nbsp;
+          <span class="status-green">🟢 ቅጣት ለቢሮ ገቢ ሆኗል</span>
+        </p>
+      </div>
+
+      <div id="penaltyLockedBanner" class="locked-note">
+        አዲስ ቅጣት ለመመዝገብ ወይም ቅጣት ለቢሮ ገቢ መሆኑን በአረንጓዴ ምልክት ለማረጋገጥ ከላይ በ <strong>User</strong> ይግቡ። ዝርዝሩን ግን በታርጋ እና በመንጃ ፈቃድ ቁጥር መፈለግ ይችላሉ።
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <!-- Add Penalty Form -->
+        <div class="card">
+          <span class="badge">ቅጣት መመዝገቢያ</span>
+          <h3>አዲስ የቅጣት መረጃ በታርጋ እና በመንጃ ፈቃድ ያስገቡ</h3>
+          <form id="penaltyForm" onsubmit="addPenaltyRecord(event)">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="penPlate">የተሽከርካሪ ታርጋ ቁጥር</label>
+                <input type="text" id="penPlate" required placeholder="ምሳሌ፡ 3-54321 ET" />
+              </div>
+              <div class="form-group">
+                <label for="penLicense">የመንጃ ፈቃድ ቁጥር</label>
+                <input type="text" id="penLicense" required placeholder="ምሳሌ፡ DL-098765" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="penDriverName">የአሽከርካሪው ስም (አማራጭ)</label>
+                <input type="text" id="penDriverName" placeholder="ሙሉ ስም" />
+              </div>
+              <div class="form-group">
+                <label for="penAmount">የቅጣት መጠን (ብር)</label>
+                <input type="number" id="penAmount" min="0" step="1" required placeholder="ለምሳሌ፡ 1500" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="penReason">የጥፋቱ / የቅጣቱ ምክንያት</label>
+              <input type="text" id="penReason" required placeholder="ለምሳሌ፡ ከታሪፍ በላይ ማስከፈል / የፍጥነት ገደብ ማለፍ" />
+            </div>
+
+            <div class="form-group">
+              <label for="penLocation">የተፈጸመበት ቦታ</label>
+              <input type="text" id="penLocation" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መንገድ" />
+            </div>
+
+            <button type="submit" class="btn btn-blue" style="width:100%;">ቅጣት መዝግብ (🔴 ቀይ ምልክት)</button>
+            <div class="alert-ok" id="penaltyAddedMsg">ቅጣቱ በታርጋ እና በመንጃ ፈቃድ ቁጥር ተያይዞ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
+          </form>
+        </div>
+
+        <!-- Live Summary Card -->
+        <div class="card">
+          <span class="badge">የክትትል ማጠቃለያ</span>
+          <h3>የቅጣት እና የቢሮ ገቢ ሁኔታ</h3>
+          <div class="stat-line" id="penaltyStats">ጠቅላላ ጥፋቶች: 0 | 🔴 ቀይ (ገቢ ያልሆነ): 0 | 🟢 አረንጓዴ (ለቢሮ ገቢ የሆነ): 0</div>
           <ul class="clean-list">
-            <li><strong>አድራሻ፡</strong> ቡታጅራ ከተማ አስተዳደር — የመንገድ ትራንስፖርት ጽሕፈት ቤት</li>
-            <li><strong>የሥራ ቀናት፡</strong> ሰኞ እስከ ዓርብ (በመንግስት የሥራ ቀናት)</li>
-            <li><strong>የሥራ ሰዓት፡</strong> ጠዋት 2:30 – 6:30 | ከሰዓት 7:30 – 11:30</li>
-            <li><strong>የጥቆማ መስመር፡</strong> በገጹ ፎርም ወይም በስልክ +251 939 369 749</li>
+            <li><strong>የጋራ እይታ፦</strong> አንድ ትራፊክ ወይም የመንገድ ትራንስፖርት ባለሙያ የመዘገበው ቅጣት ታርጋ እና የመንጃ ፈቃድ ቁጥር ይዞ ለሁሉም ባለሙያዎች ይታያል።</li>
+            <li><strong>ቀይ ምልክት (🔴)፦</strong> ጥፋቱ መመዝገቡን እና የቅጣት ክፍያው ለቢሮ ገቢ ሆኖ ገና ያልተረጋገጠ መሆኑን ያሳያል።</li>
+            <li><strong>አረንጓዴ ምልክት (🟢)፦</strong> ጥፋተኛው የተቀጣው ቅጣት ለቢሮ ገቢ መሆኑ ሲረጋገጥ ወደ አረንጓዴ ምልክት ይቀየራል።</li>
           </ul>
         </div>
       </div>
+
+      <!-- Shared Penalty List Visible to All Staff -->
+      <div class="card">
+        <h3>የተመዘገቡ ቅጣቶች ዝርዝር (ለሁሉም ባለሙያዎች የሚታይ)</h3>
+        <div class="filter-bar">
+          <input type="text" id="penaltySearch" placeholder="በታርጋ፣ በመንጃ ፈቃድ ቁጥር ወይም በመዝጋቢ ስም ፈልግ..." onkeyup="renderPenalties()" />
+          <select id="penaltyStatusFilter" onchange="renderPenalties()">
+            <option value="all">ሁሉም ምልክቶች (ቀይ እና አረንጓዴ)</option>
+            <option value="red">🔴 ቀይ ምልክት (ገቢ ያልሆነ)</option>
+            <option value="green">🟢 አረንጓዴ ምልክት (ለቢሮ ገቢ የሆነ)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ቀን / ቦታ</th>
+                <th>ታርጋ እና መንጃ ፈቃድ</th>
+                <th>ጥፋት እና መጠን</th>
+                <th>የመዘገበው ባለሙያ</th>
+                <th>ምልክት (ቀይ / አረንጓዴ)</th>
+                <th>የቢሮ ገቢ ማረጋገጫ</th>
+              </tr>
+            </thead>
+            <tbody id="penaltyBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 1. ዜና -->
-  <section id="news" style="background:#e2e8f0;">
+  <!-- የሥራ ሪፖርት ማስገቢያ እና ዝርዝር -->
+  <section id="work-reports" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
-        <h2>ወቅታዊ ዜናዎች እና ማስታወቂያዎች</h2>
-        <p>ከጽሕፈት ቤቱ የሚወጡ አዳዲስ መረጃዎች</p>
+        <h2>የባለሙያዎች እና የትራፊኮች የሥራ ሪፖርት</h2>
+        <p>በሚሰሩበት ወቅት የዕለት/የመስክ የሥራ ሪፖርት ማስገባት እና የተመዘገቡ ሪፖርቶችን መከታተል</p>
       </div>
-      <div class="grid-3">
+
+      <div id="reportLockedBanner" class="locked-note">
+        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> መለያ ይግቡ። የተመዘገቡ የሥራ ሪፖርቶች ከዚህ በታች ይታያሉ።
+      </div>
+
+      <div class="grid-2">
         <div class="card">
-          <span class="badge">ታሪፍ እና ቁጥጥር</span>
-          <h3>የከተማ እና የክልል አቋራጭ የታሪፍ ክትትል ተጠናክሯል</h3>
-          <p>በቡታጅራ መናኸሪያ እና በመስመሮች ላይ ተሳፋሪዎች ከተወሰነው ታሪፍ ውጭ እንዳይከፍሉ የቁጥጥር ቡድን ተሰማርቷል።</p>
+          <span class="badge">ሪፖርት ማስገቢያ</span>
+          <h3>አዲስ የሥራ ሪፖርት ይመዝግቡ</h3>
+          <form id="workReportForm" onsubmit="addWorkReport(event)">
+            <div class="form-group">
+              <label for="repArea">የሥራ ቦታ / መስመር</label>
+              <input type="text" id="repArea" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ኢንሴኖ መስመር" />
+            </div>
+            <div class="form-group">
+              <label for="repActivity">የተከናወነ ዋና ተግባር</label>
+              <select id="repActivity" required>
+                <option value="የትራፊክ ፍሰት እና ደህንነት ቁጥጥር">የትራፊክ ፍሰት እና ደህንነት ቁጥጥር</option>
+                <option value="የታሪፍ ክትትል እና ፍተሻ">የታሪፍ ክትትል እና ፍተሻ</option>
+                <option value="የመንጃ ፈቃድ እና የተሽከርካሪ ሰነድ ፍተሻ">የመንጃ ፈቃድ እና የተሽከርካሪ ሰነድ ፍተሻ</option>
+                <option value="የመንገድ ደህንነት ግንዛቤ ማስጨበጫ">የመንገድ ደህንነት ግንዛቤ ማስጨበጫ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="repDetails">ዝርዝር የሥራ ሪፖርት</label>
+              <textarea id="repDetails" rows="3" required placeholder="በሥራ ወቅት ያጋጠሙ ሁኔታዎችን፣ የተፈተሹ ተሽከርካሪዎችን ወይም የወሰዱትን እርምጃ ይጻፉ..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-blue" style="width:100%;">የሥራ ሪፖርት አስገባ</button>
+            <div class="alert-ok" id="reportAddedMsg">የሥራ ሪፖርትዎ በስምዎ ተመዝግቧል።</div>
+          </form>
         </div>
+
         <div class="card">
-          <span class="badge">ደህንነት</span>
-          <h3>የተሽከርካሪ ቴክኒካል ምርመራ (ቦሎ) ወቅታዊ ጥሪ</h3>
-          <p>ባለንብረቶች ተሽከርካሪዎቻቸውን በወቅቱ በማስመርመር እና የመንጃ ፈቃዳቸውን በማሳደስ አደጋን እንዲከላከሉ እናሳስባለን።</p>
-        </div>
-        <div class="card">
-          <span class="badge">የህዝብ ተሳትፎ</span>
-          <h3>በፎቶ እና በጽሑፍ ቀጥታ ጥቆማ ማቅረቢያ ተጀምሯል</h3>
-          <p>የትራፊክ ህግ ጥሰት ወይም የታሪፍ ብልሹ አሰራር ሲያጋጥምዎ በስልክዎ ፎቶ በማንሳት ወዲያውኑ ሪፖርት ያድርጉ።</p>
+          <span class="badge">የገቡ የሥራ ሪፖርቶች</span>
+          <h3>የባለሙያዎች የሥራ ሪፖርት ዝርዝር</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ቀን እና ቦታ</th>
+                  <th>ባለሙያ (User)</th>
+                  <th>ሪፖርት</th>
+                </tr>
+              </thead>
+              <tbody id="workReportBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. የትራንስፖርት ታሪፍ -->
+  <!-- የትራንስፖርት ታሪፍ -->
   <section id="tariff">
     <div class="wrap">
       <div class="sec-head">
         <h2>የህዝብ ትራንስፖርት ታሪፍ ዝርዝር (ከቡታጅራ መነሻ)</h2>
-        <p>መዳረሻ ከተማን ወይም ወረዳን በመፈለግ የታሪፍ መረጃውን በስልክዎ ይመልከቱ (የተረጋገጠ የብር ዋጋ ሲመጣ በቀጥታ የሚሞላ)</p>
+        <p>መዳረሻ ከተማን ወይም ወረዳን በመፈለግ የታሪፍ መረጃውን በስልክዎ ይመልከቱ</p>
       </div>
 
       <div class="filter-bar">
@@ -228,7 +444,7 @@
     </div>
   </section>
 
-  <!-- 3. የመንገድ ደህንነት -->
+  <!-- የመንገድ ደህንነት -->
   <section id="safety" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
@@ -247,7 +463,6 @@
             <li><strong>የታሪፍ እና የሰነድ ታማኝነት፡</strong> የተፈቀደ ታሪፍ ብቻ ማስከፈል እና የመንጃ ፈቃድ፣ ቦሎና ኢንሹራንስ በእጅ መያዝ።</li>
           </ul>
         </div>
-
         <div class="card">
           <span class="badge">ለእግረኞች</span>
           <h3>የእግረኞች የመንገድ ደህንነት መመሪያዎች</h3>
@@ -263,7 +478,7 @@
     </div>
   </section>
 
-  <!-- 4. የአገልግሎት ቅድመ ሁኔታዎች -->
+  <!-- ቅድመ ሁኔታ -->
   <section id="requirements">
     <div class="wrap">
       <div class="sec-head">
@@ -278,10 +493,8 @@
             <li>ከዕውቅና ባለው የአሽከርካሪ ማሰልጠኛ የሰለጠነበት ማስረጃ።</li>
             <li>የህክምና ምርመራ (የዓይን እና አጠቃላይ ጤንነት) ውጤት።</li>
             <li>የንድፈ-ሀሳብ እና የተግባር ፈተና ማለፍ።</li>
-            <li>ለእድሳት፡ ነባር መንጃ ፈቃድ እና አስፈላጊ ክፍያዎች።</li>
           </ul>
         </div>
-
         <div class="card">
           <h3>2. የተሽከርካሪ ምርመራ (ቦሎ)</h3>
           <ul class="clean-list">
@@ -291,7 +504,6 @@
             <li>የአገልግሎት ክፍያ ደረሰኝ ማቅረብ።</li>
           </ul>
         </div>
-
         <div class="card">
           <h3>3. የንግድ እና ትራንስፖርት ፈቃድ</h3>
           <ul class="clean-list">
@@ -305,14 +517,13 @@
     </div>
   </section>
 
-  <!-- 5. የህዝብ ጥቆማ እና ቅሬታ መቀበያ -->
+  <!-- የህዝብ ጥቆማ -->
   <section id="complaint" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
         <h2>ፈጣን የህዝብ ጥቆማ እና ቅሬታ ማቅረቢያ</h2>
         <p>ከታሪፍ በላይ የሚያስከፍሉ ወይም የትራፊክ ህግ የሚጥሱ አሽከርካሪዎችን በገጹ ፎቶ አንስተው እና ጽፈው ሪፖርት ያድርጉ</p>
       </div>
-
       <div class="card" style="max-width: 720px; margin: 0 auto;">
         <form id="complaintForm" onsubmit="submitComplaint(event)">
           <div class="form-group">
@@ -326,7 +537,6 @@
               <option value="ሌላ የአገልግሎት ቅሬታ">ሌላ የአገልግሎት ቅሬታ</option>
             </select>
           </div>
-
           <div class="grid-2">
             <div class="form-group">
               <label for="plateNo">የተሽከርካሪ ታርጋ ቁጥር (ካለ)</label>
@@ -337,7 +547,6 @@
               <input type="text" id="locationSpot" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መስመር" />
             </div>
           </div>
-
           <div class="form-group">
             <label for="photoEvidence">ፎቶ ያንሱ ወይም ይምረጡ (ማስረጃ)</label>
             <input type="file" id="photoEvidence" accept="image/*" capture="environment" onchange="previewPhoto(event)" />
@@ -346,17 +555,14 @@
               <div class="photo-meta" id="photoMeta"></div>
             </div>
           </div>
-
           <div class="form-group">
             <label for="complaintMsg">ዝርዝር መልዕክት ይጻፉ</label>
             <textarea id="complaintMsg" rows="4" required placeholder="የተፈጸመውን ሁኔታ፣ ሰዓት እና አስፈላጊ መረጃ በግልጽ ይጻፉ..."></textarea>
           </div>
-
           <div class="form-group">
             <label for="reporterPhone">ስልክ ቁጥርዎ (ለክትትል — አማራጭ)</label>
             <input type="tel" id="reporterPhone" placeholder="09... / +251..." />
           </div>
-
           <button type="submit" class="btn btn-blue" style="width:100%; padding:13px; font-size:15px;">ጥቆማውን ይላኩ (ወደ WhatsApp)</button>
           <div class="alert-ok" id="complaintSuccess">ጥቆማዎ ተዘጋጅቷል። በ WhatsApp በመላክ የተነሱትን ፎቶ ማያያዝ ይችላሉ።</div>
         </form>
@@ -364,14 +570,13 @@
     </div>
   </section>
 
-  <!-- 6. የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ -->
+  <!-- ሹፌር እና ተሽከርካሪ መዝገብ -->
   <section id="registry">
     <div class="wrap">
       <div class="sec-head">
         <h2>የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ</h2>
         <p>የሹፌር ስም፣ የመንጃ ፈቃድ ደረጃ፣ የተሽከርካሪ ታርጋ እና ቦሎ ሁኔታ መመዝገቢያ እና መፈተሻ</p>
       </div>
-
       <div class="grid-2">
         <div class="card">
           <h3>አዲስ ሹፌር እና ተሽከርካሪ መዝግብ</h3>
@@ -445,7 +650,7 @@
     <div class="wrap topbar-flex">
       <div>
         <strong>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</strong>
-        <p style="font-size:13px; color:#94a3b8;">ቡታጅራ ከተማ አስተዳደር | የመረጃ እና አገልግሎት ፖርታል</p>
+        <p style="font-size:13px; color:#94a3b8;">ቡታጅራ ከተማ አስተዳደር | የመረጃ፣ የቁጥጥር እና የአገልግሎት ፖርታል</p>
       </div>
       <div style="font-size:13px; color:#94a3b8;">
         በ AshamWeb የተዘጋጀ | © 2026
@@ -454,6 +659,288 @@
   </footer>
 
   <script>
+    // Storage Keys
+    const USERS_KEY = 'butajira_staff_users_v1';
+    const SESSION_KEY = 'butajira_staff_session_v1';
+    const PENALTIES_KEY = 'butajira_penalties_v1';
+    const REPORTS_KEY = 'butajira_work_reports_v1';
+    const REGISTRY_KEY = 'butajira_transport_registry_v1';
+
+    // Default Users for Traffic & Road Safety Staff
+    let staffUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    if (staffUsers.length === 0) {
+      staffUsers = [
+        { name: 'የትራፊክ ባለሙያ 01', role: 'ትራፊክ ፖሊስ / ባለሙያ', username: 'traffic1', password: '1234' },
+        { name: 'የመንገድ ደህንነት ባለሙያ 01', role: 'የመንገድ ደህንነት ባለሙያ', username: 'safety1', password: '1234' }
+      ];
+      localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
+    }
+
+    let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+
+    // Initial Penalties (Red = unpaid/not remitted to office, Green = remitted to office)
+    let penalties = JSON.parse(localStorage.getItem(PENALTIES_KEY) || '[]');
+    if (penalties.length === 0) {
+      penalties = [
+        {
+          id: 1,
+          date: '2026-12-10',
+          location: 'ቡታጅራ መናኸሪያ',
+          plate: '3-14820 ET',
+          license: 'DL-44120',
+          driver: 'አበበ ተስፋዬ',
+          reason: 'ከታሪፍ በላይ ማስከፈል',
+          amount: 1000,
+          officerName: 'የትራፊክ ባለሙያ 01',
+          officerRole: 'ትራፊክ ፖሊስ / ባለሙያ',
+          remitted: false,
+          remittedBy: ''
+        },
+        {
+          id: 2,
+          date: '2026-12-09',
+          location: 'ወልቂጤ መስመር',
+          plate: '3-29811 ET',
+          license: 'DL-77319',
+          driver: 'ከበደ አለሙ',
+          reason: 'የፍጥነት ገደብ ማለፍ',
+          amount: 1500,
+          officerName: 'የመንገድ ደህንነት ባለሙያ 01',
+          officerRole: 'የመንገድ ደህንነት ባለሙያ',
+          remitted: true,
+          remittedBy: 'የመንገድ ደህንነት ባለሙያ 01'
+        }
+      ];
+      localStorage.setItem(PENALTIES_KEY, JSON.stringify(penalties));
+    }
+
+    // Initial Work Reports
+    let workReports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+    if (workReports.length === 0) {
+      workReports = [
+        {
+          date: '2026-12-10',
+          area: 'ቡታጅራ መናኸሪያ',
+          activity: 'የታሪፍ ክትትል እና ፍተሻ',
+          details: 'የመነሻ ተሽከርካሪዎችን የታሪፍ ሰንጠረዥ አጠቃቀም እና የተሳፋሪ ደህንነት ተፈትሿል።',
+          officerName: 'የትራፊክ ባለሙያ 01',
+          officerRole: 'ትራፊክ ፖሊስ / ባለሙያ'
+        }
+      ];
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
+    }
+
+    function saveAll() {
+      localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
+      localStorage.setItem(PENALTIES_KEY, JSON.stringify(penalties));
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
+    }
+
+    function updateAuthUI() {
+      const loginForm = document.getElementById('loginForm');
+      const activeBox = document.getElementById('activeSessionBox');
+      const banner = document.getElementById('activeUserBanner');
+      const topStatus = document.getElementById('topUserStatus');
+      const penLock = document.getElementById('penaltyLockedBanner');
+      const repLock = document.getElementById('reportLockedBanner');
+
+      if (currentUser) {
+        loginForm.style.display = 'none';
+        activeBox.style.display = 'block';
+        banner.textContent = '👤 ' + currentUser.name + ' (' + currentUser.role + ')';
+        topStatus.textContent = 'ገብቷል: ' + currentUser.name + ' | ' + currentUser.role;
+        penLock.style.display = 'none';
+        repLock.style.display = 'none';
+      } else {
+        loginForm.style.display = 'block';
+        activeBox.style.display = 'none';
+        topStatus.textContent = 'እንግዳ / ህዝብ እይታ | ጥቆማ ስልክ: +251 939 369 749';
+        penLock.style.display = 'block';
+        repLock.style.display = 'block';
+      }
+      renderPenalties();
+      renderWorkReports();
+    }
+
+    function loginStaff(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const p = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError');
+      const found = staffUsers.find(x => x.username.toLowerCase() === u && x.password === p);
+      if (found) {
+        err.style.display = 'none';
+        currentUser = { name: found.name, role: found.role, username: found.username };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        document.getElementById('loginForm').reset();
+        updateAuthUI();
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function logoutStaff() {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      updateAuthUI();
+    }
+
+    function createStaffUser(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStaffName').value.trim();
+      const role = document.getElementById('newStaffRole').value;
+      const username = document.getElementById('newStaffUsername').value.trim();
+      const password = document.getElementById('newStaffPass').value;
+
+      if (staffUsers.some(x => x.username.toLowerCase() === username.toLowerCase())) {
+        alert('ይህ Username ቀድሞ ተመዝግቧል። ሌላ ይምረጡ።');
+        return;
+      }
+
+      staffUsers.push({ name, role, username, password });
+      saveAll();
+      document.getElementById('createUserForm').reset();
+      document.getElementById('createUserSuccess').style.display = 'block';
+    }
+
+    function requireLoggedIn() {
+      if (!currentUser) {
+        alert('እባክዎ መጀመሪያ በባለሙያ User መለያ ይግቡ።');
+        document.getElementById('staff-portal').scrollIntoView({ behavior: 'smooth' });
+        return false;
+      }
+      return true;
+    }
+
+    function addPenaltyRecord(e) {
+      e.preventDefault();
+      if (!requireLoggedIn()) return;
+
+      const today = new Date().toISOString().slice(0, 10);
+      penalties.unshift({
+        id: Date.now(),
+        date: today,
+        location: document.getElementById('penLocation').value.trim(),
+        plate: document.getElementById('penPlate').value.trim().toUpperCase(),
+        license: document.getElementById('penLicense').value.trim().toUpperCase(),
+        driver: document.getElementById('penDriverName').value.trim() || 'አልተጠቀሰም',
+        reason: document.getElementById('penReason').value.trim(),
+        amount: document.getElementById('penAmount').value || 0,
+        officerName: currentUser.name,
+        officerRole: currentUser.role,
+        remitted: false,
+        remittedBy: ''
+      });
+
+      saveAll();
+      document.getElementById('penaltyForm').reset();
+      document.getElementById('penaltyAddedMsg').style.display = 'block';
+      renderPenalties();
+    }
+
+    function togglePenaltyRemitted(id) {
+      if (!requireLoggedIn()) return;
+      const item = penalties.find(p => p.id === id);
+      if (!item) return;
+
+      item.remitted = !item.remitted;
+      item.remittedBy = item.remitted ? currentUser.name : '';
+      saveAll();
+      renderPenalties();
+    }
+
+    function renderPenalties() {
+      const q = (document.getElementById('penaltySearch')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('penaltyStatusFilter')?.value || 'all';
+      const tbody = document.getElementById('penaltyBody');
+      const stats = document.getElementById('penaltyStats');
+
+      const redCount = penalties.filter(p => !p.remitted).length;
+      const greenCount = penalties.filter(p => p.remitted).length;
+      if (stats) {
+        stats.textContent =
+          'ጠቅላላ ጥፋቶች: ' + penalties.length +
+          ' | 🔴 ቀይ (ገቢ ያልሆነ): ' + redCount +
+          ' | 🟢 አረንጓዴ (ለቢሮ ገቢ የሆነ): ' + greenCount;
+      }
+
+      const filtered = penalties.filter(p => {
+        const matchText =
+          p.plate.toLowerCase().includes(q) ||
+          p.license.toLowerCase().includes(q) ||
+          p.officerName.toLowerCase().includes(q) ||
+          p.reason.toLowerCase().includes(q);
+
+        const matchStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'red' && !p.remitted) ||
+          (statusFilter === 'green' && p.remitted);
+
+        return matchText && matchStatus;
+      });
+
+      if (!tbody) return;
+      tbody.innerHTML = filtered.map(p => {
+        const badgeHtml = p.remitted
+          ? '<span class="status-green">🟢 ለቢሮ ገቢ ሆኗል</span>'
+          : '<span class="status-red">🔴 ጥፋት / ገቢ ያልሆነ</span>';
+
+        const actionHtml = currentUser
+          ? (p.remitted
+              ? '<button type="button" class="btn-red" onclick="togglePenaltyRemitted(' + p.id + ')">ወደ ቀይ መልስ</button>'
+              : '<button type="button" class="btn-green" onclick="togglePenaltyRemitted(' + p.id + ')">ለቢሮ ገቢ አድርግ (🟢)</button>')
+          : '<small style="color:#64748b;">ለመቀየር ይግቡ</small>';
+
+        const remittedNote = p.remitted && p.remittedBy
+          ? '<br><small style="color:#15803d;">ያረጋገጠው: ' + escapeHtml(p.remittedBy) + '</small>'
+          : '';
+
+        return (
+          '<tr>' +
+            '<td><strong>' + escapeHtml(p.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.location) + '</small></td>' +
+            '<td><strong>ታርጋ:</strong> ' + escapeHtml(p.plate) + '<br><strong>መንጃ ፈቃድ:</strong> ' + escapeHtml(p.license) + '<br><small style="color:#64748b;">አሽከርካሪ: ' + escapeHtml(p.driver) + '</small></td>' +
+            '<td><strong>' + escapeHtml(p.reason) + '</strong><br><span style="font-weight:700; color:#0f172a;">መጠን: ' + escapeHtml(p.amount) + ' ብር</span></td>' +
+            '<td><strong>' + escapeHtml(p.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.officerRole) + '</small></td>' +
+            '<td>' + badgeHtml + remittedNote + '</td>' +
+            '<td>' + actionHtml + '</td>' +
+          '</tr>'
+        );
+      }).join('') || '<tr><td colspan="6">ምንም የቅጣት መረጃ አልተገኘም።</td></tr>';
+    }
+
+    function addWorkReport(e) {
+      e.preventDefault();
+      if (!requireLoggedIn()) return;
+
+      const today = new Date().toISOString().slice(0, 10);
+      workReports.unshift({
+        date: today,
+        area: document.getElementById('repArea').value.trim(),
+        activity: document.getElementById('repActivity').value,
+        details: document.getElementById('repDetails').value.trim(),
+        officerName: currentUser.name,
+        officerRole: currentUser.role
+      });
+
+      saveAll();
+      document.getElementById('workReportForm').reset();
+      document.getElementById('reportAddedMsg').style.display = 'block';
+      renderWorkReports();
+    }
+
+    function renderWorkReports() {
+      const tbody = document.getElementById('workReportBody');
+      if (!tbody) return;
+      tbody.innerHTML = workReports.map(r =>
+        '<tr>' +
+          '<td><strong>' + escapeHtml(r.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.area) + '</small></td>' +
+          '<td><strong>' + escapeHtml(r.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.officerRole) + '</small></td>' +
+          '<td><span class="badge" style="margin-bottom:4px;">' + escapeHtml(r.activity) + '</span><br>' + escapeHtml(r.details) + '</td>' +
+        '</tr>'
+      ).join('') || '<tr><td colspan="3">ምንም የሥራ ሪፖርት አልገባም።</td></tr>';
+    }
+
+    // Tariff Filter
     function filterTariff() {
       const q = document.getElementById('tariffSearch').value.toLowerCase();
       const type = document.getElementById('routeTypeFilter').value;
@@ -467,6 +954,7 @@
       });
     }
 
+    // Public Complaint with Photo Preview + WhatsApp
     function previewPhoto(event) {
       const file = event.target.files[0];
       const box = document.getElementById('previewBox');
@@ -485,110 +973,4 @@
 
     function submitComplaint(e) {
       e.preventDefault();
-      const vType = document.getElementById('violationType').value;
-      const plate = document.getElementById('plateNo').value || 'አልተጠቀሰም';
-      const spot = document.getElementById('locationSpot').value;
-      const msgText = document.getElementById('complaintMsg').value;
-      const phone = document.getElementById('reporterPhone').value || 'አልተጠቀሰም';
-      const photoFile = document.getElementById('photoEvidence').files[0];
-      const hasPhoto = photoFile ? 'አዎ (' + photoFile.name + ')' : 'የለም';
-
-      const text =
-        '🚨 የቡታጅራ መንገድ ትራንስፖርት ጥቆማ / ቅሬታ\n' +
-        '• አይነት: ' + vType + '\n' +
-        '• ታርጋ: ' + plate + '\n' +
-        '• ቦታ: ' + spot + '\n' +
-        '• ፎቶ: ' + hasPhoto + '\n' +
-        '• መልዕክት: ' + msgText + '\n' +
-        '• ስልክ: ' + phone;
-
-      document.getElementById('complaintSuccess').style.display = 'block';
-      window.open('https://wa.me/251939369749?text=' + encodeURIComponent(text), '_blank');
-    }
-
-    const STORAGE_KEY = 'butajira_transport_registry_v1';
-    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (records.length === 0) {
-      records = [
-        { driver: 'አበበ ታደሰ', license: 'ደረጃ 1 (ህዝብ / ጭነት)', plate: '3-10245 ET', type: 'ሚኒባስ', bolo: 'የታደሰ (Valid)' },
-        { driver: 'ሰላማዊት ብርሃኑ', license: 'ደረጃ 2', plate: '3-22891 ET', type: 'አውቶሞቢል', bolo: 'የታደሰ (Valid)' }
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function saveRecords() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function addRegistryEntry(e) {
-      e.preventDefault();
-      records.unshift({
-        driver: document.getElementById('driverName').value.trim(),
-        license: document.getElementById('licenseLevel').value,
-        plate: document.getElementById('vehiclePlate').value.trim().toUpperCase(),
-        type: document.getElementById('vehicleType').value.trim(),
-        bolo: document.getElementById('boloStatus').value
-      });
-      saveRecords();
-      document.getElementById('registryForm').reset();
-      renderRegistry();
-    }
-
-    function deleteRegistryEntry(index) {
-      const target = records[index];
-      const label = target ? (target.driver + ' (' + target.plate + ')') : 'ይህን መዝገብ';
-      if (confirm(label + ' ከመዝገብ ይሰረዝ?')) {
-        records.splice(index, 1);
-        saveRecords();
-        renderRegistry();
-      }
-    }
-
-    function renderRegistry() {
-      const q = (document.getElementById('registrySearch').value || '').toLowerCase();
-      const tbody = document.getElementById('registryBody');
-      const stats = document.getElementById('registryStats');
-      const validCount = records.filter(r => r.bolo.includes('የታደሰ')).length;
-      stats.textContent = 'ጠቅላላ የተመዘገቡ: ' + records.length + ' | የታደሰ ቦሎ: ' + validCount;
-
-      const rows = records
-        .map((r, idx) => ({ r, idx }))
-        .filter(({ r }) => r.driver.toLowerCase().includes(q) || r.plate.toLowerCase().includes(q));
-
-      tbody.innerHTML = rows.map(({ r, idx }) =>
-        '<tr>' +
-          '<td><strong>' + escapeHtml(r.driver) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.type) + '</small></td>' +
-          '<td>' + escapeHtml(r.license) + '</td>' +
-          '<td>' + escapeHtml(r.plate) + '</td>' +
-          '<td>' + escapeHtml(r.bolo) + '</td>' +
-          '<td><button type="button" class="btn-sm" onclick="deleteRegistryEntry(' + idx + ')">ሰርዝ</button></td>' +
-        '</tr>'
-      ).join('') || '<tr><td colspan="5">ምንም የተመዘገበ መረጃ አልተገኘም።</td></tr>';
-    }
-
-    function exportRegistryCSV() {
-      const headers = ['Driver Name,License Level,Plate Number,Vehicle Type,Bolo Status'];
-      const lines = records.map(r =>
-        [r.driver, r.license, r.plate, r.type, r.bolo]
-          .map(v => '"' + String(v).replace(/"/g, '""') + '"')
-          .join(',')
-      );
-      const blob = new Blob([headers.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'butajira-drivers-vehicles.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    renderRegistry();
-  </script>
-</body>
-</html>
+      const vType = document.getElementById('violationType
