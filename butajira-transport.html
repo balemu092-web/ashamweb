@@ -61,10 +61,11 @@
     .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; flex: 1; min-width: 190px; }
     .table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
     th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
     th { background: var(--navy); color: #fff; font-weight: 700; }
     tr:hover td { background: #f8fafc; }
+    .tariff-rate { font-weight: 700; color: var(--blue-dark); }
 
     .form-group { margin-bottom: 14px; }
     label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; color: var(--navy); }
@@ -150,7 +151,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>የህዝብ ትራንስፖርት ታሪፍ ዝርዝር (ከቡታጅራ መነሻ)</h2>
-        <p>መዳረሻ ከተማን ወይም ወረዳን በመፈለግ የታሪፍ መረጃውን በስልክዎ ይመልከቱ (የብር ዋጋ በጽሕፈት ቤቱ የጸደቀ ተመን መሰረት የሚሞላ)</p>
+        <p>መዳረሻ ከተማን ወይም ወረዳን በመፈለግ የታሪፍ መረጃውን በስልክዎ ይመልከቱ (የተረጋገጠ የብር ዋጋ ሲመጣ በቀጥታ የሚሞላ)</p>
       </div>
 
       <div class="filter-bar">
@@ -170,24 +171,24 @@
               <th>መዳረሻ (ከቡታጅራ)</th>
               <th>የመስመር አይነት</th>
               <th>ግምታዊ ርቀት</th>
-              <th>የታሪፍ ዋጋ (ብር)</th>
+              <th>የታሪፍ ሁኔታ / ዋጋ</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>አዲስ አበባ</td><td>ዋና ከተሞች</td><td>~130 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>2</td><td>ሀዋሳ</td><td>ዋና ከተሞች</td><td>~185 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>3</td><td>ወልቂጤ</td><td>ዋና ከተሞች</td><td>~38 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>4</td><td>ሆሳዕና</td><td>ዋና ከተሞች</td><td>~95 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>5</td><td>ዝዋይ</td><td>ዋና ከተሞች</td><td>~75 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>6</td><td>ሻሸመኔ</td><td>ዋና ከተሞች</td><td>~160 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>7</td><td>ወራቤ</td><td>ዋና ከተሞች</td><td>~42 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>8</td><td>ኢንሴኖ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~22 ኪ.ሜ</td><td>በአካባቢ ታሪፍ መሰረት</td></tr>
-            <tr><td>9</td><td>ቡኢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~28 ኪ.ሜ</td><td>በአካባቢ ታሪፍ መሰረት</td></tr>
-            <tr><td>10</td><td>ኬላ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>በአካባቢ ታሪፍ መሰረት</td></tr>
-            <tr><td>11</td><td>ስልጢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>በአካባቢ ታሪፍ መሰረት</td></tr>
-            <tr><td>12</td><td>አገና</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td>በአካባቢ ታሪፍ መሰረት</td></tr>
-            <tr><td>13</td><td>ሀላባ</td><td>ዋና ከተሞች</td><td>~120 ኪ.ሜ</td><td>በመስመር ታሪፍ መሰረት</td></tr>
-            <tr><td>14</td><td>ሌሎች አካባቢ ወረዳዎች</td><td>አቅራቢያ እና ወረዳዎች</td><td>በመስመር ልዩነት</td><td>በመናኸሪያ ሰንጠረዥ መሰረት</td></tr>
+            <tr><td>1</td><td>አዲስ አበባ</td><td>ዋና ከተሞች</td><td>~130 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>2</td><td>ሀዋሳ</td><td>ዋና ከተሞች</td><td>~185 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>3</td><td>ወልቂጤ</td><td>ዋና ከተሞች</td><td>~38 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>4</td><td>ሆሳዕና</td><td>ዋና ከተሞች</td><td>~95 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>5</td><td>ዝዋይ</td><td>ዋና ከተሞች</td><td>~75 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>6</td><td>ሻሸመኔ</td><td>ዋና ከተሞች</td><td>~160 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>7</td><td>ወራቤ</td><td>ዋና ከተሞች</td><td>~42 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>8</td><td>ኢንሴኖ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~22 ኪ.ሜ</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
+            <tr><td>9</td><td>ቡኢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~28 ኪ.ሜ</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
+            <tr><td>10</td><td>ኬላ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
+            <tr><td>11</td><td>ስልጢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
+            <tr><td>12</td><td>አገና</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
+            <tr><td>13</td><td>ሀላባ</td><td>ዋና ከተሞች</td><td>~120 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
+            <tr><td>14</td><td>ሌሎች አካባቢ ወረዳዎች</td><td>አቅራቢያ እና ወረዳዎች</td><td>በመስመር ልዩነት</td><td class="tariff-rate">በመናኸሪያ ሰንጠረዥ መሰረት</td></tr>
           </tbody>
         </table>
       </div>
