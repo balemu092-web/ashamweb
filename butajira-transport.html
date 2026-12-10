@@ -19,6 +19,8 @@
       --success-bg: #dcfce7;
       --danger: #b91c1c;
       --danger-bg: #fee2e2;
+      --lock-bg: #fef3c7;
+      --lock-text: #92400e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.65; }
@@ -60,10 +62,8 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
     .card h3 { font-size: 17px; color: var(--blue-dark); margin-bottom: 10px; }
     .badge { display: inline-block; background: #dbeafe; color: var(--blue-dark); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
-    .quote-box { border-left: 4px solid var(--accent); padding-left: 14px; color: var(--text); font-style: italic; margin-top: 8px; }
     .stat-line { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
 
-    /* Status indicators: Red (Pending/Unpaid) & Green (Paid/Revenue to Office) */
     .status-red {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--danger-bg); color: var(--danger);
@@ -75,6 +75,12 @@
       background: var(--success-bg); color: var(--success);
       border: 1px solid #86efac; padding: 4px 10px; border-radius: 999px;
       font-size: 12px; font-weight: 800;
+    }
+    .locked-pill {
+      display: inline-block;
+      background: var(--lock-bg); color: var(--lock-text);
+      border: 1px solid #fcd34d; padding: 4px 8px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 700;
     }
     .user-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -92,9 +98,10 @@
     .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .filter-bar input, .filter-bar select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; flex: 1; min-width: 180px; }
     .table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
     th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; vertical-align: top; }
     th { background: var(--navy); color: #fff; font-weight: 700; }
+    tr.red-row td { background: #fff5f5; }
     tr:hover td { background: #f8fafc; }
     .tariff-rate { font-weight: 700; color: var(--blue-dark); }
 
@@ -129,16 +136,16 @@
         <p>ደህንነቱ የተጠበቀ፣ ፍትሃዊ ታሪፍ ያለው እና ዘመናዊ የትራንስፖርት አገልግሎት ለህዝብ</p>
       </div>
       <div>
-        <a href="#staff-portal" class="btn">የባለሙያ / ትራፊክ መግቢያ (User)</a>
-        <a href="#complaint" class="btn btn-outline">የህዝብ ጥቆማ</a>
+        <a href="#staff-portal" class="btn">User / የቢሮ ኃላፊ መግቢያ</a>
+        <a href="#penalties" class="btn btn-outline">የቅጣት ዝርዝር</a>
       </div>
     </div>
   </header>
 
   <nav>
     <div class="wrap nav-links">
-      <a href="#staff-portal">ባለሙያ / ትራፊክ (User)</a>
-      <a href="#penalties">የቅጣት መዝገብ (ቀይ/አረንጓዴ)</a>
+      <a href="#staff-portal">User / Admin መግቢያ</a>
+      <a href="#penalties">የቅጣት መዝገብ (🔴/🟢)</a>
       <a href="#work-reports">የሥራ ሪፖርት</a>
       <a href="#tariff">የትራንስፖርት ታሪፍ</a>
       <a href="#safety">የመንገድ ደህንነት</a>
@@ -151,38 +158,36 @@
   <section class="hero">
     <div class="wrap">
       <h2>የመረጃ፣ የደህንነት፣ የቁጥጥር እና የአገልግሎት ማዕከል</h2>
-      <p>ለመንገድ ደህንነት ባለሙያዎች እና ለትራፊኮች የራሳቸው User መለያ፣ የሥራ ሪፖርት፣ የቅጣት ምዝገባ በታርጋ እና በመንጃ ፈቃድ ቁጥር (በቀይ 🔴 እና በአረንጓዴ 🟢 ምልክት)፣ እንዲሁም የህዝብ ታሪፍ፣ መመሪያ፣ ፎቶ ጥቆማ እና የተሽከርካሪ ምዝገባ በአንድ ስፍራ።</p>
-      <a href="#staff-portal" class="btn">ወደ User ይግቡ</a>
-      <a href="#penalties" class="btn btn-outline">የቅጣት ዝርዝር ይመልከቱ</a>
+      <p>ለመንገድ ደህንነት ባለሙያዎች፣ ለትራፊኮች እና ለዋና Admin / የቢሮ ኃላፊ የተዘጋጀ ሥርዓት። በጥፋት የተገኙ ተሽከርካሪዎች በቀይ ምልክት (🔴) ሲመዘገቡ ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ማንሳትም ሆነ መቀየር አይችልም፤ ለሁሉም ዩዘሮችም በግልጽ ይታያል።</p>
+      <a href="#staff-portal" class="btn">ወደ መለያ ይግቡ</a>
+      <a href="#penalties" class="btn btn-outline">ቀይ የተደረጉ ተሽከርካሪዎች</a>
     </div>
   </section>
 
-  <!-- የመንገድ ደህንነት ባለሙያዎች እና ትራፊኮች User መግቢያ እና መፍጠሪያ -->
+  <!-- የባለሙያዎች፣ የትራፊኮች እና የዋና Admin / የቢሮ ኃላፊ መግቢያ -->
   <section id="staff-portal" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
-        <h2>የመንገድ ደህንነት ባለሙያዎች እና ትራፊኮች (User Portal)</h2>
-        <p>እያንዳንዱ ባለሙያ ወይም ትራፊክ በራሱ User ገብቶ የሥራ ሪፖርት እና የቅጣት መረጃ ይመዘግባል፤ ሁሉም ባለሙያዎች የቅጣት ዝርዝርን በጋራ ያያሉ</p>
+        <h2>የባለሙያዎች፣ የትራፊኮች እና የዋና Admin / የቢሮ ኃላፊ መግቢያ</h2>
+        <p>የቢሮው ኃላፊ (ዋና Admin) ቀይ የተደረጉ ቅጣቶችን የመፍቀድ/የመቀየር/የማንሳት ብቸኛ ስልጣን አለው</p>
       </div>
 
       <div class="grid-2">
         <!-- Login Card -->
         <div class="card">
-          <span class="badge">የባለሙያ መግቢያ (Login)</span>
+          <span class="badge">መግቢያ (Login)</span>
           <h3>በ User ስም እና በይለፍ ቃል ይግቡ</h3>
 
           <div id="activeSessionBox" style="display:none;">
             <div class="user-pill" id="activeUserBanner"></div>
-            <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
-              አሁን ገብተዋል። የሥራ ሪፖርት ማስገባት፣ አዲስ ቅጣት በታርጋ እና በመንጃ ፈቃድ ቁጥር መመዝገብ፣ እንዲሁም ቅጣት ለቢሮ ገቢ መሆኑን በአረንጓዴ ምልክት ማረጋገጥ ይችላሉ።
-            </p>
+            <p id="roleCapabilityNote" style="font-size:13.5px; color:var(--muted); margin-bottom:12px;"></p>
             <button type="button" class="btn btn-secondary" onclick="logoutStaff()">ውጣ (Logout)</button>
           </div>
 
           <form id="loginForm" onsubmit="loginStaff(event)">
             <div class="form-group">
               <label for="loginUsername">የተጠቃሚ ስም (Username)</label>
-              <input type="text" id="loginUsername" required placeholder="ለምሳሌ፡ traffic1 ወይም safety1" />
+              <input type="text" id="loginUsername" required placeholder="ለምሳሌ፡ admin1፣ traffic1 ወይም safety1" />
             </div>
             <div class="form-group">
               <label for="loginPassword">የይለፍ ቃል (Password)</label>
@@ -193,9 +198,10 @@
           </form>
 
           <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; font-size:12.5px; color:var(--muted);">
-            <strong>የሙከራ ናሙና User መለያዎች፡</strong><br>
-            • ትራፊክ፡ User: <code>traffic1</code> | Pass: <code>1234</code><br>
-            • የመንገድ ደህንነት፡ User: <code>safety1</code> | Pass: <code>1234</code>
+            <strong>የሙከራ ናሙና መለያዎች፡</strong><br>
+            • ዋና Admin / የቢሮ ኃላፊ፡ User: <code>admin1</code> | Pass: <code>admin123</code><br>
+            • ትራፊክ ዩዘር፡ User: <code>traffic1</code> | Pass: <code>1234</code><br>
+            • የመንገድ ደህንነት ዩዘር፡ User: <code>safety1</code> | Pass: <code>1234</code>
           </div>
         </div>
 
@@ -234,26 +240,25 @@
     </div>
   </section>
 
-  <!-- የቅጣት መመዝገቢያ እና የሁሉም ባለሙያዎች ዝርዝር (ቀይ 🔴 እና አረንጓዴ 🟢 ምልክት) -->
+  <!-- የቅጣት መመዝገቢያ እና ለሁሉም ዩዘሮች የሚታይ ዝርዝር -->
   <section id="penalties">
     <div class="wrap">
       <div class="sec-head">
-        <h2>የቅጣት መመዝገቢያ እና የሁሉም ባለሙያዎች ዝርዝር</h2>
+        <h2>በጥፋት የተገኙ ተሽከርካሪዎች የቅጣት መዝገብ (ለሁሉም ዩዘሮች የሚታይ)</h2>
         <p>
-          <span class="status-red">🔴 ጥፋት ተመዝግቧል / ገቢ ያልሆነ</span> &nbsp;
-          <span class="status-green">🟢 ቅጣት ለቢሮ ገቢ ሆኗል</span>
+          <span class="status-red">🔴 ቀይ ምልክት (ቅጣት ተሰጥቷል / በቢሮ ኃላፊ እስኪፈቀድ የተቆለፈ)</span> &nbsp;
+          <span class="status-green">🟢 አረንጓዴ ምልክት (በቢሮ ኃላፊ ተፈቅዶ ለቢሮ ገቢ ሆኗል)</span>
         </p>
       </div>
 
       <div id="penaltyLockedBanner" class="locked-note">
-        አዲስ ቅጣት ለመመዝገብ ወይም ቅጣት ለቢሮ ገቢ መሆኑን በአረንጓዴ ምልክት ለማረጋገጥ ከላይ በ <strong>User</strong> ይግቡ። ዝርዝሩን ግን በታርጋ እና በመንጃ ፈቃድ ቁጥር መፈለግ ይችላሉ።
+        አዲስ ቅጣት ለመመዝገብ በ <strong>User</strong> ወይም በ <strong>ዋና Admin (የቢሮ ኃላፊ)</strong> ይግቡ። ቀይ ምልክት የተሰጠባቸውን ተሽከርካሪዎች መቀየር ወይም ማንሳት የሚችለው <strong>ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ</strong> ብቻ ነው።
       </div>
 
       <div class="grid-2" style="margin-bottom:20px;">
-        <!-- Add Penalty Form -->
         <div class="card">
-          <span class="badge">ቅጣት መመዝገቢያ</span>
-          <h3>አዲስ የቅጣት መረጃ በታርጋ እና በመንጃ ፈቃድ ያስገቡ</h3>
+          <span class="badge">ቅጣት መመዝገቢያ (ቀይ ምልክት 🔴)</span>
+          <h3>በጥፋት የተገኘ ተሽከርካሪ በታርጋ እና በመንጃ ፈቃድ ይመዝግቡ</h3>
           <form id="penaltyForm" onsubmit="addPenaltyRecord(event)">
             <div class="grid-2">
               <div class="form-group">
@@ -288,32 +293,30 @@
             </div>
 
             <button type="submit" class="btn btn-blue" style="width:100%;">ቅጣት መዝግብ (🔴 ቀይ ምልክት)</button>
-            <div class="alert-ok" id="penaltyAddedMsg">ቅጣቱ በታርጋ እና በመንጃ ፈቃድ ቁጥር ተያይዞ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
+            <div class="alert-ok" id="penaltyAddedMsg">ተሽከርካሪው በቀይ ምልክት (🔴) ተመዝግቦ ለሁሉም ዩዘሮች እንዲታይ ተደርጓል።</div>
           </form>
         </div>
 
-        <!-- Live Summary Card -->
         <div class="card">
-          <span class="badge">የክትትል ማጠቃለያ</span>
-          <h3>የቅጣት እና የቢሮ ገቢ ሁኔታ</h3>
-          <div class="stat-line" id="penaltyStats">ጠቅላላ ጥፋቶች: 0 | 🔴 ቀይ (ገቢ ያልሆነ): 0 | 🟢 አረንጓዴ (ለቢሮ ገቢ የሆነ): 0</div>
+          <span class="badge">የቁጥጥር እና የፈቃድ ደንብ</span>
+          <h3>የቀይ እና የአረንጓዴ ምልክት አሠራር</h3>
+          <div class="stat-line" id="penaltyStats">ጠቅላላ ጥፋቶች: 0 | 🔴 ቀይ (የተቆለፈ/ገቢ ያልሆነ): 0 | 🟢 አረንጓዴ (በቢሮ ኃላፊ የተፈቀደ/ገቢ የሆነ): 0</div>
           <ul class="clean-list">
-            <li><strong>የጋራ እይታ፦</strong> አንድ ትራፊክ ወይም የመንገድ ትራንስፖርት ባለሙያ የመዘገበው ቅጣት ታርጋ እና የመንጃ ፈቃድ ቁጥር ይዞ ለሁሉም ባለሙያዎች ይታያል።</li>
-            <li><strong>ቀይ ምልክት (🔴)፦</strong> ጥፋቱ መመዝገቡን እና የቅጣት ክፍያው ለቢሮ ገቢ ሆኖ ገና ያልተረጋገጠ መሆኑን ያሳያል።</li>
-            <li><strong>አረንጓዴ ምልክት (🟢)፦</strong> ጥፋተኛው የተቀጣው ቅጣት ለቢሮ ገቢ መሆኑ ሲረጋገጥ ወደ አረንጓዴ ምልክት ይቀየራል።</li>
+            <li><strong>ለሁሉም ዩዘሮች ግልጽ እይታ፦</strong> ቀይ ምልክት (🔴) የተሰጠባቸው ተሽከርካሪዎች ታርጋ እና መንጃ ፈቃድ ቁጥር ይዘው ለሁሉም ዩዘሮች ይታያሉ።</li>
+            <li><strong>ማንም ማንሳት ወይም መቀየር አይችልም፦</strong> ቀይ ምልክት ከተሰጠ በኋላ ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ዩዘር ቅጣቱን ማንሳትም ሆነ መቀየር አይችልም።</li>
+            <li><strong>የቢሮ ኃላፊ ፈቃድ (🟢)፦</strong> ዋና Admin የቢሮው ኃላፊ ሲፈቅድ እና ገቢ መሆኑን ሲያረጋግጥ ወደ <strong>አረንጓዴ ምልክት (🟢)</strong> ይቀየራል ወይም በኃላፊው ፈቃድ ይነሳል።</li>
           </ul>
         </div>
       </div>
 
-      <!-- Shared Penalty List Visible to All Staff -->
       <div class="card">
-        <h3>የተመዘገቡ ቅጣቶች ዝርዝር (ለሁሉም ባለሙያዎች የሚታይ)</h3>
+        <h3>የተመዘገቡ ጥፋቶች እና የተሽከርካሪዎች ዝርዝር (ለሁሉም ዩዘሮች)</h3>
         <div class="filter-bar">
-          <input type="text" id="penaltySearch" placeholder="በታርጋ፣ በመንጃ ፈቃድ ቁጥር ወይም በመዝጋቢ ስም ፈልግ..." onkeyup="renderPenalties()" />
+          <input type="text" id="penaltySearch" placeholder="በታርጋ፣ በመንጃ ፈቃድ ቁጥር ወይም በምክንያት ፈልግ..." onkeyup="renderPenalties()" />
           <select id="penaltyStatusFilter" onchange="renderPenalties()">
-            <option value="all">ሁሉም ምልክቶች (ቀይ እና አረንጓዴ)</option>
-            <option value="red">🔴 ቀይ ምልክት (ገቢ ያልሆነ)</option>
-            <option value="green">🟢 አረንጓዴ ምልክት (ለቢሮ ገቢ የሆነ)</option>
+            <option value="all">ሁሉም ተሽከርካሪዎች (🔴 እና 🟢)</option>
+            <option value="red">🔴 ቀይ ምልክት (የተቆለፈ / ገቢ ያልሆነ)</option>
+            <option value="green">🟢 አረንጓዴ ምልክት (በቢሮ ኃላፊ የተፈቀደ / ገቢ)</option>
           </select>
         </div>
 
@@ -324,9 +327,9 @@
                 <th>ቀን / ቦታ</th>
                 <th>ታርጋ እና መንጃ ፈቃድ</th>
                 <th>ጥፋት እና መጠን</th>
-                <th>የመዘገበው ባለሙያ</th>
-                <th>ምልክት (ቀይ / አረንጓዴ)</th>
-                <th>የቢሮ ገቢ ማረጋገጫ</th>
+                <th>የመዘገበው ዩዘር</th>
+                <th>ምልክት (🔴 / 🟢)</th>
+                <th>የቢሮ ኃላፊ (Admin) እርምጃ</th>
               </tr>
             </thead>
             <tbody id="penaltyBody"></tbody>
@@ -336,7 +339,7 @@
     </div>
   </section>
 
-  <!-- የሥራ ሪፖርት ማስገቢያ እና ዝርዝር -->
+  <!-- የሥራ ሪፖርት -->
   <section id="work-reports" style="background:#e2e8f0;">
     <div class="wrap">
       <div class="sec-head">
@@ -345,7 +348,7 @@
       </div>
 
       <div id="reportLockedBanner" class="locked-note">
-        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> መለያ ይግቡ። የተመዘገቡ የሥራ ሪፖርቶች ከዚህ በታች ይታያሉ።
+        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> ወይም በ <strong>ዋና Admin</strong> ይግቡ።
       </div>
 
       <div class="grid-2">
@@ -518,459 +521,4 @@
   </section>
 
   <!-- የህዝብ ጥቆማ -->
-  <section id="complaint" style="background:#e2e8f0;">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>ፈጣን የህዝብ ጥቆማ እና ቅሬታ ማቅረቢያ</h2>
-        <p>ከታሪፍ በላይ የሚያስከፍሉ ወይም የትራፊክ ህግ የሚጥሱ አሽከርካሪዎችን በገጹ ፎቶ አንስተው እና ጽፈው ሪፖርት ያድርጉ</p>
-      </div>
-      <div class="card" style="max-width: 720px; margin: 0 auto;">
-        <form id="complaintForm" onsubmit="submitComplaint(event)">
-          <div class="form-group">
-            <label for="violationType">የጥሰቱ / የቅሬታው አይነት</label>
-            <select id="violationType" required>
-              <option value="">-- ምክንያት ይምረጡ --</option>
-              <option value="ከታሪፍ በላይ ማስከፈል">ከተወሰነው ታሪፍ በላይ ማስከፈል</option>
-              <option value="የትራፊክ ህግ መጣስ / አደገኛ ማሽከርከር">የትራፊክ ህግ መጣስ / አደገኛ ማሽከርከር</option>
-              <option value="ከተፈቀደው ሰው በላይ መጫን">ከተፈቀደው ሰው በላይ መጫን</option>
-              <option value="መስመር አቋርጦ መቆም ወይም ተሳፋሪ መምረጥ">መስመር አቋርጦ መቆም ወይም ተሳፋሪ መምረጥ</option>
-              <option value="ሌላ የአገልግሎት ቅሬታ">ሌላ የአገልግሎት ቅሬታ</option>
-            </select>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label for="plateNo">የተሽከርካሪ ታርጋ ቁጥር (ካለ)</label>
-              <input type="text" id="plateNo" placeholder="ለምሳሌ፡ 3-A12345 ET" />
-            </div>
-            <div class="form-group">
-              <label for="locationSpot">የተፈጸመበት ቦታ / መስመር</label>
-              <input type="text" id="locationSpot" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መስመር" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="photoEvidence">ፎቶ ያንሱ ወይም ይምረጡ (ማስረጃ)</label>
-            <input type="file" id="photoEvidence" accept="image/*" capture="environment" onchange="previewPhoto(event)" />
-            <div class="preview-box" id="previewBox">
-              <img id="photoPreview" alt="የተነሳ ፎቶ ቅድመ እይታ" />
-              <div class="photo-meta" id="photoMeta"></div>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="complaintMsg">ዝርዝር መልዕክት ይጻፉ</label>
-            <textarea id="complaintMsg" rows="4" required placeholder="የተፈጸመውን ሁኔታ፣ ሰዓት እና አስፈላጊ መረጃ በግልጽ ይጻፉ..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="reporterPhone">ስልክ ቁጥርዎ (ለክትትል — አማራጭ)</label>
-            <input type="tel" id="reporterPhone" placeholder="09... / +251..." />
-          </div>
-          <button type="submit" class="btn btn-blue" style="width:100%; padding:13px; font-size:15px;">ጥቆማውን ይላኩ (ወደ WhatsApp)</button>
-          <div class="alert-ok" id="complaintSuccess">ጥቆማዎ ተዘጋጅቷል። በ WhatsApp በመላክ የተነሱትን ፎቶ ማያያዝ ይችላሉ።</div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ሹፌር እና ተሽከርካሪ መዝገብ -->
-  <section id="registry">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>የሹፌሮች እና የተሽከርካሪዎች መረጃ መመዝገቢያ</h2>
-        <p>የሹፌር ስም፣ የመንጃ ፈቃድ ደረጃ፣ የተሽከርካሪ ታርጋ እና ቦሎ ሁኔታ መመዝገቢያ እና መፈተሻ</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3>አዲስ ሹፌር እና ተሽከርካሪ መዝግብ</h3>
-          <form id="registryForm" onsubmit="addRegistryEntry(event)">
-            <div class="form-group">
-              <label for="driverName">የሹፌሩ ሙሉ ስም</label>
-              <input type="text" id="driverName" required placeholder="ሙሉ ስም ያስገቡ" />
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="licenseLevel">የመንጃ ፈቃድ ደረጃ</label>
-                <select id="licenseLevel" required>
-                  <option value="">-- ይምረጡ --</option>
-                  <option value="ደረጃ 1 (ህዝብ / ጭነት)">ደረጃ 1 (ህዝብ / ጭነት)</option>
-                  <option value="ደረጃ 2">ደረጃ 2</option>
-                  <option value="ደረጃ 3">ደረጃ 3</option>
-                  <option value="ደረጃ 4">ደረጃ 4</option>
-                  <option value="አውቶሞቢል / ባጃጅ">አውቶሞቢል / ባጃጅ</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="vehiclePlate">የተሽከርካሪ ታርጋ</label>
-                <input type="text" id="vehiclePlate" required placeholder="ምሳሌ፡ 3-45678 ET" />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="vehicleType">የተሽከርካሪ አይነት</label>
-                <input type="text" id="vehicleType" required placeholder="ባስ / ሚኒባስ / ዶልፊን / ባጃጅ" />
-              </div>
-              <div class="form-group">
-                <label for="boloStatus">የቦሎ / ምርመራ ሁኔታ</label>
-                <select id="boloStatus" required>
-                  <option value="የታደሰ (Valid)">የታደሰ (Valid)</option>
-                  <option value="ጊዜው ያለፈበት">ጊዜው ያለፈበት</option>
-                  <option value="በምርመራ ላይ">በምርመራ ላይ</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-blue" style="width:100%;">በመዝገብ አስቀምጥ</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>የተመዘገቡ ሹፌሮች እና ተሽከርካሪዎች ዝርዝር</h3>
-          <div class="stat-line" id="registryStats">ጠቅላላ የተመዘገቡ: 0</div>
-          <div class="filter-bar">
-            <input type="text" id="registrySearch" placeholder="በታርጋ ወይም በሹፌር ስም ፈልግ..." onkeyup="renderRegistry()" />
-            <button type="button" class="btn" onclick="exportRegistryCSV()">CSV አውርድ</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ሹፌር</th>
-                  <th>ፈቃድ</th>
-                  <th>ታርጋ</th>
-                  <th>ቦሎ</th>
-                  <th>ድርጊት</th>
-                </tr>
-              </thead>
-              <tbody id="registryBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap topbar-flex">
-      <div>
-        <strong>የቡታጅራ ከተማ መንገድ ትራንስፖርት ጽሕፈት ቤት</strong>
-        <p style="font-size:13px; color:#94a3b8;">ቡታጅራ ከተማ አስተዳደር | የመረጃ፣ የቁጥጥር እና የአገልግሎት ፖርታል</p>
-      </div>
-      <div style="font-size:13px; color:#94a3b8;">
-        በ AshamWeb የተዘጋጀ | © 2026
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    // Storage Keys
-    const USERS_KEY = 'butajira_staff_users_v1';
-    const SESSION_KEY = 'butajira_staff_session_v1';
-    const PENALTIES_KEY = 'butajira_penalties_v1';
-    const REPORTS_KEY = 'butajira_work_reports_v1';
-    const REGISTRY_KEY = 'butajira_transport_registry_v1';
-
-    // Default Users for Traffic & Road Safety Staff
-    let staffUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-    if (staffUsers.length === 0) {
-      staffUsers = [
-        { name: 'የትራፊክ ባለሙያ 01', role: 'ትራፊክ ፖሊስ / ባለሙያ', username: 'traffic1', password: '1234' },
-        { name: 'የመንገድ ደህንነት ባለሙያ 01', role: 'የመንገድ ደህንነት ባለሙያ', username: 'safety1', password: '1234' }
-      ];
-      localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
-    }
-
-    let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-
-    // Initial Penalties (Red = unpaid/not remitted to office, Green = remitted to office)
-    let penalties = JSON.parse(localStorage.getItem(PENALTIES_KEY) || '[]');
-    if (penalties.length === 0) {
-      penalties = [
-        {
-          id: 1,
-          date: '2026-12-10',
-          location: 'ቡታጅራ መናኸሪያ',
-          plate: '3-14820 ET',
-          license: 'DL-44120',
-          driver: 'አበበ ተስፋዬ',
-          reason: 'ከታሪፍ በላይ ማስከፈል',
-          amount: 1000,
-          officerName: 'የትራፊክ ባለሙያ 01',
-          officerRole: 'ትራፊክ ፖሊስ / ባለሙያ',
-          remitted: false,
-          remittedBy: ''
-        },
-        {
-          id: 2,
-          date: '2026-12-09',
-          location: 'ወልቂጤ መስመር',
-          plate: '3-29811 ET',
-          license: 'DL-77319',
-          driver: 'ከበደ አለሙ',
-          reason: 'የፍጥነት ገደብ ማለፍ',
-          amount: 1500,
-          officerName: 'የመንገድ ደህንነት ባለሙያ 01',
-          officerRole: 'የመንገድ ደህንነት ባለሙያ',
-          remitted: true,
-          remittedBy: 'የመንገድ ደህንነት ባለሙያ 01'
-        }
-      ];
-      localStorage.setItem(PENALTIES_KEY, JSON.stringify(penalties));
-    }
-
-    // Initial Work Reports
-    let workReports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
-    if (workReports.length === 0) {
-      workReports = [
-        {
-          date: '2026-12-10',
-          area: 'ቡታጅራ መናኸሪያ',
-          activity: 'የታሪፍ ክትትል እና ፍተሻ',
-          details: 'የመነሻ ተሽከርካሪዎችን የታሪፍ ሰንጠረዥ አጠቃቀም እና የተሳፋሪ ደህንነት ተፈትሿል።',
-          officerName: 'የትራፊክ ባለሙያ 01',
-          officerRole: 'ትራፊክ ፖሊስ / ባለሙያ'
-        }
-      ];
-      localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
-    }
-
-    function saveAll() {
-      localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
-      localStorage.setItem(PENALTIES_KEY, JSON.stringify(penalties));
-      localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
-    }
-
-    function updateAuthUI() {
-      const loginForm = document.getElementById('loginForm');
-      const activeBox = document.getElementById('activeSessionBox');
-      const banner = document.getElementById('activeUserBanner');
-      const topStatus = document.getElementById('topUserStatus');
-      const penLock = document.getElementById('penaltyLockedBanner');
-      const repLock = document.getElementById('reportLockedBanner');
-
-      if (currentUser) {
-        loginForm.style.display = 'none';
-        activeBox.style.display = 'block';
-        banner.textContent = '👤 ' + currentUser.name + ' (' + currentUser.role + ')';
-        topStatus.textContent = 'ገብቷል: ' + currentUser.name + ' | ' + currentUser.role;
-        penLock.style.display = 'none';
-        repLock.style.display = 'none';
-      } else {
-        loginForm.style.display = 'block';
-        activeBox.style.display = 'none';
-        topStatus.textContent = 'እንግዳ / ህዝብ እይታ | ጥቆማ ስልክ: +251 939 369 749';
-        penLock.style.display = 'block';
-        repLock.style.display = 'block';
-      }
-      renderPenalties();
-      renderWorkReports();
-    }
-
-    function loginStaff(e) {
-      e.preventDefault();
-      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
-      const p = document.getElementById('loginPassword').value;
-      const err = document.getElementById('loginError');
-      const found = staffUsers.find(x => x.username.toLowerCase() === u && x.password === p);
-      if (found) {
-        err.style.display = 'none';
-        currentUser = { name: found.name, role: found.role, username: found.username };
-        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
-        document.getElementById('loginForm').reset();
-        updateAuthUI();
-      } else {
-        err.style.display = 'block';
-      }
-    }
-
-    function logoutStaff() {
-      currentUser = null;
-      localStorage.removeItem(SESSION_KEY);
-      updateAuthUI();
-    }
-
-    function createStaffUser(e) {
-      e.preventDefault();
-      const name = document.getElementById('newStaffName').value.trim();
-      const role = document.getElementById('newStaffRole').value;
-      const username = document.getElementById('newStaffUsername').value.trim();
-      const password = document.getElementById('newStaffPass').value;
-
-      if (staffUsers.some(x => x.username.toLowerCase() === username.toLowerCase())) {
-        alert('ይህ Username ቀድሞ ተመዝግቧል። ሌላ ይምረጡ።');
-        return;
-      }
-
-      staffUsers.push({ name, role, username, password });
-      saveAll();
-      document.getElementById('createUserForm').reset();
-      document.getElementById('createUserSuccess').style.display = 'block';
-    }
-
-    function requireLoggedIn() {
-      if (!currentUser) {
-        alert('እባክዎ መጀመሪያ በባለሙያ User መለያ ይግቡ።');
-        document.getElementById('staff-portal').scrollIntoView({ behavior: 'smooth' });
-        return false;
-      }
-      return true;
-    }
-
-    function addPenaltyRecord(e) {
-      e.preventDefault();
-      if (!requireLoggedIn()) return;
-
-      const today = new Date().toISOString().slice(0, 10);
-      penalties.unshift({
-        id: Date.now(),
-        date: today,
-        location: document.getElementById('penLocation').value.trim(),
-        plate: document.getElementById('penPlate').value.trim().toUpperCase(),
-        license: document.getElementById('penLicense').value.trim().toUpperCase(),
-        driver: document.getElementById('penDriverName').value.trim() || 'አልተጠቀሰም',
-        reason: document.getElementById('penReason').value.trim(),
-        amount: document.getElementById('penAmount').value || 0,
-        officerName: currentUser.name,
-        officerRole: currentUser.role,
-        remitted: false,
-        remittedBy: ''
-      });
-
-      saveAll();
-      document.getElementById('penaltyForm').reset();
-      document.getElementById('penaltyAddedMsg').style.display = 'block';
-      renderPenalties();
-    }
-
-    function togglePenaltyRemitted(id) {
-      if (!requireLoggedIn()) return;
-      const item = penalties.find(p => p.id === id);
-      if (!item) return;
-
-      item.remitted = !item.remitted;
-      item.remittedBy = item.remitted ? currentUser.name : '';
-      saveAll();
-      renderPenalties();
-    }
-
-    function renderPenalties() {
-      const q = (document.getElementById('penaltySearch')?.value || '').toLowerCase();
-      const statusFilter = document.getElementById('penaltyStatusFilter')?.value || 'all';
-      const tbody = document.getElementById('penaltyBody');
-      const stats = document.getElementById('penaltyStats');
-
-      const redCount = penalties.filter(p => !p.remitted).length;
-      const greenCount = penalties.filter(p => p.remitted).length;
-      if (stats) {
-        stats.textContent =
-          'ጠቅላላ ጥፋቶች: ' + penalties.length +
-          ' | 🔴 ቀይ (ገቢ ያልሆነ): ' + redCount +
-          ' | 🟢 አረንጓዴ (ለቢሮ ገቢ የሆነ): ' + greenCount;
-      }
-
-      const filtered = penalties.filter(p => {
-        const matchText =
-          p.plate.toLowerCase().includes(q) ||
-          p.license.toLowerCase().includes(q) ||
-          p.officerName.toLowerCase().includes(q) ||
-          p.reason.toLowerCase().includes(q);
-
-        const matchStatus =
-          statusFilter === 'all' ||
-          (statusFilter === 'red' && !p.remitted) ||
-          (statusFilter === 'green' && p.remitted);
-
-        return matchText && matchStatus;
-      });
-
-      if (!tbody) return;
-      tbody.innerHTML = filtered.map(p => {
-        const badgeHtml = p.remitted
-          ? '<span class="status-green">🟢 ለቢሮ ገቢ ሆኗል</span>'
-          : '<span class="status-red">🔴 ጥፋት / ገቢ ያልሆነ</span>';
-
-        const actionHtml = currentUser
-          ? (p.remitted
-              ? '<button type="button" class="btn-red" onclick="togglePenaltyRemitted(' + p.id + ')">ወደ ቀይ መልስ</button>'
-              : '<button type="button" class="btn-green" onclick="togglePenaltyRemitted(' + p.id + ')">ለቢሮ ገቢ አድርግ (🟢)</button>')
-          : '<small style="color:#64748b;">ለመቀየር ይግቡ</small>';
-
-        const remittedNote = p.remitted && p.remittedBy
-          ? '<br><small style="color:#15803d;">ያረጋገጠው: ' + escapeHtml(p.remittedBy) + '</small>'
-          : '';
-
-        return (
-          '<tr>' +
-            '<td><strong>' + escapeHtml(p.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.location) + '</small></td>' +
-            '<td><strong>ታርጋ:</strong> ' + escapeHtml(p.plate) + '<br><strong>መንጃ ፈቃድ:</strong> ' + escapeHtml(p.license) + '<br><small style="color:#64748b;">አሽከርካሪ: ' + escapeHtml(p.driver) + '</small></td>' +
-            '<td><strong>' + escapeHtml(p.reason) + '</strong><br><span style="font-weight:700; color:#0f172a;">መጠን: ' + escapeHtml(p.amount) + ' ብር</span></td>' +
-            '<td><strong>' + escapeHtml(p.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.officerRole) + '</small></td>' +
-            '<td>' + badgeHtml + remittedNote + '</td>' +
-            '<td>' + actionHtml + '</td>' +
-          '</tr>'
-        );
-      }).join('') || '<tr><td colspan="6">ምንም የቅጣት መረጃ አልተገኘም።</td></tr>';
-    }
-
-    function addWorkReport(e) {
-      e.preventDefault();
-      if (!requireLoggedIn()) return;
-
-      const today = new Date().toISOString().slice(0, 10);
-      workReports.unshift({
-        date: today,
-        area: document.getElementById('repArea').value.trim(),
-        activity: document.getElementById('repActivity').value,
-        details: document.getElementById('repDetails').value.trim(),
-        officerName: currentUser.name,
-        officerRole: currentUser.role
-      });
-
-      saveAll();
-      document.getElementById('workReportForm').reset();
-      document.getElementById('reportAddedMsg').style.display = 'block';
-      renderWorkReports();
-    }
-
-    function renderWorkReports() {
-      const tbody = document.getElementById('workReportBody');
-      if (!tbody) return;
-      tbody.innerHTML = workReports.map(r =>
-        '<tr>' +
-          '<td><strong>' + escapeHtml(r.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.area) + '</small></td>' +
-          '<td><strong>' + escapeHtml(r.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.officerRole) + '</small></td>' +
-          '<td><span class="badge" style="margin-bottom:4px;">' + escapeHtml(r.activity) + '</span><br>' + escapeHtml(r.details) + '</td>' +
-        '</tr>'
-      ).join('') || '<tr><td colspan="3">ምንም የሥራ ሪፖርት አልገባም።</td></tr>';
-    }
-
-    // Tariff Filter
-    function filterTariff() {
-      const q = document.getElementById('tariffSearch').value.toLowerCase();
-      const type = document.getElementById('routeTypeFilter').value;
-      const rows = document.querySelectorAll('#tariffTable tbody tr');
-      rows.forEach(row => {
-        const dest = row.cells[1].textContent.toLowerCase();
-        const rType = row.cells[2].textContent.trim();
-        const matchText = dest.includes(q);
-        const matchType = (type === 'all') || (rType === type);
-        row.style.display = (matchText && matchType) ? '' : 'none';
-      });
-    }
-
-    // Public Complaint with Photo Preview + WhatsApp
-    function previewPhoto(event) {
-      const file = event.target.files[0];
-      const box = document.getElementById('previewBox');
-      const img = document.getElementById('photoPreview');
-      const meta = document.getElementById('photoMeta');
-      if (file) {
-        img.src = URL.createObjectURL(file);
-        const sizeKb = Math.max(1, Math.round(file.size / 1024));
-        meta.textContent = 'ፋይል: ' + file.name + ' (' + sizeKb + ' KB)';
-        box.style.display = 'block';
-      } else {
-        meta.textContent = '';
-        box.style.display = 'none';
-      }
-    }
-
-    function submitComplaint(e) {
-      e.preventDefault();
-      const vType = document.getElementById('violationType
+  <section id="complaint" style="background:#e2
