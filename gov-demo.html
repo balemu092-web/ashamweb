@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የመንግስት መስሪያ ቤት ድረ-ገጽ ናሙና | AshamWeb Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
+    .top-bar { background: #0f172a; color: #e2e8f0; font-size: 13px; padding: 8px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; }
+    header { background: #1e3a8a; color: #fff; padding: 18px 20px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .logo-area h1 { font-size: 22px; }
+    .logo-area p { font-size: 13px; color: #bfdbfe; }
+    nav { background: #1d4ed8; padding: 10px 20px; }
+    nav a { color: #fff; text-decoration: none; margin-right: 18px; font-size: 14px; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 45px 20px; }
+    .hero h2 { font-size: 26px; margin-bottom: 10px; }
+    .hero p { max-width: 650px; color: #dbeafe; margin-bottom: 20px; }
+    .btn { display: inline-block; background: #facc15; color: #0f172a; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px; }
+    .section { padding: 35px 20px; }
+    .section-title { font-size: 20px; color: #0f172a; margin-bottom: 18px; border-left: 4px solid #2563eb; padding-left: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .card h3 { font-size: 17px; color: #1e3a8a; margin-bottom: 8px; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 12px; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; }
+    .demo-banner { background: #fef08a; color: #854d0e; text-align: center; padding: 10px; font-size: 14px; font-weight: bold; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 25px 20px; margin-top: 30px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    ይህ በ AshamWeb የተዘጋጀ የመንግስት መስሪያ ቤት ድረ-ገጽ ናሙና (Demo) ነው — <a href="index.html#order" style="color:#1d4ed8;">የራስዎን ይዘዙ</a>
+  </div>
+
+  <div class="top-bar">
+    <div class="wrap" style="width:100%; display:flex; justify-content:space-between;">
+      <span>የኢትዮጵያ ፌዴራላዊ ዴሞክራሲያዊ ሪፐብሊክ | የመንግስት አገልግሎት ፖርታል</span>
+      <span>ስልክ: +251 939 369 749</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap header-flex">
+      <div class="logo-area">
+        <h1>የከተማ አስተዳደር / ወረዳ ጽሕፈት ቤት</h1>
+        <p>ግልጽ፣ ቀልጣፋ እና ተጠያቂነት ያለው የህዝብ አገልግሎት</p>
+      </div>
+      <a href="#services" class="btn">የዜጎች አገልግሎት መመሪያ</a>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#home">ዋና ገጽ</a>
+      <a href="#services">አገልግሎቶች</a>
+      <a href="#news">ዜና እና ማስታወቂያ</a>
+      <a href="#downloads">ቅጾች እና መመሪያዎች</a>
+      <a href="#contact">አድራሻ</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="wrap">
+      <h2>እንኳን ወደ መስሪያ ቤታችን ይፋዊ ድረ-ገጽ በደህና መጡ</h2>
+      <p>የመስሪያ ቤታችንን አገልግሎቶች፣ ወቅታዊ ማስታወቂያዎች፣ የጨረታ ጥሪዎች እና የአገልግሎት አሰጣጥ ስታንዳርዶችን በቀላሉ እዚህ ያገኛሉ።</p>
+      <a href="#news" class="btn">ወቅታዊ ማስታወቂያዎችን ይመልከቱ</a>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <h2 class="section-title">ዋና ዋና የህዝብ አገልግሎቶች</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">አገልግሎት 01</span>
+          <h3>የንግድ እና ኢንቨስትመንት ድጋፍ</h3>
+          <p>ለአዳዲስ ባለሀብቶች እና ነጋዴዎች የሚሰጥ የፈቃድ፣ የምክር እና የቦታ አቅርቦት መረጃ።</p>
+        </div>
+        <div class="card">
+          <span class="badge">አገልግሎት 02</span>
+          <h3>የመሰረተ ልማት እና ከተማ አገልግሎት</h3>
+          <p>የግንባታ ፈቃድ፣ የመሬት አስተዳደር እና የማዘጋጃ ቤታዊ አገልግሎቶች ቅድመ ሁኔታዎች።</p>
+        </div>
+        <div class="card">
+          <span class="badge">አገልግሎት 03</span>
+          <h3>የቅሬታ እና አስተያየት ማቅረቢያ</h3>
+          <p>ተገልጋዮች በአገልግሎት አሰጣጥ ላይ ያላቸውን ቅሬታ ወይም አስተያየት በቀጥታ የሚያቀርቡበት።</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" style="background:#f1f5f9;">
+    <div class="wrap">
+      <h2 class="section-title">ወቅታዊ ዜናዎች እና የጨረታ ማስታወቂያዎች</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">ማስታወቂያ</span>
+          <h3>የ2019 ዓ.ም የግዥ ጨረታ ጥሪ</h3>
+          <p>መስሪያ ቤታችን ለቢሮ አገልግሎት የሚውሉ ቋሚ እቃዎችን በግልጽ ጨረታ አወዳድሮ መግዛት ይፈልጋል።</p>
+        </div>
+        <div class="card">
+          <span class="badge">ዜና</span>
+          <h3>የአገልግሎት አሰጣጥ ማሻሻያ ውይይት ተካሄደ</h3>
+          <p>የመስሪያ ቤቱ አመራሮች እና ሰራተኞች የዜጎችን እርካታ ለማሳደግ በሚያስችሉ እቅዶች ላይ ተወያዩ።</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="downloads">
+    <div class="wrap">
+      <h2 class="section-title">የሚወርዱ ቅጾች እና መመሪያዎች (Downloads)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>📄 የዜጎች ቻርተር (Citizen Charter)</h3>
+          <p>የእያንዳንዱ አገልግሎት የጊዜ ገደብ እና የሚያስፈልጉ ማስረጃዎች ዝርዝር (PDF)።</p>
+        </div>
+        <div class="card">
+          <h3>📄 የአገልግሎት መጠየቂያ ቅጽ</h3>
+          <p>ወደ ቢሮ ከመምጣትዎ በፊት አትመው የሚሞሉት መደበኛ የማመልከቻ ቅጽ (PDF)።</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <p><strong>የከተማ አስተዳደር / ወረዳ ጽሕፈት ቤት</strong> — አድራሻ: ዋናው መንገድ፣ ቢሮ ቁጥር 101</p>
+      <p style="margin-top:8px; font-size:13px; color:#94a3b8;">በ AshamWeb የተገነባ ናሙና ድረ-ገጽ | © 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
