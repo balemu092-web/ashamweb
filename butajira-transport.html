@@ -46,6 +46,12 @@
 
     .btn { display: inline-block; background: var(--accent); color: var(--navy); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:disabled,
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(40%);
+    }
     .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); margin-left: 8px; }
     .btn-secondary { background: #e2e8f0; color: var(--navy); }
     .btn-green { background: var(--success); color: #fff; padding: 6px 10px; border-radius: 6px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; }
@@ -90,6 +96,12 @@
     .locked-note {
       background: #fff7ed; border: 1px solid #fdba74; color: #9a3412;
       padding: 12px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 14px;
+    }
+    .req-hint {
+      font-size: 12.5px; color: var(--danger); font-weight: 700; margin-bottom: 10px;
+    }
+    .req-hint.ok {
+      color: var(--success);
     }
 
     ul.clean-list { padding-left: 18px; }
@@ -158,7 +170,7 @@
   <section class="hero">
     <div class="wrap">
       <h2>የመረጃ፣ የደህንነት፣ የቁጥጥር እና የአገልግሎት ማዕከል</h2>
-      <p>ለመንገድ ደህንነት ባለሙያዎች፣ ለትራፊኮች እና ለዋና Admin / የቢሮ ኃላፊ የተዘጋጀ ሥርዓት። በጥፋት የተገኙ ተሽከርካሪዎች በቀይ ምልክት (🔴) ሲመዘገቡ ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ማንሳትም ሆነ መቀየር አይችልም፤ ለሁሉም ዩዘሮችም በግልጽ ይታያል።</p>
+      <p>ለመንገድ ደህንነት ባለሙያዎች፣ ለትራፊኮች እና ለዋና Admin / የቢሮ ኃላፊ የተዘጋጀ ሥርዓት። ባለሙያው ተሽከርካሪ ሲከስ ታርጋ ቁጥር እና የመንጃ ፈቃድ ቁጥር ግዴታ ናቸው፤ መረጃ ሳይሟላ ባዶ ቦታ ቢዘለል የመላኪያ ቁልፉ ደብዝዞ እንዳይልክ ይከለክላል።</p>
       <a href="#staff-portal" class="btn">ወደ መለያ ይግቡ</a>
       <a href="#penalties" class="btn btn-outline">ቀይ የተደረጉ ተሽከርካሪዎች</a>
     </div>
@@ -173,7 +185,6 @@
       </div>
 
       <div class="grid-2">
-        <!-- Login Card -->
         <div class="card">
           <span class="badge">መግቢያ (Login)</span>
           <h3>በ User ስም እና በይለፍ ቃል ይግቡ</h3>
@@ -205,7 +216,6 @@
           </div>
         </div>
 
-        <!-- Create New User Card -->
         <div class="card">
           <span class="badge">አዲስ User መፍጠር</span>
           <h3>ለአዲስ ትራፊክ ወይም የመንገድ ደህንነት ባለሙያ User ይፍጠሩ</h3>
@@ -252,22 +262,22 @@
       </div>
 
       <div id="penaltyLockedBanner" class="locked-note">
-        አዲስ ቅጣት ለመመዝገብ በ <strong>User</strong> ወይም በ <strong>ዋና Admin (የቢሮ ኃላፊ)</strong> ይግቡ። ቀይ ምልክት የተሰጠባቸውን ተሽከርካሪዎች መቀየር ወይም ማንሳት የሚችለው <strong>ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ</strong> ብቻ ነው።
+        አዲስ ቅጣት ለመመዝገብ በ <strong>User</strong> ወይም በ <strong>ዋና Admin (የቢሮ ኃላፊ)</strong> ይግቡ። ታርጋ ቁጥር እና የመንጃ ፈቃድ ቁጥር ሳይሞሉ ወይም ባዶ ቦታ ቢዘለል የመላኪያ ቁልፉ ደብዝዞ እንዳይልክ ተደርጓል።
       </div>
 
       <div class="grid-2" style="margin-bottom:20px;">
         <div class="card">
           <span class="badge">ቅጣት መመዝገቢያ (ቀይ ምልክት 🔴)</span>
           <h3>በጥፋት የተገኘ ተሽከርካሪ በታርጋ እና በመንጃ ፈቃድ ይመዝግቡ</h3>
-          <form id="penaltyForm" onsubmit="addPenaltyRecord(event)">
+          <form id="penaltyForm" onsubmit="addPenaltyRecord(event)" oninput="validatePenaltyForm()">
             <div class="grid-2">
               <div class="form-group">
-                <label for="penPlate">የተሽከርካሪ ታርጋ ቁጥር</label>
-                <input type="text" id="penPlate" required placeholder="ምሳሌ፡ 3-54321 ET" />
+                <label for="penPlate">የተሽከርካሪ ታርጋ ቁጥር *</label>
+                <input type="text" id="penPlate" required placeholder="ግዴታ፡ 3-54321 ET" />
               </div>
               <div class="form-group">
-                <label for="penLicense">የመንጃ ፈቃድ ቁጥር</label>
-                <input type="text" id="penLicense" required placeholder="ምሳሌ፡ DL-098765" />
+                <label for="penLicense">የመንጃ ፈቃድ ቁጥር *</label>
+                <input type="text" id="penLicense" required placeholder="ግዴታ፡ DL-098765" />
               </div>
             </div>
 
@@ -277,23 +287,27 @@
                 <input type="text" id="penDriverName" placeholder="ሙሉ ስም" />
               </div>
               <div class="form-group">
-                <label for="penAmount">የቅጣት መጠን (ብር)</label>
-                <input type="number" id="penAmount" min="0" step="1" required placeholder="ለምሳሌ፡ 1500" />
+                <label for="penAmount">የቅጣት መጠን (ብር) *</label>
+                <input type="number" id="penAmount" min="1" step="1" required placeholder="ግዴታ፡ ለምሳሌ 1500" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="penReason">የጥፋቱ / የቅጣቱ ምክንያት</label>
-              <input type="text" id="penReason" required placeholder="ለምሳሌ፡ ከታሪፍ በላይ ማስከፈል / የፍጥነት ገደብ ማለፍ" />
+              <label for="penReason">የጥፋቱ / የቅጣቱ ምክንያት *</label>
+              <input type="text" id="penReason" required placeholder="ግዴታ፡ ከታሪፍ በላይ ማስከፈል / የፍጥነት ገደብ ማለፍ" />
             </div>
 
             <div class="form-group">
-              <label for="penLocation">የተፈጸመበት ቦታ</label>
-              <input type="text" id="penLocation" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መንገድ" />
+              <label for="penLocation">የተፈጸመበት ቦታ *</label>
+              <input type="text" id="penLocation" required placeholder="ግዴታ፡ ቡታጅራ መናኸሪያ / ወልቂጤ መንገድ" />
             </div>
 
-            <button type="submit" class="btn btn-blue" style="width:100%;">ቅጣት መዝግብ (🔴 ቀይ ምልክት)</button>
-            <div class="alert-ok" id="penaltyAddedMsg">ተሽከርካሪው በቀይ ምልክት (🔴) ተመዝግቦ ለሁሉም ዩዘሮች እንዲታይ ተደርጓል።</div>
+            <div id="penaltyValidationHint" class="req-hint">
+              ⚠️ የታርጋ ቁጥር፣ የመንጃ ፈቃድ ቁጥር፣ የቅጣት መጠን፣ የጥፋቱ ምክንያት እና ቦታ ሳይሞሉ መላክ አይቻልም።
+            </div>
+
+            <button type="submit" id="penaltySubmitBtn" class="btn btn-blue" style="width:100%;" disabled>ቅጣት መዝግብ (🔴 ቀይ ምልክት)</button>
+            <div class="alert-ok" id="penaltyAddedMsg">ተሽከርካሪው በታርጋ እና በመንጃ ፈቃድ ቁጥር በቀይ ምልክት (🔴) ተመዝግቦ ለሁሉም ዩዘሮች እንዲታይ ተደርጓል።</div>
           </form>
         </div>
 
@@ -302,9 +316,9 @@
           <h3>የቀይ እና የአረንጓዴ ምልክት አሠራር</h3>
           <div class="stat-line" id="penaltyStats">ጠቅላላ ጥፋቶች: 0 | 🔴 ቀይ (የተቆለፈ/ገቢ ያልሆነ): 0 | 🟢 አረንጓዴ (በቢሮ ኃላፊ የተፈቀደ/ገቢ የሆነ): 0</div>
           <ul class="clean-list">
+            <li><strong>ግዴታ ታርጋ እና መንጃ ፈቃድ፦</strong> ባለሙያው ተሽከርካሪ ሲከስ ታርጋ ቁጥር እና የመንጃ ፈቃድ ቁጥር ግዴታ ማስገባት አለበት፤ ባዶ ቦታ ቢዘለል መላኪያ ቁልፉ ደብዝዞ አይልክም።</li>
             <li><strong>ለሁሉም ዩዘሮች ግልጽ እይታ፦</strong> ቀይ ምልክት (🔴) የተሰጠባቸው ተሽከርካሪዎች ታርጋ እና መንጃ ፈቃድ ቁጥር ይዘው ለሁሉም ዩዘሮች ይታያሉ።</li>
-            <li><strong>ማንም ማንሳት ወይም መቀየር አይችልም፦</strong> ቀይ ምልክት ከተሰጠ በኋላ ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ዩዘር ቅጣቱን ማንሳትም ሆነ መቀየር አይችልም።</li>
-            <li><strong>የቢሮ ኃላፊ ፈቃድ (🟢)፦</strong> ዋና Admin የቢሮው ኃላፊ ሲፈቅድ እና ገቢ መሆኑን ሲያረጋግጥ ወደ <strong>አረንጓዴ ምልክት (🟢)</strong> ይቀየራል ወይም በኃላፊው ፈቃድ ይነሳል።</li>
+            <li><strong>ማንም ማንሳት ወይም መቀየር አይችልም፦</strong> ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ዩዘር ቅጣቱን ማንሳትም ሆነ መቀየር አይችልም።</li>
           </ul>
         </div>
       </div>
@@ -348,20 +362,20 @@
       </div>
 
       <div id="reportLockedBanner" class="locked-note">
-        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> ወይም በ <strong>ዋና Admin</strong> ይግቡ።
+        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> ወይም በ <strong>ዋና Admin</strong> ይግቡ። ባዶ ቦታ ቢዘለል የመላኪያ ቁልፉ ደብዝዞ አይልክም።
       </div>
 
       <div class="grid-2">
         <div class="card">
           <span class="badge">ሪፖርት ማስገቢያ</span>
           <h3>አዲስ የሥራ ሪፖርት ይመዝግቡ</h3>
-          <form id="workReportForm" onsubmit="addWorkReport(event)">
+          <form id="workReportForm" onsubmit="addWorkReport(event)" oninput="validateWorkReportForm()">
             <div class="form-group">
-              <label for="repArea">የሥራ ቦታ / መስመር</label>
+              <label for="repArea">የሥራ ቦታ / መስመር *</label>
               <input type="text" id="repArea" required placeholder="ለምሳሌ፡ ቡታጅራ መናኸሪያ / ኢንሴኖ መስመር" />
             </div>
             <div class="form-group">
-              <label for="repActivity">የተከናወነ ዋና ተግባር</label>
+              <label for="repActivity">የተከናወነ ዋና ተግባር *</label>
               <select id="repActivity" required>
                 <option value="የትራፊክ ፍሰት እና ደህንነት ቁጥጥር">የትራፊክ ፍሰት እና ደህንነት ቁጥጥር</option>
                 <option value="የታሪፍ ክትትል እና ፍተሻ">የታሪፍ ክትትል እና ፍተሻ</option>
@@ -370,10 +384,13 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="repDetails">ዝርዝር የሥራ ሪፖርት</label>
+              <label for="repDetails">ዝርዝር የሥራ ሪፖርት *</label>
               <textarea id="repDetails" rows="3" required placeholder="በሥራ ወቅት ያጋጠሙ ሁኔታዎችን፣ የተፈተሹ ተሽከርካሪዎችን ወይም የወሰዱትን እርምጃ ይጻፉ..."></textarea>
             </div>
-            <button type="submit" class="btn btn-blue" style="width:100%;">የሥራ ሪፖርት አስገባ</button>
+            <div id="reportValidationHint" class="req-hint">
+              ⚠️ የሥራ ቦታ እና ዝርዝር የሥራ ሪፖርት ባዶ ከሆኑ የመላኪያ ቁልፉ ደብዝዞ ይቆያል።
+            </div>
+            <button type="submit" id="reportSubmitBtn" class="btn btn-blue" style="width:100%;" disabled>የሥራ ሪፖርት አስገባ</button>
             <div class="alert-ok" id="reportAddedMsg">የሥራ ሪፖርትዎ በስምዎ ተመዝግቧል።</div>
           </form>
         </div>
@@ -429,96 +446,4 @@
           <tbody>
             <tr><td>1</td><td>አዲስ አበባ</td><td>ዋና ከተሞች</td><td>~130 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
             <tr><td>2</td><td>ሀዋሳ</td><td>ዋና ከተሞች</td><td>~185 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>3</td><td>ወልቂጤ</td><td>ዋና ከተሞች</td><td>~38 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>4</td><td>ሆሳዕና</td><td>ዋና ከተሞች</td><td>~95 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>5</td><td>ዝዋይ</td><td>ዋና ከተሞች</td><td>~75 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>6</td><td>ሻሸመኔ</td><td>ዋና ከተሞች</td><td>~160 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>7</td><td>ወራቤ</td><td>ዋና ከተሞች</td><td>~42 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>8</td><td>ኢንሴኖ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~22 ኪ.ሜ</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
-            <tr><td>9</td><td>ቡኢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>~28 ኪ.ሜ</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
-            <tr><td>10</td><td>ኬላ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
-            <tr><td>11</td><td>ስልጢ</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
-            <tr><td>12</td><td>አገና</td><td>አቅራቢያ እና ወረዳዎች</td><td>የአካባቢ መስመር</td><td class="tariff-rate">በአካባቢ ተመን (ይሞላ)</td></tr>
-            <tr><td>13</td><td>ሀላባ</td><td>ዋና ከተሞች</td><td>~120 ኪ.ሜ</td><td class="tariff-rate">በጸደቀ ተመን (ይሞላ)</td></tr>
-            <tr><td>14</td><td>ሌሎች አካባቢ ወረዳዎች</td><td>አቅራቢያ እና ወረዳዎች</td><td>በመስመር ልዩነት</td><td class="tariff-rate">በመናኸሪያ ሰንጠረዥ መሰረት</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- የመንገድ ደህንነት -->
-  <section id="safety" style="background:#e2e8f0;">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>የመንገድ ደህንነት እና ትራፊክ ህጎች ማስተማሪያ</h2>
-        <p>ለአሽከርካሪዎች እና ለእግረኞች የተዘጋጁ ዝርዝር መመሪያዎች</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge">ለአሽከርካሪዎች</span>
-          <h3>የአሽከርካሪዎች የመንገድ ደህንነት ግዴታዎች</h3>
-          <ul class="clean-list">
-            <li><strong>የፍጥነት ገደብ ማክበር፡</strong> በከተማ ውስጥ፣ በትምህርት ቤት አካባቢ እና በገበያ ቦታዎች ፍጥነትን በጥብቅ መቀነስ።</li>
-            <li><strong>ቅድመ-ጉዞ ፍተሻ፡</strong> ፍሬን፣ መብራት፣ ጎማ፣ መሪ እና ዘይት ከመንቀሳቀስ በፊት ማረጋገጥ።</li>
-            <li><strong>የደህንነት ቀበቶ እና የተሳፋሪ ብዛት፡</strong> የደህንነት ቀበቶ ማሰር እና ከተፈቀደው የተሳፋሪ መጠን በላይ አለመጫን።</li>
-            <li><strong>አደገኛ ልማዶችን መራቅ፡</strong> በሚያሽከረክሩበት ጊዜ ስልክ አለመጠቀም፣ ከአልኮል ወይም ከአደንዛዥ ዕፅ ጋር ፈጽሞ አለማሽከርከር።</li>
-            <li><strong>የታሪፍ እና የሰነድ ታማኝነት፡</strong> የተፈቀደ ታሪፍ ብቻ ማስከፈል እና የመንጃ ፈቃድ፣ ቦሎና ኢንሹራንስ በእጅ መያዝ።</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="badge">ለእግረኞች</span>
-          <h3>የእግረኞች የመንገድ ደህንነት መመሪያዎች</h3>
-          <ul class="clean-list">
-            <li><strong>የእግረኛ መንገድ መጠቀም፡</strong> ባለበት ሁሉ የእግረኛ መንገድ መጠቀም፤ ከሌለ በመንገድ ጠርዝ ተሽከርካሪዎችን እያዩ መራመድ።</li>
-            <li><strong>የዚብራ / ማቋረጫ መስመር፡</strong> መንገድ ሲያቋርጡ በተዘጋጀ የእግረኛ ማቋረጫ ወይም በትራፊክ ፖሊስ ምልክት መሰረት ማቋረጥ።</li>
-            <li><strong>ግራ-ቀኝ-ግራ ማየት፡</strong> መንገድ ከመሻገርዎ በፊት በሁለቱም አቅጣጫ የሚመጡ ተሽከርካሪዎችን ማየት እና የመንገድ ርቀትን መገመት።</li>
-            <li><strong>ህጻናት እና አረጋውያንን መጠበቅ፡</strong> ህጻናት በመንገድ ዳር እንዳይጫወቱ መከታተል እና ሲያቋርጡ እጃቸውን ይዞ ማሻገር።</li>
-            <li><strong>በምሽት ጥንቃቄ፡</strong> በምሽት ወይም በጭጋጋማ አየር ብሩህ ልብስ መልበስ እና በድንገት ወደ መንገድ መሃል አለመግባት።</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ቅድመ ሁኔታ -->
-  <section id="requirements">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>የአገልግሎት ቅድመ ሁኔታዎች እና መስፈርቶች</h2>
-        <p>የመንጃ ፈቃድ፣ የተሽከርካሪ ምርመራ (ቦሎ) እና የንግድ ፈቃድ አሰጣጥ ዝርዝር</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>1. የመንጃ ፈቃድ አገልግሎት</h3>
-          <ul class="clean-list">
-            <li>አግባብ ያለው የትምህርት ማስረጃ እና የእድሜ መስፈርት ማሟላት።</li>
-            <li>ከዕውቅና ባለው የአሽከርካሪ ማሰልጠኛ የሰለጠነበት ማስረጃ።</li>
-            <li>የህክምና ምርመራ (የዓይን እና አጠቃላይ ጤንነት) ውጤት።</li>
-            <li>የንድፈ-ሀሳብ እና የተግባር ፈተና ማለፍ።</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>2. የተሽከርካሪ ምርመራ (ቦሎ)</h3>
-          <ul class="clean-list">
-            <li>የተሽከርካሪ የባለቤትነት ደብተር (Libre) ዋና እና ቅጂ።</li>
-            <li>የቀደመ የዓመታዊ ምርመራ (ቦሎ) ወረቀት ወይም አዲስ ምዝገባ ሰነድ።</li>
-            <li>የፍሬን፣ የመብራት፣ የጭስ ልቀት እና የደህንነት ቴክኒካል ፍተሻ።</li>
-            <li>የአገልግሎት ክፍያ ደረሰኝ ማቅረብ።</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>3. የንግድ እና ትራንስፖርት ፈቃድ</h3>
-          <ul class="clean-list">
-            <li>የንግድ ስም ምዝገባ እና የንግድ ፈቃድ ሰነድ።</li>
-            <li>የግብር ከፋይ መለያ ቁጥር (TIN) እና ህጋዊ መታወቂያ።</li>
-            <li>የተሽከርካሪ ባለቤትነት/የውል ማስረጃ እና የኢንሹራንስ ሽፋን።</li>
-            <li>የመስመር ስምምነት እና የአገልግሎት ደንብ ተገዢነት።</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- የህዝብ ጥቆማ -->
-  <section id="complaint" style="background:#e2
+            <tr><td>3</td><td>ወልቂጤ</td><td>ዋና ከተሞች
