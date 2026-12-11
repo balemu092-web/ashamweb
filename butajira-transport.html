@@ -17,7 +17,7 @@
     rel="apple-touch-icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
   />
-  <title>Mada Digital (ማዳ ዲጂታል) — ዘመናዊ የባለሙያዎች መተግበሪያ</title>
+  <title>Mada Digital (ማዳ ዲጂታል) — ፈጣን እና ቀልጣፋ</title>
   <style>
     :root {
       --ink: #090d16;
@@ -39,174 +39,150 @@
       --warn-text: #92400e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 84px; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 82px; }
 
     .app-header {
       background: linear-gradient(135deg, var(--ink), var(--blue-dark) 65%, var(--cyan));
       color: #fff;
-      padding: 14px 16px;
+      padding: 13px 15px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 6px 20px rgba(9,13,22,0.22);
+      box-shadow: 0 4px 16px rgba(9,13,22,0.2);
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
     }
+    .header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .profile-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: #ffffff;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold);
+      background: #ffffff; object-fit: cover; flex-shrink: 0;
     }
     .profile-avatar-lg {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 3px solid var(--blue);
-      background: #ffffff;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(37,99,235,0.2);
+      width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--blue);
+      background: #ffffff; object-fit: cover; flex-shrink: 0;
     }
-    .login-brand-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .app-header h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.2; }
-    .app-header p { font-size: 12px; color: #e0f2fe; margin-top: 2px; }
+    .login-brand-box { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .app-header h1 { font-size: 17px; font-weight: 900; line-height: 1.2; }
+    .app-header p { font-size: 11.5px; color: #e0f2fe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .net-pill {
+      padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .net-online { background: #dcfce7; color: #14532d; }
+    .net-offline { background: #fef3c7; color: #92400e; }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 12px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
     }
-    .card h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .card h2 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 10px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 8px; text-align: center;
     }
-    .kpi-num { font-size: 19px; font-weight: 900; line-height: 1.15; }
+    .kpi-num { font-size: 18px; font-weight: 900; line-height: 1.15; }
     .kpi-num.red { color: var(--danger); }
     .kpi-num.green { color: var(--success); }
     .kpi-num.blue { color: var(--blue); }
-    .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
     .badge-paperless {
-      display: inline-block;
-      background: #eff6ff; color: var(--blue-dark);
-      border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; margin-bottom: 6px;
+      display: inline-block; background: #eff6ff; color: var(--blue-dark);
+      border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; margin-bottom: 6px;
     }
     .badge-red {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 4px;
       background: var(--danger-bg); color: var(--danger);
-      border: 1px solid #fca5a5; padding: 3px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800;
+      border: 1px solid #fca5a5; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
     }
     .badge-green {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 4px;
       background: var(--success-bg); color: var(--success);
-      border: 1px solid #86efac; padding: 3px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800;
+      border: 1px solid #86efac; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
     }
     .badge-warn {
-      display: inline-block;
-      background: var(--warn-bg); color: var(--warn-text);
-      border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 8px;
+      display: inline-block; background: var(--warn-bg); color: var(--warn-text);
+      border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 7px;
       font-size: 11px; font-weight: 700;
     }
 
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 12px 13px; border: 1.5px solid #cbd5e1;
-      border-radius: 12px; font-size: 15px; background: #fff; transition: border-color 0.15s ease;
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 11px; font-size: 15px; background: #fff;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-    }
-    input[type="file"] { padding: 9px; font-size: 13px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    input[type="file"] { padding: 8px; font-size: 12.5px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
 
     .btn {
-      width: 100%; padding: 13px 14px; border: none; border-radius: 12px;
-      font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-block; text-align: center;
+      width: 100%; padding: 12px 14px; border: none; border-radius: 11px;
+      font-size: 14px; font-weight: 800; cursor: pointer; display: inline-block; text-align: center;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(37,99,235,0.25); }
-    .btn-accent { background: linear-gradient(135deg, #facc15, var(--gold)); color: var(--ink); }
-    .btn-green { background: var(--success); color: #fff; padding: 7px 11px; font-size: 12px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-red { background: var(--danger); color: #fff; padding: 7px 11px; font-size: 12px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-copy { background: #e2e8f0; color: var(--navy); padding: 4px 9px; font-size: 11px; border-radius: 7px; border: none; font-weight: 800; cursor: pointer; margin-left: 6px; }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(40%); box-shadow: none; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-accent { background: var(--gold); color: var(--ink); }
+    .btn-green { background: var(--success); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-red { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-copy { background: #e2e8f0; color: var(--navy); padding: 4px 8px; font-size: 11px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    .msg-err { display: none; margin-top: 10px; padding: 11px; border-radius: 10px; background: var(--danger-bg); color: var(--danger); font-size: 13px; font-weight: 700; }
-    .msg-ok { display: none; margin-top: 10px; padding: 11px; border-radius: 10px; background: var(--success-bg); color: var(--success); font-size: 13px; font-weight: 700; }
-    .hint { font-size: 12.5px; font-weight: 700; color: var(--danger); margin-bottom: 10px; }
+    .msg-err { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--danger-bg); color: var(--danger); font-size: 12.5px; font-weight: 700; }
+    .msg-ok { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--success-bg); color: var(--success); font-size: 12.5px; font-weight: 700; }
+    .hint { font-size: 12px; font-weight: 700; color: var(--danger); margin-bottom: 8px; }
     .hint.ok { color: var(--success); }
 
     .user-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: linear-gradient(135deg, #eff6ff, #e0f2fe); border: 1px solid #93c5fd; color: var(--blue-dark);
-      padding: 11px 13px; border-radius: 14px; margin-bottom: 10px; font-size: 13px; font-weight: 800;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: var(--blue-dark);
+      padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800;
     }
     .info-strip {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 13px; margin-bottom: 12px; font-size: 12.5px; color: var(--text);
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 11px; font-size: 12px; color: var(--text);
     }
 
     .item-box {
-      border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff;
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; margin-bottom: 9px; background: #fff;
     }
     .item-box.red-item { background: #fff7f7; border-color: #fecaca; }
     .digital-slip {
-      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: #f0fdf4; border: 1px dashed #16a34a; font-size: 12px; color: #14532d;
+      margin-top: 7px; padding: 7px 9px; border-radius: 9px;
+      background: #f0fdf4; border: 1px dashed #16a34a; font-size: 11.5px; color: #14532d;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
-    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 180px; border-radius: 12px; border: 1px solid var(--border); }
+    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 150px; border-radius: 10px; border: 1px solid var(--border); }
 
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(9,13,22,0.96); backdrop-filter: blur(12px);
-      display: flex; justify-content: space-around;
-      padding: 8px 6px; z-index: 50; border-top: 1px solid #1e293b;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink);
+      display: flex; justify-content: space-around; padding: 7px 4px; z-index: 50; border-top: 1px solid #1e293b;
     }
     .bottom-nav button {
       background: transparent; border: none; color: #cbd5e1;
-      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 9px; cursor: pointer;
     }
-    .bottom-nav button.active { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
+    .bottom-nav button.active { background: var(--blue); color: #fff; }
   </style>
 </head>
 <body>
 
   <div class="app-header">
-    <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
-    <div>
-      <h1>Mada Digital (ማዳ ዲጂታል)</h1>
-      <p id="headerSubtitle">ዘመናዊ • ከወረቀት ነፃ የባለሙያዎች ዲጂታል መተግበሪያ</p>
+    <div class="header-left">
+      <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
+      <div style="min-width:0;">
+        <h1>Mada Digital (ማዳ ዲጂታል)</h1>
+        <p id="headerSubtitle">ፈጣን • ትንሽ ኔትወርክ የሚችል • ከወረቀት ነፃ</p>
+      </div>
     </div>
+    <span id="netStatusBadge" class="net-pill net-online">🟢 ፈጣን / Ready</span>
   </div>
 
   <div class="container">
@@ -215,14 +191,14 @@
       <div class="login-brand-box">
         <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
         <div>
-          <span class="badge-paperless">ዘመናዊ • ከወረቀት ነፃ</span>
+          <span class="badge-paperless">ፈጣን • በትንሽ ኔትወርክ ይሠራል</span>
           <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
-          <p style="font-size:12.5px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
+          <p style="font-size:12px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
         </div>
       </div>
 
-      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
-        በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው በዲጂታል ይጠቀማሉ።
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">
+        በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው በፍጥነት ይጠቀማሉ።
       </p>
       <div class="info-strip" id="loginDeviceInfo"></div>
       <form id="appLoginForm" onsubmit="handleAppLogin(event)">
@@ -234,10 +210,10 @@
           <label for="appPass">Password</label>
           <input type="password" id="appPass" required placeholder="የይለፍ ቃል" />
         </div>
-        <button type="submit" class="btn btn-primary">ግባ (Login)</button>
+        <button type="submit" class="btn btn-primary">ግባ (Fast Login)</button>
         <div class="msg-err" id="appLoginErr"></div>
       </form>
-      <div style="margin-top:12px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:10px;">
+      <div style="margin-top:11px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:9px;">
         <strong>ናሙና መለያዎች፡</strong><br>
         • ዋና Admin: <code>admin1</code> / <code>admin123</code><br>
         • ባለሙያ 01: <code>traffic1</code> / <code>1234</code><br>
@@ -269,7 +245,7 @@
 
       <div class="info-strip">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="gpsStatusText">📍 የስልክ ቦታ (GPS): እየተፈተሸ ነው...</span>
+          <span id="gpsStatusText">📍 ቦታ (GPS): ለፍጥነት ሲያስፈልግ ይታደሳል</span>
           <button type="button" class="btn-green" style="margin-top:0;" onclick="refreshGPSLocation()">ቦታ አድስ</button>
         </div>
       </div>
@@ -277,7 +253,7 @@
       <!-- Tab 1: ዲጂታል ቅጣት -->
       <div id="tabPenalty">
         <div class="card">
-          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል መለያ ይፈጠራል</span>
+          <span class="badge-paperless">ፈጣን ምዝገባ • በትንሽ ኔትወርክ አይቆምም</span>
           <h2>🔴 አዲስ ዲጂታል ቅጣት (በታርጋ እና በመንጃ ፈቃድ)</h2>
           <form id="mobilePenaltyForm" onsubmit="saveMobilePenalty(event)" oninput="checkMobilePenaltyForm()" onchange="checkMobilePenaltyForm()">
             <div class="form-group">
@@ -301,13 +277,13 @@
               <input type="text" id="mLocation" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
             </div>
             <div class="form-group">
-              <label for="mPhoto">የማስረጃ ፎቶ (በስልክ ካሜራ አማራጭ)</label>
-              <input type="file" id="mPhoto" accept="image/*" capture="environment" onchange="previewMobilePhoto(event)" />
+              <label for="mPhoto">የማስረጃ ፎቶ (በራስ-ሰር ይመጠናል / ቀላል ፋይል)</label>
+              <input type="file" id="mPhoto" accept="image/*" capture="environment" onchange="handleCompressedPhoto(event)" />
               <img id="mPhotoPreview" class="preview-img" alt="ፎቶ ቅድመ እይታ" />
             </div>
             <div id="mPenaltyHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
             <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ቅጣት መዝግብ (🔴 ቀይ)</button>
-            <div class="msg-ok" id="mPenaltyOk">በ Mada Digital ከወረቀት ነፃ በሆነ መዝገብ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
+            <div class="msg-ok" id="mPenaltyOk">በቅጽበት ተመዝግቧል። በትንሽ ኔትወርክም ቢሆን በስልክዎ ተቀምጧል።</div>
           </form>
         </div>
 
@@ -323,7 +299,7 @@
       <!-- Tab 2: ዲጂታል የሥራ ሪፖርት -->
       <div id="tabReport" style="display:none;">
         <div class="card">
-          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሪፖርት</span>
+          <span class="badge-paperless">ፈጣን ሪፖርት • ቀላል መረጃ</span>
           <h2>📝 የመስክ የሥራ ሪፖርት</h2>
           <form id="mobileReportForm" onsubmit="saveMobileReport(event)" oninput="checkMobileReportForm()" onchange="checkMobileReportForm()">
             <div class="form-group">
@@ -336,7 +312,7 @@
             </div>
             <div id="mReportHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
             <button type="submit" id="mReportBtn" class="btn btn-accent" disabled>ሪፖርት አስገባ</button>
-            <div class="msg-ok" id="mReportOk">የሥራ ሪፖርት በዲጂታል ተመዝግቧል።</div>
+            <div class="msg-ok" id="mReportOk">የሥራ ሪፖርት በቅጽበት ተመዝግቧል።</div>
           </form>
         </div>
 
@@ -351,13 +327,13 @@
         <div class="card">
           <h2>🛡️ የዋና Admin (`admin1`) የስልክ፣ የፕሮፋይል እና የቦታ ቁጥጥር</h2>
           <div class="form-group">
-            <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (አማራጭ)</label>
+            <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (በራስ-ሰር ተመጥኖ ይቀመጣል)</label>
             <input type="file" id="customProfilePhotoInput" accept="image/*" onchange="updateCustomProfilePhoto(event)" />
           </div>
           <div class="form-group">
             <label for="geoFenceSelect">የቦታ ገደብ ደንብ (ከቡታጅራ ማዕከል ~8.12°N, 38.37°E)</label>
             <select id="geoFenceSelect" onchange="updateGeoFenceMode()">
-              <option value="off">ክፍት (ቦታ ይመዘገባል ግን ርቀት አይከለክልም)</option>
+              <option value="off">ክፍት (ፈጣን ምዝገባ — ርቀት አይከለክልም)</option>
               <option value="25km">ከቡታጅራ 25 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
               <option value="60km">ከቡታጅራ 60 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
             </select>
@@ -375,13 +351,13 @@
   </div>
 
   <script>
-    const M_USERS_KEY = 'mada_digital_users_v3';
-    const M_SESSION_KEY = 'mada_digital_session_v3';
-    const M_PEN_KEY = 'mada_digital_penalties_v3';
-    const M_REP_KEY = 'mada_digital_reports_v3';
-    const M_GEOFENCE_KEY = 'mada_digital_geofence_v3';
-    const M_AVATAR_KEY = 'mada_digital_profile_photo_v2';
-    const DEVICE_KEY = 'mada_digital_device_v3';
+    const M_USERS_KEY = 'mada_digital_users_v4';
+    const M_SESSION_KEY = 'mada_digital_session_v4';
+    const M_PEN_KEY = 'mada_digital_penalties_v4';
+    const M_REP_KEY = 'mada_digital_reports_v4';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v4';
+    const M_AVATAR_KEY = 'mada_digital_profile_photo_v3';
+    const DEVICE_KEY = 'mada_digital_device_v4';
 
     const DEFAULT_MADA_AVATAR =
       "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23facc15'/%3E%3Cpath d='M48 59V41l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='99' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13.5' font-weight='900' fill='%23ffffff' letter-spacing='0.7'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
@@ -390,6 +366,50 @@
     const BUTAJIRA_LON = 38.3700;
 
     let profilePhotoSrc = localStorage.getItem(M_AVATAR_KEY) || DEFAULT_MADA_AVATAR;
+    let compressedPhotoMeta = '';
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('netStatusBadge');
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.className = 'net-pill net-online';
+        badge.textContent = '🟢 ፈጣን / Online';
+      } else {
+        badge.className = 'net-pill net-offline';
+        badge.textContent = '🟠 ዝቅተኛ/Offline';
+      }
+    }
+
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    function compressImageFile(file, maxDim, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL('image/jpeg', quality), w, h);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function applyProfilePhoto() {
       const hImg = document.getElementById('headerProfilePhoto');
@@ -406,21 +426,19 @@
       if (!isMHeadAdmin()) return;
       const file = ev.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        if (typeof reader.result === 'string') {
-          profilePhotoSrc = reader.result;
+      compressImageFile(file, 256, 0.75, function (dataUrl) {
+        profilePhotoSrc = dataUrl;
+        try {
           localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc);
-          applyProfilePhoto();
-        }
-      };
-      reader.readAsDataURL(file);
+        } catch (err) {}
+        applyProfilePhoto();
+      });
     }
 
     let deviceId = localStorage.getItem(DEVICE_KEY);
     if (!deviceId) {
       deviceId = 'MADA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      localStorage.setItem(DEVICE_KEY, deviceId);
+      try { localStorage.setItem(DEVICE_KEY, deviceId); } catch (e) {}
     }
 
     let geoFenceMode = localStorage.getItem(M_GEOFENCE_KEY) || 'off';
@@ -433,7 +451,7 @@
         { name: 'የትራፊክ ባለሙያ 01', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '' },
         { name: 'የመንገድ ደህንነት ባለሙያ 01', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '' }
       ];
-      localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers));
+      try { localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers)); } catch (e) {}
     }
 
     let mSession = JSON.parse(localStorage.getItem(M_SESSION_KEY) || 'null');
@@ -449,10 +467,12 @@
     }
 
     function saveMData() {
-      localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers));
-      localStorage.setItem(M_PEN_KEY, JSON.stringify(mPenalties));
-      localStorage.setItem(M_REP_KEY, JSON.stringify(mReports));
-      localStorage.setItem(M_GEOFENCE_KEY, geoFenceMode);
+      try {
+        localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers));
+        localStorage.setItem(M_PEN_KEY, JSON.stringify(mPenalties));
+        localStorage.setItem(M_REP_KEY, JSON.stringify(mReports));
+        localStorage.setItem(M_GEOFENCE_KEY, geoFenceMode);
+      } catch (e) {}
     }
 
     function esc(s) {
@@ -480,26 +500,28 @@
     function refreshGPSLocation() {
       const el = document.getElementById('gpsStatusText');
       if (!navigator.geolocation) {
-        if (el) el.textContent = '📍 GPS በዚህ አሳሽ አይደገፍም።';
+        if (el) el.textContent = '📍 GPS በዚህ መሣሪያ አይደገፍም።';
         return;
       }
-      if (el) el.textContent = '📍 የስልክ ቦታ እየተፈለገ ነው...';
+      if (el) el.textContent = '📍 ፈጣን ቦታ እየተፈለገ ነው...';
       navigator.geolocation.getCurrentPosition(
         pos => {
           const distKm = calcDistanceKm(pos.coords.latitude, pos.coords.longitude, BUTAJIRA_LAT, BUTAJIRA_LON);
           currentGPS = {
-            lat: Number(pos.coords.latitude.toFixed(5)),
-            lon: Number(pos.coords.longitude.toFixed(5)),
+            lat: Number(pos.coords.latitude.toFixed(4)),
+            lon: Number(pos.coords.longitude.toFixed(4)),
             distKm: Number(distKm.toFixed(1))
           };
           if (el) {
-            el.textContent = '📍 ቦታ ተገኝቷል፡ ' + currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ ከቡታጅራ)';
+            el.textContent = '📍 ቦታ፡ ' + currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)';
           }
+          checkMobilePenaltyForm();
+          checkMobileReportForm();
         },
         () => {
-          if (el) el.textContent = '📍 የቦታ ፈቃድ አልተሰጠም ወይም GPS ጠፍቷል።';
+          if (el) el.textContent = '📍 የቦታ ፈቃድ አልተሰጠም (ለፍጥነት ሳይጠበቅ ይቀጥላል)';
         },
-        { enableHighAccuracy: true, timeout: 8000 }
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 5000 }
       );
     }
 
@@ -514,6 +536,7 @@
       if (!isMHeadAdmin()) return;
       geoFenceMode = document.getElementById('geoFenceSelect').value;
       saveMData();
+      if (geoFenceMode !== 'off' && !currentGPS) refreshGPSLocation();
       checkMobilePenaltyForm();
       checkMobileReportForm();
     }
@@ -566,15 +589,14 @@
         approvedByAdmin: !!found.approvedByAdmin,
         deviceId
       };
-      localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession));
+      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
       document.getElementById('appLoginForm').reset();
       renderAppState();
-      refreshGPSLocation();
     }
 
     function handleAppLogout() {
       mSession = null;
-      localStorage.removeItem(M_SESSION_KEY);
+      try { localStorage.removeItem(M_SESSION_KEY); } catch (e) {}
       renderAppState();
     }
 
@@ -594,10 +616,10 @@
       if (hint) {
         if (!geoOk) {
           hint.className = 'hint';
-          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — በተፈቀደው ክልል ውስጥ GPS ያለው ቦታ ያስፈልጋል።';
+          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
         } else if (ok) {
           hint.className = 'hint ok';
-          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — መላክ ይችላሉ።';
+          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — በቅጽበት መላክ ይችላሉ።';
         } else {
           hint.className = 'hint';
           hint.textContent = '⚠️ ሁሉም ግዴታ ሳጥኖች ሲሞሉ ቁልፉ ይከፈታል።';
@@ -605,21 +627,26 @@
       }
     }
 
-    function previewMobilePhoto(ev) {
+    function handleCompressedPhoto(ev) {
       const file = ev.target.files[0];
       const img = document.getElementById('mPhotoPreview');
-      if (file) {
-        img.src = URL.createObjectURL(file);
-        img.style.display = 'block';
-      } else {
-        img.style.display = 'none';
+      if (!file) {
+        compressedPhotoMeta = '';
+        if (img) img.style.display = 'none';
+        return;
       }
+      compressImageFile(file, 640, 0.65, function (dataUrl, w, h) {
+        compressedPhotoMeta = file.name + ' (' + w + 'x' + h + ' ቀላል ፎቶ)';
+        if (img) {
+          img.src = dataUrl;
+          img.style.display = 'block';
+        }
+      });
     }
 
     function saveMobilePenalty(e) {
       e.preventDefault();
       if (!canMUseApp() || !isWithinGeoFence()) return;
-      const photoFile = document.getElementById('mPhoto').files[0];
       const digCode = 'MADA-DIG-' + String(Date.now()).slice(-6);
       mPenalties.unshift({
         id: Date.now(),
@@ -630,13 +657,14 @@
         amount: Number(document.getElementById('mAmount').value),
         reason: document.getElementById('mReason').value.trim(),
         location: document.getElementById('mLocation').value.trim(),
-        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)') : 'GPS አልተገኘም',
-        photoName: photoFile ? photoFile.name : '',
+        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)') : '',
+        photoName: compressedPhotoMeta,
         officerName: mSession.name,
         officerUsername: mSession.username,
         remitted: false
       });
       saveMData();
+      compressedPhotoMeta = '';
       document.getElementById('mobilePenaltyForm').reset();
       document.getElementById('mPhotoPreview').style.display = 'none';
       checkMobilePenaltyForm();
@@ -668,7 +696,7 @@
       if (hint) {
         if (!geoOk) {
           hint.className = 'hint';
-          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — በተፈቀደው ክልል ውስጥ ይሁኑ።';
+          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
         } else {
           hint.className = ok ? 'hint ok' : 'hint';
           hint.textContent = ok ? '✅ ሪፖርት ሳጥኖች ተሞልተዋል።' : '⚠️ የሥራ ቦታ እና ዝርዝር ሪፖርት ሲሞሉ ቁልፉ ይከፈታል።';
@@ -686,7 +714,7 @@
         date: new Date().toISOString().slice(0, 10),
         area: document.getElementById('mArea').value.trim(),
         details: document.getElementById('mDetails').value.trim(),
-        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon) : 'GPS አልተገኘም',
+        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon) : '',
         officerName: mSession.name,
         officerUsername: mSession.username
       });
@@ -797,7 +825,7 @@
             '<small>' + esc(p.date) + ' — ' + esc(p.location) + ' — <strong>' + esc(p.amount) + ' ብር</strong></small><br>' +
             '<span>' + esc(p.reason) + '</span>' +
             (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
-            (p.photoName ? '<br><small style="color:var(--blue);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
+            (p.photoName ? '<br><small style="color:var(--blue);">📷 ' + esc(p.photoName) + '</small>' : '') +
             '<div class="digital-slip">' +
               '<span>📄 <strong>Mada Digital:</strong> <code>' + esc(codeStr) + '</code> | ' + esc(p.officerName) + '</span>' +
               '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(codeStr) + '\')">Copy</button>' +
@@ -825,10 +853,11 @@
     }
 
     function renderAppState() {
+      updateNetworkBadge();
       applyProfilePhoto();
       const loginDevInfo = document.getElementById('loginDeviceInfo');
       if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ዘመናዊ ከወረቀት ነፃ';
+        loginDevInfo.textContent = '📱 ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ፈጣን እና ቀልጣፋ';
       }
 
       const loginCard = document.getElementById('loginCard');
@@ -860,7 +889,6 @@
     }
 
     renderAppState();
-    if (mSession) refreshGPSLocation();
   </script>
 </body>
 </html>
