@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mada Digital" />
+  <link
+    id="dynamicFavicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    id="dynamicAppleIcon"
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+  />
+  <title>Mada Digital (ማዳ ዲጂታል) — የባለሙያዎች መተግበሪያ</title>
+  <style>
+    :root {
+      --ink: #090d16;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-dark: #1e3a8a;
+      --cyan: #0284c7;
+      --gold: #eab308;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 82px; }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--ink), var(--blue-dark) 65%, var(--cyan));
+      color: #fff;
+      padding: 13px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(9,13,22,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .profile-avatar {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold);
+      background: #ffffff; object-fit: cover; flex-shrink: 0;
+    }
+    .profile-avatar-lg {
+      width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--blue);
+      background: #ffffff; object-fit: cover; flex-shrink: 0;
+    }
+    .login-brand-box { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .app-header h1 { font-size: 17px; font-weight: 900; line-height: 1.2; }
+    .app-header p { font-size: 11.5px; color: #e0f2fe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .net-pill {
+      padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .net-online { background: #dcfce7; color: #14532d; }
+    .net-offline { background: #fef3c7; color: #92400e; }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 10px 8px; text-align: center;
+    }
+    .kpi-num { font-size: 18px; font-weight: 900; line-height: 1.15; }
+    .kpi-num.red { color: var(--danger); }
+    .kpi-num.green { color: var(--success); }
+    .kpi-num.blue { color: var(--blue); }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    .badge-paperless {
+      display: inline-block; background: #eff6ff; color: var(--blue-dark);
+      border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .badge-red {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--danger-bg); color: var(--danger);
+      border: 1px solid #fca5a5; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+    }
+    .badge-green {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--success-bg); color: var(--success);
+      border: 1px solid #86efac; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+    }
+    .badge-warn {
+      display: inline-block; background: var(--warn-bg); color: var(--warn-text);
+      border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 7px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 11px; font-size: 15px; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    input[type="file"] { padding: 8px; font-size: 12.5px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
+
+    .btn {
+      width: 100%; padding: 12px 14px; border: none; border-radius: 11px;
+      font-size: 14px; font-weight: 800; cursor: pointer; display: inline-block; text-align: center;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-accent { background: var(--gold); color: var(--ink); }
+    .btn-green { background: var(--success); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-red { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-copy { background: #e2e8f0; color: var(--navy); padding: 4px 8px; font-size: 11px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .msg-err { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--danger-bg); color: var(--danger); font-size: 12.5px; font-weight: 700; }
+    .msg-ok { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--success-bg); color: var(--success); font-size: 12.5px; font-weight: 700; }
+    .hint { font-size: 12px; font-weight: 700; color: var(--danger); margin-bottom: 8px; }
+    .hint.ok { color: var(--success); }
+
+    .user-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: var(--blue-dark);
+      padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800;
+    }
+    .info-strip {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 11px; font-size: 12px; color: var(--text);
+    }
+
+    .item-box {
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; margin-bottom: 9px; background: #fff;
+    }
+    .item-box.red-item { background: #fff7f7; border-color: #fecaca; }
+    .digital-slip {
+      margin-top: 7px; padding: 7px 9px; border-radius: 9px;
+      background: #f0fdf4; border: 1px dashed #16a34a; font-size: 11.5px; color: #14532d;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 150px; border-radius: 10px; border: 1px solid var(--border); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink);
+      display: flex; justify-content: space-around; padding: 7px 4px; z-index: 50; border-top: 1px solid #1e293b;
+    }
+    .bottom-nav button {
+      background: transparent; border: none; color: #cbd5e1;
+      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+    }
+    .bottom-nav button.active { background: var(--blue); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="app-header">
+    <div class="header-left">
+      <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
+      <div style="min-width:0;">
+        <h1>Mada Digital (ማዳ ዲጂታል)</h1>
+        <p id="headerSubtitle">በኃላፊ መለያ ኮድ የሚከፈት • ፈጣን • ከወረቀት ነፃ</p>
+      </div>
+    </div>
+    <span id="netStatusBadge" class="net-pill net-online">🟢 ፈጣን / Online</span>
+  </div>
+
+  <div class="container">
+    <!-- ደረጃ 1: መግቢያ (Login) ካርድ -->
+    <div class="card" id="loginCard">
+      <div class="login-brand-box">
+        <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
+        <div>
+          <span class="badge-paperless">በኃላፊ መለያ ኮድ ይከፈታል</span>
+          <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
+          <p style="font-size:12px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
+        </div>
+      </div>
+
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">
+        አፑን ለመጠቀም ገብተው በኃላፊው (`admin1`) የሚሰጥዎትን <strong>የመለያ ኮድ (Access Code)</strong> ያስገቡ።
+      </p>
+      <div class="info-strip" id="loginDeviceInfo"></div>
+      <form id="appLoginForm" onsubmit="handleAppLogin(event)">
+        <div class="form-group">
+          <label for="appUser">Username</label>
+          <input type="text" id="appUser" required placeholder="traffic1 / safety1 / admin1" />
+        </div>
+        <div class="form-group">
+          <label for="appPass">Password</label>
+          <input type="password" id="appPass" required placeholder="የይለፍ ቃል" />
+        </div>
+        <button type="submit" class="btn btn-primary">ግባ (Login)</button>
+        <div class="msg-err" id="appLoginErr"></div>
+      </form>
+      <div style="margin-top:11px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:9px;">
+        <strong>ናሙና መለያዎች፡</strong><br>
+        • ዋና Admin: <code>admin1</code> / <code>admin123</code><br>
+        • ባለሙያ 01: <code>traffic1</code> / <code>1234</code><br>
+        • ባለሙያ 02: <code>safety1</code> / <code>1234</code>
+      </div>
+    </div>
+
+    <!-- ደረጃ 2: በኃላፊው የሚሰጥ የመለያ ኮድ (Access Code Lock) -->
+    <div class="card" id="accessCodeGateCard" style="display:none;">
+      <span class="badge-warn">🔐 የኃላፊ መለያ ኮድ ያስፈልጋል</span>
+      <h2>🔑 የመለያ ኮድ (Access Code) ያስገቡ</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        ይህ ስልክ እና መለያ በኃላፊው (`admin1`) በሚሰጥ ኮድ እንዲከፈት ተቆልፏል። ኮድዎን ከኃላፊው ተቀብለው ያስገቡ።
+      </p>
+      <div class="info-strip" id="lockedAccountInfo"></div>
+      <form id="accessCodeForm" onsubmit="handleAccessCodeSubmit(event)">
+        <div class="form-group">
+          <label for="accessCodeInput">የመለያ ኮድ (Access Code)</label>
+          <input type="text" id="accessCodeInput" required placeholder="ለምሳሌ፡ MADA-8492" />
+        </div>
+        <button type="submit" class="btn btn-accent">ኮድ አረጋግጥ እና ክፈት</button>
+        <div class="msg-err" id="accessCodeErr"></div>
+      </form>
+      <div style="margin-top:10px;">
+        <button type="button" class="btn-red" onclick="handleAppLogout()">ከመለያ ውጣ</button>
+      </div>
+    </div>
+
+    <!-- ደረጃ 3: ከገቡ እና ኮድ ከተረጋገጠ በኋላ የሚታይ ማዕከል -->
+    <div id="appWorkspace" style="display:none;">
+      <div class="user-bar">
+        <span id="sessionInfo"></span>
+        <button type="button" class="btn-red" style="margin-top:0;" onclick="handleAppLogout()">ውጣ</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num red" id="kpiRedCount">0</div>
+          <div class="kpi-lbl">ቀይ ቅጣት (🔴)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num green" id="kpiGreenCount">0</div>
+          <div class="kpi-lbl">የተፈቀደ (🟢)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num blue" id="kpiReportCount">0</div>
+          <div class="kpi-lbl">ሪፖርት (📝)</div>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="gpsStatusText">📍 ቦታ (GPS): ለፍጥነት ሲያስፈልግ ይታደሳል</span>
+          <button type="button" class="btn-green" style="margin-top:0;" onclick="refreshGPSLocation()">ቦታ አድስ</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: ዲጂታል ቅጣት -->
+      <div id="tabPenalty">
+        <div class="card">
+          <span class="badge-paperless">ፈጣን ምዝገባ • በትንሽ ኔትወርክ አይቆምም</span>
+          <h2>🔴 አዲስ ዲጂታል ቅጣት (በታርጋ እና በመንጃ ፈቃድ)</h2>
+          <form id="mobilePenaltyForm" onsubmit="saveMobilePenalty(event)" oninput="checkMobilePenaltyForm()" onchange="checkMobilePenaltyForm()">
+            <div class="form-group">
+              <label for="mPlate">የተሽከርካሪ ታርጋ *</label>
+              <input type="text" id="mPlate" required placeholder="3-54321 ET" />
+            </div>
+            <div class="form-group">
+              <label for="mLicense">የመንጃ ፈቃድ ቁጥር *</label>
+              <input type="text" id="mLicense" required placeholder="DL-098765" />
+            </div>
+            <div class="form-group">
+              <label for="mAmount">የቅጣት መጠን (ብር) *</label>
+              <input type="number" id="mAmount" min="1" required placeholder="1500" />
+            </div>
+            <div class="form-group">
+              <label for="mReason">የጥፋቱ ምክንያት *</label>
+              <input type="text" id="mReason" required placeholder="ከታሪፍ በላይ ማስከፈል / ፍጥነት" />
+            </div>
+            <div class="form-group">
+              <label for="mLocation">የተፈጸመበት ቦታ *</label>
+              <input type="text" id="mLocation" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
+            </div>
+            <div class="form-group">
+              <label for="mPhoto">የማስረጃ ፎቶ (በራስ-ሰር ይመጠናል / ቀላል ፋይል)</label>
+              <input type="file" id="mPhoto" accept="image/*" capture="environment" onchange="handleCompressedPhoto(event)" />
+              <img id="mPhotoPreview" class="preview-img" alt="ፎቶ ቅድመ እይታ" />
+            </div>
+            <div id="mPenaltyHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
+            <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ቅጣት መዝግብ (🔴 ቀይ)</button>
+            <div class="msg-ok" id="mPenaltyOk">በቅጽበት ተመዝግቧል። በትንሽ ኔትወርክም ቢሆን በስልክዎ ተቀምጧል።</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>📋 የተመዘገቡ ቅጣቶች (🔴 / 🟢)</h2>
+          <div class="form-group">
+            <input type="search" id="penaltySearchInput" placeholder="🔍 በታርጋ፣ በፈቃድ ወይም በ MADA-DIG ኮድ ፈልግ..." oninput="renderMobileLists()" />
+          </div>
+          <div id="mobilePenaltyList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: ዲጂታል የሥራ ሪፖርት -->
+      <div id="tabReport" style="display:none;">
+        <div class="card">
+          <span class="badge-paperless">ፈጣን ሪፖርት • ቀላል መረጃ</span>
+          <h2>📝 የመስክ የሥራ ሪፖርት</h2>
+          <form id="mobileReportForm" onsubmit="saveMobileReport(event)" oninput="checkMobileReportForm()" onchange="checkMobileReportForm()">
+            <div class="form-group">
+              <label for="mArea">የሥራ ቦታ / መስመር *</label>
+              <input type="text" id="mArea" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
+            </div>
+            <div class="form-group">
+              <label for="mDetails">ዝርዝር የሥራ ሪፖርት *</label>
+              <textarea id="mDetails" rows="3" required placeholder="የተከናወነውን ሥራ ይጻፉ..."></textarea>
+            </div>
+            <div id="mReportHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
+            <button type="submit" id="mReportBtn" class="btn btn-accent" disabled>ሪፖርት አስገባ</button>
+            <div class="msg-ok" id="mReportOk">የሥራ ሪፖርት በቅጽበት ተመዝግቧል።</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>🗂️ የሥራ ሪፖርቶች ታሪክ</h2>
+          <div id="mobileReportList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
+      <div id="tabAdmin" style="display:none;">
+        <div class="card">
+          <h2>🛡️ የዋና Admin (`admin1`) የመለያ ኮድ፣ የስልክ እና የቦታ ቁጥጥር</h2>
+          <div class="form-group">
+            <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (በራስ-ሰር ተመጥኖ ይቀመጣል)</label>
+            <input type="file" id="customProfilePhotoInput" accept="image/*" onchange="updateCustomProfilePhoto(event)" />
+          </div>
+          <div class="form-group">
+            <label for="geoFenceSelect">የቦታ ገደብ ደንብ (ከቡታጅራ ማዕከል ~8.12°N, 38.37°E)</label>
+            <select id="geoFenceSelect" onchange="updateGeoFenceMode()">
+              <option value="off">ክፍት (ፈጣን ምዝገባ — ርቀት አይከለክልም)</option>
+              <option value="25km">ከቡታጅራ 25 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
+              <option value="60km">ከቡታጅራ 60 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
+            </select>
+          </div>
+          <div id="adminMobileUsersList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav" id="appBottomNav" style="display:none;">
+    <button type="button" id="navBtnPenalty" class="active" onclick="switchAppTab('penalty')">🔴 ቅጣት</button>
+    <button type="button" id="navBtnReport" onclick="switchAppTab('report')">📝 ሪፖርት</button>
+    <button type="button" id="navBtnAdmin" style="display:none;" onclick="switchAppTab('admin')">🛡️ Admin</button>
+  </div>
+
+  <script>
+    const M_USERS_KEY = 'mada_digital_users_v5';
+    const M_SESSION_KEY = 'mada_digital_session_v5';
+    const M_PEN_KEY = 'mada_digital_penalties_v5';
+    const M_REP_KEY = 'mada_digital_reports_v5';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v5';
+    const M_AVATAR_KEY = 'mada_digital_profile_photo_v4';
+    const DEVICE_KEY = 'mada_digital_device_v5';
+
+    const DEFAULT_MADA_AVATAR =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23facc15'/%3E%3Cpath d='M48 59V41l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='99' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13.5' font-weight='900' fill='%23ffffff' letter-spacing='0.7'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
+
+    const BUTAJIRA_LAT = 8.1225;
+    const BUTAJIRA_LON = 38.3700;
+
+    let profilePhotoSrc = localStorage.getItem(M_AVATAR_KEY) || DEFAULT_MADA_AVATAR;
+    let compressedPhotoMeta = '';
+
+    function generateAccessCode() {
+      return 'MADA-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('netStatusBadge');
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.className = 'net-pill net-online';
+        badge.textContent = '🟢 ፈጣን / Online';
+      } else {
+        badge.className = 'net-pill net-offline';
+        badge.textContent = '🟠 ዝቅተኛ/Offline';
+      }
+    }
+
+    window.addEventListener('online', updateNetworkBadge);
+    window.addEventListener('offline', updateNetworkBadge);
+
+    function compressImageFile(file, maxDim, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL('image/jpeg', quality), w, h);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyProfilePhoto() {
+      const hImg = document.getElementById('headerProfilePhoto');
+      const lImg = document.getElementById('loginProfilePhoto');
+      const fav = document.getElementById('dynamicFavicon');
+      const appIcon = document.getElementById('dynamicAppleIcon');
+      if (hImg) hImg.src = profilePhotoSrc;
+      if (lImg) lImg.src = profilePhotoSrc;
+      if (fav) fav.href = profilePhotoSrc;
+      if (appIcon) appIcon.href = profilePhotoSrc;
+    }
+
+    function updateCustomProfilePhoto(ev) {
+      if (!isMHeadAdmin()) return;
+      const file = ev.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 256, 0.75, function (dataUrl) {
+        profilePhotoSrc = dataUrl;
+        try { localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc); } catch (err) {}
+        applyProfilePhoto();
+      });
+    }
+
+    let deviceId = localStorage.getItem(DEVICE_KEY);
+    if (!deviceId) {
+      deviceId = 'MADA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      try { localStorage.setItem(DEVICE_KEY, deviceId); } catch (e) {}
+    }
+
+    let geoFenceMode = localStorage.getItem(M_GEOFENCE_KEY) || 'off';
+    let currentGPS = null;
+
+    let mUsers = JSON.parse(localStorage.getItem(M_USERS_KEY) || '[]');
+    if (mUsers.length === 0) {
+      mUsers = [
+        { name: 'የቢሮው ኃላፊ (ዋና Admin)', username: 'admin1', password: 'admin123', isAdmin: true, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-ADMIN', codeActive: true },
+        { name: 'የትራፊክ ባለሙያ 01', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-1001', codeActive: true },
+        { name: 'የመንገድ ደህንነት ባለሙያ 01', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-2002', codeActive: true }
+      ];
+      try { localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers)); } catch (e) {}
+    }
+
+    let mSession = JSON.parse(localStorage.getItem(M_SESSION_KEY) || 'null');
+    let mPenalties = JSON.parse(localStorage.getItem(M_PEN_KEY) || '[]');
+    let mReports = JSON.parse(localStorage.getItem(M_REP_KEY) || '[]');
+
+    function getCurrentUserRecord() {
+      if (!mSession) return null;
+      return mUsers.find(u => u.username.toLowerCase() === String(mSession.username).toLowerCase()) || null;
+    }
+
+    function isMHeadAdmin() {
+      return !!(mSession && mSession.isAdmin && mSession.approvedByAdmin);
+    }
+
+    function hasValidAccessCode() {
+      if (!mSession) return false;
+      if (isMHeadAdmin()) return true;
+      const rec = getCurrentUserRecord();
+      return !!(rec && rec.codeActive && rec.accessCode && mSession.verifiedCode === rec.accessCode);
+    }
+
+    function canMUseApp() {
+      return !!(mSession && mSession.approvedByAdmin && hasValidAccessCode());
+    }
+
+    function saveMData() {
+      try {
+        localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers));
+        localStorage.setItem(M_PEN_KEY, JSON.stringify(mPenalties));
+        localStorage.setItem(M_REP_KEY, JSON.stringify(mReports));
+        localStorage.setItem(M_GEOFENCE_KEY, geoFenceMode);
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function copyCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      alert('ኮድ ተቀድቷል፡ ' + code);
+    }
+
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const toRad = x => (x * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function refreshGPSLocation() {
+      const el = document.getElementById('gpsStatusText');
+      if (!navigator.geolocation) {
+        if (el) el.textContent = '📍 GPS በዚህ መሣሪያ አይደገፍም።';
+        return;
+      }
+      if (el) el.textContent = '📍 ፈጣን ቦታ እየተፈለገ ነው...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const distKm = calcDistanceKm(pos.coords.latitude, pos.coords.longitude, BUTAJIRA_LAT, BUTAJIRA_LON);
+          currentGPS = {
+            lat: Number(pos.coords.latitude.toFixed(4)),
+            lon: Number(pos.coords.longitude.toFixed(4)),
+            distKm: Number(distKm.toFixed(1))
+          };
+          if (el) {
+            el.textContent = '📍 ቦታ፡ ' + currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)';
+          }
+          checkMobilePenaltyForm();
+          checkMobileReportForm();
+        },
+        () => {
+          if (el) el.textContent = '📍 የቦታ ፈቃድ አልተሰጠም (ለፍጥነት ሳይጠበቅ ይቀጥላል)';
+        },
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 5000 }
+      );
+    }
+
+    function isWithinGeoFence() {
+      if (geoFenceMode === 'off' || isMHeadAdmin()) return true;
+      if (!currentGPS) return false;
+      const limitKm = geoFenceMode === '25km' ? 25 : 60;
+      return currentGPS.distKm <= limitKm;
+    }
+
+    function updateGeoFenceMode() {
+      if (!isMHeadAdmin()) return;
+      geoFenceMode = document.getElementById('geoFenceSelect').value;
+      saveMData();
+      if (geoFenceMode !== 'off' && !currentGPS) refreshGPSLocation();
+      checkMobilePenaltyForm();
+      checkMobileReportForm();
+    }
+
+    function switchAppTab(tab) {
+      document.getElementById('tabPenalty').style.display = tab === 'penalty' ? 'block' : 'none';
+      document.getElementById('tabReport').style.display = tab === 'report' ? 'block' : 'none';
+      document.getElementById('tabAdmin').style.display = tab === 'admin' ? 'block' : 'none';
+
+      document.getElementById('navBtnPenalty').classList.toggle('active', tab === 'penalty');
+      document.getElementById('navBtnReport').classList.toggle('active', tab === 'report');
+      document.getElementById('navBtnAdmin').classList.toggle('active', tab === 'admin');
+    }
+
+    function handleAppLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('appUser').value.trim().toLowerCase();
+      const p = document.getElementById('appPass').value;
+      const err = document.getElementById('appLoginErr');
+      const found = mUsers.find(x => x.username.toLowerCase() === u && x.password === p);
+
+      if (!found) {
+        err.textContent = 'የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (!found.approvedByAdmin) {
+        err.textContent = 'ይህ መለያ ገና በዋና Admin (`admin1`) እውቅና አልተሰጠውም።';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (!found.isAdmin) {
+        if (!found.boundDeviceId) {
+          found.boundDeviceId = deviceId;
+          saveMData();
+        } else if (found.boundDeviceId !== deviceId) {
+          err.textContent = 'ይህ መለያ በሌላ ስልክ (' + found.boundDeviceId + ') የተያዘ ነው! በዚህ ስልክ ለመግባት ዋና Admin (`admin1`) ስልኩን እንዲያጸድቅ ያድርጉ።';
+          err.style.display = 'block';
+          return;
+        }
+      }
+
+      err.style.display = 'none';
+      mSession = {
+        name: found.name,
+        username: found.username,
+        isAdmin: !!found.isAdmin,
+        approvedByAdmin: !!found.approvedByAdmin,
+        verifiedCode: found.isAdmin ? found.accessCode : '',
+        deviceId
+      };
+      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
+      document.getElementById('appLoginForm').reset();
+      renderAppState();
+    }
+
+    function handleAccessCodeSubmit(e) {
+      e.preventDefault();
+      const entered = (document.getElementById('accessCodeInput').value || '').trim().toUpperCase();
+      const err = document.getElementById('accessCodeErr');
+      const rec = getCurrentUserRecord();
+
+      if (!rec || !rec.codeActive || !rec.accessCode) {
+        err.textContent = 'የመለያ ኮድ አልተሰጠም ወይም በኃላፊው ተሰርዟል። ኃላፊውን (`admin1`) ያነጋግሩ።';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (entered !== String(rec.accessCode).toUpperCase()) {
+        err.textContent = 'የገባው የመለያ ኮድ ትክክል አይደለም! በኃላፊው የተሰጠውን ትክክለኛ ኮድ ያስገቡ።';
+        err.style.display = 'block';
+        return;
+      }
+
+      err.style.display = 'none';
+      mSession.verifiedCode = rec.accessCode;
+      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
+      document.getElementById('accessCodeForm').reset();
+      renderAppState();
+    }
+
+    function handleAppLogout() {
+      mSession = null;
+      try { localStorage.removeItem(M_SESSION_KEY); } catch (e) {}
+      renderAppState();
+    }
+
+    function regenerateUserAccessCode(username) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.accessCode = generateAccessCode();
+      u.codeActive = true;
+      saveMData();
+      renderAdminUsers();
+    }
+
+    function toggleUserCodeActive(username, active) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.codeActive = !!active;
+      saveMData();
+      renderAdminUsers();
+    }
+
+    function checkMobilePenaltyForm() {
+      const geoOk = isWithinGeoFence();
+      const fieldsOk = canMUseApp() &&
+        (document.getElementById('mPlate')?.value || '').trim() !== '' &&
+        (document.getElementById('mLicense')?.value || '').trim() !== '' &&
+        Number(document.getElementById('mAmount')?.value || 0) > 0 &&
+        (document.getElementById('mReason')?.value || '').trim() !== '' &&
+        (document.getElementById('mLocation')?.value || '').trim() !== '';
+
+      const ok = geoOk && fieldsOk;
+      const btn = document.getElementById('mPenaltyBtn');
+      const hint = document.getElementById('mPenaltyHint');
+      if (btn) btn.disabled = !ok;
+      if (hint) {
+        if (!geoOk) {
+          hint.className = 'hint';
+          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
+        } else if (ok) {
+          hint.className = 'hint ok';
+          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — በቅጽበት መላክ ይችላሉ።';
+        } else {
+          hint.className = 'hint';
+          hint.textContent = '⚠️ ሁሉም ግዴታ ሳጥኖች ሲሞሉ ቁልፉ ይከፈታል።';
+        }
+      }
+    }
+
+    function handleCompressedPhoto(ev) {
+      const file = ev.target.files[0];
+      const img = document.getElementById('mPhotoPreview');
+      if (!file) {
+        compressedPhotoMeta = '';
+        if (img) img.style.display = 'none';
+        return;
+      }
+      compressImageFile(file, 640, 0.65, function (dataUrl, w, h) {
+        compressedPhotoMeta = file.name + ' (' + w + 'x' + h + ' ቀላል ፎቶ)';
+        if (img) {
+          img.src = dataUrl;
+          img.style.display = 'block';
+        }
+      });
+    }
+
+    function saveMobilePenalty(e) {
+      e.preventDefault();
+      if (!canMUseApp() || !isWithinGeoFence()) return;
+      const digCode = 'MADA-DIG-' + String(Date.now()).slice(-6);
+      mPenalties.unshift({
+        id: Date.now(),
+        digCode,
+        date: new Date().toISOString().slice(0, 10),
+        plate: document.getElementById('mPlate').value.trim().toUpperCase(),
+        license: document.getElementById('mLicense').value.trim().toUpperCase(),
+        amount: Number(document.getElementById('mAmount').value),
+        reason: document.getElementById('mReason').value.trim(),
+        location: document.getElementById('mLocation').value.trim(),
+        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)') : '',
+        photoName: compressedPhotoMeta,
+        officerName: mSession.name,
+        officerUsername: mSession.username,
+        remitted: false
+      });
+      saveMData();
+      compressedPhotoMeta = '';
+      document.getElementById('mobilePenaltyForm').reset();
+      document.getElementById('mPhotoPreview').style.display = 'none';
+      checkMobilePenaltyForm();
+      document.getElementById('mPenaltyOk').style.display = 'block';
+      renderMobileLists();
+    }
+
+    function toggleMobilePenaltyGreen(id, toGreen) {
+      if (!isMHeadAdmin()) {
+        alert('ቀይ ቅጣትን ማጽደቅ ወይም ማንሳት የሚችለው ዋና Admin (`admin1`) ብቻ ነው።');
+        return;
+      }
+      const item = mPenalties.find(x => x.id === id);
+      if (!item) return;
+      item.remitted = !!toGreen;
+      saveMData();
+      renderMobileLists();
+    }
+
+    function checkMobileReportForm() {
+      const geoOk = isWithinGeoFence();
+      const ok = canMUseApp() &&
+        geoOk &&
+        (document.getElementById('mArea')?.value || '').trim() !== '' &&
+        (document.getElementById('mDetails')?.value || '').trim() !== '';
+      const btn = document.getElementById('mReportBtn');
+      const hint = document.getElementById('mReportHint');
+      if (btn) btn.disabled = !ok;
+      if (hint) {
+        if (!geoOk) {
+          hint.className = 'hint';
+          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
+        } else {
+          hint.className = ok ? 'hint ok' : 'hint';
+          hint.textContent = ok ? '✅ ሪፖርት ሳጥኖች ተሞልተዋል።' : '⚠️ የሥራ ቦታ እና ዝርዝር ሪፖርት ሲሞሉ ቁልፉ ይከፈታል።';
+        }
+      }
+    }
+
+    function saveMobileReport(e) {
+      e.preventDefault();
+      if (!canMUseApp() || !isWithinGeoFence()) return;
+      const digCode = 'MADA-RPT-' + String(Date.now()).slice(-6);
+      mReports.unshift({
+        id: Date.now(),
+        digCode,
+        date: new Date().toISOString().slice(0, 10),
+        area: document.getElementById('mArea').value.trim(),
+        details: document.getElementById('mDetails').value.trim(),
+        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon) : '',
+        officerName: mSession.name,
+        officerUsername: mSession.username
+      });
+      saveMData();
+      document.getElementById('mobileReportForm').reset();
+      checkMobileReportForm();
+      document.getElementById('mReportOk').style.display = 'block';
+      renderMobileLists();
+    }
+
+    function setMobileUserApproval(username, approved) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.approvedByAdmin = !!approved;
+      saveMData();
+      renderAdminUsers();
+    }
+
+    function resetBoundDevice(username) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.boundDeviceId = '';
+      saveMData();
+      renderAdminUsers();
+    }
+
+    function renderAdminUsers() {
+      const box = document.getElementById('adminMobileUsersList');
+      const geoSel = document.getElementById('geoFenceSelect');
+      if (geoSel) geoSel.value = geoFenceMode;
+      if (!box) return;
+
+      const list = mUsers.filter(x => !x.isAdmin);
+      box.innerHTML = list.map(u => {
+        const badge = u.approvedByAdmin
+          ? '<span class="badge-green">🟢 እውቅና ተሰጥቷል</span>'
+          : '<span class="badge-red">🔴 እውቅና አልተሰጠም</span>';
+        const codeStatusBadge = u.codeActive
+          ? '<span class="badge-green">🔑 ኮድ ንቁ ነው</span>'
+          : '<span class="badge-red">🔒 ኮድ ተሰርዟል</span>';
+        const devLabel = u.boundDeviceId
+          ? '📱 የተያዘ ስልክ: <code>' + esc(u.boundDeviceId) + '</code>'
+          : '📱 ስልክ አልተያዘም';
+
+        const authBtn = u.approvedByAdmin
+          ? '<button type="button" class="btn-red" onclick="setMobileUserApproval(\'' + esc(u.username) + '\', false)">እውቅና አንሳ</button>'
+          : '<button type="button" class="btn-green" onclick="setMobileUserApproval(\'' + esc(u.username) + '\', true)">እውቅና ስጥ</button>';
+
+        const resetBtn = u.boundDeviceId
+          ? '<button type="button" class="btn-green" onclick="resetBoundDevice(\'' + esc(u.username) + '\')">ስልክ ቀይር / አድስ</button>'
+          : '';
+
+        const newCodeBtn = '<button type="button" class="btn-green" onclick="regenerateUserAccessCode(\'' + esc(u.username) + '\')">አዲስ የመለያ ኮድ ስጥ</button>';
+        const toggleCodeBtn = u.codeActive
+          ? '<button type="button" class="btn-red" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', false)">ኮድ አቁም</button>'
+          : '<button type="button" class="btn-green" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', true)">ኮድ አንቃ</button>';
+
+        return (
+          '<div class="item-box">' +
+            '<strong>' + esc(u.name) + '</strong> (<code>' + esc(u.username) + '</code>)<br>' +
+            '<small style="color:var(--muted);">' + devLabel + '</small><br>' +
+            '<div style="margin-top:5px;">🔑 የኃላፊ መለያ ኮድ፡ <code>' + esc(u.accessCode || 'የለም') + '</code> ' +
+            '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(u.accessCode || '') + '\')">Copy</button></div>' +
+            '<div style="margin-top:6px;">' + badge + ' ' + codeStatusBadge + '</div>' +
+            '<div>' + newCodeBtn + toggleCodeBtn + authBtn + resetBtn + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderMobileLists() {
+      const penBox = document.getElementById('mobilePenaltyList');
+      const repBox = document.getElementById('mobileReportList');
+      if (!penBox || !repBox) return;
+
+      const visiblePenalties = isMHeadAdmin()
+        ? mPenalties
+        : mPenalties.filter(p => p.officerUsername === mSession?.username);
+
+      const visibleReports = isMHeadAdmin()
+        ? mReports
+        : mReports.filter(r => r.officerUsername === mSession?.username);
+
+      const redCount = visiblePenalties.filter(p => !p.remitted).length;
+      const greenCount = visiblePenalties.filter(p => p.remitted).length;
+      const kpiRed = document.getElementById('kpiRedCount');
+      const kpiGreen = document.getElementById('kpiGreenCount');
+      const kpiRep = document.getElementById('kpiReportCount');
+      if (kpiRed) kpiRed.textContent = String(redCount);
+      if (kpiGreen) kpiGreen.textContent = String(greenCount);
+      if (kpiRep) kpiRep.textContent = String(visibleReports.length);
+
+      const q = (document.getElementById('penaltySearchInput')?.value || '').trim().toLowerCase();
+      const filteredPenalties = q
+        ? visiblePenalties.filter(p =>
+            p.plate.toLowerCase().includes(q) ||
+            p.license.toLowerCase().includes(q) ||
+            String(p.digCode || '').toLowerCase().includes(q) ||
+            p.location.toLowerCase().includes(q)
+          )
+        : visiblePenalties;
+
+      penBox.innerHTML = filteredPenalties.map(p => {
+        const codeStr = p.digCode || ('MADA-DIG-' + p.id);
+        const st = p.remitted
+          ? '<span class="badge-green">🟢 በ Admin ተፈቅዷል</span>'
+          : '<span class="badge-red">🔴 ቀይ (በ Admin ፍቃድ በመጠባበቅ ላይ)</span>';
+        const adminControls = isMHeadAdmin()
+          ? (p.remitted
+              ? '<div><button type="button" class="btn-red" onclick="toggleMobilePenaltyGreen(' + p.id + ', false)">ወደ ቀይ መልስ</button></div>'
+              : '<div><button type="button" class="btn-green" onclick="toggleMobilePenaltyGreen(' + p.id + ', true)">ፈቅድ -> አረንጓዴ (🟢)</button></div>')
+          : '<div><span class="badge-warn">🔒 ዋና Admin ብቻ ይቀይራል</span></div>';
+
+        return (
+          '<div class="item-box' + (p.remitted ? '' : ' red-item') + '">' +
+            '<strong>ታርጋ: ' + esc(p.plate) + '</strong> | ፈቃድ: ' + esc(p.license) + '<br>' +
+            '<small>' + esc(p.date) + ' — ' + esc(p.location) + ' — <strong>' + esc(p.amount) + ' ብር</strong></small><br>' +
+            '<span>' + esc(p.reason) + '</span>' +
+            (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
+            (p.photoName ? '<br><small style="color:var(--blue);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
+            '<div class="digital-slip">' +
+              '<span>📄 <strong>Mada Digital:</strong> <code>' + esc(codeStr) + '</code> | ' + esc(p.officerName) + '</span>' +
+              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(codeStr) + '\')">Copy</button>' +
+            '</div>' +
+            '<div style="margin-top:6px;">' + st + '</div>' +
+            adminControls +
+          '</div>'
+        );
+      }).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ ቅጣት የለም።</p>';
+
+      repBox.innerHTML = visibleReports.map(r => {
+        const rptCode = r.digCode || ('MADA-RPT-' + r.id);
+        return (
+          '<div class="item-box">' +
+            '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
+            '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
+            '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
+            '<div class="digital-slip">' +
+              '<span>📄 <strong>Mada Digital ሪፖርት:</strong> <code>' + esc(rptCode) + '</code></span>' +
+              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(rptCode) + '\')">Copy</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
+    }
+
+    function renderAppState() {
+      updateNetworkBadge();
+      applyProfilePhoto();
+      const loginDevInfo = document.getElementById('loginDeviceInfo');
+      if (loginDevInfo) {
+        loginDevInfo.textContent = '📱 ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — በኃላፊ ኮድ ይከፈታል';
+      }
+
+      const loginCard = document.getElementById('loginCard');
+      const codeCard = document.getElementById('accessCodeGateCard');
+      const ws = document.getElementById('appWorkspace');
+      const nav = document.getElementById('appBottomNav');
+      const adminBtn = document.getElementById('navBtnAdmin');
+
+      if (!mSession) {
+        loginCard.style.display = 'block';
+        codeCard.style.display = 'none';
+        ws.style.display = 'none';
+        nav.style.display = 'none';
+        return;
+      }
+
+      if (!hasValidAccessCode()) {
+        loginCard.style.display = 'none';
+        codeCard.style.display = 'block';
+        ws.style.display = 'none';
+        nav.style.display = 'none';
+        document.getElementById('lockedAccountInfo').textContent =
+          '👤 ባለሙያ፡ ' + mSession.name + ' (' + mSession.username + ') | 📱 ስልክ፡ ' + mSession.deviceId;
+        return;
+      }
+
+      loginCard.style.display = 'none';
+      codeCard.style.display = 'none';
+      ws.style.display = 'block';
+      nav.style.display = 'flex';
+      adminBtn.style.display = isMHeadAdmin() ? 'block' : 'none';
+
+      const statusTxt = mSession.approvedByAdmin ? '🟢 Admin ፈቃድ አለው' : '🔴 እውቅና አልተሰጠም';
+      document.getElementById('sessionInfo').textContent =
+        '👤 ' + mSession.name + ' (' + statusTxt + ' | ' + mSession.deviceId + ')';
+
+      checkMobilePenaltyForm();
+      checkMobileReportForm();
+      renderMobileLists();
+      renderAdminUsers();
+      switchAppTab('penalty');
+    }
+
+    renderAppState();
+  </script>
+</body>
+</html>
