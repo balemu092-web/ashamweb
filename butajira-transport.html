@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>የቡታጅራ ዲጂታል መተግበሪያ — ከወረቀት ነፃ (Paperless)</title>
+  <meta name="apple-mobile-web-app-title" content="ማዳ ዲጂታል" />
+  <title>ማዳ ዲጂታል — የባለሙያዎች መተግበሪያ</title>
   <style>
     :root {
       --navy: #0f172a;
@@ -35,7 +36,7 @@
       z-index: 40;
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
-    .app-header h1 { font-size: 17.5px; line-height: 1.3; }
+    .app-header h1 { font-size: 18px; line-height: 1.3; }
     .app-header p { font-size: 12px; color: #dbeafe; margin-top: 3px; }
 
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
@@ -124,7 +125,7 @@
     }
     .bottom-nav button {
       background: transparent; border: none; color: #cbd5e1;
-      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
     }
     .bottom-nav button.active { background: var(--blue); color: #fff; }
   </style>
@@ -132,29 +133,29 @@
 <body>
 
   <div class="app-header">
-    <h1>🌿 ቡታጅራ ዲጂታል መተግበሪያ (ከወረቀት ነፃ)</h1>
-    <p id="headerSubtitle">የመንገድ ትራንስፖርት ቁጥጥር — በአማርኛ እና በአካባቢው ቋንቋ ስያሜዎች</p>
+    <h1>📱 ማዳ ዲጂታል</h1>
+    <p id="headerSubtitle">ከወረቀት ነፃ የባለሙያዎች የዲጂታል ሲስተም — በ Admin ቁጥጥር</p>
   </div>
 
   <div class="container">
     <!-- መግቢያ (Login) ካርድ -->
     <div class="card" id="loginCard">
-      <span class="badge-paperless">📄 ከወረቀት ነፃ (100% Digital System)</span>
-      <h2>🔐 በስልክዎ Login ያድርጉ (Magi / መግቢያ)</h2>
+      <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሲስተም</span>
+      <h2>🔐 ማዳ ዲጂታል — በስልክዎ Login ያድርጉ</h2>
       <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
-        በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው ወረቀት ሳይጠቀሙ በዲጂታል ይመዘግባሉ።
+        በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው በዲጂታል ይጠቀማሉ።
       </p>
       <div class="info-strip" id="loginDeviceInfo"></div>
       <form id="appLoginForm" onsubmit="handleAppLogin(event)">
         <div class="form-group">
-          <label for="appUser">የተጠቃሚ ስም (Username)</label>
+          <label for="appUser">Username</label>
           <input type="text" id="appUser" required placeholder="traffic1 / safety1 / admin1" />
         </div>
         <div class="form-group">
-          <label for="appPass">የይለፍ ቃል (Password)</label>
+          <label for="appPass">Password</label>
           <input type="password" id="appPass" required placeholder="የይለፍ ቃል" />
         </div>
-        <button type="submit" class="btn btn-primary">ግባ (Digital Login)</button>
+        <button type="submit" class="btn btn-primary">ግባ (Login)</button>
         <div class="msg-err" id="appLoginErr"></div>
       </form>
       <div style="margin-top:12px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:10px;">
@@ -165,7 +166,7 @@
       </div>
     </div>
 
-    <!-- ከገቡ በኋላ የሚታይ የዲጂታል App ማዕከል -->
+    <!-- ከገቡ በኋላ የሚታይ የ ማዳ ዲጂታል ማዕከል -->
     <div id="appWorkspace" style="display:none;">
       <div class="user-bar">
         <span id="sessionInfo"></span>
@@ -179,18 +180,18 @@
         </div>
       </div>
 
-      <!-- Tab 1: ዲጂታል ቅጣት (ከወረቀት ነፃ) -->
+      <!-- Tab 1: ዲጂታል ቅጣት -->
       <div id="tabPenalty">
         <div class="card">
-          <span class="badge-paperless">ዲጂታል ደረሰኝ / መለያ ይፈጠራል</span>
-          <h2>🔴 ዲጂታል የቅጣት ምዝገባ (ከወረቀት ነፃ)</h2>
+          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል መለያ ይፈጠራል</span>
+          <h2>🔴 አዲስ ዲጂታል ቅጣት (በታርጋ እና በመንጃ ፈቃድ)</h2>
           <form id="mobilePenaltyForm" onsubmit="saveMobilePenalty(event)" oninput="checkMobilePenaltyForm()" onchange="checkMobilePenaltyForm()">
             <div class="form-group">
-              <label for="mPlate">የተሽከርካሪ ታርጋ (Plate No) *</label>
+              <label for="mPlate">የተሽከርካሪ ታርጋ *</label>
               <input type="text" id="mPlate" required placeholder="3-54321 ET" />
             </div>
             <div class="form-group">
-              <label for="mLicense">የመንጃ ፈቃድ ቁጥር (Driver License) *</label>
+              <label for="mLicense">የመንጃ ፈቃድ ቁጥር *</label>
               <input type="text" id="mLicense" required placeholder="DL-098765" />
             </div>
             <div class="form-group">
@@ -198,32 +199,26 @@
               <input type="number" id="mAmount" min="1" required placeholder="1500" />
             </div>
             <div class="form-group">
-              <label for="mReason">የጥፋቱ ምክንያት (በአማርኛ / በአካባቢው ስያሜ) *</label>
-              <select id="mReason" required>
-                <option value="">-- የጥፋቱን አይነት ይምረጡ ወይም ይጻፉ --</option>
-                <option value="ከታሪፍ በላይ ማስከፈል (Tariff Violation)">ከታሪፍ በላይ ማስከፈል (Tariff Violation)</option>
-                <option value="የፍጥነት ገደብ ማለፍ (Over-speeding)">የፍጥነት ገደብ ማለፍ (Over-speeding)</option>
-                <option value="ከተፈቀደው ሰው በላይ መጫን (Overloading)">ከተፈቀደው ሰው በላይ መጫን (Overloading)</option>
-                <option value="የመንጃ ፈቃድ / ሰነድ አለመያዝ (Missing Document)">የመንጃ ፈቃድ / ሰነድ አለመያዝ (Missing Document)</option>
-              </select>
+              <label for="mReason">የጥፋቱ ምክንያት *</label>
+              <input type="text" id="mReason" required placeholder="ከታሪፍ በላይ ማስከፈል / ፍጥነት" />
             </div>
             <div class="form-group">
-              <label for="mLocation">የተፈጸመበት ቦታ / አካባቢ ስያሜ *</label>
-              <input type="text" id="mLocation" required placeholder="ቡታጅራ መናኸሪያ / ኢንሴኖ / ቡኢ / ወልቂጤ መስመር" />
+              <label for="mLocation">የተፈጸመበት ቦታ *</label>
+              <input type="text" id="mLocation" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
             </div>
             <div class="form-group">
-              <label for="mPhoto">የማስረጃ ፎቶ (በስልክ ካሜራ — ዲጂታል ማስረጃ)</label>
+              <label for="mPhoto">የማስረጃ ፎቶ (በስልክ ካሜራ አማራጭ)</label>
               <input type="file" id="mPhoto" accept="image/*" capture="environment" onchange="previewMobilePhoto(event)" />
               <img id="mPhotoPreview" class="preview-img" alt="ፎቶ ቅድመ እይታ" />
             </div>
             <div id="mPenaltyHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
-            <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ዲጂታል ቅጣት መዝግብ (🔴 ቀይ)</button>
-            <div class="msg-ok" id="mPenaltyOk">ከወረቀት ነፃ በሆነ ዲጂታል መለያ (DIG) በቀይ ምልክት (🔴) ተመዝግቧል።</div>
+            <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ቅጣት መዝግብ (🔴 ቀይ)</button>
+            <div class="msg-ok" id="mPenaltyOk">በማዳ ዲጂታል ከወረቀት ነፃ በሆነ መዝገብ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
           </form>
         </div>
 
         <div class="card">
-          <h2>📋 የተመዘገቡ ዲጂታል ቅጣቶች (🔴 / 🟢)</h2>
+          <h2>📋 የተመዘገቡ ቅጣቶች (🔴 / 🟢)</h2>
           <div id="mobilePenaltyList"></div>
         </div>
       </div>
@@ -231,45 +226,33 @@
       <!-- Tab 2: ዲጂታል የሥራ ሪፖርት -->
       <div id="tabReport" style="display:none;">
         <div class="card">
-          <span class="badge-paperless">ዲጂታል የመስክ ሪፖርት</span>
+          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሪፖርት</span>
           <h2>📝 የመስክ የሥራ ሪፖርት</h2>
           <form id="mobileReportForm" onsubmit="saveMobileReport(event)" oninput="checkMobileReportForm()" onchange="checkMobileReportForm()">
             <div class="form-group">
               <label for="mArea">የሥራ ቦታ / መስመር *</label>
-              <input type="text" id="mArea" required placeholder="ቡታጅራ መናኸሪያ / ወልቂጤ መስመር" />
+              <input type="text" id="mArea" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
             </div>
             <div class="form-group">
               <label for="mDetails">ዝርዝር የሥራ ሪፖርት *</label>
-              <textarea id="mDetails" rows="3" required placeholder="በመስክ የተከናወነውን ሥራ ይጻፉ..."></textarea>
+              <textarea id="mDetails" rows="3" required placeholder="የተከናወነውን ሥራ ይጻፉ..."></textarea>
             </div>
             <div id="mReportHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
-            <button type="submit" id="mReportBtn" class="btn btn-accent" disabled>ዲጂታል ሪፖርት አስገባ</button>
+            <button type="submit" id="mReportBtn" class="btn btn-accent" disabled>ሪፖርት አስገባ</button>
             <div class="msg-ok" id="mReportOk">የሥራ ሪፖርት በዲጂታል ተመዝግቧል።</div>
           </form>
         </div>
 
         <div class="card">
-          <h2>🗂️ የገቡ የሥራ ሪፖርቶች</h2>
+          <h2>🗂️ የሥራ ሪፖርቶች ታሪክ</h2>
           <div id="mobileReportList"></div>
         </div>
       </div>
 
-      <!-- Tab 3: የአካባቢ ቋንቋ ስያሜ መዝገብ (Local Terminology) -->
-      <div id="tabLang" style="display:none;">
-        <div class="card">
-          <span class="badge-paperless">የአካባቢ ቋንቋ መዝገብ (Amharic + Local Terms)</span>
-          <h2>🗣️ የአካባቢ ቋንቋ የመስክ እና የትራንስፖርት ስያሜዎች</h2>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
-            በቡታጅራ እና በአካባቢው ማህበረሰብ (ማረቆኛ፣ ሊቢዶ፣ ጉራጌኛ እና አማርኛ) የሚታወቁ ዋና ዋና ቃላትና ትርጉማቸው፦
-          </p>
-          <div id="localTermsList"></div>
-        </div>
-      </div>
-
-      <!-- Tab 4: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
+      <!-- Tab 3: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
       <div id="tabAdmin" style="display:none;">
         <div class="card">
-          <h2>🛡️ የዋና Admin (`admin1`) ቁጥጥር</h2>
+          <h2>🛡️ የዋና Admin (`admin1`) የስልክ እና የቦታ ቁጥጥር</h2>
           <div class="form-group">
             <label for="geoFenceSelect">የቦታ ገደብ ደንብ (ከቡታጅራ ማዕከል ~8.12°N, 38.37°E)</label>
             <select id="geoFenceSelect" onchange="updateGeoFenceMode()">
@@ -287,52 +270,23 @@
   <div class="bottom-nav" id="appBottomNav" style="display:none;">
     <button type="button" id="navBtnPenalty" class="active" onclick="switchAppTab('penalty')">🔴 ቅጣት</button>
     <button type="button" id="navBtnReport" onclick="switchAppTab('report')">📝 ሪፖርት</button>
-    <button type="button" id="navBtnLang" onclick="switchAppTab('lang')">🗣️ ቋንቋ</button>
     <button type="button" id="navBtnAdmin" style="display:none;" onclick="switchAppTab('admin')">🛡️ Admin</button>
   </div>
 
   <script>
-    const M_USERS_KEY = 'butajira_paperless_users_v1';
-    const M_SESSION_KEY = 'butajira_paperless_session_v1';
-    const M_PEN_KEY = 'butajira_paperless_penalties_v1';
-    const M_REP_KEY = 'butajira_paperless_reports_v1';
-    const M_GEOFENCE_KEY = 'butajira_paperless_geofence_v1';
-    const DEVICE_KEY = 'butajira_paperless_device_v1';
+    const M_USERS_KEY = 'mada_digital_users_v1';
+    const M_SESSION_KEY = 'mada_digital_session_v1';
+    const M_PEN_KEY = 'mada_digital_penalties_v1';
+    const M_REP_KEY = 'mada_digital_reports_v1';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v1';
+    const DEVICE_KEY = 'mada_digital_device_v1';
 
     const BUTAJIRA_LAT = 8.1225;
     const BUTAJIRA_LON = 38.3700;
 
-    const LOCAL_TERMS = [
-      {
-        amharic: 'ሰላምታ / እንኳን ደህና መጡ',
-        local: 'ማረቆኛ፡ ሰላም ዋሉ / ሊቢዶ፡ ሱላማ / ጉራጌኛ፡ ባርያ/ሰላም',
-        usage: 'በፍተሻ ወይም በመስክ ውይይት ወቅት በአክብሮት ለመጀመር'
-      },
-      {
-        amharic: 'መንገድ / መስመር',
-        local: 'ማረቆኛ፡ ጎዳ / ሊቢዶ፡ ጎዳ / ጉራጌኛ፡ ጎዳ',
-        usage: 'የመንገድ እና የትራንስፖርት መስመርን ለመግለጽ'
-      },
-      {
-        amharic: 'ተሽከርካሪ / መኪና',
-        local: 'ማረቆኛ፡ ማኪና / ሊቢዶ፡ ማኪና / ጉራጌኛ፡ ማኪና',
-        usage: 'በፍተሻ እና በቅጣት ምዝገባ ወቅት ተሽከርካሪን ለመጥቀስ'
-      },
-      {
-        amharic: 'ጥንቃቄ / ፍጥነት ቀንስ',
-        local: 'ማረቆኛ፡ ጠንቀቅ በሉ / ጉራጌኛ፡ ጠንቀቅ ባለ',
-        usage: 'የመንገድ ደህንነት እና የፍጥነት ገደብን ለማስጠንቀቅ'
-      },
-      {
-        amharic: 'ዲጂታል ማረጋገጫ / ደረሰኝ',
-        local: 'ከወረቀት ነፃ የሆነ ዲጂታል መለያ (DIG ቁጥር)',
-        usage: 'ወረቀት ሳይቆረጥ በስልክ የሚሰጥ ዲጂታል መዝገብ'
-      }
-    ];
-
     let deviceId = localStorage.getItem(DEVICE_KEY);
     if (!deviceId) {
-      deviceId = 'PHN-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      deviceId = 'MADA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
       localStorage.setItem(DEVICE_KEY, deviceId);
     }
 
@@ -427,12 +381,10 @@
     function switchAppTab(tab) {
       document.getElementById('tabPenalty').style.display = tab === 'penalty' ? 'block' : 'none';
       document.getElementById('tabReport').style.display = tab === 'report' ? 'block' : 'none';
-      document.getElementById('tabLang').style.display = tab === 'lang' ? 'block' : 'none';
       document.getElementById('tabAdmin').style.display = tab === 'admin' ? 'block' : 'none';
 
       document.getElementById('navBtnPenalty').classList.toggle('active', tab === 'penalty');
       document.getElementById('navBtnReport').classList.toggle('active', tab === 'report');
-      document.getElementById('navBtnLang').classList.toggle('active', tab === 'lang');
       document.getElementById('navBtnAdmin').classList.toggle('active', tab === 'admin');
     }
 
@@ -505,7 +457,7 @@
           hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — በተፈቀደው ክልል ውስጥ GPS ያለው ቦታ ያስፈልጋል።';
         } else if (ok) {
           hint.className = 'hint ok';
-          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — ዲጂታል ቅጣት መላክ ይችላሉ።';
+          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — መላክ ይችላሉ።';
         } else {
           hint.className = 'hint';
           hint.textContent = '⚠️ ሁሉም ግዴታ ሳጥኖች ሲሞሉ ቁልፉ ይከፈታል።';
@@ -528,7 +480,7 @@
       e.preventDefault();
       if (!canMUseApp() || !isWithinGeoFence()) return;
       const photoFile = document.getElementById('mPhoto').files[0];
-      const digCode = 'DIG-' + String(Date.now()).slice(-6);
+      const digCode = 'MADA-DIG-' + String(Date.now()).slice(-6);
       mPenalties.unshift({
         id: Date.now(),
         digCode,
@@ -587,7 +539,7 @@
     function saveMobileReport(e) {
       e.preventDefault();
       if (!canMUseApp() || !isWithinGeoFence()) return;
-      const digCode = 'RPT-' + String(Date.now()).slice(-6);
+      const digCode = 'MADA-RPT-' + String(Date.now()).slice(-6);
       mReports.unshift({
         id: Date.now(),
         digCode,
@@ -621,18 +573,6 @@
       u.boundDeviceId = '';
       saveMData();
       renderAdminUsers();
-    }
-
-    function renderLocalTerms() {
-      const box = document.getElementById('localTermsList');
-      if (!box) return;
-      box.innerHTML = LOCAL_TERMS.map(t =>
-        '<div class="item-box">' +
-          '<strong>' + esc(t.amharic) + '</strong><br>' +
-          '<span style="color:var(--blue-dark); font-weight:700;">' + esc(t.local) + '</span><br>' +
-          '<small style="color:var(--muted);">አጠቃቀም፡ ' + esc(t.usage) + '</small>' +
-        '</div>'
-      ).join('');
     }
 
     function renderAdminUsers() {
@@ -694,12 +634,12 @@
             '<span>' + esc(p.reason) + '</span>' +
             (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
             (p.photoName ? '<br><small style="color:var(--blue-dark);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
-            '<div class="digital-slip">📄 <strong>ከወረቀት ነፃ ዲጂታል ደረሰኝ/መለያ:</strong> <code>' + esc(p.digCode || ('DIG-' + p.id)) + '</code> | ባለሙያ: ' + esc(p.officerName) + '</div>' +
+            '<div class="digital-slip">📄 <strong>ማዳ ዲጂታል መለያ:</strong> <code>' + esc(p.digCode || ('MADA-DIG-' + p.id)) + '</code> | ባለሙያ: ' + esc(p.officerName) + '</div>' +
             '<div style="margin-top:6px;">' + st + '</div>' +
             adminControls +
           '</div>'
         );
-      }).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ ዲጂታል ቅጣት የለም።</p>';
+      }).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ ቅጣት የለም።</p>';
 
       const visibleReports = isMHeadAdmin()
         ? mReports
@@ -710,7 +650,7 @@
           '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
           '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
           '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
-          '<div class="digital-slip">📄 <strong>ዲጂታል ሪፖርት መለያ:</strong> <code>' + esc(r.digCode || ('RPT-' + r.id)) + '</code></div>' +
+          '<div class="digital-slip">📄 <strong>ማዳ ዲጂታል ሪፖርት መለያ:</strong> <code>' + esc(r.digCode || ('MADA-RPT-' + r.id)) + '</code></div>' +
         '</div>'
       ).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
     }
@@ -718,7 +658,7 @@
     function renderAppState() {
       const loginDevInfo = document.getElementById('loginDeviceInfo');
       if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | ከወረቀት ነፃ ዲጂታል ሲስተም';
+        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | ማዳ ዲጂታል — ከወረቀት ነፃ';
       }
 
       const loginCard = document.getElementById('loginCard');
@@ -742,7 +682,6 @@
       document.getElementById('sessionInfo').textContent =
         '👤 ' + mSession.name + ' (' + statusTxt + ' | ' + mSession.deviceId + ')';
 
-      renderLocalTerms();
       checkMobilePenaltyForm();
       checkMobileReportForm();
       renderMobileLists();
