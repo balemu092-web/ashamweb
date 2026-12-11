@@ -2,7 +2,7 @@
   "name": "AshamWeb",
   "short_name": "AshamWeb",
   "description": "AshamWeb - የድረ-ገጽ ግንባታ እና ዲጂታል ሲስተም",
-  "start_url": "/ashamweb/",
+  "./mada-digital.html": "/ashamweb/",
   "scope": "/ashamweb/",
   "display": "standalone",
   "background_color": "#ffffff",
