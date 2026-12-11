@@ -4,8 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-title" content="ማዳ ዲጂታል" />
-  <title>ማዳ ዲጂታል — የባለሙያዎች መተግበሪያ</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Mada Digital" />
+  <link
+    id="dynamicFavicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='54' r='28' fill='%23eab308'/%3E%3Ctext x='64' y='64' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='105' text-anchor='middle' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    id="dynamicAppleIcon"
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='54' r='28' fill='%23eab308'/%3E%3Ctext x='64' y='64' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='105' text-anchor='middle' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+  />
+  <title>Mada Digital (ማዳ ዲጂታል) — የባለሙያዎች መተግበሪያ</title>
   <style>
     :root {
       --navy: #0f172a;
@@ -30,14 +42,42 @@
     .app-header {
       background: linear-gradient(135deg, var(--navy), var(--blue-dark));
       color: #fff;
-      padding: 15px 16px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 40;
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .app-header h1 { font-size: 18px; line-height: 1.3; }
-    .app-header p { font-size: 12px; color: #dbeafe; margin-top: 3px; }
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #ffffff;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .profile-avatar-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid var(--blue);
+      background: #ffffff;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .login-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .app-header h1 { font-size: 17.5px; line-height: 1.25; }
+    .app-header p { font-size: 12px; color: #dbeafe; margin-top: 2px; }
 
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
     .card {
@@ -133,15 +173,25 @@
 <body>
 
   <div class="app-header">
-    <h1>📱 ማዳ ዲጂታል</h1>
-    <p id="headerSubtitle">ከወረቀት ነፃ የባለሙያዎች የዲጂታል ሲስተም — በ Admin ቁጥጥር</p>
+    <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
+    <div>
+      <h1>Mada Digital (ማዳ ዲጂታል)</h1>
+      <p id="headerSubtitle">ከወረቀት ነፃ የባለሙያዎች የዲጂታል ሲስተም — በ Admin ቁጥጥር</p>
+    </div>
   </div>
 
   <div class="container">
     <!-- መግቢያ (Login) ካርድ -->
     <div class="card" id="loginCard">
-      <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሲስተም</span>
-      <h2>🔐 ማዳ ዲጂታል — በስልክዎ Login ያድርጉ</h2>
+      <div class="login-brand-box">
+        <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
+        <div>
+          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሲስተም</span>
+          <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
+          <p style="font-size:12.5px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
+        </div>
+      </div>
+
       <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
         በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው በዲጂታል ይጠቀማሉ።
       </p>
@@ -166,7 +216,7 @@
       </div>
     </div>
 
-    <!-- ከገቡ በኋላ የሚታይ የ ማዳ ዲጂታል ማዕከል -->
+    <!-- ከገቡ በኋላ የሚታይ የ Mada Digital ማዕከል -->
     <div id="appWorkspace" style="display:none;">
       <div class="user-bar">
         <span id="sessionInfo"></span>
@@ -213,7 +263,7 @@
             </div>
             <div id="mPenaltyHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
             <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ቅጣት መዝግብ (🔴 ቀይ)</button>
-            <div class="msg-ok" id="mPenaltyOk">በማዳ ዲጂታል ከወረቀት ነፃ በሆነ መዝገብ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
+            <div class="msg-ok" id="mPenaltyOk">በ Mada Digital ከወረቀት ነፃ በሆነ መዝገብ በቀይ ምልክት (🔴) ተመዝግቧል።</div>
           </form>
         </div>
 
@@ -252,7 +302,11 @@
       <!-- Tab 3: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
       <div id="tabAdmin" style="display:none;">
         <div class="card">
-          <h2>🛡️ የዋና Admin (`admin1`) የስልክ እና የቦታ ቁጥጥር</h2>
+          <h2>🛡️ የዋና Admin (`admin1`) የስልክ፣ የፕሮፋይል እና የቦታ ቁጥጥር</h2>
+          <div class="form-group">
+            <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (አማራጭ)</label>
+            <input type="file" id="customProfilePhotoInput" accept="image/*" onchange="updateCustomProfilePhoto(event)" />
+          </div>
           <div class="form-group">
             <label for="geoFenceSelect">የቦታ ገደብ ደንብ (ከቡታጅራ ማዕከል ~8.12°N, 38.37°E)</label>
             <select id="geoFenceSelect" onchange="updateGeoFenceMode()">
@@ -274,15 +328,47 @@
   </div>
 
   <script>
-    const M_USERS_KEY = 'mada_digital_users_v1';
-    const M_SESSION_KEY = 'mada_digital_session_v1';
-    const M_PEN_KEY = 'mada_digital_penalties_v1';
-    const M_REP_KEY = 'mada_digital_reports_v1';
-    const M_GEOFENCE_KEY = 'mada_digital_geofence_v1';
-    const DEVICE_KEY = 'mada_digital_device_v1';
+    const M_USERS_KEY = 'mada_digital_users_v2';
+    const M_SESSION_KEY = 'mada_digital_session_v2';
+    const M_PEN_KEY = 'mada_digital_penalties_v2';
+    const M_REP_KEY = 'mada_digital_reports_v2';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v2';
+    const M_AVATAR_KEY = 'mada_digital_profile_photo_v1';
+    const DEVICE_KEY = 'mada_digital_device_v2';
+
+    const DEFAULT_MADA_AVATAR =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23eab308'/%3E%3Ctext x='64' y='59' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='98' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
 
     const BUTAJIRA_LAT = 8.1225;
     const BUTAJIRA_LON = 38.3700;
+
+    let profilePhotoSrc = localStorage.getItem(M_AVATAR_KEY) || DEFAULT_MADA_AVATAR;
+
+    function applyProfilePhoto() {
+      const hImg = document.getElementById('headerProfilePhoto');
+      const lImg = document.getElementById('loginProfilePhoto');
+      const fav = document.getElementById('dynamicFavicon');
+      const appIcon = document.getElementById('dynamicAppleIcon');
+      if (hImg) hImg.src = profilePhotoSrc;
+      if (lImg) lImg.src = profilePhotoSrc;
+      if (fav) fav.href = profilePhotoSrc;
+      if (appIcon) appIcon.href = profilePhotoSrc;
+    }
+
+    function updateCustomProfilePhoto(ev) {
+      if (!isMHeadAdmin()) return;
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        if (typeof reader.result === 'string') {
+          profilePhotoSrc = reader.result;
+          localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc);
+          applyProfilePhoto();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
     let deviceId = localStorage.getItem(DEVICE_KEY);
     if (!deviceId) {
@@ -634,7 +720,7 @@
             '<span>' + esc(p.reason) + '</span>' +
             (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
             (p.photoName ? '<br><small style="color:var(--blue-dark);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
-            '<div class="digital-slip">📄 <strong>ማዳ ዲጂታል መለያ:</strong> <code>' + esc(p.digCode || ('MADA-DIG-' + p.id)) + '</code> | ባለሙያ: ' + esc(p.officerName) + '</div>' +
+            '<div class="digital-slip">📄 <strong>Mada Digital መለያ:</strong> <code>' + esc(p.digCode || ('MADA-DIG-' + p.id)) + '</code> | ባለሙያ: ' + esc(p.officerName) + '</div>' +
             '<div style="margin-top:6px;">' + st + '</div>' +
             adminControls +
           '</div>'
@@ -650,15 +736,16 @@
           '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
           '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
           '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
-          '<div class="digital-slip">📄 <strong>ማዳ ዲጂታል ሪፖርት መለያ:</strong> <code>' + esc(r.digCode || ('MADA-RPT-' + r.id)) + '</code></div>' +
+          '<div class="digital-slip">📄 <strong>Mada Digital ሪፖርት መለያ:</strong> <code>' + esc(r.digCode || ('MADA-RPT-' + r.id)) + '</code></div>' +
         '</div>'
       ).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
     }
 
     function renderAppState() {
+      applyProfilePhoto();
       const loginDevInfo = document.getElementById('loginDeviceInfo');
       if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | ማዳ ዲጂታል — ከወረቀት ነፃ';
+        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ከወረቀት ነፃ';
       }
 
       const loginCard = document.getElementById('loginCard');
