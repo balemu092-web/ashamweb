@@ -17,7 +17,7 @@
     rel="apple-touch-icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
   />
-  <title>Mada Digital (ማዳ ዲጂታል) — ፈጣን እና ቀልጣፋ</title>
+  <title>Mada Digital (ማዳ ዲጂታል) — የመለያ ኮድ ቁጥጥር</title>
   <style>
     :root {
       --ink: #090d16;
@@ -179,26 +179,26 @@
       <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
       <div style="min-width:0;">
         <h1>Mada Digital (ማዳ ዲጂታል)</h1>
-        <p id="headerSubtitle">ፈጣን • ትንሽ ኔትወርክ የሚችል • ከወረቀት ነፃ</p>
+        <p id="headerSubtitle">በኃላፊ መለያ ኮድ የሚከፈት • ፈጣን • ከወረቀት ነፃ</p>
       </div>
     </div>
-    <span id="netStatusBadge" class="net-pill net-online">🟢 ፈጣን / Ready</span>
+    <span id="netStatusBadge" class="net-pill net-online">🟢 ፈጣን / Online</span>
   </div>
 
   <div class="container">
-    <!-- መግቢያ (Login) ካርድ -->
+    <!-- ደረጃ 1: መግቢያ (Login) ካርድ -->
     <div class="card" id="loginCard">
       <div class="login-brand-box">
         <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
         <div>
-          <span class="badge-paperless">ፈጣን • በትንሽ ኔትወርክ ይሠራል</span>
+          <span class="badge-paperless">በኃላፊ መለያ ኮድ ይከፈታል</span>
           <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
           <p style="font-size:12px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
         </div>
       </div>
 
       <p style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">
-        በዋና Admin (`admin1`) እውቅና የተሰጣቸው ባለሙያዎች በስልካቸው ገብተው በፍጥነት ይጠቀማሉ።
+        አፑን ለመጠቀም ገብተው በኃላፊው (`admin1`) የሚሰጥዎትን <strong>የመለያ ኮድ (Access Code)</strong> ያስገቡ።
       </p>
       <div class="info-strip" id="loginDeviceInfo"></div>
       <form id="appLoginForm" onsubmit="handleAppLogin(event)">
@@ -210,7 +210,7 @@
           <label for="appPass">Password</label>
           <input type="password" id="appPass" required placeholder="የይለፍ ቃል" />
         </div>
-        <button type="submit" class="btn btn-primary">ግባ (Fast Login)</button>
+        <button type="submit" class="btn btn-primary">ግባ (Login)</button>
         <div class="msg-err" id="appLoginErr"></div>
       </form>
       <div style="margin-top:11px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:9px;">
@@ -221,7 +221,28 @@
       </div>
     </div>
 
-    <!-- ከገቡ በኋላ የሚታይ የ Mada Digital ማዕከል -->
+    <!-- ደረጃ 2: በኃላፊው የሚሰጥ የመለያ ኮድ (Access Code Lock) -->
+    <div class="card" id="accessCodeGateCard" style="display:none;">
+      <span class="badge-warn">🔐 የኃላፊ መለያ ኮድ ያስፈልጋል</span>
+      <h2>🔑 የመለያ ኮድ (Access Code) ያስገቡ</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        ይህ ስልክ እና መለያ በኃላፊው (`admin1`) በሚሰጥ ኮድ እንዲከፈት ተቆልፏል። ኮድዎን ከኃላፊው ተቀብለው ያስገቡ።
+      </p>
+      <div class="info-strip" id="lockedAccountInfo"></div>
+      <form id="accessCodeForm" onsubmit="handleAccessCodeSubmit(event)">
+        <div class="form-group">
+          <label for="accessCodeInput">የመለያ ኮድ (Access Code)</label>
+          <input type="text" id="accessCodeInput" required placeholder="ለምሳሌ፡ MADA-8492" />
+        </div>
+        <button type="submit" class="btn btn-accent">ኮድ አረጋግጥ እና ክፈት</button>
+        <div class="msg-err" id="accessCodeErr"></div>
+      </form>
+      <div style="margin-top:10px;">
+        <button type="button" class="btn-red" onclick="handleAppLogout()">ከመለያ ውጣ</button>
+      </div>
+    </div>
+
+    <!-- ደረጃ 3: ከገቡ እና ኮድ ከተረጋገጠ በኋላ የሚታይ ማዕከል -->
     <div id="appWorkspace" style="display:none;">
       <div class="user-bar">
         <span id="sessionInfo"></span>
@@ -325,7 +346,7 @@
       <!-- Tab 3: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
       <div id="tabAdmin" style="display:none;">
         <div class="card">
-          <h2>🛡️ የዋና Admin (`admin1`) የስልክ፣ የፕሮፋይል እና የቦታ ቁጥጥር</h2>
+          <h2>🛡️ የዋና Admin (`admin1`) የመለያ ኮድ፣ የስልክ እና የቦታ ቁጥጥር</h2>
           <div class="form-group">
             <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (በራስ-ሰር ተመጥኖ ይቀመጣል)</label>
             <input type="file" id="customProfilePhotoInput" accept="image/*" onchange="updateCustomProfilePhoto(event)" />
@@ -351,13 +372,13 @@
   </div>
 
   <script>
-    const M_USERS_KEY = 'mada_digital_users_v4';
-    const M_SESSION_KEY = 'mada_digital_session_v4';
-    const M_PEN_KEY = 'mada_digital_penalties_v4';
-    const M_REP_KEY = 'mada_digital_reports_v4';
-    const M_GEOFENCE_KEY = 'mada_digital_geofence_v4';
-    const M_AVATAR_KEY = 'mada_digital_profile_photo_v3';
-    const DEVICE_KEY = 'mada_digital_device_v4';
+    const M_USERS_KEY = 'mada_digital_users_v5';
+    const M_SESSION_KEY = 'mada_digital_session_v5';
+    const M_PEN_KEY = 'mada_digital_penalties_v5';
+    const M_REP_KEY = 'mada_digital_reports_v5';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v5';
+    const M_AVATAR_KEY = 'mada_digital_profile_photo_v4';
+    const DEVICE_KEY = 'mada_digital_device_v5';
 
     const DEFAULT_MADA_AVATAR =
       "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23facc15'/%3E%3Cpath d='M48 59V41l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='99' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13.5' font-weight='900' fill='%23ffffff' letter-spacing='0.7'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
@@ -367,6 +388,10 @@
 
     let profilePhotoSrc = localStorage.getItem(M_AVATAR_KEY) || DEFAULT_MADA_AVATAR;
     let compressedPhotoMeta = '';
+
+    function generateAccessCode() {
+      return 'MADA-' + Math.floor(1000 + Math.random() * 9000);
+    }
 
     function updateNetworkBadge() {
       const badge = document.getElementById('netStatusBadge');
@@ -428,9 +453,7 @@
       if (!file) return;
       compressImageFile(file, 256, 0.75, function (dataUrl) {
         profilePhotoSrc = dataUrl;
-        try {
-          localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc);
-        } catch (err) {}
+        try { localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc); } catch (err) {}
         applyProfilePhoto();
       });
     }
@@ -447,9 +470,9 @@
     let mUsers = JSON.parse(localStorage.getItem(M_USERS_KEY) || '[]');
     if (mUsers.length === 0) {
       mUsers = [
-        { name: 'የቢሮው ኃላፊ (ዋና Admin)', username: 'admin1', password: 'admin123', isAdmin: true, approvedByAdmin: true, boundDeviceId: '' },
-        { name: 'የትራፊክ ባለሙያ 01', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '' },
-        { name: 'የመንገድ ደህንነት ባለሙያ 01', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '' }
+        { name: 'የቢሮው ኃላፊ (ዋና Admin)', username: 'admin1', password: 'admin123', isAdmin: true, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-ADMIN', codeActive: true },
+        { name: 'የትራፊክ ባለሙያ 01', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-1001', codeActive: true },
+        { name: 'የመንገድ ደህንነት ባለሙያ 01', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-2002', codeActive: true }
       ];
       try { localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers)); } catch (e) {}
     }
@@ -458,12 +481,24 @@
     let mPenalties = JSON.parse(localStorage.getItem(M_PEN_KEY) || '[]');
     let mReports = JSON.parse(localStorage.getItem(M_REP_KEY) || '[]');
 
+    function getCurrentUserRecord() {
+      if (!mSession) return null;
+      return mUsers.find(u => u.username.toLowerCase() === String(mSession.username).toLowerCase()) || null;
+    }
+
     function isMHeadAdmin() {
       return !!(mSession && mSession.isAdmin && mSession.approvedByAdmin);
     }
 
+    function hasValidAccessCode() {
+      if (!mSession) return false;
+      if (isMHeadAdmin()) return true;
+      const rec = getCurrentUserRecord();
+      return !!(rec && rec.codeActive && rec.accessCode && mSession.verifiedCode === rec.accessCode);
+    }
+
     function canMUseApp() {
-      return !!(mSession && mSession.approvedByAdmin);
+      return !!(mSession && mSession.approvedByAdmin && hasValidAccessCode());
     }
 
     function saveMData() {
@@ -483,7 +518,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).catch(() => {});
       }
-      alert('ዲጂታል መለያ ተቀድቷል፡ ' + code);
+      alert('ኮድ ተቀድቷል፡ ' + code);
     }
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -587,6 +622,7 @@
         username: found.username,
         isAdmin: !!found.isAdmin,
         approvedByAdmin: !!found.approvedByAdmin,
+        verifiedCode: found.isAdmin ? found.accessCode : '',
         deviceId
       };
       try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
@@ -594,10 +630,54 @@
       renderAppState();
     }
 
+    function handleAccessCodeSubmit(e) {
+      e.preventDefault();
+      const entered = (document.getElementById('accessCodeInput').value || '').trim().toUpperCase();
+      const err = document.getElementById('accessCodeErr');
+      const rec = getCurrentUserRecord();
+
+      if (!rec || !rec.codeActive || !rec.accessCode) {
+        err.textContent = 'የመለያ ኮድ አልተሰጠም ወይም በኃላፊው ተሰርዟል። ኃላፊውን (`admin1`) ያነጋግሩ።';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (entered !== String(rec.accessCode).toUpperCase()) {
+        err.textContent = 'የገባው የመለያ ኮድ ትክክል አይደለም! በኃላፊው የተሰጠውን ትክክለኛ ኮድ ያስገቡ።';
+        err.style.display = 'block';
+        return;
+      }
+
+      err.style.display = 'none';
+      mSession.verifiedCode = rec.accessCode;
+      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
+      document.getElementById('accessCodeForm').reset();
+      renderAppState();
+    }
+
     function handleAppLogout() {
       mSession = null;
       try { localStorage.removeItem(M_SESSION_KEY); } catch (e) {}
       renderAppState();
+    }
+
+    function regenerateUserAccessCode(username) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.accessCode = generateAccessCode();
+      u.codeActive = true;
+      saveMData();
+      renderAdminUsers();
+    }
+
+    function toggleUserCodeActive(username, active) {
+      if (!isMHeadAdmin()) return;
+      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
+      if (!u) return;
+      u.codeActive = !!active;
+      saveMData();
+      renderAdminUsers();
     }
 
     function checkMobilePenaltyForm() {
@@ -754,6 +834,9 @@
         const badge = u.approvedByAdmin
           ? '<span class="badge-green">🟢 እውቅና ተሰጥቷል</span>'
           : '<span class="badge-red">🔴 እውቅና አልተሰጠም</span>';
+        const codeStatusBadge = u.codeActive
+          ? '<span class="badge-green">🔑 ኮድ ንቁ ነው</span>'
+          : '<span class="badge-red">🔒 ኮድ ተሰርዟል</span>';
         const devLabel = u.boundDeviceId
           ? '📱 የተያዘ ስልክ: <code>' + esc(u.boundDeviceId) + '</code>'
           : '📱 ስልክ አልተያዘም';
@@ -766,11 +849,19 @@
           ? '<button type="button" class="btn-green" onclick="resetBoundDevice(\'' + esc(u.username) + '\')">ስልክ ቀይር / አድስ</button>'
           : '';
 
+        const newCodeBtn = '<button type="button" class="btn-green" onclick="regenerateUserAccessCode(\'' + esc(u.username) + '\')">አዲስ የመለያ ኮድ ስጥ</button>';
+        const toggleCodeBtn = u.codeActive
+          ? '<button type="button" class="btn-red" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', false)">ኮድ አቁም</button>'
+          : '<button type="button" class="btn-green" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', true)">ኮድ አንቃ</button>';
+
         return (
           '<div class="item-box">' +
             '<strong>' + esc(u.name) + '</strong> (<code>' + esc(u.username) + '</code>)<br>' +
             '<small style="color:var(--muted);">' + devLabel + '</small><br>' +
-            badge + ' <div>' + authBtn + resetBtn + '</div>' +
+            '<div style="margin-top:5px;">🔑 የኃላፊ መለያ ኮድ፡ <code>' + esc(u.accessCode || 'የለም') + '</code> ' +
+            '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(u.accessCode || '') + '\')">Copy</button></div>' +
+            '<div style="margin-top:6px;">' + badge + ' ' + codeStatusBadge + '</div>' +
+            '<div>' + newCodeBtn + toggleCodeBtn + authBtn + resetBtn + '</div>' +
           '</div>'
         );
       }).join('');
@@ -825,7 +916,7 @@
             '<small>' + esc(p.date) + ' — ' + esc(p.location) + ' — <strong>' + esc(p.amount) + ' ብር</strong></small><br>' +
             '<span>' + esc(p.reason) + '</span>' +
             (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
-            (p.photoName ? '<br><small style="color:var(--blue);">📷 ' + esc(p.photoName) + '</small>' : '') +
+            (p.photoName ? '<br><small style="color:var(--blue);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
             '<div class="digital-slip">' +
               '<span>📄 <strong>Mada Digital:</strong> <code>' + esc(codeStr) + '</code> | ' + esc(p.officerName) + '</span>' +
               '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(codeStr) + '\')">Copy</button>' +
@@ -857,22 +948,35 @@
       applyProfilePhoto();
       const loginDevInfo = document.getElementById('loginDeviceInfo');
       if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ፈጣን እና ቀልጣፋ';
+        loginDevInfo.textContent = '📱 ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — በኃላፊ ኮድ ይከፈታል';
       }
 
       const loginCard = document.getElementById('loginCard');
+      const codeCard = document.getElementById('accessCodeGateCard');
       const ws = document.getElementById('appWorkspace');
       const nav = document.getElementById('appBottomNav');
       const adminBtn = document.getElementById('navBtnAdmin');
 
       if (!mSession) {
         loginCard.style.display = 'block';
+        codeCard.style.display = 'none';
         ws.style.display = 'none';
         nav.style.display = 'none';
         return;
       }
 
+      if (!hasValidAccessCode()) {
+        loginCard.style.display = 'none';
+        codeCard.style.display = 'block';
+        ws.style.display = 'none';
+        nav.style.display = 'none';
+        document.getElementById('lockedAccountInfo').textContent =
+          '👤 ባለሙያ፡ ' + mSession.name + ' (' + mSession.username + ') | 📱 ስልክ፡ ' + mSession.deviceId;
+        return;
+      }
+
       loginCard.style.display = 'none';
+      codeCard.style.display = 'none';
       ws.style.display = 'block';
       nav.style.display = 'flex';
       adminBtn.style.display = isMHeadAdmin() ? 'block' : 'none';
