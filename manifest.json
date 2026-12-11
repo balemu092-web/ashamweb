@@ -1,21 +1,21 @@
 {
-  "name": "AshamWeb",
-  "short_name": "AshamWeb",
-  "description": "AshamWeb - የድረ-ገጽ ግንባታ እና ዲጂታል ሲስተም",
-  "./mada-digital.html": "/ashamweb/",
+  "name": "Mada Digital Transport",
+  "short_name": "Mada Digital",
+  "description": "Mada Digital Transport System",
+  "start_url": "./mada-digital.html",
   "scope": "/ashamweb/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d4ed8",
   "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0d47a1",
   "icons": [
     {
-      "src": "https://balemu092-web.github.io/ashamweb/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://balemu092-web.github.io/ashamweb/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
