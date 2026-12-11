@@ -88,6 +88,14 @@
       gap: 10px;
       margin-bottom: 16px;
     }
+    .note-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
     .status-red {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--danger-bg); color: var(--danger);
@@ -306,7 +314,7 @@
           <div class="card">
             <h3>የኔ የቅጣት ምዝገባ</h3>
             <p id="myPenaltyCount" style="font-size:20px; font-weight:800; color:var(--blue-dark);">0</p>
-            <p style="font-size:12.5px; color:var(--muted);">በእርስዎ User የተመዘገቡ ቅጣቶች</p>
+            <p id="myPenaltyBreakdown" style="font-size:12.5px; color:var(--muted);">🔴 ቀይ: 0 | 🟢 አረንጓዴ: 0</p>
           </div>
           <div class="card">
             <h3>የኔ የሥራ ሪፖርቶች</h3>
@@ -320,7 +328,11 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="filter-bar">
+          <input type="text" id="myWorkspaceFilter" placeholder="በእኔ ቅጣቶች ወይም ሪፖርቶች ውስጥ ፈልግ (ታርጋ፣ ፈቃድ፣ ቦታ)..." onkeyup="renderOfficerExclusiveWorkspace()" />
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
           <div class="card">
             <h3>በእኔ User የተመዘገቡ ቅጣቶች ዝርዝር</h3>
             <div class="table-wrap">
@@ -353,6 +365,17 @@
               </table>
             </div>
           </div>
+        </div>
+
+        <div class="card">
+          <h3>የፈረቃ / የመስክ ፈጣን ማስታወሻ (Quick Field Note)</h3>
+          <form id="fieldNoteForm" onsubmit="addFieldNote(event)" style="margin-bottom:12px;">
+            <div class="filter-bar" style="margin-bottom:0;">
+              <input type="text" id="fieldNoteInput" required placeholder="በመስክ ላይ ያጋጠመ አጭር ማስታወሻ ይጻፉ..." />
+              <button type="submit" class="btn btn-blue">ማስታወሻ መዝግብ</button>
+            </div>
+          </form>
+          <div id="myFieldNotesList"></div>
         </div>
       </div>
     </div>
@@ -789,11 +812,12 @@
   </footer>
 
   <script>
-    const USERS_KEY = 'butajira_staff_users_v7';
-    const SESSION_KEY = 'butajira_staff_session_v7';
-    const PENALTIES_KEY = 'butajira_penalties_v7';
-    const REPORTS_KEY = 'butajira_work_reports_v7';
-    const REGISTRY_KEY = 'butajira_transport_registry_v7';
+    const USERS_KEY = 'butajira_staff_users_v8';
+    const SESSION_KEY = 'butajira_staff_session_v8';
+    const PENALTIES_KEY = 'butajira_penalties_v8';
+    const REPORTS_KEY = 'butajira_work_reports_v8';
+    const NOTES_KEY = 'butajira_field_notes_v8';
+    const REGISTRY_KEY = 'butajira_transport_registry_v8';
 
     let staffUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
     if (staffUsers.length === 0) {
@@ -872,10 +896,25 @@
       localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
     }
 
+    let fieldNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+    if (fieldNotes.length === 0) {
+      fieldNotes = [
+        {
+          id: 1,
+          date: '2026-12-10',
+          officerUsername: 'traffic1',
+          officerName: 'የትራፊክ ባለሙያ 01',
+          text: 'በቡታጅራ መናኸሪያ አቅራቢያ የጠዋት መስመር ፍሰት የተረጋጋ ነበር።'
+        }
+      ];
+      localStorage.setItem(NOTES_KEY, JSON.stringify(fieldNotes));
+    }
+
     function saveAll() {
       localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
       localStorage.setItem(PENALTIES_KEY, JSON.stringify(penalties));
       localStorage.setItem(REPORTS_KEY, JSON.stringify(workReports));
+      localStorage.setItem(NOTES_KEY, JSON.stringify(fieldNotes));
     }
 
     function checkExistingRedPenalty(plate, license) {
@@ -1039,6 +1078,26 @@
       renderStaffApprovalList();
     }
 
+    function addFieldNote(e) {
+      e.preventDefault();
+      if (!isApprovedOfficer()) return;
+      const input = document.getElementById('fieldNoteInput');
+      const txt = (input?.value || '').trim();
+      if (!txt) return;
+
+      const today = new Date().toISOString().slice(0, 10);
+      fieldNotes.unshift({
+        id: Date.now(),
+        date: today,
+        officerUsername: currentUser.username,
+        officerName: currentUser.name,
+        text: txt
+      });
+      saveAll();
+      input.value = '';
+      renderOfficerExclusiveWorkspace();
+    }
+
     function renderOfficerExclusiveWorkspace() {
       const ws = document.getElementById('officerExclusiveWorkspace');
       if (!ws) return;
@@ -1054,19 +1113,45 @@
       if (title) title.textContent = 'የባለሙያ ልዩ ቦታ — ' + currentUser.name;
       if (sub) sub.textContent = 'በዋና Admin እውቅና የተሰጠዎት መለያ (' + currentUser.username + ') ለእርስዎ ብቻ የተከፈተ ልዩ የሥራ ቦታ ነው።';
 
-      const minePenalties = penalties.filter(p =>
+      const filterText = (document.getElementById('myWorkspaceFilter')?.value || '').trim().toLowerCase();
+
+      const allMinePenalties = penalties.filter(p =>
         (p.officerUsername && p.officerUsername.toLowerCase() === currentUser.username.toLowerCase()) ||
         p.officerName === currentUser.name
       );
-      const mineReports = workReports.filter(r =>
+      const allMineReports = workReports.filter(r =>
         (r.officerUsername && r.officerUsername.toLowerCase() === currentUser.username.toLowerCase()) ||
         r.officerName === currentUser.name
       );
+      const mineNotes = fieldNotes.filter(n =>
+        (n.officerUsername && n.officerUsername.toLowerCase() === currentUser.username.toLowerCase()) ||
+        n.officerName === currentUser.name
+      );
+
+      const myRed = allMinePenalties.filter(p => !p.remitted).length;
+      const myGreen = allMinePenalties.filter(p => p.remitted).length;
 
       const penCountEl = document.getElementById('myPenaltyCount');
+      const penBreakdownEl = document.getElementById('myPenaltyBreakdown');
       const repCountEl = document.getElementById('myReportCount');
-      if (penCountEl) penCountEl.textContent = String(minePenalties.length);
-      if (repCountEl) repCountEl.textContent = String(mineReports.length);
+      if (penCountEl) penCountEl.textContent = String(allMinePenalties.length);
+      if (penBreakdownEl) penBreakdownEl.textContent = '🔴 ቀይ: ' + myRed + ' | 🟢 አረንጓዴ: ' + myGreen;
+      if (repCountEl) repCountEl.textContent = String(allMineReports.length);
+
+      const minePenalties = allMinePenalties.filter(p =>
+        !filterText ||
+        p.plate.toLowerCase().includes(filterText) ||
+        p.license.toLowerCase().includes(filterText) ||
+        p.location.toLowerCase().includes(filterText) ||
+        p.reason.toLowerCase().includes(filterText)
+      );
+
+      const mineReports = allMineReports.filter(r =>
+        !filterText ||
+        r.area.toLowerCase().includes(filterText) ||
+        r.activity.toLowerCase().includes(filterText) ||
+        r.details.toLowerCase().includes(filterText)
+      );
 
       const myBody = document.getElementById('myPenaltiesBody');
       if (myBody) {
@@ -1082,7 +1167,7 @@
               '<td>' + st + '</td>' +
             '</tr>'
           );
-        }).join('') || '<tr><td colspan="4">በእርስዎ User የተመዘገበ ቅጣት የለም።</td></tr>';
+        }).join('') || '<tr><td colspan="4">ምንም ተዛማጅ ቅጣት አልተገኘም።</td></tr>';
       }
 
       const myRepBody = document.getElementById('myReportsBody');
@@ -1093,7 +1178,14 @@
             '<td>' + escapeHtml(r.activity) + '</td>' +
             '<td>' + escapeHtml(r.details) + '</td>' +
           '</tr>'
-        ).join('') || '<tr><td colspan="3">በእርስዎ User የገባ የሥራ ሪፖርት የለም።</td></tr>';
+        ).join('') || '<tr><td colspan="3">ምንም ተዛማጅ የሥራ ሪፖርት አልተገኘም።</td></tr>';
+      }
+
+      const notesContainer = document.getElementById('myFieldNotesList');
+      if (notesContainer) {
+        notesContainer.innerHTML = mineNotes.map(n =>
+          '<div class="note-item"><strong>' + escapeHtml(n.date) + '</strong> — ' + escapeHtml(n.text) + '</div>'
+        ).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ የመስክ ማስታወሻ የለም።</p>';
       }
     }
 
@@ -1433,6 +1525,7 @@
         exportedBy: currentUser.username,
         penalties,
         workReports,
+        fieldNotes,
         registry: records
       };
       const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8;' });
