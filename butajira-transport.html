@@ -21,6 +21,8 @@
       --danger-bg: #fee2e2;
       --lock-bg: #fef3c7;
       --lock-text: #92400e;
+      --officer-bg: #eff6ff;
+      --officer-border: #93c5fd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.65; }
@@ -69,8 +71,17 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
     .card h3 { font-size: 17px; color: var(--blue-dark); margin-bottom: 10px; }
     .badge { display: inline-block; background: #dbeafe; color: var(--blue-dark); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .badge-approved { display: inline-block; background: var(--success-bg); color: var(--success); font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
     .stat-line { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
 
+    .officer-workspace {
+      display: none;
+      background: var(--officer-bg);
+      border: 2px solid var(--officer-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 20px;
+    }
     .status-red {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--danger-bg); color: var(--danger);
@@ -176,7 +187,7 @@
   <section class="hero">
     <div class="wrap">
       <h2>የመረጃ፣ የደህንነት፣ የቁጥጥር እና የአገልግሎት ማዕከል</h2>
-      <p>ለመንገድ ደህንነት ባለሙያዎች፣ ለትራፊኮች እና ለዋና Admin / የቢሮ ኃላፊ የተዘጋጀ ሥርዓት። በ User ከገቡ በኋላ የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣው ወዲያውኑ ይከፈታል፤ ቀይ የተደረጉ ቅጣቶችን ማጽደቅ፣ ማሻሻል ወይም ማንሳት የሚችለው ዋና Admin የቢሮው ኃላፊ ብቻ ነው።</p>
+      <p>ለመንገድ ደህንነት ባለሙያዎች፣ ለትራፊኮች እና ለዋና Admin / የቢሮ ኃላፊ የተዘጋጀ ሥርዓት። በ Admin እውቅና የተሰጣቸው ባለሙያዎች ገብተው ለእነሱ ብቻ የተከፈተውን ቦታ ይጠቀማሉ፤ ቀይ የተደረጉ ቅጣቶችን ማጽደቅ፣ ማሻሻል ወይም ማንሳት የሚችለው ዋና Admin የቢሮው ኃላፊ ብቻ ነው።</p>
       <a href="#staff-portal" class="btn">ወደ መለያ ይግቡ</a>
       <a href="#penalties" class="btn btn-outline">ቀይ የተደረጉ ተሽከርካሪዎች</a>
     </div>
@@ -187,7 +198,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>የባለሙያዎች፣ የትራፊኮች እና የዋና Admin / የቢሮ ኃላፊ መግቢያ</h2>
-        <p>የቢሮው ኃላፊ (ዋና Admin) ቀይ የተደረጉ ቅጣቶችን የመፍቀድ/የመሻሻል/የማንሳት ብቸኛ ስልጣን አለው</p>
+        <p>የቢሮው ኃላፊ (ዋና Admin) ባለሙያዎችን ያጸድቃል፣ ልዩ የባለሙያ ቦታ ይከፍታል እና ቀይ ቅጣቶችን የመፍቀድ/የመሻሻል/የማንሳት ብቸኛ ስልጣን አለው</p>
       </div>
 
       <div class="grid-2">
@@ -218,14 +229,14 @@
           <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; font-size:12.5px; color:var(--muted);">
             <strong>የሙከራ ናሙና መለያዎች፡</strong><br>
             • ዋና Admin / የቢሮ ኃላፊ፡ User: <code>admin1</code> | Pass: <code>admin123</code><br>
-            • ትራፊክ ዩዘር፡ User: <code>traffic1</code> | Pass: <code>1234</code><br>
-            • የመንገድ ደህንነት ዩዘር፡ User: <code>safety1</code> | Pass: <code>1234</code>
+            • ትራፊክ ዩዘር (በ Admin የተፈቀደ)፡ User: <code>traffic1</code> | Pass: <code>1234</code><br>
+            • የመንገድ ደህንነት ዩዘር (በ Admin የተፈቀደ)፡ User: <code>safety1</code> | Pass: <code>1234</code>
           </div>
         </div>
 
         <div class="card">
-          <span class="badge">አዲስ User መፍጠር</span>
-          <h3>ለአዲስ ትራፊክ ወይም የመንገድ ደህንነት ባለሙያ User ይፍጠሩ</h3>
+          <span class="badge">በ Admin እውቅና ዩዘር መስጠት</span>
+          <h3>ለባለሙያ ዩዘር ይፍጠሩ ወይም በ Admin ያጽድቁ</h3>
           <form id="createUserForm" onsubmit="createStaffUser(event)">
             <div class="form-group">
               <label for="newStaffName">የባለሙያው ሙሉ ስም</label>
@@ -249,9 +260,70 @@
               <label for="newStaffPass">የይለፍ ቃል (Password)</label>
               <input type="password" id="newStaffPass" required minlength="4" placeholder="ቢያንስ 4 ፊደል/ቁጥር" />
             </div>
-            <button type="submit" class="btn" style="width:100%;">አዲስ User መዝግብ</button>
-            <div class="alert-ok" id="createUserSuccess">አዲስ User ተፈጥሯል። በግራ በኩል ባለው ፎርም መግባት ይችላሉ።</div>
+            <button type="submit" class="btn" style="width:100%;">ዩዘር ይመዝግቡ</button>
+            <div class="alert-ok" id="createUserSuccess"></div>
           </form>
+
+          <div id="adminUserApprovalBox" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid #cbd5e1;">
+            <h4 style="font-size:14.5px; color:var(--navy); margin-bottom:8px;">የባለሙያዎች እውቅና ዝርዝር (Admin Control)</h4>
+            <div class="table-wrap">
+              <table style="min-width:520px;">
+                <thead>
+                  <tr>
+                    <th>ባለሙያ / User</th>
+                    <th>ምድብ</th>
+                    <th>እውቅና ሁኔታ</th>
+                    <th>ድርጊት</th>
+                  </tr>
+                </thead>
+                <tbody id="staffApprovalBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- በ Admin እውቅና የተሰጣቸው ባለሙያዎች ገብተው የሚጠቀሙበት ልዩ ቦታ -->
+      <div id="officerExclusiveWorkspace" class="officer-workspace">
+        <div class="sec-head" style="margin-bottom:14px;">
+          <span class="badge-approved">✅ በ Admin እውቅና የተሰጠ ባለሙያ ልዩ ቦታ (Private Officer Workspace)</span>
+          <h2 id="officerWorkspaceTitle">የባለሙያ የሥራ ማዕከል</h2>
+          <p id="officerWorkspaceSub">ይህ ቦታ በዋና Admin (`admin1`) እውቅና ለተሰጣቸው ባለሙያዎች ገብተው የሚጠቀሙበት ልዩ ቦታ ነው።</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card">
+            <h3>የኔ የቅጣት ምዝገባ</h3>
+            <p id="myPenaltyCount" style="font-size:20px; font-weight:800; color:var(--blue-dark);">0</p>
+            <p style="font-size:12.5px; color:var(--muted);">በእርስዎ User የተመዘገቡ ቅጣቶች</p>
+          </div>
+          <div class="card">
+            <h3>የኔ የሥራ ሪፖርቶች</h3>
+            <p id="myReportCount" style="font-size:20px; font-weight:800; color:var(--success);">0</p>
+            <p style="font-size:12.5px; color:var(--muted);">በእርስዎ User የገቡ የሥራ ሪፖርቶች</p>
+          </div>
+          <div class="card">
+            <h3>የ Admin እውቅና ሁኔታ</h3>
+            <p style="font-size:15px; font-weight:800; color:var(--success);">🟢 እውቅና ተሰጥቷል (Approved)</p>
+            <p style="font-size:12.5px; color:var(--muted);">ቀይ ቅጣትን ማጽደቅ/ማንሳት ዋና Admin ብቻ ነው</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>በእኔ User የተመዘገቡ ቅጣቶች ዝርዝር</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ቀን / ቦታ</th>
+                  <th>ታርጋ እና መንጃ ፈቃድ</th>
+                  <th>ጥፋት እና መጠን</th>
+                  <th>ምልክት (🔴 / 🟢)</th>
+                </tr>
+              </thead>
+              <tbody id="myPenaltiesBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -269,7 +341,7 @@
       </div>
 
       <div id="penaltyLockedBanner" class="locked-note">
-        አዲስ ቅጣት ለመመዝገብ በ <strong>User</strong> ወይም በ <strong>ዋና Admin (የቢሮ ኃላፊ)</strong> ይግቡ። ገብተው የሳጥኑ ጥያቄዎች (ታርጋ ቁጥር፣ መንጃ ፈቃድ ቁጥር፣ የቅጣት መጠን፣ ምክንያት እና ቦታ) ሲሞሉ ማዘዣው ወዲያውኑ ይከፈታል።
+        አዲስ ቅጣት ለመመዝገብ በ <strong>Admin እውቅና የተሰጠው User</strong> ወይም በ <strong>ዋና Admin (የቢሮ ኃላፊ)</strong> ይግቡ። ገብተው የሳጥኑ ጥያቄዎች (ታርጋ ቁጥር፣ መንጃ ፈቃድ ቁጥር፣ የቅጣት መጠን፣ ምክንያት እና ቦታ) ሲሞሉ ማዘዣው ወዲያውኑ ይከፈታል።
       </div>
 
       <div class="grid-2" style="margin-bottom:20px;">
@@ -325,7 +397,7 @@
           <h3>የቀይ እና የአረንጓዴ ምልክት አሠራር</h3>
           <div class="stat-line" id="penaltyStats">ጠቅላላ ጥፋቶች: 0 | 🔴 ቀይ (የተቆለፈ/ገቢ ያልሆነ): 0 | 🟢 አረንጓዴ (በቢሮ ኃላፊ የተፈቀደ/ገቢ የሆነ): 0</div>
           <ul class="clean-list">
-            <li><strong>ሳጥኑ ሲሟላ ይከፈታል፦</strong> በ User ከገቡ በኋላ ታርጋ ቁጥር እና የመንጃ ፈቃድ ቁጥርን ጨምሮ የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣ ቁልፉ ይከፈታ።</li>
+            <li><strong>ሳጥኑ ሲሟላ ይከፈታል፦</strong> በ Admin እውቅና የተሰጠው User ከገቡ በኋላ ታርጋ ቁጥር እና የመንጃ ፈቃድ ቁጥርን ጨምሮ የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣ ቁልፉ ይከፈታል።</li>
             <li><strong>ለሁሉም ዩዘሮች ግልጽ እይታ፦</strong> ቀይ ምልክት (🔴) የተሰጠባቸው ተሽከርካሪዎች ታርጋ እና መንጃ ፈቃድ ቁጥር ይዘው ለሁሉም ዩዘሮች ይታያሉ።</li>
             <li><strong>ማንም ማንሳት ወይም መቀየር አይችልም፦</strong> ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ካልፈቀደ በስተቀር ማንም ዩዘር ቅጣቱን ማንሳትም ሆነ መቀየር አይችልም።</li>
           </ul>
@@ -371,7 +443,7 @@
       </div>
 
       <div id="reportLockedBanner" class="locked-note">
-        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>User</strong> ወይም በ <strong>ዋና Admin</strong> ይግቡ። ገብተው የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣው ወዲያውኑ ይከፈታል።
+        የሥራ ሪፖርት ለማስገባት ከላይ በ <strong>Admin እውቅና የተሰጠው User</strong> ወይም በ <strong>ዋና Admin</strong> ይግቡ። ገብተው የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣው ወዲያውኑ ይከፈታል።
       </div>
 
       <div class="grid-2">
@@ -688,18 +760,18 @@
   </footer>
 
   <script>
-    const USERS_KEY = 'butajira_staff_users_v5';
-    const SESSION_KEY = 'butajira_staff_session_v5';
-    const PENALTIES_KEY = 'butajira_penalties_v5';
-    const REPORTS_KEY = 'butajira_work_reports_v5';
-    const REGISTRY_KEY = 'butajira_transport_registry_v5';
+    const USERS_KEY = 'butajira_staff_users_v6';
+    const SESSION_KEY = 'butajira_staff_session_v6';
+    const PENALTIES_KEY = 'butajira_penalties_v6';
+    const REPORTS_KEY = 'butajira_work_reports_v6';
+    const REGISTRY_KEY = 'butajira_transport_registry_v6';
 
     let staffUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
     if (staffUsers.length === 0) {
       staffUsers = [
-        { name: 'የቢሮው ኃላፊ (ዋና Admin)', role: 'ዋና Admin / የቢሮ ኃላፊ', username: 'admin1', password: 'admin123', isAdmin: true },
-        { name: 'የትራፊክ ባለሙያ 01', role: 'ትራፊክ ፖሊስ / ባለሙያ', username: 'traffic1', password: '1234', isAdmin: false },
-        { name: 'የመንገድ ደህንነት ባለሙያ 01', role: 'የመንገድ ደህንነት ባለሙያ', username: 'safety1', password: '1234', isAdmin: false }
+        { name: 'የቢሮው ኃላፊ (ዋና Admin)', role: 'ዋና Admin / የቢሮ ኃላፊ', username: 'admin1', password: 'admin123', isAdmin: true, approvedByAdmin: true },
+        { name: 'የትራፊክ ባለሙያ 01', role: 'ትራፊክ ፖሊስ / ባለሙያ', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true },
+        { name: 'የመንገድ ደህንነት ባለሙያ 01', role: 'የመንገድ ደህንነት ባለሙያ', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true }
       ];
       localStorage.setItem(USERS_KEY, JSON.stringify(staffUsers));
     }
@@ -707,7 +779,15 @@
     let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
 
     function isHeadAdmin() {
-      return !!(currentUser && currentUser.isAdmin);
+      return !!(currentUser && currentUser.isAdmin && currentUser.approvedByAdmin);
+    }
+
+    function isApprovedOfficer() {
+      return !!(currentUser && !currentUser.isAdmin && currentUser.approvedByAdmin);
+    }
+
+    function canOperateStaffTools() {
+      return isHeadAdmin() || isApprovedOfficer();
     }
 
     let penalties = JSON.parse(localStorage.getItem(PENALTIES_KEY) || '[]');
@@ -723,6 +803,7 @@
           reason: 'ከታሪፍ በላይ ማስከፈል',
           amount: 1000,
           officerName: 'የትራፊክ ባለሙያ 01',
+          officerUsername: 'traffic1',
           officerRole: 'ትራፊክ ፖሊስ / ባለሙያ',
           remitted: false,
           approvedBy: ''
@@ -737,6 +818,7 @@
           reason: 'የፍጥነት ገደብ ማለፍ',
           amount: 1500,
           officerName: 'የመንገድ ደህንነት ባለሙያ 01',
+          officerUsername: 'safety1',
           officerRole: 'የመንገድ ደህንነት ባለሙያ',
           remitted: true,
           approvedBy: 'የቢሮው ኃላፊ (ዋና Admin)'
@@ -754,6 +836,7 @@
           activity: 'የታሪፍ ክትትል እና ፍተሻ',
           details: 'የመነሻ ተሽከርካሪዎችን የታሪፍ ሰንጠረዥ አጠቃቀም እና የተሳፋሪ ደህንነት ተፈትሿል።',
           officerName: 'የትራፊክ ባለሙያ 01',
+          officerUsername: 'traffic1',
           officerRole: 'ትራፊክ ፖሊስ / ባለሙያ'
         }
       ];
@@ -793,4 +876,672 @@
     function getPenaltyValidationState() {
       const plate = (document.getElementById('penPlate')?.value || '').trim();
       const license = (document.getElementById('penLicense')?.value || '').trim();
-      const amountRaw = (document.getElementById('penAmount')?.value ||
+      const amountRaw = (document.getElementById('penAmount')?.value || '').trim();
+      const amount = Number(amountRaw);
+      const reason = (document.getElementById('penReason')?.value || '').trim();
+      const location = (document.getElementById('penLocation')?.value || '').trim();
+
+      const missing = [];
+      if (!plate) missing.push('ታርጋ ቁጥር');
+      if (!license) missing.push('መንጃ ፈቃድ ቁጥር');
+      if (!amountRaw || isNaN(amount) || amount <= 0) missing.push('የቅጣት መጠን');
+      if (!reason) missing.push('የጥፋቱ ምክንያት');
+      if (!location) missing.push('ቦታ');
+
+      return {
+        valid: canOperateStaffTools() && missing.length === 0,
+        missing,
+        plate,
+        license,
+        amount,
+        reason,
+        location
+      };
+    }
+
+    function validatePenaltyForm() {
+      updateRepeatRedAlert();
+      const btn = document.getElementById('penaltySubmitBtn');
+      const hint = document.getElementById('penaltyValidationHint');
+      if (!btn || !hint) return;
+
+      const state = getPenaltyValidationState();
+      btn.disabled = !state.valid;
+
+      if (!canOperateStaffTools()) {
+        hint.className = 'req-hint';
+        if (currentUser && !currentUser.approvedByAdmin) {
+          hint.textContent = '⚠️ ይህ User ገና በዋና Admin (`admin1`) እውቅና አልተሰጠውም። እባክዎ ዋና Admin እንዲያጸድቅ ያድርጉ።';
+        } else if (state.missing.length === 0) {
+          hint.textContent = '⚠️ ሳጥኖቹ ተሞልተዋል፤ ነገር ግን ለመላክ በ Admin እውቅና የተሰጠው User ይግቡ (traffic1 / 1234 ወይም admin1 / admin123)።';
+        } else {
+          hint.textContent = '⚠️ መጀመሪያ በ Admin እውቅና የተሰጠው User ይግቡ፤ እንዲሁም ባዶ ሳጥኖች አሉ (' + state.missing.join('፣ ') + ')።';
+        }
+      } else if (state.missing.length > 0) {
+        hint.className = 'req-hint';
+        hint.textContent = '⚠️ ገና ያልተሟላ/ባዶ ሳጥን አለ (' + state.missing.join('፣ ') + ') — ሲሞላ ማዘዣው ይከፈታል።';
+      } else {
+        hint.className = 'req-hint ok';
+        hint.textContent = '✅ የሳጥኑ ጥያቄዎች በትክክል ተሞልተዋል — ማዘዣው ተከፍቷል፣ አሁን መላክ ይችላሉ!';
+      }
+    }
+
+    function getWorkReportValidationState() {
+      const area = (document.getElementById('repArea')?.value || '').trim();
+      const activity = (document.getElementById('repActivity')?.value || '').trim();
+      const details = (document.getElementById('repDetails')?.value || '').trim();
+
+      const missing = [];
+      if (!area) missing.push('የሥራ ቦታ');
+      if (!activity) missing.push('ዋና ተግባር');
+      if (!details) missing.push('ዝርዝር ሪፖርት');
+
+      return {
+        valid: canOperateStaffTools() && missing.length === 0,
+        missing,
+        area,
+        activity,
+        details
+      };
+    }
+
+    function validateWorkReportForm() {
+      const btn = document.getElementById('reportSubmitBtn');
+      const hint = document.getElementById('reportValidationHint');
+      if (!btn || !hint) return;
+
+      const state = getWorkReportValidationState();
+      btn.disabled = !state.valid;
+
+      if (!canOperateStaffTools()) {
+        hint.className = 'req-hint';
+        if (currentUser && !currentUser.approvedByAdmin) {
+          hint.textContent = '⚠️ ይህ User ገና በዋና Admin (`admin1`) እውቅና አልተሰጠውም።';
+        } else {
+          hint.textContent = '⚠️ መጀመሪያ በ Admin እውቅና የተሰጠው User ይግቡ፤ ገብተው የሳጥኑ ጥያቄዎች ሲሞሉ ማዘዣው ይከፈታል።';
+        }
+      } else if (state.missing.length > 0) {
+        hint.className = 'req-hint';
+        hint.textContent = '⚠️ ገና ያልተሟላ/ባዶ ሳጥን አለ (' + state.missing.join('፣ ') + ') — ሲሞላ ማዘዣው ይከፈታል።';
+      } else {
+        hint.className = 'req-hint ok';
+        hint.textContent = '✅ የሥራ ሪፖርት ሳጥኖች በትክክል ተሞልተዋል — ማዘዣው ተከፍቷል!';
+      }
+    }
+
+    function renderStaffApprovalList() {
+      const box = document.getElementById('adminUserApprovalBox');
+      const tbody = document.getElementById('staffApprovalBody');
+      if (!box || !tbody) return;
+
+      if (!isHeadAdmin()) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'block';
+      const officers = staffUsers.filter(u => !u.isAdmin);
+      tbody.innerHTML = officers.map(u => {
+        const safeUser = escapeHtml(u.username);
+        const statusBadge = u.approvedByAdmin
+          ? '<span class="status-green">🟢 እውቅና ተሰጥቷል</span>'
+          : '<span class="status-red">🔴 እውቅና አልተሰጠም</span>';
+        const actionBtn = u.approvedByAdmin
+          ? '<button type="button" class="btn-red" onclick="toggleOfficerApproval(\'' + safeUser + '\', false)">እውቅና አንሳ</button>'
+          : '<button type="button" class="btn-green" onclick="toggleOfficerApproval(\'' + safeUser + '\', true)">እውቅና ስጥ (Approve)</button>';
+
+        return (
+          '<tr>' +
+            '<td><strong>' + escapeHtml(u.name) + '</strong><br><small>User: <code>' + safeUser + '</code></small></td>' +
+            '<td>' + escapeHtml(u.role) + '</td>' +
+            '<td>' + statusBadge + '</td>' +
+            '<td>' + actionBtn + '</td>' +
+          '</tr>'
+        );
+      }).join('') || '<tr><td colspan="4">የተመዘገበ ባለሙያ የለም።</td></tr>';
+    }
+
+    function toggleOfficerApproval(username, approve) {
+      if (!isHeadAdmin()) return;
+      const target = staffUsers.find(u => u.username.toLowerCase() === String(username).toLowerCase() && !u.isAdmin);
+      if (!target) return;
+      target.approvedByAdmin = !!approve;
+      saveAll();
+      renderStaffApprovalList();
+    }
+
+    function renderOfficerExclusiveWorkspace() {
+      const ws = document.getElementById('officerExclusiveWorkspace');
+      if (!ws) return;
+
+      if (!isApprovedOfficer()) {
+        ws.style.display = 'none';
+        return;
+      }
+
+      ws.style.display = 'block';
+      const title = document.getElementById('officerWorkspaceTitle');
+      const sub = document.getElementById('officerWorkspaceSub');
+      if (title) title.textContent = 'የባለሙያ ልዩ ቦታ — ' + currentUser.name;
+      if (sub) sub.textContent = 'በዋና Admin እውቅና የተሰጠዎት መለያ (' + currentUser.username + ') ለእርስዎ ብቻ የተከፈተ ልዩ የሥራ ቦታ ነው።';
+
+      const minePenalties = penalties.filter(p =>
+        (p.officerUsername && p.officerUsername.toLowerCase() === currentUser.username.toLowerCase()) ||
+        p.officerName === currentUser.name
+      );
+      const mineReports = workReports.filter(r =>
+        (r.officerUsername && r.officerUsername.toLowerCase() === currentUser.username.toLowerCase()) ||
+        r.officerName === currentUser.name
+      );
+
+      const penCountEl = document.getElementById('myPenaltyCount');
+      const repCountEl = document.getElementById('myReportCount');
+      if (penCountEl) penCountEl.textContent = String(minePenalties.length);
+      if (repCountEl) repCountEl.textContent = String(mineReports.length);
+
+      const myBody = document.getElementById('myPenaltiesBody');
+      if (myBody) {
+        myBody.innerHTML = minePenalties.map(p => {
+          const st = p.remitted
+            ? '<span class="status-green">🟢 በ Admin ተፈቅዷል</span>'
+            : '<span class="status-red">🔴 ቀይ (በ Admin ፍቃድ በመጠባበቅ ላይ)</span>';
+          return (
+            '<tr>' +
+              '<td><strong>' + escapeHtml(p.date) + '</strong><br><small>' + escapeHtml(p.location) + '</small></td>' +
+              '<td><strong>ታርጋ:</strong> ' + escapeHtml(p.plate) + '<br><strong>መንጃ ፈቃድ:</strong> ' + escapeHtml(p.license) + '</td>' +
+              '<td><strong>' + escapeHtml(p.reason) + '</strong><br>መጠን: ' + escapeHtml(p.amount) + ' ብር</td>' +
+              '<td>' + st + '</td>' +
+            '</tr>'
+          );
+        }).join('') || '<tr><td colspan="4">በእርስዎ User የተመዘገበ ቅጣት የለም።</td></tr>';
+      }
+    }
+
+    function updateAuthUI() {
+      const loginForm = document.getElementById('loginForm');
+      const activeBox = document.getElementById('activeSessionBox');
+      const banner = document.getElementById('activeUserBanner');
+      const capNote = document.getElementById('roleCapabilityNote');
+      const topStatus = document.getElementById('topUserStatus');
+      const penLock = document.getElementById('penaltyLockedBanner');
+      const repLock = document.getElementById('reportLockedBanner');
+
+      if (currentUser) {
+        loginForm.style.display = 'none';
+        activeBox.style.display = 'block';
+        const authTag = currentUser.approvedByAdmin ? '🟢 በ Admin እውቅና የተሰጠ' : '🔴 እውቅና ያልተሰጠው';
+        banner.textContent = '👤 ' + currentUser.name + ' (' + currentUser.role + ' — ' + authTag + ')';
+
+        if (isHeadAdmin()) {
+          capNote.textContent = 'ዋና Admin / የቢሮ ኃላፊ ስለሆኑ የባለሙያዎችን እውቅና ማጽደቅ እና የቀይ ምልክት የተሰጠባቸውን ተሽከርካሪዎች ቅጣት ማጽደቅ (🟢)፣ ማሻሻል ወይም ማንሳት ይችላሉ።';
+        } else if (isApprovedOfficer()) {
+          capNote.textContent = 'በዋና Admin እውቅና የተሰጠዎት ባለሙያ ነዎት፤ ከታች ለእርስዎ ብቻ የተከፈተው ልዩ የባለሙያ ቦታ ታይቷል። ቀይ የተደረገን ቅጣት መቀየር ወይም ማንሳት የሚችለው ዋና Admin ብቻ ነው።';
+        } else {
+          capNote.textContent = 'ይህ መለያ ገና በዋና Admin (`admin1`) እውቅና አልተሰጠውም። ልዩ ባለሙያ ቦታ እና ምዝገባ ለመጠቀም እውቅና እንዲሰጥዎ ያድርጉ።';
+        }
+
+        topStatus.textContent = 'ገብቷል: ' + currentUser.name + ' | ' + authTag;
+        penLock.style.display = canOperateStaffTools() ? 'none' : 'block';
+        repLock.style.display = canOperateStaffTools() ? 'none' : 'block';
+      } else {
+        loginForm.style.display = 'block';
+        activeBox.style.display = 'none';
+        topStatus.textContent = 'እንግዳ / ህዝብ እይታ | ጥቆማ ስልክ: +251 939 369 749';
+        penLock.style.display = 'block';
+        repLock.style.display = 'block';
+      }
+
+      renderStaffApprovalList();
+      renderOfficerExclusiveWorkspace();
+      validatePenaltyForm();
+      validateWorkReportForm();
+      renderPenalties();
+      renderWorkReports();
+    }
+
+    function loginStaff(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const p = document.getElementById('loginPassword').value;
+      const err = document.getElementById('loginError');
+      const found = staffUsers.find(x => x.username.toLowerCase() === u && x.password === p);
+      if (found) {
+        err.style.display = 'none';
+        currentUser = {
+          name: found.name,
+          role: found.role,
+          username: found.username,
+          isAdmin: !!found.isAdmin,
+          approvedByAdmin: !!found.approvedByAdmin
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        document.getElementById('loginForm').reset();
+        updateAuthUI();
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function logoutStaff() {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      updateAuthUI();
+    }
+
+    function createStaffUser(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStaffName').value.trim();
+      const role = document.getElementById('newStaffRole').value;
+      const username = document.getElementById('newStaffUsername').value.trim();
+      const password = document.getElementById('newStaffPass').value;
+      const okBox = document.getElementById('createUserSuccess');
+
+      if (staffUsers.some(x => x.username.toLowerCase() === username.toLowerCase())) {
+        alert('ይህ Username ቀድሞ ተመዝግቧል። ሌላ ይምረጡ።');
+        return;
+      }
+
+      const grantNow = isHeadAdmin();
+      staffUsers.push({
+        name,
+        role,
+        username,
+        password,
+        isAdmin: false,
+        approvedByAdmin: grantNow
+      });
+      saveAll();
+      document.getElementById('createUserForm').reset();
+
+      if (grantNow) {
+        okBox.textContent = 'በዋና Admin እውቅና የተሰጠው አዲስ ባለሙያ User (' + username + ') ተፈጥሯል። ልዩ ባለሙያ ቦታውን መጠቀም ይችላል።';
+      } else {
+        okBox.textContent = 'አዲስ ዩዘር (' + username + ') ተመዝግቧል፤ ነገር ግን ዋና Admin (`admin1`) ገብቶ እውቅና እስኪሰጠው ድረስ ልዩ ባለሙያ ቦታ አይከፈትም።';
+      }
+      okBox.style.display = 'block';
+      renderStaffApprovalList();
+    }
+
+    function requireLoggedIn() {
+      if (!canOperateStaffTools()) {
+        alert('እባክዎ መጀመሪያ በዋና Admin እውቅና የተሰጠው User ይግቡ (traffic1 / 1234 ወይም admin1 / admin123)።');
+        document.getElementById('staff-portal').scrollIntoView({ behavior: 'smooth' });
+        return false;
+      }
+      return true;
+    }
+
+    function requireHeadAdmin() {
+      if (!isHeadAdmin()) {
+        alert('ይህ እርምጃ የተቆለፈ ነው! ቀይ የተደረገውን ቅጣት ማንሳትም ሆነ መቀየር የሚችለው ዋና Admin ተቆጣጣሪ የቢሮው ኃላፊ ብቻ ነው።');
+        return false;
+      }
+      return true;
+    }
+
+    function addPenaltyRecord(e) {
+      e.preventDefault();
+      if (!requireLoggedIn()) return;
+
+      const state = getPenaltyValidationState();
+      if (!state.valid) {
+        validatePenaltyForm();
+        alert('የሳጥኑ ጥያቄዎች በትክክል ሲሞሉ ብቻ ማዘዣው ይልካል። ባዶ ቦታ ዘሎ መላክ አይቻልም።');
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      penalties.unshift({
+        id: Date.now(),
+        date: today,
+        location: state.location,
+        plate: state.plate.toUpperCase(),
+        license: state.license.toUpperCase(),
+        driver: (document.getElementById('penDriverName').value || '').trim() || 'አልተጠቀሰም',
+        reason: state.reason,
+        amount: state.amount,
+        officerName: currentUser.name,
+        officerUsername: currentUser.username,
+        officerRole: currentUser.role,
+        remitted: false,
+        approvedBy: ''
+      });
+
+      saveAll();
+      document.getElementById('penaltyForm').reset();
+      validatePenaltyForm();
+      document.getElementById('penaltyAddedMsg').style.display = 'block';
+      renderOfficerExclusiveWorkspace();
+      renderPenalties();
+    }
+
+    function adminApproveGreen(id) {
+      if (!requireHeadAdmin()) return;
+      const item = penalties.find(p => p.id === id);
+      if (!item) return;
+      item.remitted = true;
+      item.approvedBy = currentUser.name;
+      saveAll();
+      renderOfficerExclusiveWorkspace();
+      renderPenalties();
+    }
+
+    function adminRevertRed(id) {
+      if (!requireHeadAdmin()) return;
+      const item = penalties.find(p => p.id === id);
+      if (!item) return;
+      item.remitted = false;
+      item.approvedBy = '';
+      saveAll();
+      renderOfficerExclusiveWorkspace();
+      renderPenalties();
+    }
+
+    function adminEditPenalty(id) {
+      if (!requireHeadAdmin()) return;
+      const item = penalties.find(p => p.id === id);
+      if (!item) return;
+
+      const newReason = prompt('የጥፋቱን ምክንያት ያሻሽሉ:', item.reason);
+      if (newReason === null) return;
+      const trimmedReason = newReason.trim();
+      if (!trimmedReason) {
+        alert('የጥፋቱ ምክንያት ባዶ መሆን የለበትም።');
+        return;
+      }
+
+      const newAmountRaw = prompt('የቅጣት መጠንን በብር ያሻሽሉ:', String(item.amount));
+      if (newAmountRaw === null) return;
+      const parsedAmount = Number(newAmountRaw.trim());
+      if (isNaN(parsedAmount) || parsedAmount <= 0) {
+        alert('የቅጣት መጠን ከ 0 በላይ የሆነ ቁጥር መሆን አለበት።');
+        return;
+      }
+
+      item.reason = trimmedReason;
+      item.amount = parsedAmount;
+      item.approvedBy = currentUser.name + ' (ተሻሽሏል)';
+      saveAll();
+      renderOfficerExclusiveWorkspace();
+      renderPenalties();
+    }
+
+    function adminRemovePenalty(id) {
+      if (!requireHeadAdmin()) return;
+      const item = penalties.find(p => p.id === id);
+      if (!item) return;
+      if (confirm('ዋና Admin ፈቃድ፦ የታርጋ ' + item.plate + ' (' + item.license + ') ቅጣት ከመዝገብ ይነሳ/ይሰረዝ?')) {
+        penalties = penalties.filter(p => p.id !== id);
+        saveAll();
+        renderOfficerExclusiveWorkspace();
+        renderPenalties();
+      }
+    }
+
+    function renderPenalties() {
+      const q = (document.getElementById('penaltySearch')?.value || '').toLowerCase();
+      const statusFilter = document.getElementById('penaltyStatusFilter')?.value || 'all';
+      const tbody = document.getElementById('penaltyBody');
+      const stats = document.getElementById('penaltyStats');
+
+      const redCount = penalties.filter(p => !p.remitted).length;
+      const greenCount = penalties.filter(p => p.remitted).length;
+      if (stats) {
+        stats.textContent =
+          'ጠቅላላ ጥፋቶች: ' + penalties.length +
+          ' | 🔴 ቀይ (የተቆለፈ/ገቢ ያልሆነ): ' + redCount +
+          ' | 🟢 አረንጓዴ (በቢሮ ኃላፊ የተፈቀደ/ገቢ የሆነ): ' + greenCount;
+      }
+
+      const filtered = penalties.filter(p => {
+        const matchText =
+          p.plate.toLowerCase().includes(q) ||
+          p.license.toLowerCase().includes(q) ||
+          p.reason.toLowerCase().includes(q) ||
+          p.officerName.toLowerCase().includes(q);
+
+        const matchStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'red' && !p.remitted) ||
+          (statusFilter === 'green' && p.remitted);
+
+        return matchText && matchStatus;
+      });
+
+      if (!tbody) return;
+      tbody.innerHTML = filtered.map(p => {
+        const rowClass = p.remitted ? '' : ' class="red-row"';
+        const statusHtml = p.remitted
+          ? '<span class="status-green">🟢 ለቢሮ ገቢ ሆኗል / ተፈቅዷል</span>'
+          : '<span class="status-red">🔴 ጥፋት / ቅጣት ተሰጥቷል</span>';
+
+        const approvalNote = p.remitted && p.approvedBy
+          ? '<br><small style="color:#15803d; font-weight:700;">የፈቀደው: ' + escapeHtml(p.approvedBy) + '</small>'
+          : '<br><span class="locked-pill">🔒 በቢሮ ኃላፊ ካልተፈቀደ አይቀየርም</span>';
+
+        let actionHtml = '';
+        if (isHeadAdmin()) {
+          actionHtml =
+            (p.remitted
+              ? '<button type="button" class="btn-red" style="margin-bottom:4px;" onclick="adminRevertRed(' + p.id + ')">ወደ ቀይ መልስ</button> '
+              : '<button type="button" class="btn-green" style="margin-bottom:4px;" onclick="adminApproveGreen(' + p.id + ')">ፈቅድ -> አረንጓዴ (🟢)</button> ') +
+            '<button type="button" class="btn-edit" style="margin-bottom:4px;" onclick="adminEditPenalty(' + p.id + ')">አሻሽል</button> ' +
+            '<button type="button" class="btn-sm" onclick="adminRemovePenalty(' + p.id + ')">ቅጣት አንሳ</button>';
+        } else {
+          actionHtml = '<span class="locked-pill">ዋና Admin ብቻ ይቀይራል/ያነሳል</span>';
+        }
+
+        return (
+          '<tr' + rowClass + '>' +
+            '<td><strong>' + escapeHtml(p.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.location) + '</small></td>' +
+            '<td><strong>ታርጋ:</strong> ' + escapeHtml(p.plate) + '<br><strong>መንጃ ፈቃድ:</strong> ' + escapeHtml(p.license) + '<br><small style="color:#64748b;">አሽከርካሪ: ' + escapeHtml(p.driver) + '</small></td>' +
+            '<td><strong>' + escapeHtml(p.reason) + '</strong><br><span style="font-weight:700; color:#0f172a;">መጠን: ' + escapeHtml(p.amount) + ' ብር</span></td>' +
+            '<td><strong>' + escapeHtml(p.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(p.officerRole) + '</small></td>' +
+            '<td>' + statusHtml + approvalNote + '</td>' +
+            '<td>' + actionHtml + '</td>' +
+          '</tr>'
+        );
+      }).join('') || '<tr><td colspan="6">ምንም የቅጣት መረጃ አልተገኘም።</td></tr>';
+    }
+
+    function addWorkReport(e) {
+      e.preventDefault();
+      if (!requireLoggedIn()) return;
+
+      const state = getWorkReportValidationState();
+      if (!state.valid) {
+        validateWorkReportForm();
+        alert('የሳጥኑ ጥያቄዎች በትክክል ሲሞሉ ብቻ ማዘዣው ይልካል። ባዶ ቦታ ዘሎ መላክ አይቻልም።');
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      workReports.unshift({
+        date: today,
+        area: state.area,
+        activity: state.activity,
+        details: state.details,
+        officerName: currentUser.name,
+        officerUsername: currentUser.username,
+        officerRole: currentUser.role
+      });
+
+      saveAll();
+      document.getElementById('workReportForm').reset();
+      validateWorkReportForm();
+      document.getElementById('reportAddedMsg').style.display = 'block';
+      renderOfficerExclusiveWorkspace();
+      renderWorkReports();
+    }
+
+    function renderWorkReports() {
+      const tbody = document.getElementById('workReportBody');
+      if (!tbody) return;
+      tbody.innerHTML = workReports.map(r =>
+        '<tr>' +
+          '<td><strong>' + escapeHtml(r.date) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.area) + '</small></td>' +
+          '<td><strong>' + escapeHtml(r.officerName) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.officerRole) + '</small></td>' +
+          '<td><span class="badge" style="margin-bottom:4px;">' + escapeHtml(r.activity) + '</span><br>' + escapeHtml(r.details) + '</td>' +
+        '</tr>'
+      ).join('') || '<tr><td colspan="3">ምንም የሥራ ሪፖርት አልገባም።</td></tr>';
+    }
+
+    function exportAllBackupJSON() {
+      if (!requireLoggedIn()) return;
+      const backupPayload = {
+        exportedAt: new Date().toISOString(),
+        exportedBy: currentUser.username,
+        penalties,
+        workReports,
+        registry: records
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'butajira-transport-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function filterTariff() {
+      const q = document.getElementById('tariffSearch').value.toLowerCase();
+      const type = document.getElementById('routeTypeFilter').value;
+      const rows = document.querySelectorAll('#tariffTable tbody tr');
+      rows.forEach(row => {
+        const dest = row.cells[1].textContent.toLowerCase();
+        const rType = row.cells[2].textContent.trim();
+        const matchText = dest.includes(q);
+        const matchType = (type === 'all') || (rType === type);
+        row.style.display = (matchText && matchType) ? '' : 'none';
+      });
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const box = document.getElementById('previewBox');
+      const img = document.getElementById('photoPreview');
+      const meta = document.getElementById('photoMeta');
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        meta.textContent = 'ፋይል: ' + file.name + ' (' + sizeKb + ' KB)';
+        box.style.display = 'block';
+      } else {
+        meta.textContent = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function submitComplaint(e) {
+      e.preventDefault();
+      const vType = document.getElementById('violationType').value;
+      const plate = document.getElementById('plateNo').value || 'አልተጠቀሰም';
+      const spot = document.getElementById('locationSpot').value;
+      const msgText = document.getElementById('complaintMsg').value;
+      const phone = document.getElementById('reporterPhone').value || 'አልተጠቀሰም';
+      const photoFile = document.getElementById('photoEvidence').files[0];
+      const hasPhoto = photoFile ? 'አዎ (' + photoFile.name + ')' : 'የለም';
+
+      const text =
+        '🚨 የቡታጅራ መንገድ ትራንስፖርት ጥቆማ / ቅሬታ\n' +
+        '• አይነት: ' + vType + '\n' +
+        '• ታርጋ: ' + plate + '\n' +
+        '• ቦታ: ' + spot + '\n' +
+        '• ፎቶ: ' + hasPhoto + '\n' +
+        '• መልዕክት: ' + msgText + '\n' +
+        '• ስልክ: ' + phone;
+
+      document.getElementById('complaintSuccess').style.display = 'block';
+      window.open('https://wa.me/251939369749?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    let records = JSON.parse(localStorage.getItem(REGISTRY_KEY) || '[]');
+    if (records.length === 0) {
+      records = [
+        { driver: 'አበበ ታደሰ', license: 'ደረጃ 1 (ህዝብ / ጭነት)', plate: '3-10245 ET', type: 'ሚኒባስ', bolo: 'የታደሰ (Valid)' },
+        { driver: 'ሰላማዊት ብርሃኑ', license: 'ደረጃ 2', plate: '3-22891 ET', type: 'አውቶሞቢል', bolo: 'የታደሰ (Valid)' }
+      ];
+      localStorage.setItem(REGISTRY_KEY, JSON.stringify(records));
+    }
+
+    function saveRecords() {
+      localStorage.setItem(REGISTRY_KEY, JSON.stringify(records));
+    }
+
+    function addRegistryEntry(e) {
+      e.preventDefault();
+      records.unshift({
+        driver: document.getElementById('driverName').value.trim(),
+        license: document.getElementById('licenseLevel').value,
+        plate: document.getElementById('vehiclePlate').value.trim().toUpperCase(),
+        type: document.getElementById('vehicleType').value.trim(),
+        bolo: document.getElementById('boloStatus').value
+      });
+      saveRecords();
+      document.getElementById('registryForm').reset();
+      renderRegistry();
+    }
+
+    function deleteRegistryEntry(index) {
+      const target = records[index];
+      const label = target ? (target.driver + ' (' + target.plate + ')') : 'ይህን መዝገብ';
+      if (confirm(label + ' ከመዝገብ ይሰረዝ?')) {
+        records.splice(index, 1);
+        saveRecords();
+        renderRegistry();
+      }
+    }
+
+    function renderRegistry() {
+      const q = (document.getElementById('registrySearch')?.value || '').toLowerCase();
+      const tbody = document.getElementById('registryBody');
+      const stats = document.getElementById('registryStats');
+      const validCount = records.filter(r => r.bolo.includes('የታደሰ')).length;
+      if (stats) {
+        stats.textContent = 'ጠቅላላ የተመዘገቡ: ' + records.length + ' | የታደሰ ቦሎ: ' + validCount;
+      }
+
+      const rows = records
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => r.driver.toLowerCase().includes(q) || r.plate.toLowerCase().includes(q));
+
+      if (!tbody) return;
+      tbody.innerHTML = rows.map(({ r, idx }) =>
+        '<tr>' +
+          '<td><strong>' + escapeHtml(r.driver) + '</strong><br><small style="color:#64748b;">' + escapeHtml(r.type) + '</small></td>' +
+          '<td>' + escapeHtml(r.license) + '</td>' +
+          '<td>' + escapeHtml(r.plate) + '</td>' +
+          '<td>' + escapeHtml(r.bolo) + '</td>' +
+          '<td><button type="button" class="btn-sm" onclick="deleteRegistryEntry(' + idx + ')">ሰርዝ</button></td>' +
+        '</tr>'
+      ).join('') || '<tr><td colspan="5">ምንም የተመዘገበ መረጃ አልተገኘም።</td></tr>';
+    }
+
+    function exportRegistryCSV() {
+      const headers = ['Driver Name,License Level,Plate Number,Vehicle Type,Bolo Status'];
+      const lines = records.map(r =>
+        [r.driver, r.license, r.plate, r.type, r.bolo]
+          .map(v => '"' + String(v).replace(/"/g, '""') + '"')
+          .join(',')
+      );
+      const blob = new Blob([headers.concat(lines).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'butajira-drivers-vehicles.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    updateAuthUI();
+    renderRegistry();
+  </script>
+</body>
+</html>
