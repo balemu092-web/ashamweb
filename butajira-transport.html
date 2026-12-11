@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mada Digital" />
   <link
     id="dynamicFavicon"
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='54' r='28' fill='%23eab308'/%3E%3Ctext x='64' y='64' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='105' text-anchor='middle' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
   />
   <link
     id="dynamicAppleIcon"
     rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='54' r='28' fill='%23eab308'/%3E%3Ctext x='64' y='64' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='105' text-anchor='middle' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
   />
-  <title>Mada Digital (ማዳ ዲጂታል) — የባለሙያዎች መተግበሪያ</title>
+  <title>Mada Digital (ማዳ ዲጂታል) — ዘመናዊ የባለሙያዎች መተግበሪያ</title>
   <style>
     :root {
+      --ink: #090d16;
       --navy: #0f172a;
-      --blue: #1d4ed8;
+      --blue: #2563eb;
       --blue-dark: #1e3a8a;
-      --accent: #eab308;
-      --bg: #f1f5f9;
+      --cyan: #0284c7;
+      --gold: #eab308;
+      --bg: #eef2f7;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #cbd5e1;
+      --border: #e2e8f0;
       --success: #15803d;
       --success-bg: #dcfce7;
       --danger: #b91c1c;
@@ -36,138 +38,165 @@
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 78px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 84px; }
 
     .app-header {
-      background: linear-gradient(135deg, var(--navy), var(--blue-dark));
+      background: linear-gradient(135deg, var(--ink), var(--blue-dark) 65%, var(--cyan));
       color: #fff;
       padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 20px rgba(9,13,22,0.22);
       display: flex;
       align-items: center;
       gap: 12px;
     }
     .profile-avatar {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--gold);
       background: #ffffff;
       object-fit: cover;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
     .profile-avatar-lg {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       border: 3px solid var(--blue);
       background: #ffffff;
       object-fit: cover;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(37,99,235,0.2);
     }
     .login-brand-box {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
-    .app-header h1 { font-size: 17.5px; line-height: 1.25; }
-    .app-header p { font-size: 12px; color: #dbeafe; margin-top: 2px; }
+    .app-header h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.2; }
+    .app-header p { font-size: 12px; color: #e0f2fe; margin-top: 2px; }
 
     .container { max-width: 640px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
     }
-    .card h2 { font-size: 16px; color: var(--blue-dark); margin-bottom: 10px; }
+    .card h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+    .kpi-num { font-size: 19px; font-weight: 900; line-height: 1.15; }
+    .kpi-num.red { color: var(--danger); }
+    .kpi-num.green { color: var(--success); }
+    .kpi-num.blue { color: var(--blue); }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
 
     .badge-paperless {
       display: inline-block;
-      background: #e0f2fe; color: #0369a1;
-      border: 1px solid #7dd3fc; padding: 3px 9px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800; margin-bottom: 8px;
+      background: #eff6ff; color: var(--blue-dark);
+      border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; margin-bottom: 6px;
     }
     .badge-red {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--danger-bg); color: var(--danger);
-      border: 1px solid #fca5a5; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid #fca5a5; padding: 3px 10px; border-radius: 999px;
       font-size: 11.5px; font-weight: 800;
     }
     .badge-green {
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--success-bg); color: var(--success);
-      border: 1px solid #86efac; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid #86efac; padding: 3px 10px; border-radius: 999px;
       font-size: 11.5px; font-weight: 800;
     }
     .badge-warn {
       display: inline-block;
       background: var(--warn-bg); color: var(--warn-text);
-      border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 6px;
+      border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 8px;
       font-size: 11px; font-weight: 700;
     }
 
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 15px; background: #fff;
+      width: 100%; padding: 12px 13px; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; font-size: 15px; background: #fff; transition: border-color 0.15s ease;
     }
-    input[type="file"] { padding: 8px; font-size: 13px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    input[type="file"] { padding: 9px; font-size: 13px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
 
     .btn {
-      width: 100%; padding: 12px 14px; border: none; border-radius: 10px;
+      width: 100%; padding: 13px 14px; border: none; border-radius: 12px;
       font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-block; text-align: center;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-accent { background: var(--accent); color: var(--navy); }
-    .btn-green { background: var(--success); color: #fff; padding: 7px 10px; font-size: 12px; border-radius: 7px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-red { background: var(--danger); color: #fff; padding: 7px 10px; font-size: 12px; border-radius: 7px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(40%); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: 0 6px 14px rgba(37,99,235,0.25); }
+    .btn-accent { background: linear-gradient(135deg, #facc15, var(--gold)); color: var(--ink); }
+    .btn-green { background: var(--success); color: #fff; padding: 7px 11px; font-size: 12px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-red { background: var(--danger); color: #fff; padding: 7px 11px; font-size: 12px; border-radius: 9px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
+    .btn-copy { background: #e2e8f0; color: var(--navy); padding: 4px 9px; font-size: 11px; border-radius: 7px; border: none; font-weight: 800; cursor: pointer; margin-left: 6px; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(40%); box-shadow: none; }
 
-    .msg-err { display: none; margin-top: 8px; padding: 10px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); font-size: 13px; font-weight: 700; }
-    .msg-ok { display: none; margin-top: 8px; padding: 10px; border-radius: 8px; background: var(--success-bg); color: var(--success); font-size: 13px; font-weight: 700; }
+    .msg-err { display: none; margin-top: 10px; padding: 11px; border-radius: 10px; background: var(--danger-bg); color: var(--danger); font-size: 13px; font-weight: 700; }
+    .msg-ok { display: none; margin-top: 10px; padding: 11px; border-radius: 10px; background: var(--success-bg); color: var(--success); font-size: 13px; font-weight: 700; }
     .hint { font-size: 12.5px; font-weight: 700; color: var(--danger); margin-bottom: 10px; }
     .hint.ok { color: var(--success); }
 
     .user-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: #eff6ff; border: 1px solid #93c5fd; color: var(--blue-dark);
-      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 700;
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe); border: 1px solid #93c5fd; color: var(--blue-dark);
+      padding: 11px 13px; border-radius: 14px; margin-bottom: 10px; font-size: 13px; font-weight: 800;
     }
     .info-strip {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; color: var(--text);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 13px; margin-bottom: 12px; font-size: 12.5px; color: var(--text);
     }
 
     .item-box {
-      border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px; margin-bottom: 10px; background: #fff;
+      border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff;
     }
-    .item-box.red-item { background: #fff5f5; border-color: #fecaca; }
+    .item-box.red-item { background: #fff7f7; border-color: #fecaca; }
     .digital-slip {
-      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
       background: #f0fdf4; border: 1px dashed #16a34a; font-size: 12px; color: #14532d;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
-    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 180px; border-radius: 8px; border: 1px solid var(--border); }
+    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 180px; border-radius: 12px; border: 1px solid var(--border); }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--navy); display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 50; border-top: 1px solid #1e293b;
+      background: rgba(9,13,22,0.96); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-around;
+      padding: 8px 6px; z-index: 50; border-top: 1px solid #1e293b;
     }
     .bottom-nav button {
       background: transparent; border: none; color: #cbd5e1;
-      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 10px; cursor: pointer;
     }
-    .bottom-nav button.active { background: var(--blue); color: #fff; }
+    .bottom-nav button.active { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
   </style>
 </head>
 <body>
@@ -176,7 +205,7 @@
     <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
     <div>
       <h1>Mada Digital (ማዳ ዲጂታል)</h1>
-      <p id="headerSubtitle">ከወረቀት ነፃ የባለሙያዎች የዲጂታል ሲስተም — በ Admin ቁጥጥር</p>
+      <p id="headerSubtitle">ዘመናዊ • ከወረቀት ነፃ የባለሙያዎች ዲጂታል መተግበሪያ</p>
     </div>
   </div>
 
@@ -186,7 +215,7 @@
       <div class="login-brand-box">
         <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
         <div>
-          <span class="badge-paperless">ከወረቀት ነፃ • ዲጂታል ሲስተም</span>
+          <span class="badge-paperless">ዘመናዊ • ከወረቀት ነፃ</span>
           <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
           <p style="font-size:12.5px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
         </div>
@@ -221,6 +250,21 @@
       <div class="user-bar">
         <span id="sessionInfo"></span>
         <button type="button" class="btn-red" style="margin-top:0;" onclick="handleAppLogout()">ውጣ</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num red" id="kpiRedCount">0</div>
+          <div class="kpi-lbl">ቀይ ቅጣት (🔴)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num green" id="kpiGreenCount">0</div>
+          <div class="kpi-lbl">የተፈቀደ (🟢)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num blue" id="kpiReportCount">0</div>
+          <div class="kpi-lbl">ሪፖርት (📝)</div>
+        </div>
       </div>
 
       <div class="info-strip">
@@ -269,6 +313,9 @@
 
         <div class="card">
           <h2>📋 የተመዘገቡ ቅጣቶች (🔴 / 🟢)</h2>
+          <div class="form-group">
+            <input type="search" id="penaltySearchInput" placeholder="🔍 በታርጋ፣ በፈቃድ ወይም በ MADA-DIG ኮድ ፈልግ..." oninput="renderMobileLists()" />
+          </div>
           <div id="mobilePenaltyList"></div>
         </div>
       </div>
@@ -328,16 +375,16 @@
   </div>
 
   <script>
-    const M_USERS_KEY = 'mada_digital_users_v2';
-    const M_SESSION_KEY = 'mada_digital_session_v2';
-    const M_PEN_KEY = 'mada_digital_penalties_v2';
-    const M_REP_KEY = 'mada_digital_reports_v2';
-    const M_GEOFENCE_KEY = 'mada_digital_geofence_v2';
-    const M_AVATAR_KEY = 'mada_digital_profile_photo_v1';
-    const DEVICE_KEY = 'mada_digital_device_v2';
+    const M_USERS_KEY = 'mada_digital_users_v3';
+    const M_SESSION_KEY = 'mada_digital_session_v3';
+    const M_PEN_KEY = 'mada_digital_penalties_v3';
+    const M_REP_KEY = 'mada_digital_reports_v3';
+    const M_GEOFENCE_KEY = 'mada_digital_geofence_v3';
+    const M_AVATAR_KEY = 'mada_digital_profile_photo_v2';
+    const DEVICE_KEY = 'mada_digital_device_v3';
 
     const DEFAULT_MADA_AVATAR =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23eab308'/%3E%3Ctext x='64' y='59' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='900' fill='%230f172a'%3EMD%3C/text%3E%3Ctext x='64' y='98' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='%23ffffff'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23facc15'/%3E%3Cpath d='M48 59V41l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='99' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13.5' font-weight='900' fill='%23ffffff' letter-spacing='0.7'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
 
     const BUTAJIRA_LAT = 8.1225;
     const BUTAJIRA_LON = 38.3700;
@@ -410,6 +457,13 @@
 
     function esc(s) {
       return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function copyCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      alert('ዲጂታል መለያ ተቀድቷል፡ ' + code);
     }
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -703,7 +757,31 @@
         ? mPenalties
         : mPenalties.filter(p => p.officerUsername === mSession?.username);
 
-      penBox.innerHTML = visiblePenalties.map(p => {
+      const visibleReports = isMHeadAdmin()
+        ? mReports
+        : mReports.filter(r => r.officerUsername === mSession?.username);
+
+      const redCount = visiblePenalties.filter(p => !p.remitted).length;
+      const greenCount = visiblePenalties.filter(p => p.remitted).length;
+      const kpiRed = document.getElementById('kpiRedCount');
+      const kpiGreen = document.getElementById('kpiGreenCount');
+      const kpiRep = document.getElementById('kpiReportCount');
+      if (kpiRed) kpiRed.textContent = String(redCount);
+      if (kpiGreen) kpiGreen.textContent = String(greenCount);
+      if (kpiRep) kpiRep.textContent = String(visibleReports.length);
+
+      const q = (document.getElementById('penaltySearchInput')?.value || '').trim().toLowerCase();
+      const filteredPenalties = q
+        ? visiblePenalties.filter(p =>
+            p.plate.toLowerCase().includes(q) ||
+            p.license.toLowerCase().includes(q) ||
+            String(p.digCode || '').toLowerCase().includes(q) ||
+            p.location.toLowerCase().includes(q)
+          )
+        : visiblePenalties;
+
+      penBox.innerHTML = filteredPenalties.map(p => {
+        const codeStr = p.digCode || ('MADA-DIG-' + p.id);
         const st = p.remitted
           ? '<span class="badge-green">🟢 በ Admin ተፈቅዷል</span>'
           : '<span class="badge-red">🔴 ቀይ (በ Admin ፍቃድ በመጠባበቅ ላይ)</span>';
@@ -719,33 +797,38 @@
             '<small>' + esc(p.date) + ' — ' + esc(p.location) + ' — <strong>' + esc(p.amount) + ' ብር</strong></small><br>' +
             '<span>' + esc(p.reason) + '</span>' +
             (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
-            (p.photoName ? '<br><small style="color:var(--blue-dark);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
-            '<div class="digital-slip">📄 <strong>Mada Digital መለያ:</strong> <code>' + esc(p.digCode || ('MADA-DIG-' + p.id)) + '</code> | ባለሙያ: ' + esc(p.officerName) + '</div>' +
+            (p.photoName ? '<br><small style="color:var(--blue);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
+            '<div class="digital-slip">' +
+              '<span>📄 <strong>Mada Digital:</strong> <code>' + esc(codeStr) + '</code> | ' + esc(p.officerName) + '</span>' +
+              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(codeStr) + '\')">Copy</button>' +
+            '</div>' +
             '<div style="margin-top:6px;">' + st + '</div>' +
             adminControls +
           '</div>'
         );
       }).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ ቅጣት የለም።</p>';
 
-      const visibleReports = isMHeadAdmin()
-        ? mReports
-        : mReports.filter(r => r.officerUsername === mSession?.username);
-
-      repBox.innerHTML = visibleReports.map(r =>
-        '<div class="item-box">' +
-          '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
-          '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
-          '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
-          '<div class="digital-slip">📄 <strong>Mada Digital ሪፖርት መለያ:</strong> <code>' + esc(r.digCode || ('MADA-RPT-' + r.id)) + '</code></div>' +
-        '</div>'
-      ).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
+      repBox.innerHTML = visibleReports.map(r => {
+        const rptCode = r.digCode || ('MADA-RPT-' + r.id);
+        return (
+          '<div class="item-box">' +
+            '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
+            '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
+            '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
+            '<div class="digital-slip">' +
+              '<span>📄 <strong>Mada Digital ሪፖርት:</strong> <code>' + esc(rptCode) + '</code></span>' +
+              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(rptCode) + '\')">Copy</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
     }
 
     function renderAppState() {
       applyProfilePhoto();
       const loginDevInfo = document.getElementById('loginDeviceInfo');
       if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ከወረቀት ነፃ';
+        loginDevInfo.textContent = '📱 የዚህ ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — ዘመናዊ ከወረቀት ነፃ';
       }
 
       const loginCard = document.getElementById('loginCard');
