@@ -998,10 +998,10 @@
 
     renderAppState();
   </script>
-      <!-- ====== ሙሉ የተሻሻለ የመዳረሻ ከተሞች ሰንጠረዥ እና የባለሙያ የመጫን/የመውጫ ቁጥጥር (v3) ====== -->
+      <!-- ====== ሙሉ የተሻሻለ የመዳረሻ ከተሞች ሰንጠረዥ እና የአድሚን/ባለሙያ መለያ ቁጥጥር (v4) ====== -->
 <style>
-  #cqs-v3-system {
-    max-width: 980px;
+  #cqs-v4-system {
+    max-width: 1000px;
     margin: 18px auto 32px;
     padding: 16px;
     background: #ffffff;
@@ -1011,7 +1011,7 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #0f172a;
   }
-  .cqs3-header {
+  .cqs4-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1023,17 +1023,17 @@
     border-radius: 12px;
     margin-bottom: 14px;
   }
-  .cqs3-header h2 {
+  .cqs4-header h2 {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 800;
   }
-  .cqs3-header p {
+  .cqs4-header p {
     margin: 4px 0 0;
     font-size: 0.8rem;
     color: #e2e8f0;
   }
-  .cqs3-btn {
+  .cqs4-btn {
     border: none;
     border-radius: 8px;
     padding: 8px 12px;
@@ -1044,89 +1044,113 @@
     align-items: center;
     gap: 5px;
   }
-  .cqs3-btn-gold {
+  .cqs4-btn-gold {
     background: rgba(253, 224, 71, 0.16);
     color: #fde047;
     border: 1px solid rgba(253, 224, 71, 0.45);
   }
-  .cqs3-btn-light {
+  .cqs4-btn-light {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.3);
   }
-  .cqs3-stats-grid {
+  .cqs4-session-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.86rem;
+  }
+  .cqs4-auth-panel {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .cqs4-admin-console {
+    display: none;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #eab308;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .cqs4-subcard {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .cqs4-subcard h3 {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    color: #1e3a8a;
+  }
+  .cqs4-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
     margin-bottom: 14px;
   }
-  .cqs3-stat-card {
+  .cqs4-stat-card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 10px 12px;
     cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.12s ease;
   }
-  .cqs3-stat-card:hover {
-    border-color: #2563eb;
-    transform: translateY(-1px);
-  }
-  .cqs3-stat-label {
+  .cqs4-stat-label {
     font-size: 0.76rem;
     color: #475569;
     font-weight: 600;
   }
-  .cqs3-stat-val {
+  .cqs4-stat-val {
     font-size: 1.25rem;
     font-weight: 800;
     color: #0f172a;
     margin-top: 2px;
   }
-  .cqs3-officer-panel {
-    display: none;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    border-left: 4px solid #eab308;
-    border-radius: 10px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  .cqs3-form-grid {
+  .cqs4-form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 10px;
   }
-  .cqs3-field label {
+  .cqs4-field label {
     display: block;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: #1e293b;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
-  .cqs3-input, .cqs3-select {
+  .cqs4-input, .cqs4-select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     background: #ffffff;
     color: #0f172a;
     box-sizing: border-box;
   }
-  .cqs3-input:focus, .cqs3-select:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-  }
-  .cqs3-inline-write {
+  .cqs4-inline-write {
     margin-top: 10px;
     padding: 10px 12px;
     background: #eff6ff;
     border: 1px dashed #3b82f6;
     border-radius: 8px;
   }
-  .cqs3-primary-btn {
+  .cqs4-primary-btn {
     width: 100%;
     margin-top: 12px;
     background: #1e3a8a;
@@ -1134,14 +1158,11 @@
     border: none;
     padding: 12px 16px;
     border-radius: 9px;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 700;
     cursor: pointer;
   }
-  .cqs3-primary-btn:hover {
-    background: #1d4ed8;
-  }
-  .cqs3-ticket-box {
+  .cqs4-ticket-box {
     display: none;
     margin-top: 14px;
     background: #f0fdf4;
@@ -1150,7 +1171,7 @@
     border-radius: 10px;
     padding: 12px 14px;
   }
-  .cqs3-filter-bar {
+  .cqs4-filter-bar {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -1159,14 +1180,14 @@
     padding: 10px;
     border-radius: 10px;
   }
-  .cqs3-city-block {
+  .cqs4-city-block {
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
     background: #ffffff;
   }
-  .cqs3-city-head {
+  .cqs4-city-head {
     background: #0f172a;
     color: #ffffff;
     padding: 10px 14px;
@@ -1176,164 +1197,266 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .cqs3-city-name {
+  .cqs4-city-name {
     font-weight: 800;
     font-size: 0.98rem;
     color: #fde047;
   }
-  .cqs3-table-scroll {
+  .cqs4-table-scroll {
     width: 100%;
     overflow-x: auto;
   }
-  .cqs3-table {
+  .cqs4-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.87rem;
-    min-width: 680px;
+    font-size: 0.85rem;
+    min-width: 640px;
   }
-  .cqs3-table th {
+  .cqs4-table th {
     background: #f8fafc;
     color: #1e293b;
     font-weight: 700;
     text-align: left;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-bottom: 2px solid #e2e8f0;
   }
-  .cqs3-table td {
-    padding: 10px 12px;
+  .cqs4-table td {
+    padding: 9px 11px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
   }
-  .cqs3-badge {
+  .cqs4-badge {
     display: inline-block;
-    padding: 4px 9px;
+    padding: 3px 9px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     white-space: nowrap;
   }
-  .b3-wait { background: #fef3c7; color: #92400e; }
-  .b3-load { background: #dbeafe; color: #1e40af; }
-  .b3-done { background: #dcfce7; color: #166534; }
-  .cqs3-act-btn {
+  .b4-wait { background: #fef3c7; color: #92400e; }
+  .b4-load { background: #dbeafe; color: #1e40af; }
+  .b4-done { background: #dcfce7; color: #166534; }
+  .cqs4-act-btn {
     border: none;
-    padding: 6px 9px;
+    padding: 5px 9px;
     border-radius: 7px;
     font-size: 0.75rem;
     font-weight: 700;
     color: #ffffff;
     cursor: pointer;
     margin-right: 4px;
-    margin-bottom: 4px;
-  }
-  .cqs3-time-sub {
-    display: block;
-    font-size: 0.73rem;
-    color: #475569;
-    margin-top: 2px;
+    margin-bottom: 3px;
   }
   @media print {
     body * { visibility: hidden; }
-    #cqs-v3-system, #cqs-v3-system * { visibility: visible; }
-    #cqs-v3-system { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    #cqs-v4-system, #cqs-v4-system * { visibility: visible; }
+    #cqs-v4-system { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
     .no-print { display: none !important; }
   }
 </style>
 
-<section id="cqs-v3-system" aria-label="የመዳረሻ ከተሞች ሰንጠረዥ እና የባለሙያ ቁጥጥር">
+<section id="cqs-v4-system" aria-label="የመዳረሻ ከተሞች ሰንጠረዥ እና የመለያ ቁጥጥር">
   <!-- ራስጌ -->
-  <div class="cqs3-header">
+  <div class="cqs4-header">
     <div>
       <h2>🚌 የመዳረሻ ከተሞች ሰንጠረዥ እና የሹፌሮች ተራ ሲስተም</h2>
-      <p>ለባለሙያዎች ምቹ የ«መጫን ጀመረ» እና «ጭኖ ወጣ» ምልክት መስጫ፣ የከተማ ሰንጠረዦች እና የዕለቱ ቁጥጥር</p>
+      <p>በአድሚን የሚሰጥ ዩዘር፣ ፓስወርድ እና መለያ ኮድ | የጠፋ ፓስወርድ ማደሻ | ረዳት አድሚኖች</p>
     </div>
     <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" class="cqs3-btn cqs3-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
-      <button type="button" class="cqs3-btn cqs3-btn-gold" onclick="cqs3ToggleOfficer()">🛡️ የባለሙያ መቆጣጠሪያ</button>
+      <button type="button" class="cqs4-btn cqs4-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
+      <button type="button" class="cqs4-btn cqs4-btn-gold" onclick="cqs4ToggleAuthPanel()">🔐 መግቢያ / መለያ</button>
     </div>
   </div>
 
-  <!-- የዕለቱ ማጠቃለያ ካርዶች (በንክኪ ሁኔታ ማጣሪያ ይሰራሉ) -->
-  <div class="cqs3-stats-grid" id="cqs3-stats-area"></div>
+  <!-- የአሁኑ ተጠቃሚ ሁኔታ መስመር -->
+  <div id="cqs4-session-bar" class="cqs4-session-bar no-print">
+    <div id="cqs4-who-text">👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong></div>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+      <button type="button" class="cqs4-act-btn" style="background: #1e3a8a; margin: 0;" onclick="cqs4OpenLogin()">ግባ (Login)</button>
+      <button type="button" id="cqs4-logout-btn" class="cqs4-act-btn" style="background: #b91c1c; margin: 0; display: none;" onclick="cqs4Logout()">ውጣ (Logout)</button>
+    </div>
+  </div>
 
-  <!-- የባለሙያ መግቢያ፣ ከተማ መጨመሪያ እና አስተዳደር -->
-  <div id="cqs3-officer-panel" class="cqs3-officer-panel no-print">
-    <div id="cqs3-auth-box">
-      <div class="cqs3-field">
-        <label for="cqs3-code-input">የባለሙያ መለያ ኮድ ያስገቡ (መኪና ሲጭን/ሲወጣ ምልክት ለማድረግ እና ከተማ ለመጨመር)</label>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="password" id="cqs3-code-input" class="cqs3-input" placeholder="ኮድ ያስገቡ (admin1)..." style="flex: 1; min-width: 180px;">
-          <button type="button" class="cqs3-act-btn" style="background: #1e3a8a; padding: 10px 16px; margin: 0;" onclick="cqs3Unlock()">ክፈት</button>
+  <!-- የዩዘር፣ ፓስወርድ እና የመለያ ኮድ መግቢያ ፎርም -->
+  <div id="cqs4-auth-panel" class="cqs4-auth-panel no-print">
+    <h3 style="margin: 0 0 10px; font-size: 0.95rem; color: #1e3a8a;">🔑 በአድሚን በተሰጠ ዩዘር፣ ፓስወርድ እና መለያ ኮድ ይግቡ</h3>
+    <form onsubmit="cqs4DoLogin(event)">
+      <div class="cqs4-form-grid">
+        <div class="cqs4-field">
+          <label for="cqs4-login-user">ዩዘር (Username) *</label>
+          <input type="text" id="cqs4-login-user" class="cqs4-input" placeholder="ለምሳሌ፦ admin" required>
+        </div>
+        <div class="cqs4-field">
+          <label for="cqs4-login-pass">ፓስወርድ (Password) *</label>
+          <input type="password" id="cqs4-login-pass" class="cqs4-input" placeholder="ፓስወርድ ያስገቡ" required>
+        </div>
+        <div class="cqs4-field">
+          <label for="cqs4-login-code">የመለያ ኮድ (Access Code) *</label>
+          <input type="text" id="cqs4-login-code" class="cqs4-input" placeholder="ለምሳሌ፦ admin1" required>
         </div>
       </div>
+      <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="submit" class="cqs4-act-btn" style="background: #15803d; padding: 9px 16px; margin: 0;">✅ ወደ ስርዓቱ ግባ</button>
+        <button type="button" class="cqs4-act-btn" style="background: #64748b; padding: 9px 14px; margin: 0;" onclick="cqs4CloseAuthPanel()">ዝጋ</button>
+      </div>
+    </form>
+    <div style="margin-top: 8px; font-size: 0.78rem; color: #475569;">
+      * የመጀመሪያ ዋና አድሚን መነሻ መረጃ፦ ዩዘር <code>admin</code> | ፓስወርድ <code>1234</code> | መለያ ኮድ <code>admin1</code> (ገብተው መቀየር ይችላሉ)
+    </div>
+  </div>
+
+  <!-- የአድሚን ማዕከል (መለያ መስጠት፣ የጠፋ ፓስወርድ ማደስ፣ ረዳት አድሚን መጨመር እና ከተማ ማከል) -->
+  <div id="cqs4-admin-console" class="cqs4-admin-console no-print">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <strong style="color: #92400e; font-size: 0.95rem;">🛡️ የአድሚን አስተዳደር ማዕከል</strong>
+      <button type="button" class="cqs4-act-btn" style="background: #334155; margin: 0;" onclick="cqs4ToggleConsoleBody()">ማዕከሉን ክፈት / ደብቅ</button>
     </div>
 
-    <div id="cqs3-admin-box" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-        <span style="color: #15803d; font-weight: 800; font-size: 0.88rem;">✅ የባለሙያ ቁጥጥር ሁነታ ክፍት ነው — በቀጥታ «መጫን ጀመረ» እና «ጭኖ ወጣ» ምልክት ማድረግ ይችላሉ</span>
-        <button type="button" class="cqs3-act-btn" style="background: #b91c1c; margin: 0;" onclick="cqs3Lock()">ዝጋ</button>
+    <div id="cqs4-console-body">
+      <!-- 1. ለባለሙያ ወይም ለረዳት አድሚን አዲስ ዩዘር፣ ፓስወርድ እና መለያ ኮድ መስጠት -->
+      <div class="cqs4-subcard">
+        <h3>1. ለባለሙያ ወይም ለረዳት አድሚን አዲስ መለያ ስጥ (ዩዘር + ፓስወርድ + መለያ ኮድ)</h3>
+        <form onsubmit="cqs4CreateAccount(event)">
+          <div class="cqs4-form-grid">
+            <div class="cqs4-field">
+              <label for="cqs4-new-fullname">ሙሉ ስም *</label>
+              <input type="text" id="cqs4-new-fullname" class="cqs4-input" placeholder="ለምሳሌ፦ አበበ በቀለ" required>
+            </div>
+            <div class="cqs4-field">
+              <label for="cqs4-new-username">ዩዘር (Username) *</label>
+              <input type="text" id="cqs4-new-username" class="cqs4-input" placeholder="ለምሳሌ፦ officer1" required>
+            </div>
+            <div class="cqs4-field">
+              <label for="cqs4-new-password">ፓስወርድ (Password) *</label>
+              <input type="text" id="cqs4-new-password" class="cqs4-input" placeholder="ፓስወርድ ይፍጠሩ" required>
+            </div>
+            <div class="cqs4-field">
+              <label for="cqs4-new-code">የተሰጠ መለያ ኮድ *</label>
+              <input type="text" id="cqs4-new-code" class="cqs4-input" placeholder="ለምሳሌ፦ CODE-101" required>
+            </div>
+            <div class="cqs4-field">
+              <label for="cqs4-new-role">የመለያ ኃላፊነት *</label>
+              <select id="cqs4-new-role" class="cqs4-select">
+                <option value="OFFICER">ባለሙያ (ተራ እና ከተማ መቆጣጠሪያ)</option>
+                <option value="ADMIN">ረዳት አድሚን (አድሚን ሆኖ የሚያግዝ)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="cqs4-act-btn" style="background: #15803d; padding: 9px 15px; margin-top: 10px;">
+            ➕ መለያ ፍጠር እና አስቀምጥ
+          </button>
+        </form>
       </div>
-      <div class="cqs3-field">
-        <label for="cqs3-panel-city-input">+ በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ እዚህ ይጻፉ</label>
+
+      <!-- 2. ፓስወርድ ሲጠፋ አዲስ ፓስወርድ ማዘጋጀት (Password Reset) -->
+      <div class="cqs4-subcard">
+        <h3>2. የጠፋ ፓስወርድ ማደስ (Password Reset ለባለሙያ / አድሚን)</h3>
+        <div class="cqs4-form-grid">
+          <div class="cqs4-field">
+            <label for="cqs4-reset-user">መለያ ይምረጡ</label>
+            <select id="cqs4-reset-user" class="cqs4-select"></select>
+          </div>
+          <div class="cqs4-field">
+            <label for="cqs4-reset-newpass">አዲስ ፓስወርድ ይጻፉ *</label>
+            <input type="text" id="cqs4-reset-newpass" class="cqs4-input" placeholder="አዲስ ፓስወርድ">
+          </div>
+          <div class="cqs4-field">
+            <label for="cqs4-reset-newcode">አዲስ መለያ ኮድ (አማራጭ)</label>
+            <input type="text" id="cqs4-reset-newcode" class="cqs4-input" placeholder="ካልተቀየረ የነበረው ይቆያል">
+          </div>
+        </div>
+        <button type="button" class="cqs4-act-btn" style="background: #d97706; padding: 9px 15px; margin-top: 10px;" onclick="cqs4ResetPassword()">
+          🔄 አዲስ ፓስወርድ አዘጋጅ
+        </button>
+      </div>
+
+      <!-- 3. የተመዘገቡ መለያዎች ዝርዝር (ረዳት አድሚን ማድረግ / ማንሳት / ማጥፋት) -->
+      <div class="cqs4-subcard">
+        <h3>3. የተሰጡ መለያዎች እና ረዳት አድሚኖች ዝርዝር</h3>
+        <div class="cqs4-table-scroll">
+          <table class="cqs4-table">
+            <thead>
+              <tr>
+                <th>ስም</th>
+                <th>ዩዘር</th>
+                <th>ፓስወርድ</th>
+                <th>መለያ ኮድ</th>
+                <th>ደረጃ</th>
+                <th>የአድሚን እርምጃ</th>
+              </tr>
+            </thead>
+            <tbody id="cqs4-accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. አዲስ የመዳረሻ ከተማ መጨመሪያ -->
+      <div class="cqs4-subcard">
+        <h3>4. በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ ያክሉ</h3>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" id="cqs3-panel-city-input" class="cqs3-input" placeholder="ለምሳሌ፦ ባቱ (ዝዋይ) ወይም ድሬዳዋ" style="flex: 1; min-width: 180px;">
-          <button type="button" class="cqs3-act-btn" style="background: #15803d; padding: 10px 16px; margin: 0;" onclick="cqs3AddCityFromInput('cqs3-panel-city-input')">ከተማ ጨምር</button>
+          <input type="text" id="cqs4-panel-city" class="cqs4-input" placeholder="አዲስ የመዳረሻ ከተማ ስም..." style="flex: 1; min-width: 180px;">
+          <button type="button" class="cqs4-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin: 0;" onclick="cqs4AddCityFrom('cqs4-panel-city')">
+            + ከተማ ጨምር
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- የዕለቱ ማጠቃለያ ካርዶች -->
+  <div class="cqs4-stats-grid" id="cqs4-stats-area"></div>
 
   <!-- የሹፌር ተራ መመዝገቢያ ፎርማት -->
-  <form id="cqs3-register-form" class="no-print" onsubmit="cqs3Register(event)">
-    <div class="cqs3-form-grid">
-      <div class="cqs3-field">
-        <label for="cqs3-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
-        <select id="cqs3-city-select" class="cqs3-select" required></select>
+  <form id="cqs4-register-form" class="no-print" onsubmit="cqs4RegisterVehicle(event)">
+    <div class="cqs4-form-grid">
+      <div class="cqs4-field">
+        <label for="cqs4-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
+        <select id="cqs4-city-select" class="cqs4-select" required></select>
       </div>
-      <div class="cqs3-field">
-        <label for="cqs3-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
-        <input type="text" id="cqs3-plate-input" class="cqs3-input" placeholder="ለምሳሌ፦ 3-A12345" required>
+      <div class="cqs4-field">
+        <label for="cqs4-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
+        <input type="text" id="cqs4-plate-input" class="cqs4-input" placeholder="ለምሳሌ፦ 3-A12345" required>
       </div>
-      <div class="cqs3-field">
-        <label for="cqs3-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
-        <input type="tel" id="cqs3-phone-input" class="cqs3-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
+      <div class="cqs4-field">
+        <label for="cqs4-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
+        <input type="tel" id="cqs4-phone-input" class="cqs4-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
       </div>
     </div>
 
-    <!-- በምርጫ ሳጥን ውስጥ ከሌለ ባለሙያዎች በቀጥታ የሚጽፉበት መስጫ -->
-    <div class="cqs3-inline-write">
+    <!-- በምርጫ ሳጥን ውስጥ ከሌለ ባለሙያዎች/አድሚኖች በቀጥታ የሚጽፉበት መስጫ -->
+    <div class="cqs4-inline-write">
       <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
-        ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች እዚህ መጻፍ ይችላሉ)፦
+        ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች/አድሚኖች እዚህ መጻፍ ይችላሉ)፦
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <input type="text" id="cqs3-quick-city" class="cqs3-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
-        <button type="button" class="cqs3-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="cqs3AddCityFromInput('cqs3-quick-city')">
+        <input type="text" id="cqs4-quick-city" class="cqs4-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
+        <button type="button" class="cqs4-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="cqs4AddCityFrom('cqs4-quick-city')">
           + ከተማ ጨምር እና ምረጥ
         </button>
       </div>
     </div>
 
-    <button type="submit" class="cqs3-primary-btn">
+    <button type="submit" class="cqs4-primary-btn">
       🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
     </button>
   </form>
 
   <!-- የተራ ቲኬት ማሳያ -->
-  <div id="cqs3-ticket-card" class="cqs3-ticket-box no-print">
+  <div id="cqs4-ticket-card" class="cqs4-ticket-box no-print">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
       <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
-      <button type="button" class="cqs3-act-btn" style="background: #15803d; margin: 0;" onclick="cqs3CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
+      <button type="button" class="cqs4-act-btn" style="background: #15803d; margin: 0;" onclick="cqs4CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
     </div>
-    <div id="cqs3-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
+    <div id="cqs4-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
   </div>
 
   <!-- ፍለጋ፣ የከተማ ሰንጠረዥ ማጣሪያ እና የሁኔታ ማጣሪያ -->
-  <div class="cqs3-filter-bar no-print">
-    <input type="text" id="cqs3-search" class="cqs3-input" oninput="cqs3Render()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
-    <select id="cqs3-filter-city" class="cqs3-select" onchange="cqs3Render()" style="width: auto; min-width: 165px;">
+  <div class="cqs4-filter-bar no-print">
+    <input type="text" id="cqs4-search" class="cqs4-input" oninput="cqs4RenderAll()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
+    <select id="cqs4-filter-city" class="cqs4-select" onchange="cqs4RenderAll()" style="width: auto; min-width: 165px;">
       <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
     </select>
-    <select id="cqs3-filter-status" class="cqs3-select" onchange="cqs3Render()" style="width: auto; min-width: 155px;">
+    <select id="cqs4-filter-status" class="cqs4-select" onchange="cqs4RenderAll()" style="width: auto; min-width: 155px;">
       <option value="ALL">ሁሉም ሁኔታዎች</option>
       <option value="WAITING">🟡 በተራ ላይ</option>
       <option value="LOADING">🔵 እየጫኑ ያሉ</option>
@@ -1342,15 +1465,16 @@
   </div>
 
   <!-- የእያንዳንዱ መዳረሻ ከተማ ሰንጠረዦች -->
-  <div id="cqs3-tables-area"></div>
+  <div id="cqs4-tables-area"></div>
 </section>
 
 <script>
   (function() {
-    const CITY_KEY = "mada_cqs3_cities_v3";
-    const ENTRY_KEY = "mada_cqs3_entries_v3";
-    const ADMIN_CODE = "admin1";
-    let cqs3Officer = false;
+    const CITIES_LS = "mada_cqs4_cities_v4";
+    const ENTRIES_LS = "mada_cqs4_entries_v4";
+    const ACCOUNTS_LS = "mada_cqs4_accounts_v4";
+    const SESSION_LS = "mada_cqs4_session_v4";
+
     let lastTicketText = "";
 
     const DEFAULT_CITIES = [
@@ -1362,14 +1486,73 @@
       "ሀዋሳ"
     ];
 
-    function nowTimeStr() {
+    const DEFAULT_ACCOUNTS = [
+      {
+        id: "super_admin_1",
+        fullName: "ዋና አድሚን",
+        username: "admin",
+        password: "1234",
+        accessCode: "admin1",
+        role: "SUPER_ADMIN"
+      }
+    ];
+
+    function nowClock() {
       return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
-    function getCities() {
-      const raw = localStorage.getItem(CITY_KEY);
+    function getAccounts() {
+      const raw = localStorage.getItem(ACCOUNTS_LS);
       if (!raw) {
-        localStorage.setItem(CITY_KEY, JSON.stringify(DEFAULT_CITIES));
+        localStorage.setItem(ACCOUNTS_LS, JSON.stringify(DEFAULT_ACCOUNTS));
+        return DEFAULT_ACCOUNTS.slice();
+      }
+      try {
+        const list = JSON.parse(raw);
+        if (!Array.isArray(list) || list.length === 0) {
+          localStorage.setItem(ACCOUNTS_LS, JSON.stringify(DEFAULT_ACCOUNTS));
+          return DEFAULT_ACCOUNTS.slice();
+        }
+        return list;
+      } catch (e) {
+        return DEFAULT_ACCOUNTS.slice();
+      }
+    }
+
+    function saveAccounts(list) {
+      localStorage.setItem(ACCOUNTS_LS, JSON.stringify(list));
+    }
+
+    function getCurrentSession() {
+      try {
+        return JSON.parse(localStorage.getItem(SESSION_LS) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setCurrentSession(sess) {
+      if (sess) {
+        localStorage.setItem(SESSION_LS, JSON.stringify(sess));
+      } else {
+        localStorage.removeItem(SESSION_LS);
+      }
+    }
+
+    function isAnyAdmin() {
+      const s = getCurrentSession();
+      return !!(s && (s.role === "SUPER_ADMIN" || s.role === "ADMIN"));
+    }
+
+    function isStaffLoggedIn() {
+      const s = getCurrentSession();
+      return !!(s && (s.role === "SUPER_ADMIN" || s.role === "ADMIN" || s.role === "OFFICER"));
+    }
+
+    function getCities() {
+      const raw = localStorage.getItem(CITIES_LS);
+      if (!raw) {
+        localStorage.setItem(CITIES_LS, JSON.stringify(DEFAULT_CITIES));
         return DEFAULT_CITIES.slice();
       }
       try {
@@ -1380,43 +1563,29 @@
       }
     }
 
-    function setCities(list) {
-      localStorage.setItem(CITY_KEY, JSON.stringify(list));
+    function saveCities(list) {
+      localStorage.setItem(CITIES_LS, JSON.stringify(list));
     }
 
     function getEntries() {
       try {
-        return JSON.parse(localStorage.getItem(ENTRY_KEY) || "[]");
+        return JSON.parse(localStorage.getItem(ENTRIES_LS) || "[]");
       } catch (e) {
         return [];
       }
     }
 
-    function setEntries(list) {
-      localStorage.setItem(ENTRY_KEY, JSON.stringify(list));
+    function saveEntries(list) {
+      localStorage.setItem(ENTRIES_LS, JSON.stringify(list));
     }
 
-    function applyOfficerUiState() {
-      const authBox = document.getElementById("cqs3-auth-box");
-      const adminBox = document.getElementById("cqs3-admin-box");
-      const panel = document.getElementById("cqs3-officer-panel");
-      if (cqs3Officer) {
-        if (panel) panel.style.display = "block";
-        if (authBox) authBox.style.display = "none";
-        if (adminBox) adminBox.style.display = "block";
-      } else {
-        if (authBox) authBox.style.display = "block";
-        if (adminBox) adminBox.style.display = "none";
-      }
-    }
-
-    function syncDropdowns(selectCity) {
+    function syncCitySelects(pickCity) {
       const cities = getCities();
-      const sel = document.getElementById("cqs3-city-select");
-      const flt = document.getElementById("cqs3-filter-city");
+      const sel = document.getElementById("cqs4-city-select");
+      const flt = document.getElementById("cqs4-filter-city");
       if (!sel || !flt) return;
 
-      const prevSel = selectCity || sel.value;
+      const prevSel = pickCity || sel.value;
       const prevFlt = flt.value;
 
       sel.innerHTML = '<option value="">-- የመዳረሻ ከተማ ይምረጡ --</option>';
@@ -1438,54 +1607,178 @@
       if (prevFlt === "ALL" || cities.includes(prevFlt)) flt.value = prevFlt;
     }
 
-    window.cqs3ToggleOfficer = function() {
-      const el = document.getElementById("cqs3-officer-panel");
-      if (!el) return;
-      el.style.display = (el.style.display === "block") ? "none" : "block";
-    };
-
-    function ensureOfficerAccess() {
-      if (cqs3Officer) return true;
-      const code = prompt("የባለሙያ ኮድ ያስገቡ (admin1)፦");
-      if (code === ADMIN_CODE) {
-        cqs3Officer = true;
-        applyOfficerUiState();
-        cqs3Render();
-        return true;
-      }
-      alert("የባለሙያ ኮድ ትክክል አይደለም።");
-      return false;
+    function syncResetDropdown() {
+      const sel = document.getElementById("cqs4-reset-user");
+      if (!sel) return;
+      const accounts = getAccounts();
+      sel.innerHTML = accounts
+        .map(a => '<option value="' + a.id + '">' + a.fullName + ' (' + a.username + ')</option>')
+        .join("");
     }
 
-    window.cqs3Unlock = function() {
-      const inp = document.getElementById("cqs3-code-input");
-      if (!inp) return;
-      if (inp.value.trim() === ADMIN_CODE) {
-        cqs3Officer = true;
-        inp.value = "";
-        applyOfficerUiState();
-        cqs3Render();
-      } else {
-        alert("የባለሙያ ኮድ ትክክል አይደለም።");
+    window.cqs4ToggleAuthPanel = function() {
+      const p = document.getElementById("cqs4-auth-panel");
+      if (!p) return;
+      p.style.display = (p.style.display === "block") ? "none" : "block";
+    };
+
+    window.cqs4OpenLogin = function() {
+      const p = document.getElementById("cqs4-auth-panel");
+      if (p) p.style.display = "block";
+    };
+
+    window.cqs4CloseAuthPanel = function() {
+      const p = document.getElementById("cqs4-auth-panel");
+      if (p) p.style.display = "none";
+    };
+
+    window.cqs4DoLogin = function(ev) {
+      ev.preventDefault();
+      const u = (document.getElementById("cqs4-login-user").value || "").trim();
+      const p = (document.getElementById("cqs4-login-pass").value || "").trim();
+      const c = (document.getElementById("cqs4-login-code").value || "").trim();
+
+      const accounts = getAccounts();
+      const found = accounts.find(acc =>
+        acc.username.toLowerCase() === u.toLowerCase() &&
+        acc.password === p &&
+        acc.accessCode === c
+      );
+
+      if (!found) {
+        alert("❌ ዩዘር፣ ፓስወርድ ወይም በአድሚኑ የተሰጠ መለያ ኮድ ትክክል አይደለም።");
+        return;
       }
+
+      setCurrentSession({
+        id: found.id,
+        fullName: found.fullName,
+        username: found.username,
+        role: found.role
+      });
+
+      document.getElementById("cqs4-login-pass").value = "";
+      document.getElementById("cqs4-login-code").value = "";
+      document.getElementById("cqs4-auth-panel").style.display = "none";
+      cqs4RenderAll();
+      alert("✅ እንኳን ደህና መጡ፣ " + found.fullName + "!");
     };
 
-    window.cqs3Lock = function() {
-      cqs3Officer = false;
-      applyOfficerUiState();
-      cqs3Render();
+    window.cqs4Logout = function() {
+      setCurrentSession(null);
+      cqs4RenderAll();
     };
 
-    window.cqs3FilterByStat = function(statusVal) {
-      const stSel = document.getElementById("cqs3-filter-status");
-      if (stSel) {
-        stSel.value = statusVal;
-        cqs3Render();
+    window.cqs4ToggleConsoleBody = function() {
+      const body = document.getElementById("cqs4-console-body");
+      if (!body) return;
+      body.style.display = (body.style.display === "none") ? "block" : "none";
+    };
+
+    window.cqs4CreateAccount = function(ev) {
+      ev.preventDefault();
+      if (!isAnyAdmin()) {
+        alert("ይህን የሚያደርገው አድሚን ብቻ ነው።");
+        return;
       }
+
+      const fullName = document.getElementById("cqs4-new-fullname").value.trim();
+      const username = document.getElementById("cqs4-new-username").value.trim();
+      const password = document.getElementById("cqs4-new-password").value.trim();
+      const accessCode = document.getElementById("cqs4-new-code").value.trim();
+      const role = document.getElementById("cqs4-new-role").value;
+
+      if (!fullName || !username || !password || !accessCode) return;
+
+      const accounts = getAccounts();
+      if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+        alert("⚠️ ይህ ዩዘር («" + username + "») ቀድሞውኑ አለ።");
+        return;
+      }
+
+      accounts.push({
+        id: "acc_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        fullName: fullName,
+        username: username,
+        password: password,
+        accessCode: accessCode,
+        role: role
+      });
+
+      saveAccounts(accounts);
+      document.getElementById("cqs4-new-fullname").value = "";
+      document.getElementById("cqs4-new-username").value = "";
+      document.getElementById("cqs4-new-password").value = "";
+      document.getElementById("cqs4-new-code").value = "";
+      cqs4RenderAll();
+      alert("✅ አዲስ መለያ ተፈጥሯል!\nዩዘር፦ " + username + "\nፓስወርድ፦ " + password + "\nመለያ ኮድ፦ " + accessCode);
     };
 
-    window.cqs3AddCityFromInput = function(inputId) {
-      if (!ensureOfficerAccess()) return;
+    window.cqs4ResetPassword = function() {
+      if (!isAnyAdmin()) {
+        alert("ፓስወርድ ማደስ የሚችለው አድሚን ብቻ ነው።");
+        return;
+      }
+
+      const targetId = document.getElementById("cqs4-reset-user").value;
+      const newPass = document.getElementById("cqs4-reset-newpass").value.trim();
+      const newCode = document.getElementById("cqs4-reset-newcode").value.trim();
+
+      if (!targetId || !newPass) {
+        alert("እባክዎ መለያ ይምረጡ እና አዲስ ፓስወርድ ያስገቡ።");
+        return;
+      }
+
+      const accounts = getAccounts();
+      let updatedUser = "";
+      const nextList = accounts.map(acc => {
+        if (acc.id !== targetId) return acc;
+        updatedUser = acc.username;
+        return Object.assign({}, acc, {
+          password: newPass,
+          accessCode: newCode ? newCode : acc.accessCode
+        });
+      });
+
+      saveAccounts(nextList);
+      document.getElementById("cqs4-reset-newpass").value = "";
+      document.getElementById("cqs4-reset-newcode").value = "";
+      cqs4RenderAll();
+      alert("✅ ለ«" + updatedUser + "» አዲስ ፓስወርድ በተሳካ ሁኔታ ተዘጋጅቷል።");
+    };
+
+    window.cqs4ToggleAdminRole = function(accId) {
+      if (!isAnyAdmin()) return;
+      const accounts = getAccounts();
+      const nextList = accounts.map(acc => {
+        if (acc.id !== accId || acc.role === "SUPER_ADMIN") return acc;
+        const nextRole = (acc.role === "ADMIN") ? "OFFICER" : "ADMIN";
+        return Object.assign({}, acc, { role: nextRole });
+      });
+      saveAccounts(nextList);
+      cqs4RenderAll();
+    };
+
+    window.cqs4DeleteAccount = function(accId) {
+      if (!isAnyAdmin()) return;
+      const accounts = getAccounts();
+      const target = accounts.find(a => a.id === accId);
+      if (!target || target.role === "SUPER_ADMIN") {
+        alert("ዋናው አድሚን መለያ አይሰረዝም።");
+        return;
+      }
+      if (!confirm("የ«" + target.username + "» መለያ ይሰረዝ?")) return;
+      saveAccounts(accounts.filter(a => a.id !== accId));
+      cqs4RenderAll();
+    };
+
+    window.cqs4AddCityFrom = function(inputId) {
+      if (!isStaffLoggedIn()) {
+        alert("መዳረሻ ከተማ ለመጨመር በአድሚኑ በተሰጠ መለያ ይግቡ።");
+        cqs4OpenLogin();
+        return;
+      }
+
       const inp = document.getElementById(inputId);
       if (!inp) return;
       const clean = inp.value.trim();
@@ -1500,52 +1793,53 @@
 
       if (!existing) {
         cities.push(finalCity);
-        setCities(cities);
+        saveCities(cities);
       }
 
       inp.value = "";
-      syncDropdowns(finalCity);
-      cqs3Render();
-      alert("«" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
+      syncCitySelects(finalCity);
+      cqs4RenderAll();
+      alert("✅ «" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
     };
 
-    window.cqs3RenameCity = function(oldCity) {
-      if (!ensureOfficerAccess()) return;
+    window.cqs4RenameCity = function(oldCity) {
+      if (!isAnyAdmin()) {
+        alert("የከተማ ስም መቀየር የሚችለው አድሚን ብቻ ነው።");
+        return;
+      }
       const nextName = prompt("አዲሱን የከተማ ስም ያስገቡ፦", oldCity);
       if (!nextName) return;
       const clean = nextName.trim();
       if (!clean || clean === oldCity) return;
 
-      const cities = getCities().map(c => (c === oldCity ? clean : c));
-      setCities(cities);
-
-      const entries = getEntries().map(e => (e.city === oldCity ? Object.assign({}, e, { city: clean }) : e));
-      setEntries(entries);
-
-      syncDropdowns(clean);
-      cqs3Render();
+      saveCities(getCities().map(c => (c === oldCity ? clean : c)));
+      saveEntries(getEntries().map(e => (e.city === oldCity ? Object.assign({}, e, { city: clean }) : e)));
+      syncCitySelects(clean);
+      cqs4RenderAll();
     };
 
-    window.cqs3DeleteCity = function(cityName) {
-      if (!ensureOfficerAccess()) return;
+    window.cqs4DeleteCity = function(cityName) {
+      if (!isAnyAdmin()) {
+        alert("ከተማ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
+        return;
+      }
       const cities = getCities();
       if (cities.length <= 1) {
         alert("ቢያንስ አንድ የመዳረሻ ከተማ መቆየት አለበት።");
         return;
       }
       if (!confirm("«" + cityName + "» ከተማ እና ሰንጠረዡ ይጥፋ?")) return;
-
-      setCities(cities.filter(c => c !== cityName));
-      setEntries(getEntries().filter(e => e.city !== cityName));
-      syncDropdowns();
-      cqs3Render();
+      saveCities(cities.filter(c => c !== cityName));
+      saveEntries(getEntries().filter(e => e.city !== cityName));
+      syncCitySelects();
+      cqs4RenderAll();
     };
 
-    window.cqs3Register = function(ev) {
+    window.cqs4RegisterVehicle = function(ev) {
       ev.preventDefault();
-      const city = document.getElementById("cqs3-city-select").value;
-      const plate = document.getElementById("cqs3-plate-input").value.trim().toUpperCase();
-      const phone = document.getElementById("cqs3-phone-input").value.trim();
+      const city = document.getElementById("cqs4-city-select").value;
+      const plate = document.getElementById("cqs4-plate-input").value.trim().toUpperCase();
+      const phone = document.getElementById("cqs4-phone-input").value.trim();
       if (!city || !plate || !phone) return;
 
       const entries = getEntries();
@@ -1556,7 +1850,7 @@
       }
 
       const citySeq = entries.filter(e => e.city === city).length + 1;
-      const timeNow = nowTimeStr();
+      const tNow = nowClock();
 
       entries.push({
         id: Date.now() + Math.floor(Math.random() * 1000),
@@ -1565,32 +1859,32 @@
         plate: plate,
         phone: phone,
         status: "WAITING",
-        regTime: timeNow,
+        regTime: tNow,
         loadStartTime: "",
         departTime: ""
       });
 
-      setEntries(entries);
-      document.getElementById("cqs3-plate-input").value = "";
-      document.getElementById("cqs3-phone-input").value = "";
+      saveEntries(entries);
+      document.getElementById("cqs4-plate-input").value = "";
+      document.getElementById("cqs4-phone-input").value = "";
 
-      lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + timeNow;
-      const tCard = document.getElementById("cqs3-ticket-card");
-      const tDetails = document.getElementById("cqs3-ticket-details");
-      if (tCard && tDetails) {
-        tDetails.innerHTML =
+      lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + tNow;
+      const card = document.getElementById("cqs4-ticket-card");
+      const det = document.getElementById("cqs4-ticket-details");
+      if (card && det) {
+        det.innerHTML =
           "📍 መዳረሻ ከተማ፦ <strong>" + city + "</strong> &nbsp;|&nbsp; " +
           "🎫 የተራ ቁጥር፦ <strong>#" + citySeq + "</strong><br>" +
           "🚘 ታርጋ፦ <strong>" + plate + "</strong> &nbsp;|&nbsp; " +
           "📞 ስልክ፦ <strong>" + phone + "</strong> &nbsp;|&nbsp; " +
-          "🕒 ሰዓት፦ <strong>" + timeNow + "</strong>";
-        tCard.style.display = "block";
+          "🕒 ሰዓት፦ <strong>" + tNow + "</strong>";
+        card.style.display = "block";
       }
 
-      cqs3Render();
+      cqs4RenderAll();
     };
 
-    window.cqs3CopyTicket = function() {
+    window.cqs4CopyTicket = function() {
       if (!lastTicketText) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastTicketText).then(() => alert("የተራ ቲኬት ኮፒ ተደርጓል።")).catch(() => {
@@ -1601,12 +1895,16 @@
       }
     };
 
-    // ባለሙያው መኪና ሲጭን ወይም ጭኖ ሲወጣ በፍጥነት ምልክት የሚያደርግበት ተግባር
-    window.cqs3MarkEvent = function(id, nextStatus) {
-      if (!ensureOfficerAccess()) return;
-      const tNow = nowTimeStr();
+    window.cqs4MarkStatus = function(entryId, nextStatus) {
+      if (!isStaffLoggedIn()) {
+        alert("መኪና ሲጭን ወይም ጭኖ ሲወጣ ምልክት ለማድረግ በአድሚኑ በተሰጠ መለያ ይግቡ።");
+        cqs4OpenLogin();
+        return;
+      }
+
+      const tNow = nowClock();
       const entries = getEntries().map(e => {
-        if (e.id !== id) return e;
+        if (e.id !== entryId) return e;
         const copy = Object.assign({}, e, { status: nextStatus });
         if (nextStatus === "LOADING") {
           copy.loadStartTime = copy.loadStartTime || tNow;
@@ -1618,19 +1916,87 @@
         }
         return copy;
       });
-      setEntries(entries);
-      cqs3Render();
+      saveEntries(entries);
+      cqs4RenderAll();
     };
 
-    window.cqs3DeleteEntry = function(id) {
-      if (!ensureOfficerAccess()) return;
+    window.cqs4DeleteEntry = function(entryId) {
+      if (!isAnyAdmin()) {
+        alert("መዝገብ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
+        return;
+      }
       if (!confirm("ይህ የተሽከርካሪ ተራ መዝገብ ይሰረዝ?")) return;
-      setEntries(getEntries().filter(e => e.id !== id));
-      cqs3Render();
+      saveEntries(getEntries().filter(e => e.id !== entryId));
+      cqs4RenderAll();
     };
+
+    window.cqs4FilterStat = function(st) {
+      const sel = document.getElementById("cqs4-filter-status");
+      if (sel) {
+        sel.value = st;
+        cqs4RenderAll();
+      }
+    };
+
+    function renderSessionAndAdminConsole() {
+      const sess = getCurrentSession();
+      const whoEl = document.getElementById("cqs4-who-text");
+      const logoutBtn = document.getElementById("cqs4-logout-btn");
+      const consoleEl = document.getElementById("cqs4-admin-console");
+
+      if (!sess) {
+        if (whoEl) whoEl.innerHTML = '👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong>';
+        if (logoutBtn) logoutBtn.style.display = "none";
+        if (consoleEl) consoleEl.style.display = "none";
+        return;
+      }
+
+      const roleLabel = (sess.role === "SUPER_ADMIN")
+        ? "ዋና አድሚን"
+        : (sess.role === "ADMIN" ? "ረዳት አድሚን" : "ባለሙያ");
+
+      if (whoEl) {
+        whoEl.innerHTML = '👤 የገባው መለያ፦ <strong>' + sess.fullName + ' (' + sess.username + ')</strong> — <span style="color:#1e3a8a; font-weight:700;">' + roleLabel + '</span>';
+      }
+      if (logoutBtn) logoutBtn.style.display = "inline-block";
+
+      const adminActive = isAnyAdmin();
+      if (consoleEl) consoleEl.style.display = adminActive ? "block" : "none";
+
+      if (adminActive) {
+        syncResetDropdown();
+        const tbody = document.getElementById("cqs4-accounts-tbody");
+        if (tbody) {
+          const accounts = getAccounts();
+          tbody.innerHTML = accounts.map(acc => {
+            const rLabel = (acc.role === "SUPER_ADMIN")
+              ? "👑 ዋና አድሚን"
+              : (acc.role === "ADMIN" ? "🛡️ ረዳት አድሚን" : "🧑‍🔧 ባለሙያ");
+
+            const actions = (acc.role === "SUPER_ADMIN")
+              ? '<span style="color:#64748b; font-size:0.76rem;">ዋና መለያ</span>'
+              : (
+                  '<button type="button" class="cqs4-act-btn" style="background:#1e3a8a;" onclick="cqs4ToggleAdminRole(\'' + acc.id + '\')">' +
+                    (acc.role === "ADMIN" ? "ወደ ባለሙያ ቀይር" : "ረዳት አድሚን አድርግ") +
+                  '</button>' +
+                  '<button type="button" class="cqs4-act-btn" style="background:#dc2626;" onclick="cqs4DeleteAccount(\'' + acc.id + '\')">ሰርዝ</button>'
+                );
+
+            return '<tr>' +
+              '<td><strong>' + acc.fullName + '</strong></td>' +
+              '<td><code>' + acc.username + '</code></td>' +
+              '<td><code>' + acc.password + '</code></td>' +
+              '<td><code>' + acc.accessCode + '</code></td>' +
+              '<td>' + rLabel + '</td>' +
+              '<td>' + actions + '</td>' +
+            '</tr>';
+          }).join("");
+        }
+      }
+    }
 
     function renderStats(entries) {
-      const box = document.getElementById("cqs3-stats-area");
+      const box = document.getElementById("cqs4-stats-area");
       if (!box) return;
       const total = entries.length;
       const waiting = entries.filter(e => e.status === "WAITING").length;
@@ -1638,24 +2004,27 @@
       const dispatched = entries.filter(e => e.status === "DISPATCHED").length;
 
       box.innerHTML =
-        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'ALL\')"><div class="cqs3-stat-label">ጠቅላላ የተመዘገቡ</div><div class="cqs3-stat-val">' + total + '</div></div>' +
-        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'WAITING\')"><div class="cqs3-stat-label">🟡 በተራ ላይ</div><div class="cqs3-stat-val">' + waiting + '</div></div>' +
-        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'LOADING\')"><div class="cqs3-stat-label">🔵 እየጫኑ ያሉ</div><div class="cqs3-stat-val">' + loading + '</div></div>' +
-        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'DISPATCHED\')"><div class="cqs3-stat-label">🟢 ጭኖ የወጡ</div><div class="cqs3-stat-val">' + dispatched + '</div></div>';
+        '<div class="cqs4-stat-card" onclick="cqs4FilterStat(\'ALL\')"><div class="cqs4-stat-label">ጠቅላላ የተመዘገቡ</div><div class="cqs4-stat-val">' + total + '</div></div>' +
+        '<div class="cqs4-stat-card" onclick="cqs4FilterStat(\'WAITING\')"><div class="cqs4-stat-label">🟡 በተራ ላይ</div><div class="cqs4-stat-val">' + waiting + '</div></div>' +
+        '<div class="cqs4-stat-card" onclick="cqs4FilterStat(\'LOADING\')"><div class="cqs4-stat-label">🔵 እየጫኑ ያሉ</div><div class="cqs4-stat-val">' + loading + '</div></div>' +
+        '<div class="cqs4-stat-card" onclick="cqs4FilterStat(\'DISPATCHED\')"><div class="cqs4-stat-label">🟢 ጭኖ የወጡ</div><div class="cqs4-stat-val">' + dispatched + '</div></div>';
     }
 
-    window.cqs3Render = function() {
+    window.cqs4RenderAll = function() {
+      renderSessionAndAdminConsole();
       const cities = getCities();
       const entries = getEntries();
       renderStats(entries);
 
-      const area = document.getElementById("cqs3-tables-area");
+      const area = document.getElementById("cqs4-tables-area");
       if (!area) return;
 
-      const q = (document.getElementById("cqs3-search")?.value || "").trim().toUpperCase();
-      const fltCity = document.getElementById("cqs3-filter-city")?.value || "ALL";
-      const fltStat = document.getElementById("cqs3-filter-status")?.value || "ALL";
+      const q = (document.getElementById("cqs4-search")?.value || "").trim().toUpperCase();
+      const fltCity = document.getElementById("cqs4-filter-city")?.value || "ALL";
+      const fltStat = document.getElementById("cqs4-filter-status")?.value || "ALL";
       const visibleCities = (fltCity === "ALL") ? cities : cities.filter(c => c === fltCity);
+      const adminMode = isAnyAdmin();
+      const staffMode = isStaffLoggedIn();
 
       area.innerHTML = visibleCities.map(city => {
         const allCityRows = entries.filter(e => e.city === city);
@@ -1669,57 +2038,57 @@
         const waitCnt = allCityRows.filter(e => e.status === "WAITING").length;
         const loadCnt = allCityRows.filter(e => e.status === "LOADING").length;
         const doneCnt = allCityRows.filter(e => e.status === "DISPATCHED").length;
-
         const safeCity = city.replace(/'/g, "\\'");
 
-        const cityManageBtns = cqs3Officer
+        const cityManageBtns = adminMode
           ? '<span class="no-print">' +
-              '<button type="button" class="cqs3-act-btn" style="background:#0284c7;" onclick="cqs3RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
-              '<button type="button" class="cqs3-act-btn" style="background:#dc2626;" onclick="cqs3DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
+              '<button type="button" class="cqs4-act-btn" style="background:#0284c7;" onclick="cqs4RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
+              '<button type="button" class="cqs4-act-btn" style="background:#dc2626;" onclick="cqs4DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
             '</span>'
           : '';
 
         const rowsHtml = filteredRows.length === 0
           ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + city + '» ሰንጠረዥ የሚታይ ተሽከርካሪ የለም።</td></tr>'
           : filteredRows.map(r => {
-              let cls = "b3-wait";
+              let cls = "b4-wait";
               let lbl = "🟡 በተራ ላይ";
               if (r.status === "LOADING") {
-                cls = "b3-load";
+                cls = "b4-load";
                 lbl = "🔵 እየጫነ ነው";
               } else if (r.status === "DISPATCHED") {
-                cls = "b3-done";
+                cls = "b4-done";
                 lbl = "🟢 ጭኖ ወጣ";
               }
 
-              let timeDetails = "ተራ፦ " + (r.regTime || "-");
-              if (r.loadStartTime) timeDetails += " | መጫን፦ " + r.loadStartTime;
-              if (r.departTime) timeDetails += " | የወጣበት፦ " + r.departTime;
+              let timeTxt = "ተራ፦ " + (r.regTime || "-");
+              if (r.loadStartTime) timeTxt += " | መጫን፦ " + r.loadStartTime;
+              if (r.departTime) timeTxt += " | የወጣበት፦ " + r.departTime;
 
-              const actHtml =
-                '<div class="no-print">' +
-                  '<button type="button" class="cqs3-act-btn" style="background:#1d4ed8;" onclick="cqs3MarkEvent(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
-                  '<button type="button" class="cqs3-act-btn" style="background:#15803d;" onclick="cqs3MarkEvent(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
-                  (cqs3Officer
-                    ? '<button type="button" class="cqs3-act-btn" style="background:#d97706;" onclick="cqs3MarkEvent(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
-                      '<button type="button" class="cqs3-act-btn" style="background:#dc2626;" onclick="cqs3DeleteEntry(' + r.id + ')">ሰርዝ</button>'
-                    : '') +
-                '</div>';
+              const actHtml = staffMode
+                ? '<div class="no-print">' +
+                    '<button type="button" class="cqs4-act-btn" style="background:#1d4ed8;" onclick="cqs4MarkStatus(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
+                    '<button type="button" class="cqs4-act-btn" style="background:#15803d;" onclick="cqs4MarkStatus(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
+                    (adminMode
+                      ? '<button type="button" class="cqs4-act-btn" style="background:#d97706;" onclick="cqs4MarkStatus(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
+                        '<button type="button" class="cqs4-act-btn" style="background:#dc2626;" onclick="cqs4DeleteEntry(' + r.id + ')">ሰርዝ</button>'
+                      : '') +
+                  '</div>'
+                : '<span style="color:#94a3b8; font-size:0.76rem;">በመለያ ሲገቡ ይታያል</span>';
 
               return '<tr>' +
                 '<td><strong>#' + r.seq + '</strong></td>' +
                 '<td><strong>' + r.plate + '</strong></td>' +
                 '<td>' + r.phone + '</td>' +
-                '<td><span class="cqs3-time-sub" style="margin-top:0; font-weight:600; color:#1e293b;">' + timeDetails + '</span></td>' +
-                '<td><span class="cqs3-badge ' + cls + '">' + lbl + '</span></td>' +
+                '<td style="font-size:0.78rem; color:#1e293b; font-weight:600;">' + timeTxt + '</td>' +
+                '<td><span class="cqs4-badge ' + cls + '">' + lbl + '</span></td>' +
                 '<td>' + actHtml + '</td>' +
               '</tr>';
             }).join("");
 
-        return '<div class="cqs3-city-block">' +
-          '<div class="cqs3-city-head">' +
+        return '<div class="cqs4-city-block">' +
+          '<div class="cqs4-city-head">' +
             '<div>' +
-              '<span class="cqs3-city-name">📍 መዳረሻ ከተማ፦ ' + city + '</span>' +
+              '<span class="cqs4-city-name">📍 መዳረሻ ከተማ፦ ' + city + '</span>' +
               '<div style="font-size:0.78rem; color:#cbd5e1; margin-top:2px;">' +
                 'ጠቅላላ፦ <strong>' + allCityRows.length + '</strong> | ' +
                 'በተራ፦ <strong>' + waitCnt + '</strong> | ' +
@@ -1729,8 +2098,8 @@
             '</div>' +
             cityManageBtns +
           '</div>' +
-          '<div class="cqs3-table-scroll">' +
-            '<table class="cqs3-table">' +
+          '<div class="cqs4-table-scroll">' +
+            '<table class="cqs4-table">' +
               '<thead>' +
                 '<tr>' +
                   '<th>ተራ #</th>' +
@@ -1750,14 +2119,12 @@
 
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", () => {
-        syncDropdowns();
-        applyOfficerUiState();
-        cqs3Render();
+        syncCitySelects();
+        cqs4RenderAll();
       });
     } else {
-      syncDropdowns();
-      applyOfficerUiState();
-      cqs3Render();
+      syncCitySelects();
+      cqs4RenderAll();
     }
   })();
 </script>
