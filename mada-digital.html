@@ -998,10 +998,10 @@
 
     renderAppState();
   </script>
-      <!-- ====== ሙሉ የተሻሻለ የመዳረሻ ከተሞች ሰንጠረዥ እና የሹፌሮች ተራ ሲስተም (v2) ====== -->
+      <!-- ====== ሙሉ የተሻሻለ የመዳረሻ ከተሞች ሰንጠረዥ እና የባለሙያ የመጫን/የመውጫ ቁጥጥር (v3) ====== -->
 <style>
-  #cqs-v2-system {
-    max-width: 960px;
+  #cqs-v3-system {
+    max-width: 980px;
     margin: 18px auto 32px;
     padding: 16px;
     background: #ffffff;
@@ -1011,7 +1011,7 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #0f172a;
   }
-  .cqs2-header {
+  .cqs3-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1023,17 +1023,17 @@
     border-radius: 12px;
     margin-bottom: 14px;
   }
-  .cqs2-header h2 {
+  .cqs3-header h2 {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 800;
   }
-  .cqs2-header p {
+  .cqs3-header p {
     margin: 4px 0 0;
     font-size: 0.8rem;
     color: #e2e8f0;
   }
-  .cqs2-btn {
+  .cqs3-btn {
     border: none;
     border-radius: 8px;
     padding: 8px 12px;
@@ -1044,40 +1044,46 @@
     align-items: center;
     gap: 5px;
   }
-  .cqs2-btn-gold {
+  .cqs3-btn-gold {
     background: rgba(253, 224, 71, 0.16);
     color: #fde047;
     border: 1px solid rgba(253, 224, 71, 0.45);
   }
-  .cqs2-btn-light {
+  .cqs3-btn-light {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.3);
   }
-  .cqs2-stats-grid {
+  .cqs3-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
     margin-bottom: 14px;
   }
-  .cqs2-stat-card {
+  .cqs3-stat-card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 10px 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
   }
-  .cqs2-stat-label {
+  .cqs3-stat-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-1px);
+  }
+  .cqs3-stat-label {
     font-size: 0.76rem;
     color: #475569;
     font-weight: 600;
   }
-  .cqs2-stat-val {
+  .cqs3-stat-val {
     font-size: 1.25rem;
     font-weight: 800;
     color: #0f172a;
     margin-top: 2px;
   }
-  .cqs2-officer-panel {
+  .cqs3-officer-panel {
     display: none;
     background: #fffbeb;
     border: 1px solid #fde68a;
@@ -1086,19 +1092,19 @@
     padding: 14px;
     margin-bottom: 14px;
   }
-  .cqs2-form-grid {
+  .cqs3-form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 10px;
   }
-  .cqs2-field label {
+  .cqs3-field label {
     display: block;
     font-size: 0.84rem;
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 5px;
   }
-  .cqs2-input, .cqs2-select {
+  .cqs3-input, .cqs3-select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
@@ -1108,19 +1114,19 @@
     color: #0f172a;
     box-sizing: border-box;
   }
-  .cqs2-input:focus, .cqs2-select:focus {
+  .cqs3-input:focus, .cqs3-select:focus {
     outline: none;
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
   }
-  .cqs2-inline-write {
+  .cqs3-inline-write {
     margin-top: 10px;
     padding: 10px 12px;
     background: #eff6ff;
     border: 1px dashed #3b82f6;
     border-radius: 8px;
   }
-  .cqs2-primary-btn {
+  .cqs3-primary-btn {
     width: 100%;
     margin-top: 12px;
     background: #1e3a8a;
@@ -1132,10 +1138,10 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .cqs2-primary-btn:hover {
+  .cqs3-primary-btn:hover {
     background: #1d4ed8;
   }
-  .cqs2-ticket-box {
+  .cqs3-ticket-box {
     display: none;
     margin-top: 14px;
     background: #f0fdf4;
@@ -1144,7 +1150,7 @@
     border-radius: 10px;
     padding: 12px 14px;
   }
-  .cqs2-filter-bar {
+  .cqs3-filter-bar {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -1153,14 +1159,14 @@
     padding: 10px;
     border-radius: 10px;
   }
-  .cqs2-city-block {
+  .cqs3-city-block {
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
     background: #ffffff;
   }
-  .cqs2-city-head {
+  .cqs3-city-head {
     background: #0f172a;
     color: #ffffff;
     padding: 10px 14px;
@@ -1170,22 +1176,22 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .cqs2-city-name {
+  .cqs3-city-name {
     font-weight: 800;
     font-size: 0.98rem;
     color: #fde047;
   }
-  .cqs2-table-scroll {
+  .cqs3-table-scroll {
     width: 100%;
     overflow-x: auto;
   }
-  .cqs2-table {
+  .cqs3-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.87rem;
-    min-width: 620px;
+    min-width: 680px;
   }
-  .cqs2-table th {
+  .cqs3-table th {
     background: #f8fafc;
     color: #1e293b;
     font-weight: 700;
@@ -1193,146 +1199,158 @@
     padding: 10px 12px;
     border-bottom: 2px solid #e2e8f0;
   }
-  .cqs2-table td {
+  .cqs3-table td {
     padding: 10px 12px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
   }
-  .cqs2-badge {
+  .cqs3-badge {
     display: inline-block;
-    padding: 3px 9px;
+    padding: 4px 9px;
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
   }
-  .b-wait { background: #fef3c7; color: #92400e; }
-  .b-load { background: #dbeafe; color: #1e40af; }
-  .b-done { background: #dcfce7; color: #166534; }
-  .cqs2-mini-btn {
+  .b3-wait { background: #fef3c7; color: #92400e; }
+  .b3-load { background: #dbeafe; color: #1e40af; }
+  .b3-done { background: #dcfce7; color: #166534; }
+  .cqs3-act-btn {
     border: none;
-    padding: 5px 8px;
-    border-radius: 6px;
-    font-size: 0.74rem;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #ffffff;
     cursor: pointer;
     margin-right: 4px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
+  }
+  .cqs3-time-sub {
+    display: block;
+    font-size: 0.73rem;
+    color: #475569;
+    margin-top: 2px;
   }
   @media print {
     body * { visibility: hidden; }
-    #cqs-v2-system, #cqs-v2-system * { visibility: visible; }
-    #cqs-v2-system { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    #cqs-v3-system, #cqs-v3-system * { visibility: visible; }
+    #cqs-v3-system { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
     .no-print { display: none !important; }
   }
 </style>
 
-<section id="cqs-v2-system" aria-label="የመዳረሻ ከተሞች ሰንጠረዥ እና የሹፌሮች ተራ ሲስተም">
+<section id="cqs-v3-system" aria-label="የመዳረሻ ከተሞች ሰንጠረዥ እና የባለሙያ ቁጥጥር">
   <!-- ራስጌ -->
-  <div class="cqs2-header">
+  <div class="cqs3-header">
     <div>
       <h2>🚌 የመዳረሻ ከተሞች ሰንጠረዥ እና የሹፌሮች ተራ ሲስተም</h2>
-      <p>ለየብቻ የተደራጁ የከተማ ሰንጠረዦች፣ የተራ ቲኬት፣ የባለሙያ ከተማ መጻፊያ እና የዕለቱ ሪፖርት ማጠቃለያ</p>
+      <p>ለባለሙያዎች ምቹ የ«መጫን ጀመረ» እና «ጭኖ ወጣ» ምልክት መስጫ፣ የከተማ ሰንጠረዦች እና የዕለቱ ቁጥጥር</p>
     </div>
     <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" class="cqs2-btn cqs2-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
-      <button type="button" class="cqs2-btn cqs2-btn-gold" onclick="cqs2ToggleOfficer()">🛡️ የባለሙያ መቆጣጠሪያ</button>
+      <button type="button" class="cqs3-btn cqs3-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
+      <button type="button" class="cqs3-btn cqs3-btn-gold" onclick="cqs3ToggleOfficer()">🛡️ የባለሙያ መቆጣጠሪያ</button>
     </div>
   </div>
 
-  <!-- የዕለቱ ማጠቃለያ ካርዶች -->
-  <div class="cqs2-stats-grid" id="cqs2-stats-area"></div>
+  <!-- የዕለቱ ማጠቃለያ ካርዶች (በንክኪ ሁኔታ ማጣሪያ ይሰራሉ) -->
+  <div class="cqs3-stats-grid" id="cqs3-stats-area"></div>
 
   <!-- የባለሙያ መግቢያ፣ ከተማ መጨመሪያ እና አስተዳደር -->
-  <div id="cqs2-officer-panel" class="cqs2-officer-panel no-print">
-    <div id="cqs2-auth-box">
-      <div class="cqs2-field">
-        <label for="cqs2-code-input">የባለሙያ መለያ ኮድ ያስገቡ (ከተማ ለመጻፍ/ለማረም እና ሰንጠረዥ ለመምራት)</label>
+  <div id="cqs3-officer-panel" class="cqs3-officer-panel no-print">
+    <div id="cqs3-auth-box">
+      <div class="cqs3-field">
+        <label for="cqs3-code-input">የባለሙያ መለያ ኮድ ያስገቡ (መኪና ሲጭን/ሲወጣ ምልክት ለማድረግ እና ከተማ ለመጨመር)</label>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="password" id="cqs2-code-input" class="cqs2-input" placeholder="ኮድ ያስገቡ (admin1)..." style="flex: 1; min-width: 180px;">
-          <button type="button" class="cqs2-mini-btn" style="background: #1e3a8a; padding: 10px 16px; margin: 0;" onclick="cqs2Unlock()">ክፈት</button>
+          <input type="password" id="cqs3-code-input" class="cqs3-input" placeholder="ኮድ ያስገቡ (admin1)..." style="flex: 1; min-width: 180px;">
+          <button type="button" class="cqs3-act-btn" style="background: #1e3a8a; padding: 10px 16px; margin: 0;" onclick="cqs3Unlock()">ክፈት</button>
         </div>
       </div>
     </div>
 
-    <div id="cqs2-admin-box" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <span style="color: #15803d; font-weight: 800; font-size: 0.88rem;">✅ የባለሙያ መቆጣጠሪያ ተከፍቷል</span>
-        <button type="button" class="cqs2-mini-btn" style="background: #b91c1c; margin: 0;" onclick="cqs2Lock()">ዝጋ</button>
+    <div id="cqs3-admin-box" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+        <span style="color: #15803d; font-weight: 800; font-size: 0.88rem;">✅ የባለሙያ ቁጥጥር ሁነታ ክፍት ነው — በቀጥታ «መጫን ጀመረ» እና «ጭኖ ወጣ» ምልክት ማድረግ ይችላሉ</span>
+        <button type="button" class="cqs3-act-btn" style="background: #b91c1c; margin: 0;" onclick="cqs3Lock()">ዝጋ</button>
       </div>
-      <div class="cqs2-field">
-        <label for="cqs2-panel-city-input">+ በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ እዚህ ይጻፉ</label>
+      <div class="cqs3-field">
+        <label for="cqs3-panel-city-input">+ በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ እዚህ ይጻፉ</label>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" id="cqs2-panel-city-input" class="cqs2-input" placeholder="ለምሳሌ፦ ባቱ (ዝዋይ) ወይም ድሬዳዋ" style="flex: 1; min-width: 180px;">
-          <button type="button" class="cqs2-mini-btn" style="background: #15803d; padding: 10px 16px; margin: 0;" onclick="cqs2AddCityFromInput('cqs2-panel-city-input')">ከተማ ጨምር</button>
+          <input type="text" id="cqs3-panel-city-input" class="cqs3-input" placeholder="ለምሳሌ፦ ባቱ (ዝዋይ) ወይም ድሬዳዋ" style="flex: 1; min-width: 180px;">
+          <button type="button" class="cqs3-act-btn" style="background: #15803d; padding: 10px 16px; margin: 0;" onclick="cqs3AddCityFromInput('cqs3-panel-city-input')">ከተማ ጨምር</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- የሹፌር ተራ መመዝገቢያ ፎርማት -->
-  <form id="cqs2-register-form" class="no-print" onsubmit="cqs2Register(event)">
-    <div class="cqs2-form-grid">
-      <div class="cqs2-field">
-        <label for="cqs2-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
-        <select id="cqs2-city-select" class="cqs2-select" required></select>
+  <form id="cqs3-register-form" class="no-print" onsubmit="cqs3Register(event)">
+    <div class="cqs3-form-grid">
+      <div class="cqs3-field">
+        <label for="cqs3-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
+        <select id="cqs3-city-select" class="cqs3-select" required></select>
       </div>
-      <div class="cqs2-field">
-        <label for="cqs2-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
-        <input type="text" id="cqs2-plate-input" class="cqs2-input" placeholder="ለምሳሌ፦ 3-A12345" required>
+      <div class="cqs3-field">
+        <label for="cqs3-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
+        <input type="text" id="cqs3-plate-input" class="cqs3-input" placeholder="ለምሳሌ፦ 3-A12345" required>
       </div>
-      <div class="cqs2-field">
-        <label for="cqs2-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
-        <input type="tel" id="cqs2-phone-input" class="cqs2-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
+      <div class="cqs3-field">
+        <label for="cqs3-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
+        <input type="tel" id="cqs3-phone-input" class="cqs3-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
       </div>
     </div>
 
     <!-- በምርጫ ሳጥን ውስጥ ከሌለ ባለሙያዎች በቀጥታ የሚጽፉበት መስጫ -->
-    <div class="cqs2-inline-write">
+    <div class="cqs3-inline-write">
       <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
         ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች እዚህ መጻፍ ይችላሉ)፦
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <input type="text" id="cqs2-quick-city" class="cqs2-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
-        <button type="button" class="cqs2-mini-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="cqs2AddCityFromInput('cqs2-quick-city')">
+        <input type="text" id="cqs3-quick-city" class="cqs3-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
+        <button type="button" class="cqs3-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="cqs3AddCityFromInput('cqs3-quick-city')">
           + ከተማ ጨምር እና ምረጥ
         </button>
       </div>
     </div>
 
-    <button type="submit" class="cqs2-primary-btn">
+    <button type="submit" class="cqs3-primary-btn">
       🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
     </button>
   </form>
 
   <!-- የተራ ቲኬት ማሳያ -->
-  <div id="cqs2-ticket-card" class="cqs2-ticket-box no-print">
+  <div id="cqs3-ticket-card" class="cqs3-ticket-box no-print">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
       <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
-      <button type="button" class="cqs2-mini-btn" style="background: #15803d; margin: 0;" onclick="cqs2CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
+      <button type="button" class="cqs3-act-btn" style="background: #15803d; margin: 0;" onclick="cqs3CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
     </div>
-    <div id="cqs2-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
+    <div id="cqs3-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
   </div>
 
-  <!-- ፍለጋ እና የከተማ ሰንጠረዥ ማጣሪያ -->
-  <div class="cqs2-filter-bar no-print">
-    <input type="text" id="cqs2-search" class="cqs2-input" oninput="cqs2Render()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 190px;">
-    <select id="cqs2-filter-city" class="cqs2-select" onchange="cqs2Render()" style="width: auto; min-width: 175px;">
+  <!-- ፍለጋ፣ የከተማ ሰንጠረዥ ማጣሪያ እና የሁኔታ ማጣሪያ -->
+  <div class="cqs3-filter-bar no-print">
+    <input type="text" id="cqs3-search" class="cqs3-input" oninput="cqs3Render()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
+    <select id="cqs3-filter-city" class="cqs3-select" onchange="cqs3Render()" style="width: auto; min-width: 165px;">
       <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
+    </select>
+    <select id="cqs3-filter-status" class="cqs3-select" onchange="cqs3Render()" style="width: auto; min-width: 155px;">
+      <option value="ALL">ሁሉም ሁኔታዎች</option>
+      <option value="WAITING">🟡 በተራ ላይ</option>
+      <option value="LOADING">🔵 እየጫኑ ያሉ</option>
+      <option value="DISPATCHED">🟢 ጭኖ የወጡ</option>
     </select>
   </div>
 
   <!-- የእያንዳንዱ መዳረሻ ከተማ ሰንጠረዦች -->
-  <div id="cqs2-tables-area"></div>
+  <div id="cqs3-tables-area"></div>
 </section>
 
 <script>
   (function() {
-    const CITY_KEY = "mada_cqs2_cities_v2";
-    const ENTRY_KEY = "mada_cqs2_entries_v2";
+    const CITY_KEY = "mada_cqs3_cities_v3";
+    const ENTRY_KEY = "mada_cqs3_entries_v3";
     const ADMIN_CODE = "admin1";
-    let cqs2Officer = false;
+    let cqs3Officer = false;
     let lastTicketText = "";
 
     const DEFAULT_CITIES = [
@@ -1343,6 +1361,10 @@
       "ወራቤ",
       "ሀዋሳ"
     ];
+
+    function nowTimeStr() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
 
     function getCities() {
       const raw = localStorage.getItem(CITY_KEY);
@@ -1374,10 +1396,24 @@
       localStorage.setItem(ENTRY_KEY, JSON.stringify(list));
     }
 
+    function applyOfficerUiState() {
+      const authBox = document.getElementById("cqs3-auth-box");
+      const adminBox = document.getElementById("cqs3-admin-box");
+      const panel = document.getElementById("cqs3-officer-panel");
+      if (cqs3Officer) {
+        if (panel) panel.style.display = "block";
+        if (authBox) authBox.style.display = "none";
+        if (adminBox) adminBox.style.display = "block";
+      } else {
+        if (authBox) authBox.style.display = "block";
+        if (adminBox) adminBox.style.display = "none";
+      }
+    }
+
     function syncDropdowns(selectCity) {
       const cities = getCities();
-      const sel = document.getElementById("cqs2-city-select");
-      const flt = document.getElementById("cqs2-filter-city");
+      const sel = document.getElementById("cqs3-city-select");
+      const flt = document.getElementById("cqs3-filter-city");
       if (!sel || !flt) return;
 
       const prevSel = selectCity || sel.value;
@@ -1402,48 +1438,53 @@
       if (prevFlt === "ALL" || cities.includes(prevFlt)) flt.value = prevFlt;
     }
 
-    window.cqs2ToggleOfficer = function() {
-      const el = document.getElementById("cqs2-officer-panel");
+    window.cqs3ToggleOfficer = function() {
+      const el = document.getElementById("cqs3-officer-panel");
       if (!el) return;
       el.style.display = (el.style.display === "block") ? "none" : "block";
     };
 
     function ensureOfficerAccess() {
-      if (cqs2Officer) return true;
+      if (cqs3Officer) return true;
       const code = prompt("የባለሙያ ኮድ ያስገቡ (admin1)፦");
       if (code === ADMIN_CODE) {
-        cqs2Officer = true;
-        document.getElementById("cqs2-auth-box").style.display = "none";
-        document.getElementById("cqs2-admin-box").style.display = "block";
-        cqs2Render();
+        cqs3Officer = true;
+        applyOfficerUiState();
+        cqs3Render();
         return true;
       }
       alert("የባለሙያ ኮድ ትክክል አይደለም።");
       return false;
     }
 
-    window.cqs2Unlock = function() {
-      const inp = document.getElementById("cqs2-code-input");
+    window.cqs3Unlock = function() {
+      const inp = document.getElementById("cqs3-code-input");
       if (!inp) return;
       if (inp.value.trim() === ADMIN_CODE) {
-        cqs2Officer = true;
+        cqs3Officer = true;
         inp.value = "";
-        document.getElementById("cqs2-auth-box").style.display = "none";
-        document.getElementById("cqs2-admin-box").style.display = "block";
-        cqs2Render();
+        applyOfficerUiState();
+        cqs3Render();
       } else {
         alert("የባለሙያ ኮድ ትክክል አይደለም።");
       }
     };
 
-    window.cqs2Lock = function() {
-      cqs2Officer = false;
-      document.getElementById("cqs2-auth-box").style.display = "block";
-      document.getElementById("cqs2-admin-box").style.display = "none";
-      cqs2Render();
+    window.cqs3Lock = function() {
+      cqs3Officer = false;
+      applyOfficerUiState();
+      cqs3Render();
     };
 
-    window.cqs2AddCityFromInput = function(inputId) {
+    window.cqs3FilterByStat = function(statusVal) {
+      const stSel = document.getElementById("cqs3-filter-status");
+      if (stSel) {
+        stSel.value = statusVal;
+        cqs3Render();
+      }
+    };
+
+    window.cqs3AddCityFromInput = function(inputId) {
       if (!ensureOfficerAccess()) return;
       const inp = document.getElementById(inputId);
       if (!inp) return;
@@ -1464,11 +1505,11 @@
 
       inp.value = "";
       syncDropdowns(finalCity);
-      cqs2Render();
+      cqs3Render();
       alert("«" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
     };
 
-    window.cqs2RenameCity = function(oldCity) {
+    window.cqs3RenameCity = function(oldCity) {
       if (!ensureOfficerAccess()) return;
       const nextName = prompt("አዲሱን የከተማ ስም ያስገቡ፦", oldCity);
       if (!nextName) return;
@@ -1482,10 +1523,10 @@
       setEntries(entries);
 
       syncDropdowns(clean);
-      cqs2Render();
+      cqs3Render();
     };
 
-    window.cqs2DeleteCity = function(cityName) {
+    window.cqs3DeleteCity = function(cityName) {
       if (!ensureOfficerAccess()) return;
       const cities = getCities();
       if (cities.length <= 1) {
@@ -1497,14 +1538,14 @@
       setCities(cities.filter(c => c !== cityName));
       setEntries(getEntries().filter(e => e.city !== cityName));
       syncDropdowns();
-      cqs2Render();
+      cqs3Render();
     };
 
-    window.cqs2Register = function(ev) {
+    window.cqs3Register = function(ev) {
       ev.preventDefault();
-      const city = document.getElementById("cqs2-city-select").value;
-      const plate = document.getElementById("cqs2-plate-input").value.trim().toUpperCase();
-      const phone = document.getElementById("cqs2-phone-input").value.trim();
+      const city = document.getElementById("cqs3-city-select").value;
+      const plate = document.getElementById("cqs3-plate-input").value.trim().toUpperCase();
+      const phone = document.getElementById("cqs3-phone-input").value.trim();
       if (!city || !plate || !phone) return;
 
       const entries = getEntries();
@@ -1515,7 +1556,7 @@
       }
 
       const citySeq = entries.filter(e => e.city === city).length + 1;
-      const timeNow = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const timeNow = nowTimeStr();
 
       entries.push({
         id: Date.now() + Math.floor(Math.random() * 1000),
@@ -1524,16 +1565,18 @@
         plate: plate,
         phone: phone,
         status: "WAITING",
-        time: timeNow
+        regTime: timeNow,
+        loadStartTime: "",
+        departTime: ""
       });
 
       setEntries(entries);
-      document.getElementById("cqs2-plate-input").value = "";
-      document.getElementById("cqs2-phone-input").value = "";
+      document.getElementById("cqs3-plate-input").value = "";
+      document.getElementById("cqs3-phone-input").value = "";
 
       lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + timeNow;
-      const tCard = document.getElementById("cqs2-ticket-card");
-      const tDetails = document.getElementById("cqs2-ticket-details");
+      const tCard = document.getElementById("cqs3-ticket-card");
+      const tDetails = document.getElementById("cqs3-ticket-details");
       if (tCard && tDetails) {
         tDetails.innerHTML =
           "📍 መዳረሻ ከተማ፦ <strong>" + city + "</strong> &nbsp;|&nbsp; " +
@@ -1544,10 +1587,10 @@
         tCard.style.display = "block";
       }
 
-      cqs2Render();
+      cqs3Render();
     };
 
-    window.cqs2CopyTicket = function() {
+    window.cqs3CopyTicket = function() {
       if (!lastTicketText) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastTicketText).then(() => alert("የተራ ቲኬት ኮፒ ተደርጓል።")).catch(() => {
@@ -1558,22 +1601,36 @@
       }
     };
 
-    window.cqs2SetStatus = function(id, status) {
+    // ባለሙያው መኪና ሲጭን ወይም ጭኖ ሲወጣ በፍጥነት ምልክት የሚያደርግበት ተግባር
+    window.cqs3MarkEvent = function(id, nextStatus) {
       if (!ensureOfficerAccess()) return;
-      const entries = getEntries().map(e => (e.id === id ? Object.assign({}, e, { status: status }) : e));
+      const tNow = nowTimeStr();
+      const entries = getEntries().map(e => {
+        if (e.id !== id) return e;
+        const copy = Object.assign({}, e, { status: nextStatus });
+        if (nextStatus === "LOADING") {
+          copy.loadStartTime = copy.loadStartTime || tNow;
+        } else if (nextStatus === "DISPATCHED") {
+          copy.loadStartTime = copy.loadStartTime || copy.regTime || tNow;
+          copy.departTime = tNow;
+        } else if (nextStatus === "WAITING") {
+          copy.departTime = "";
+        }
+        return copy;
+      });
       setEntries(entries);
-      cqs2Render();
+      cqs3Render();
     };
 
-    window.cqs2DeleteEntry = function(id) {
+    window.cqs3DeleteEntry = function(id) {
       if (!ensureOfficerAccess()) return;
       if (!confirm("ይህ የተሽከርካሪ ተራ መዝገብ ይሰረዝ?")) return;
       setEntries(getEntries().filter(e => e.id !== id));
-      cqs2Render();
+      cqs3Render();
     };
 
     function renderStats(entries) {
-      const box = document.getElementById("cqs2-stats-area");
+      const box = document.getElementById("cqs3-stats-area");
       if (!box) return;
       const total = entries.length;
       const waiting = entries.filter(e => e.status === "WAITING").length;
@@ -1581,27 +1638,30 @@
       const dispatched = entries.filter(e => e.status === "DISPATCHED").length;
 
       box.innerHTML =
-        '<div class="cqs2-stat-card"><div class="cqs2-stat-label">ጠቅላላ የተመዘገቡ</div><div class="cqs2-stat-val">' + total + '</div></div>' +
-        '<div class="cqs2-stat-card"><div class="cqs2-stat-label">🟡 በተራ ላይ</div><div class="cqs2-stat-val">' + waiting + '</div></div>' +
-        '<div class="cqs2-stat-card"><div class="cqs2-stat-label">🔵 እየጫኑ ያሉ</div><div class="cqs2-stat-val">' + loading + '</div></div>' +
-        '<div class="cqs2-stat-card"><div class="cqs2-stat-label">🟢 የተሸኙ</div><div class="cqs2-stat-val">' + dispatched + '</div></div>';
+        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'ALL\')"><div class="cqs3-stat-label">ጠቅላላ የተመዘገቡ</div><div class="cqs3-stat-val">' + total + '</div></div>' +
+        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'WAITING\')"><div class="cqs3-stat-label">🟡 በተራ ላይ</div><div class="cqs3-stat-val">' + waiting + '</div></div>' +
+        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'LOADING\')"><div class="cqs3-stat-label">🔵 እየጫኑ ያሉ</div><div class="cqs3-stat-val">' + loading + '</div></div>' +
+        '<div class="cqs3-stat-card" onclick="cqs3FilterByStat(\'DISPATCHED\')"><div class="cqs3-stat-label">🟢 ጭኖ የወጡ</div><div class="cqs3-stat-val">' + dispatched + '</div></div>';
     }
 
-    window.cqs2Render = function() {
+    window.cqs3Render = function() {
       const cities = getCities();
       const entries = getEntries();
       renderStats(entries);
 
-      const area = document.getElementById("cqs2-tables-area");
+      const area = document.getElementById("cqs3-tables-area");
       if (!area) return;
 
-      const q = (document.getElementById("cqs2-search")?.value || "").trim().toUpperCase();
-      const fltCity = document.getElementById("cqs2-filter-city")?.value || "ALL";
+      const q = (document.getElementById("cqs3-search")?.value || "").trim().toUpperCase();
+      const fltCity = document.getElementById("cqs3-filter-city")?.value || "ALL";
+      const fltStat = document.getElementById("cqs3-filter-status")?.value || "ALL";
       const visibleCities = (fltCity === "ALL") ? cities : cities.filter(c => c === fltCity);
 
       area.innerHTML = visibleCities.map(city => {
         const allCityRows = entries.filter(e => e.city === city);
         const filteredRows = allCityRows.filter(e => {
+          const statOk = (fltStat === "ALL") || (e.status === fltStat);
+          if (!statOk) return false;
           if (!q) return true;
           return e.plate.includes(q) || e.phone.includes(q) || ("#" + e.seq).includes(q) || String(e.seq) === q;
         });
@@ -1612,68 +1672,73 @@
 
         const safeCity = city.replace(/'/g, "\\'");
 
-        const cityManageBtns = cqs2Officer
+        const cityManageBtns = cqs3Officer
           ? '<span class="no-print">' +
-              '<button type="button" class="cqs2-mini-btn" style="background:#0284c7;" onclick="cqs2RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
-              '<button type="button" class="cqs2-mini-btn" style="background:#dc2626;" onclick="cqs2DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
+              '<button type="button" class="cqs3-act-btn" style="background:#0284c7;" onclick="cqs3RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
+              '<button type="button" class="cqs3-act-btn" style="background:#dc2626;" onclick="cqs3DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
             '</span>'
           : '';
 
         const rowsHtml = filteredRows.length === 0
-          ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + city + '» ሰንጠረዥ አሁን የተመዘገበ ተሽከርካሪ የለም።</td></tr>'
+          ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + city + '» ሰንጠረዥ የሚታይ ተሽከርካሪ የለም።</td></tr>'
           : filteredRows.map(r => {
-              let cls = "b-wait";
+              let cls = "b3-wait";
               let lbl = "🟡 በተራ ላይ";
               if (r.status === "LOADING") {
-                cls = "b-load";
+                cls = "b3-load";
                 lbl = "🔵 እየጫነ ነው";
               } else if (r.status === "DISPATCHED") {
-                cls = "b-done";
-                lbl = "🟢 ተሸኝቷል";
+                cls = "b3-done";
+                lbl = "🟢 ጭኖ ወጣ";
               }
 
-              const actHtml = cqs2Officer
-                ? '<div class="no-print">' +
-                    '<button type="button" class="cqs2-mini-btn" style="background:#2563eb;" onclick="cqs2SetStatus(' + r.id + ', \'LOADING\')">ጥራ</button>' +
-                    '<button type="button" class="cqs2-mini-btn" style="background:#16a34a;" onclick="cqs2SetStatus(' + r.id + ', \'DISPATCHED\')">ሸኝ</button>' +
-                    '<button type="button" class="cqs2-mini-btn" style="background:#d97706;" onclick="cqs2SetStatus(' + r.id + ', \'WAITING\')">ተራ</button>' +
-                    '<button type="button" class="cqs2-mini-btn" style="background:#dc2626;" onclick="cqs2DeleteEntry(' + r.id + ')">ሰርዝ</button>' +
-                  '</div>'
-                : '<span style="color:#94a3b8; font-size:0.78rem;">ለባለሙያ</span>';
+              let timeDetails = "ተራ፦ " + (r.regTime || "-");
+              if (r.loadStartTime) timeDetails += " | መጫን፦ " + r.loadStartTime;
+              if (r.departTime) timeDetails += " | የወጣበት፦ " + r.departTime;
+
+              const actHtml =
+                '<div class="no-print">' +
+                  '<button type="button" class="cqs3-act-btn" style="background:#1d4ed8;" onclick="cqs3MarkEvent(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
+                  '<button type="button" class="cqs3-act-btn" style="background:#15803d;" onclick="cqs3MarkEvent(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
+                  (cqs3Officer
+                    ? '<button type="button" class="cqs3-act-btn" style="background:#d97706;" onclick="cqs3MarkEvent(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
+                      '<button type="button" class="cqs3-act-btn" style="background:#dc2626;" onclick="cqs3DeleteEntry(' + r.id + ')">ሰርዝ</button>'
+                    : '') +
+                '</div>';
 
               return '<tr>' +
                 '<td><strong>#' + r.seq + '</strong></td>' +
                 '<td><strong>' + r.plate + '</strong></td>' +
                 '<td>' + r.phone + '</td>' +
-                '<td>' + r.time + '</td>' +
-                '<td><span class="cqs2-badge ' + cls + '">' + lbl + '</span></td>' +
+                '<td><span class="cqs3-time-sub" style="margin-top:0; font-weight:600; color:#1e293b;">' + timeDetails + '</span></td>' +
+                '<td><span class="cqs3-badge ' + cls + '">' + lbl + '</span></td>' +
                 '<td>' + actHtml + '</td>' +
               '</tr>';
             }).join("");
 
-        return '<div class="cqs2-city-block">' +
-          '<div class="cqs2-city-head">' +
+        return '<div class="cqs3-city-block">' +
+          '<div class="cqs3-city-head">' +
             '<div>' +
-              '<span class="cqs2-city-name">📍 መዳረሻ ከተማ፦ ' + city + '</span>' +
+              '<span class="cqs3-city-name">📍 መዳረሻ ከተማ፦ ' + city + '</span>' +
               '<div style="font-size:0.78rem; color:#cbd5e1; margin-top:2px;">' +
                 'ጠቅላላ፦ <strong>' + allCityRows.length + '</strong> | ' +
                 'በተራ፦ <strong>' + waitCnt + '</strong> | ' +
                 'እየጫነ፦ <strong>' + loadCnt + '</strong> | ' +
-                'የተሸኙ፦ <strong>' + doneCnt + '</strong>' +
+                'ጭኖ የወጣ፦ <strong>' + doneCnt + '</strong>' +
               '</div>' +
             '</div>' +
             cityManageBtns +
           '</div>' +
-          '<div class="cqs2-table-scroll">' +
-            '<table class="cqs2-table">' +
+          '<div class="cqs3-table-scroll">' +
+            '<table class="cqs3-table">' +
               '<thead>' +
                 '<tr>' +
                   '<th>ተራ #</th>' +
                   '<th>ታርጋ ቁጥር</th>' +
                   '<th>የሹፌር ስልክ</th>' +
-                  '<th>ሰዓት</th>' +
+                  '<th>የሰዓት መዝገብ</th>' +
                   '<th>ሁኔታ</th>' +
-                  '<th>አስተዳደር</th>' +
+                  '<th>የባለሙያ ምልክት</th>' +
                 '</tr>' +
               '</thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
@@ -1686,14 +1751,15 @@
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", () => {
         syncDropdowns();
-        cqs2Render();
+        applyOfficerUiState();
+        cqs3Render();
       });
     } else {
       syncDropdowns();
-      cqs2Render();
+      applyOfficerUiState();
+      cqs3Render();
     }
   })();
-</script>
 </script>
 </script>
 </body>
