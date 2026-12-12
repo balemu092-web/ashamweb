@@ -1,2515 +1,1553 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090d16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Mada Digital" />
-  <meta name="apple-mobile-web-app-title" content="Mada Digital" />
-  <link rel="manifest" href="manifest.json" />
-  <link
-    id="dynamicFavicon"
-  <link
-    id="dynamicFavicon"
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
-  />
-  <link
-    id="dynamicAppleIcon"
-    rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='52' r='27' fill='%23facc15'/%3E%3Cpath d='M48 61V43l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='103' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='900' fill='%23ffffff' letter-spacing='0.8'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E"
-  />
-  <title>Mada Digital (ማዳ ዲጂታል) — የባለሙያዎች መተግበሪያ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ማዳ ዲጂታል — ዘመናዊ የመናኸሪያ ዲጂታል ሲስተም</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
   <style>
-    :root {
-      --ink: #090d16;
-      --navy: #0f172a;
-      --blue: #2563eb;
-      --blue-dark: #1e3a8a;
-      --cyan: #0284c7;
-      --gold: #eab308;
-      --bg: #eef2f7;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 82px; }
-
-    .app-header {
-      background: linear-gradient(135deg, var(--ink), var(--blue-dark) 65%, var(--cyan));
-      color: #fff;
-      padding: 13px 15px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(9,13,22,0.2);
+    #mada-terminal-v9 {
+      max-width: 1120px;
+      margin: 10px auto 32px;
+      padding: 16px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+    }
+    .mt9-top-banner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #090d16, #1e3a8a 60%, #0284c7);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .mt9-top-banner h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .mt9-top-banner p {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .mt9-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mt9-btn-gold {
+      background: rgba(253, 224, 71, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.5);
+    }
+    .mt9-btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    .mt9-role-ribbon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+    .mt9-role-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    .mt9-auth-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .mt9-workspace-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .mt9-ws-btn {
+      flex: 1;
+      min-width: 165px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .mt9-ws-btn.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.24);
+    }
+    .mt9-ws-panel {
+      display: none;
+    }
+    .mt9-ws-panel.active {
+      display: block;
+    }
+    .mt9-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .mt9-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: #1e3a8a;
+    }
+    .mt9-admin-wrap {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #eab308;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .mt9-staff-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .mt9-staff-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mt9-side-cred {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .mt9-side-cred h4 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+    .mt9-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
     }
-    .header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .profile-avatar {
-      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold);
-      background: #ffffff; object-fit: cover; flex-shrink: 0;
+    .mt9-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
     }
-    .profile-avatar-lg {
-      width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--blue);
-      background: #ffffff; object-fit: cover; flex-shrink: 0;
+    .mt9-input, .mt9-select, .mt9-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
     }
-    .login-brand-box { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .app-header h1 { font-size: 17px; font-weight: 900; line-height: 1.2; }
-    .app-header p { font-size: 11.5px; color: #e0f2fe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .net-pill {
-      padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      white-space: nowrap; flex-shrink: 0;
+    .mt9-textarea {
+      min-height: 62px;
+      resize: vertical;
     }
-    .net-online { background: #dcfce7; color: #14532d; }
-    .net-offline { background: #fef3c7; color: #92400e; }
-
-    .container { max-width: 640px; margin: 0 auto; padding: 12px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    .mt9-photo-3x4 {
+      width: 54px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #1e3a8a;
+      background: #e2e8f0;
+      display: block;
     }
-    .card h2 { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-      padding: 10px 8px; text-align: center;
+    .mt9-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
     }
-    .kpi-num { font-size: 18px; font-weight: 900; line-height: 1.15; }
-    .kpi-num.red { color: var(--danger); }
-    .kpi-num.green { color: var(--success); }
-    .kpi-num.blue { color: var(--blue); }
-    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-
-    .badge-paperless {
-      display: inline-block; background: #eff6ff; color: var(--blue-dark);
-      border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 800; margin-bottom: 6px;
+    .mt9-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .badge-red {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--danger-bg); color: var(--danger);
-      border: 1px solid #fca5a5; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 800;
+    .mt9-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
     }
-    .badge-green {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--success-bg); color: var(--success);
-      border: 1px solid #86efac; padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 800;
+    .mt9-stat-label {
+      font-size: 0.76rem;
+      color: #475569;
+      font-weight: 600;
     }
-    .badge-warn {
-      display: inline-block; background: var(--warn-bg); color: var(--warn-text);
-      border: 1px solid #fcd34d; padding: 3px 8px; border-radius: 7px;
-      font-size: 11px; font-weight: 700;
+    .mt9-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
     }
-
-    .form-group { margin-bottom: 11px; }
-    label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
-      border-radius: 11px; font-size: 15px; background: #fff;
+    .mt9-inline-write {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border: 1px dashed #3b82f6;
+      border-radius: 8px;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
-    input[type="file"] { padding: 8px; font-size: 12.5px; background: #f8fafc; border-style: dashed; border-color: var(--blue); }
-
-    .btn {
-      width: 100%; padding: 12px 14px; border: none; border-radius: 11px;
-      font-size: 14px; font-weight: 800; cursor: pointer; display: inline-block; text-align: center;
+    .mt9-primary-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-accent { background: var(--gold); color: var(--ink); }
-    .btn-green { background: var(--success); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-red { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-copy { background: #e2e8f0; color: var(--navy); padding: 4px 8px; font-size: 11px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-
-    .msg-err { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--danger-bg); color: var(--danger); font-size: 12.5px; font-weight: 700; }
-    .msg-ok { display: none; margin-top: 8px; padding: 10px; border-radius: 9px; background: var(--success-bg); color: var(--success); font-size: 12.5px; font-weight: 700; }
-    .hint { font-size: 12px; font-weight: 700; color: var(--danger); margin-bottom: 8px; }
-    .hint.ok { color: var(--success); }
-
-    .user-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: #eff6ff; border: 1px solid #bfdbfe; color: var(--blue-dark);
-      padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800;
+    .mt9-ticket-box {
+      display: none;
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-left: 5px solid #16a34a;
+      border-radius: 10px;
+      padding: 12px 14px;
     }
-    .info-strip {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 12px; margin-bottom: 11px; font-size: 12px; color: var(--text);
+    .mt9-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
     }
-
-    .item-box {
-      border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; margin-bottom: 9px; background: #fff;
+    .mt9-city-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #ffffff;
     }
-    .item-box.red-item { background: #fff7f7; border-color: #fecaca; }
-    .digital-slip {
-      margin-top: 7px; padding: 7px 9px; border-radius: 9px;
-      background: #f0fdf4; border: 1px dashed #16a34a; font-size: 11.5px; color: #14532d;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    .mt9-city-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .preview-img { display: none; margin-top: 8px; max-width: 100%; max-height: 150px; border-radius: 10px; border: 1px solid var(--border); }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--ink);
-      display: flex; justify-content: space-around; padding: 7px 4px; z-index: 50; border-top: 1px solid #1e293b;
+    .mt9-city-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fde047;
     }
-    .bottom-nav button {
-      background: transparent; border: none; color: #cbd5e1;
-      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+    .mt9-table-scroll {
+      width: 100%;
+      overflow-x: auto;
     }
-    .bottom-nav button.active { background: var(--blue); color: #fff; }
+    .mt9-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 660px;
+    }
+    .mt9-table th {
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .mt9-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .mt9-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b9-wait { background: #fef3c7; color: #92400e; }
+    .b9-load { background: #dbeafe; color: #1e40af; }
+    .b9-done { background: #dcfce7; color: #166534; }
+    .mt9-act-btn {
+      border: none;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .mt9-notice-item {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .no-print { display: none !important; }
+      #mada-terminal-v9 { box-shadow: none; border: none; margin: 0; max-width: 100%; }
+    }
   </style>
 </head>
 <body>
-
-  <div class="app-header">
-    <div class="header-left">
-      <img id="headerProfilePhoto" class="profile-avatar" alt="Mada Digital Profile Photo" />
-      <div style="min-width:0;">
-        <h1>Mada Digital (ማዳ ዲጂታል)</h1>
-        <p id="headerSubtitle">በኃላፊ መለያ ኮድ የሚከፈት • ፈጣን • ከወረቀት ነፃ</p>
+  <section id="mada-terminal-v9" aria-label="ዘመናዊ የመናኸሪያ ዲጂታል ሲስተም">
+    <div class="mt9-top-banner">
+      <div>
+        <h1>🏢 ማዳ ዲጂታል — ዘመናዊ የመናኸሪያ ዲጂታል ሲስተም</h1>
+        <p>እንደ ኃላፊነት የተለያየ መጠቀሚያ | የመጫን/የመውጫ ቁጥጥር | የተራ ቲኬት | የፖርታል ማስታወቂያ እና ያለገደብ የዋና አድሚን ማዕከል</p>
+      </div>
+      <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="mt9-btn mt9-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
+        <button type="button" class="mt9-btn mt9-btn-gold" onclick="mt9ToggleAuth()">🔐 መግቢያ / መለያ</button>
       </div>
     </div>
-    <span id="netStatusBadge" class="net-pill net-online">🟢 ፈጣን / Online</span>
-  </div>
 
-  <div class="container">
-    <!-- ደረጃ 1: መግቢያ (Login) ካርድ -->
-    <div class="card" id="loginCard">
-      <div class="login-brand-box">
-        <img id="loginProfilePhoto" class="profile-avatar-lg" alt="Mada Digital Logo" />
-        <div>
-          <span class="badge-paperless">በኃላፊ መለያ ኮድ ይከፈታል</span>
-          <h2 style="margin-bottom:2px;">Mada Digital (ማዳ ዲጂታል)</h2>
-          <p style="font-size:12px; color:var(--muted);">በስልክዎ Login ያድርጉ</p>
-        </div>
+    <div id="mt9-role-ribbon" class="mt9-role-ribbon no-print">
+      <div id="mt9-who-box" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span>👤 ሁኔታ፦ <strong>ተመልካች / ሹፌር</strong></span>
+        <span class="mt9-role-chip">የተመልካች መጠቀሚያ</span>
       </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <button type="button" class="mt9-act-btn" style="background: #1e3a8a; margin: 0;" onclick="mt9OpenAuth()">ግባ (Login)</button>
+        <button type="button" id="mt9-logout-btn" class="mt9-act-btn" style="background: #b91c1c; margin: 0; display: none;" onclick="mt9Logout()">ውጣ (Logout)</button>
+      </div>
+    </div>
 
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:9px;">
-        አፑን ለመጠቀም ገብተው በኃላፊው (`admin1`) የሚሰጥዎትን <strong>የመለያ ኮድ (Access Code)</strong> ያስገቡ።
-      </p>
-      <div class="info-strip" id="loginDeviceInfo"></div>
-      <form id="appLoginForm" onsubmit="handleAppLogin(event)">
-        <div class="form-group">
-          <label for="appUser">Username</label>
-          <input type="text" id="appUser" required placeholder="traffic1 / safety1 / admin1" />
+    <div id="mt9-auth-box" class="mt9-auth-box no-print">
+      <h3 style="margin: 0 0 10px; font-size: 0.95rem; color: #1e3a8a;">🔑 በተመዘገበ ስም (ዩዘር)፣ በአድሚን በተሰጠ ፓስወርድ እና መለያ ኮድ ይግቡ</h3>
+      <form onsubmit="mt9Login(event)">
+        <div class="mt9-form-grid">
+          <div class="mt9-field">
+            <label for="mt9-in-user">ዩዘር / የተመዘገበ ስም *</label>
+            <input type="text" id="mt9-in-user" class="mt9-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ ወይም admin" required>
+          </div>
+          <div class="mt9-field">
+            <label for="mt9-in-pass">ፓስወርድ (በአድሚን የተሰጠ) *</label>
+            <input type="password" id="mt9-in-pass" class="mt9-input" placeholder="ፓስወርድ ያስገቡ" required>
+          </div>
+          <div class="mt9-field">
+            <label for="mt9-in-code">የመለያ ኮድ (በአድሚን የተሰጠ) *</label>
+            <input type="text" id="mt9-in-code" class="mt9-input" placeholder="የተሰጠውን መለያ ኮድ ያስገቡ" required>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="appPass">Password</label>
-          <input type="password" id="appPass" required placeholder="የይለፍ ቃል" />
+        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="submit" class="mt9-act-btn" style="background: #15803d; padding: 9px 16px; margin: 0;">✅ ወደ መጠቀሚያው ግባ</button>
+          <button type="button" class="mt9-act-btn" style="background: #64748b; padding: 9px 14px; margin: 0;" onclick="mt9CloseAuth()">ዝጋ</button>
         </div>
-        <button type="submit" class="btn btn-primary">ግባ (Login)</button>
-        <div class="msg-err" id="appLoginErr"></div>
       </form>
-      <div style="margin-top:11px; font-size:12px; color:var(--muted); border-top:1px solid #e2e8f0; padding-top:9px;">
-        <strong>ናሙና መለያዎች፡</strong><br>
-        • ዋና Admin: <code>admin1</code> / <code>admin123</code><br>
-        • ባለሙያ 01: <code>traffic1</code> / <code>1234</code><br>
-        • ባለሙያ 02: <code>safety1</code> / <code>1234</code>
+      <div style="margin-top: 8px; font-size: 0.78rem; color: #475569;">
+        * የዋናው አድሚን መነሻ መረጃ፦ ዩዘር <code>admin</code> | ፓስወርድ <code>1234</code> | መለያ ኮድ <code>admin1</code>
       </div>
     </div>
 
-    <!-- ደረጃ 2: በኃላፊው የሚሰጥ የመለያ ኮድ (Access Code Lock) -->
-    <div class="card" id="accessCodeGateCard" style="display:none;">
-      <span class="badge-warn">🔐 የኃላፊ መለያ ኮድ ያስፈልጋል</span>
-      <h2>🔑 የመለያ ኮድ (Access Code) ያስገቡ</h2>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        ይህ ስልክ እና መለያ በኃላፊው (`admin1`) በሚሰጥ ኮድ እንዲከፈት ተቆልፏል። ኮድዎን ከኃላፊው ተቀብለው ያስገቡ።
-      </p>
-      <div class="info-strip" id="lockedAccountInfo"></div>
-      <form id="accessCodeForm" onsubmit="handleAccessCodeSubmit(event)">
-        <div class="form-group">
-          <label for="accessCodeInput">የመለያ ኮድ (Access Code)</label>
-          <input type="text" id="accessCodeInput" required placeholder="ለምሳሌ፡ MADA-8492" />
-        </div>
-        <button type="submit" class="btn btn-accent">ኮድ አረጋግጥ እና ክፈት</button>
-        <div class="msg-err" id="accessCodeErr"></div>
-      </form>
-      <div style="margin-top:10px;">
-        <button type="button" class="btn-red" onclick="handleAppLogout()">ከመለያ ውጣ</button>
-      </div>
+    <div class="mt9-workspace-tabs no-print">
+      <button type="button" id="ws9-btn-dispatch" class="mt9-ws-btn active" onclick="mt9SwitchWorkspace('dispatch')">
+        🚦 የመጫን/የመውጫ እና የተራ መጠቀሚያ
+      </button>
+      <button type="button" id="ws9-btn-portal" class="mt9-ws-btn" onclick="mt9SwitchWorkspace('portal')">
+        📢 የመናኸሪያ ፖርታል እና ማስታወቂያ
+      </button>
+      <button type="button" id="ws9-btn-admin" class="mt9-ws-btn" onclick="mt9SwitchWorkspace('admin')">
+        👑 የአስተዳደር እና የሰራተኞች መጠቀሚያ
+      </button>
     </div>
 
-    <!-- ደረጃ 3: ከገቡ እና ኮድ ከተረጋገጠ በኋላ የሚታይ ማዕከል -->
-    <div id="appWorkspace" style="display:none;">
-      <div class="user-bar">
-        <span id="sessionInfo"></span>
-        <button type="button" class="btn-red" style="margin-top:0;" onclick="handleAppLogout()">ውጣ</button>
-      </div>
+    <div class="mt9-stats-grid" id="mt9-stats-area"></div>
 
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-num red" id="kpiRedCount">0</div>
-          <div class="kpi-lbl">ቀይ ቅጣት (🔴)</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-num green" id="kpiGreenCount">0</div>
-          <div class="kpi-lbl">የተፈቀደ (🟢)</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-num blue" id="kpiReportCount">0</div>
-          <div class="kpi-lbl">ሪፖርት (📝)</div>
-        </div>
-      </div>
-
-      <div class="info-strip">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="gpsStatusText">📍 ቦታ (GPS): ለፍጥነት ሲያስፈልግ ይታደሳል</span>
-          <button type="button" class="btn-green" style="margin-top:0;" onclick="refreshGPSLocation()">ቦታ አድስ</button>
-        </div>
-      </div>
-
-      <!-- Tab 1: ዲጂታል ቅጣት -->
-      <div id="tabPenalty">
-        <div class="card">
-          <span class="badge-paperless">ፈጣን ምዝገባ • በትንሽ ኔትወርክ አይቆምም</span>
-          <h2>🔴 አዲስ ዲጂታል ቅጣት (በታርጋ እና በመንጃ ፈቃድ)</h2>
-          <form id="mobilePenaltyForm" onsubmit="saveMobilePenalty(event)" oninput="checkMobilePenaltyForm()" onchange="checkMobilePenaltyForm()">
-            <div class="form-group">
-              <label for="mPlate">የተሽከርካሪ ታርጋ *</label>
-              <input type="text" id="mPlate" required placeholder="3-54321 ET" />
+    <div id="mt9-ws-dispatch" class="mt9-ws-panel active">
+      <div id="mt9-queue-reg-card" class="mt9-card no-print">
+        <h3>🎫 የተሽከርካሪ ተራ መመዝገቢያ እና ቲኬት</h3>
+        <form id="mt9-register-form" onsubmit="mt9RegisterVehicle(event)">
+          <div class="mt9-form-grid">
+            <div class="mt9-field">
+              <label for="mt9-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
+              <select id="mt9-city-select" class="mt9-select" required></select>
             </div>
-            <div class="form-group">
-              <label for="mLicense">የመንጃ ፈቃድ ቁጥር *</label>
-              <input type="text" id="mLicense" required placeholder="DL-098765" />
+            <div class="mt9-field">
+              <label for="mt9-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
+              <input type="text" id="mt9-plate-input" class="mt9-input" placeholder="ለምሳሌ፦ 3-A12345" required>
             </div>
-            <div class="form-group">
-              <label for="mAmount">የቅጣት መጠን (ብር) *</label>
-              <input type="number" id="mAmount" min="1" required placeholder="1500" />
+            <div class="mt9-field">
+              <label for="mt9-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
+              <input type="tel" id="mt9-phone-input" class="mt9-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
             </div>
-            <div class="form-group">
-              <label for="mReason">የጥፋቱ ምክንያት *</label>
-              <input type="text" id="mReason" required placeholder="ከታሪፍ በላይ ማስከፈል / ፍጥነት" />
-            </div>
-            <div class="form-group">
-              <label for="mLocation">የተፈጸመበት ቦታ *</label>
-              <input type="text" id="mLocation" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
-            </div>
-            <div class="form-group">
-              <label for="mPhoto">የማስረጃ ፎቶ (በራስ-ሰር ይመጠናል / ቀላል ፋይል)</label>
-              <input type="file" id="mPhoto" accept="image/*" capture="environment" onchange="handleCompressedPhoto(event)" />
-              <img id="mPhotoPreview" class="preview-img" alt="ፎቶ ቅድመ እይታ" />
-            </div>
-            <div id="mPenaltyHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
-            <button type="submit" id="mPenaltyBtn" class="btn btn-primary" disabled>ቅጣት መዝግብ (🔴 ቀይ)</button>
-            <div class="msg-ok" id="mPenaltyOk">በቅጽበት ተመዝግቧል። በትንሽ ኔትወርክም ቢሆን በስልክዎ ተቀምጧል።</div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2>📋 የተመዘገቡ ቅጣቶች (🔴 / 🟢)</h2>
-          <div class="form-group">
-            <input type="search" id="penaltySearchInput" placeholder="🔍 በታርጋ፣ በፈቃድ ወይም በ MADA-DIG ኮድ ፈልግ..." oninput="renderMobileLists()" />
           </div>
-          <div id="mobilePenaltyList"></div>
+
+          <div id="mt9-add-city-bar" class="mt9-inline-write">
+            <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
+              ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ሰራተኞች/አድሚኖች እዚህ መጻፍ ይችላሉ)፦
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="text" id="mt9-quick-city" class="mt9-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
+              <button type="button" class="mt9-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="mt9AddCity('mt9-quick-city')">
+                + ከተማ ጨምር እና ምረጥ
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="mt9-primary-btn">
+            🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
+          </button>
+        </form>
+
+        <div id="mt9-ticket-card" class="mt9-ticket-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
+            <button type="button" class="mt9-act-btn" style="background: #15803d; margin: 0;" onclick="mt9CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
+          </div>
+          <div id="mt9-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
         </div>
       </div>
 
-      <!-- Tab 2: ዲጂታል የሥራ ሪፖርት -->
-      <div id="tabReport" style="display:none;">
-        <div class="card">
-          <span class="badge-paperless">ፈጣን ሪፖርት • ቀላል መረጃ</span>
-          <h2>📝 የመስክ የሥራ ሪፖርት</h2>
-          <form id="mobileReportForm" onsubmit="saveMobileReport(event)" oninput="checkMobileReportForm()" onchange="checkMobileReportForm()">
-            <div class="form-group">
-              <label for="mArea">የሥራ ቦታ / መስመር *</label>
-              <input type="text" id="mArea" required placeholder="ቡታጅራ መናኸሪያ / መስመር" />
+      <div class="mt9-filter-bar no-print">
+        <input type="text" id="mt9-search" class="mt9-input" oninput="mt9RenderAll()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
+        <select id="mt9-filter-city" class="mt9-select" onchange="mt9RenderAll()" style="width: auto; min-width: 165px;">
+          <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
+        </select>
+        <select id="mt9-filter-status" class="mt9-select" onchange="mt9RenderAll()" style="width: auto; min-width: 155px;">
+          <option value="ALL">ሁሉም ሁኔታዎች</option>
+          <option value="WAITING">🟡 በተራ ላይ</option>
+          <option value="LOADING">🔵 እየጫኑ ያሉ</option>
+          <option value="DISPATCHED">🟢 ጭኖ የወጡ</option>
+        </select>
+      </div>
+
+      <div id="mt9-tables-area"></div>
+    </div>
+
+    <div id="mt9-ws-portal" class="mt9-ws-panel">
+      <div id="mt9-notice-composer" class="mt9-card no-print" style="display: none; border-left: 4px solid #1e3a8a;">
+        <h3>✍️ አዲስ የመናኸሪያ ማስታወቂያ ወይም መመሪያ ያስተላልፉ</h3>
+        <form onsubmit="mt9AddNotice(event)">
+          <div class="mt9-form-grid">
+            <div class="mt9-field">
+              <label for="mt9-nt-title">ርዕስ *</label>
+              <input type="text" id="mt9-nt-title" class="mt9-input" placeholder="ለምሳሌ፦ የመጫኛ ቦታ መመሪያ ወይም የመንገድ ሁኔታ" required>
             </div>
-            <div class="form-group">
-              <label for="mDetails">ዝርዝር የሥራ ሪፖርት *</label>
-              <textarea id="mDetails" rows="3" required placeholder="የተከናወነውን ሥራ ይጻፉ..."></textarea>
+            <div class="mt9-field">
+              <label for="mt9-nt-tag">የመረጃ አይነት</label>
+              <select id="mt9-nt-tag" class="mt9-select">
+                <option value="ማስታወቂያ">📢 ማስታወቂያ</option>
+                <option value="የደህንነት መመሪያ">🛡️ የደህንነት መመሪያ</option>
+                <option value="የመስመር መረጃ">🛣️ የመስመር መረጃ</option>
+              </select>
             </div>
-            <div id="mReportHint" class="hint">⚠️ የሳጥኑ ጥያቄዎች ሲሞሉ ቁልፉ ይከፈታል።</div>
-            <button type="submit" id="mReportBtn" class="btn btn-accent" disabled>ሪፖርት አስገባ</button>
-            <div class="msg-ok" id="mReportOk">የሥራ ሪፖርት በቅጽበት ተመዝግቧል።</div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2>🗂️ የሥራ ሪፖርቶች ታሪክ</h2>
-          <div id="mobileReportList"></div>
-        </div>
+          </div>
+          <div class="mt9-field" style="margin-top: 10px;">
+            <label for="mt9-nt-body">ዝርዝር መረጃ *</label>
+            <textarea id="mt9-nt-body" class="mt9-textarea" placeholder="መረጃውን እዚህ ይጻፉ..." required></textarea>
+          </div>
+          <button type="submit" class="mt9-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin-top: 10px;">
+            📌 ወደ ፖርታል አስገባ
+          </button>
+        </form>
       </div>
 
-      <!-- Tab 3: የ Admin ቁጥጥር (ለዋና Admin admin1 ብቻ) -->
-      <div id="tabAdmin" style="display:none;">
-        <div class="card">
-          <h2>🛡️ የዋና Admin (`admin1`) የመለያ ኮድ፣ የስልክ እና የቦታ ቁጥጥር</h2>
-          <div class="form-group">
-            <label for="customProfilePhotoInput">የ Mada Digital ፕሮፋይል ፎቶ ቀይር (በራስ-ሰር ተመጥኖ ይቀመጣል)</label>
-            <input type="file" id="customProfilePhotoInput" accept="image/*" onchange="updateCustomProfilePhoto(event)" />
-          </div>
-          <div class="form-group">
-            <label for="geoFenceSelect">የቦታ ገደብ ደንብ (ከቡታጅራ ማዕከል ~8.12°N, 38.37°E)</label>
-            <select id="geoFenceSelect" onchange="updateGeoFenceMode()">
-              <option value="off">ክፍት (ፈጣን ምዝገባ — ርቀት አይከለክልም)</option>
-              <option value="25km">ከቡታጅራ 25 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
-              <option value="60km">ከቡታጅራ 60 ኪ.ሜ ክልል ውስጥ ብቻ እንዲመዘገብ ገድብ</option>
-            </select>
-          </div>
-          <div id="adminMobileUsersList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="bottom-nav" id="appBottomNav" style="display:none;">
-    <button type="button" id="navBtnPenalty" class="active" onclick="switchAppTab('penalty')">🔴 ቅጣት</button>
-    <button type="button" id="navBtnReport" onclick="switchAppTab('report')">📝 ሪፖርት</button>
-    <button type="button" id="navBtnAdmin" style="display:none;" onclick="switchAppTab('admin')">🛡️ Admin</button>
-  </div>
-
-  <script>
-    const M_USERS_KEY = 'mada_digital_users_v5';
-    const M_SESSION_KEY = 'mada_digital_session_v5';
-    const M_PEN_KEY = 'mada_digital_penalties_v5';
-    const M_REP_KEY = 'mada_digital_reports_v5';
-    const M_GEOFENCE_KEY = 'mada_digital_geofence_v5';
-    const M_AVATAR_KEY = 'mada_digital_profile_photo_v4';
-    const DEVICE_KEY = 'mada_digital_device_v5';
-
-    const DEFAULT_MADA_AVATAR =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='64' fill='url(%23bg)'/%3E%3Ccircle cx='64' cy='50' r='26' fill='%23facc15'/%3E%3Cpath d='M48 59V41l16 11 16-11v18' fill='none' stroke='%23090d16' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='99' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13.5' font-weight='900' fill='%23ffffff' letter-spacing='0.7'%3EMADA DIGITAL%3C/text%3E%3C/svg%3E";
-
-    const BUTAJIRA_LAT = 8.1225;
-    const BUTAJIRA_LON = 38.3700;
-
-    let profilePhotoSrc = localStorage.getItem(M_AVATAR_KEY) || DEFAULT_MADA_AVATAR;
-    let compressedPhotoMeta = '';
-
-    function generateAccessCode() {
-      return 'MADA-' + Math.floor(1000 + Math.random() * 9000);
-    }
-
-    function updateNetworkBadge() {
-      const badge = document.getElementById('netStatusBadge');
-      if (!badge) return;
-      if (navigator.onLine) {
-        badge.className = 'net-pill net-online';
-        badge.textContent = '🟢 ፈጣን / Online';
-      } else {
-        badge.className = 'net-pill net-offline';
-        badge.textContent = '🟠 ዝቅተኛ/Offline';
-      }
-    }
-
-    window.addEventListener('online', updateNetworkBadge);
-    window.addEventListener('offline', updateNetworkBadge);
-
-    function compressImageFile(file, maxDim, quality, cb) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          cb(canvas.toDataURL('image/jpeg', quality), w, h);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyProfilePhoto() {
-      const hImg = document.getElementById('headerProfilePhoto');
-      const lImg = document.getElementById('loginProfilePhoto');
-      const fav = document.getElementById('dynamicFavicon');
-      const appIcon = document.getElementById('dynamicAppleIcon');
-      if (hImg) hImg.src = profilePhotoSrc;
-      if (lImg) lImg.src = profilePhotoSrc;
-      if (fav) fav.href = profilePhotoSrc;
-      if (appIcon) appIcon.href = profilePhotoSrc;
-    }
-
-    function updateCustomProfilePhoto(ev) {
-      if (!isMHeadAdmin()) return;
-      const file = ev.target.files[0];
-      if (!file) return;
-      compressImageFile(file, 256, 0.75, function (dataUrl) {
-        profilePhotoSrc = dataUrl;
-        try { localStorage.setItem(M_AVATAR_KEY, profilePhotoSrc); } catch (err) {}
-        applyProfilePhoto();
-      });
-    }
-
-    let deviceId = localStorage.getItem(DEVICE_KEY);
-    if (!deviceId) {
-      deviceId = 'MADA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      try { localStorage.setItem(DEVICE_KEY, deviceId); } catch (e) {}
-    }
-
-    let geoFenceMode = localStorage.getItem(M_GEOFENCE_KEY) || 'off';
-    let currentGPS = null;
-
-    let mUsers = JSON.parse(localStorage.getItem(M_USERS_KEY) || '[]');
-    if (mUsers.length === 0) {
-      mUsers = [
-        { name: 'የቢሮው ኃላፊ (ዋና Admin)', username: 'admin1', password: 'admin123', isAdmin: true, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-ADMIN', codeActive: true },
-        { name: 'የትራፊክ ባለሙያ 01', username: 'traffic1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-1001', codeActive: true },
-        { name: 'የመንገድ ደህንነት ባለሙያ 01', username: 'safety1', password: '1234', isAdmin: false, approvedByAdmin: true, boundDeviceId: '', accessCode: 'MADA-2002', codeActive: true }
-      ];
-      try { localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers)); } catch (e) {}
-    }
-
-    let mSession = JSON.parse(localStorage.getItem(M_SESSION_KEY) || 'null');
-    let mPenalties = JSON.parse(localStorage.getItem(M_PEN_KEY) || '[]');
-    let mReports = JSON.parse(localStorage.getItem(M_REP_KEY) || '[]');
-
-    function getCurrentUserRecord() {
-      if (!mSession) return null;
-      return mUsers.find(u => u.username.toLowerCase() === String(mSession.username).toLowerCase()) || null;
-    }
-
-    function isMHeadAdmin() {
-      return !!(mSession && mSession.isAdmin && mSession.approvedByAdmin);
-    }
-
-    function hasValidAccessCode() {
-      if (!mSession) return false;
-      if (isMHeadAdmin()) return true;
-      const rec = getCurrentUserRecord();
-      return !!(rec && rec.codeActive && rec.accessCode && mSession.verifiedCode === rec.accessCode);
-    }
-
-    function canMUseApp() {
-      return !!(mSession && mSession.approvedByAdmin && hasValidAccessCode());
-    }
-
-    function saveMData() {
-      try {
-        localStorage.setItem(M_USERS_KEY, JSON.stringify(mUsers));
-        localStorage.setItem(M_PEN_KEY, JSON.stringify(mPenalties));
-        localStorage.setItem(M_REP_KEY, JSON.stringify(mReports));
-        localStorage.setItem(M_GEOFENCE_KEY, geoFenceMode);
-      } catch (e) {}
-    }
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    function copyCode(code) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
-      }
-      alert('ኮድ ተቀድቷል፡ ' + code);
-    }
-
-    function calcDistanceKm(lat1, lon1, lat2, lon2) {
-      const toRad = x => (x * Math.PI) / 180;
-      const R = 6371;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function refreshGPSLocation() {
-      const el = document.getElementById('gpsStatusText');
-      if (!navigator.geolocation) {
-        if (el) el.textContent = '📍 GPS በዚህ መሣሪያ አይደገፍም።';
-        return;
-      }
-      if (el) el.textContent = '📍 ፈጣን ቦታ እየተፈለገ ነው...';
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          const distKm = calcDistanceKm(pos.coords.latitude, pos.coords.longitude, BUTAJIRA_LAT, BUTAJIRA_LON);
-          currentGPS = {
-            lat: Number(pos.coords.latitude.toFixed(4)),
-            lon: Number(pos.coords.longitude.toFixed(4)),
-            distKm: Number(distKm.toFixed(1))
-          };
-          if (el) {
-            el.textContent = '📍 ቦታ፡ ' + currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)';
-          }
-          checkMobilePenaltyForm();
-          checkMobileReportForm();
-        },
-        () => {
-          if (el) el.textContent = '📍 የቦታ ፈቃድ አልተሰጠም (ለፍጥነት ሳይጠበቅ ይቀጥላል)';
-        },
-        { enableHighAccuracy: false, maximumAge: 60000, timeout: 5000 }
-      );
-    }
-
-    function isWithinGeoFence() {
-      if (geoFenceMode === 'off' || isMHeadAdmin()) return true;
-      if (!currentGPS) return false;
-      const limitKm = geoFenceMode === '25km' ? 25 : 60;
-      return currentGPS.distKm <= limitKm;
-    }
-
-    function updateGeoFenceMode() {
-      if (!isMHeadAdmin()) return;
-      geoFenceMode = document.getElementById('geoFenceSelect').value;
-      saveMData();
-      if (geoFenceMode !== 'off' && !currentGPS) refreshGPSLocation();
-      checkMobilePenaltyForm();
-      checkMobileReportForm();
-    }
-
-    function switchAppTab(tab) {
-      document.getElementById('tabPenalty').style.display = tab === 'penalty' ? 'block' : 'none';
-      document.getElementById('tabReport').style.display = tab === 'report' ? 'block' : 'none';
-      document.getElementById('tabAdmin').style.display = tab === 'admin' ? 'block' : 'none';
-
-      document.getElementById('navBtnPenalty').classList.toggle('active', tab === 'penalty');
-      document.getElementById('navBtnReport').classList.toggle('active', tab === 'report');
-      document.getElementById('navBtnAdmin').classList.toggle('active', tab === 'admin');
-    }
-
-    function handleAppLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('appUser').value.trim().toLowerCase();
-      const p = document.getElementById('appPass').value;
-      const err = document.getElementById('appLoginErr');
-      const found = mUsers.find(x => x.username.toLowerCase() === u && x.password === p);
-
-      if (!found) {
-        err.textContent = 'የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።';
-        err.style.display = 'block';
-        return;
-      }
-
-      if (!found.approvedByAdmin) {
-        err.textContent = 'ይህ መለያ ገና በዋና Admin (`admin1`) እውቅና አልተሰጠውም።';
-        err.style.display = 'block';
-        return;
-      }
-
-      if (!found.isAdmin) {
-        if (!found.boundDeviceId) {
-          found.boundDeviceId = deviceId;
-          saveMData();
-        } else if (found.boundDeviceId !== deviceId) {
-          err.textContent = 'ይህ መለያ በሌላ ስልክ (' + found.boundDeviceId + ') የተያዘ ነው! በዚህ ስልክ ለመግባት ዋና Admin (`admin1`) ስልኩን እንዲያጸድቅ ያድርጉ።';
-          err.style.display = 'block';
-          return;
-        }
-      }
-
-      err.style.display = 'none';
-      mSession = {
-        name: found.name,
-        username: found.username,
-        isAdmin: !!found.isAdmin,
-        approvedByAdmin: !!found.approvedByAdmin,
-        verifiedCode: found.isAdmin ? found.accessCode : '',
-        deviceId
-      };
-      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
-      document.getElementById('appLoginForm').reset();
-      renderAppState();
-    }
-
-    function handleAccessCodeSubmit(e) {
-      e.preventDefault();
-      const entered = (document.getElementById('accessCodeInput').value || '').trim().toUpperCase();
-      const err = document.getElementById('accessCodeErr');
-      const rec = getCurrentUserRecord();
-
-      if (!rec || !rec.codeActive || !rec.accessCode) {
-        err.textContent = 'የመለያ ኮድ አልተሰጠም ወይም በኃላፊው ተሰርዟል። ኃላፊውን (`admin1`) ያነጋግሩ።';
-        err.style.display = 'block';
-        return;
-      }
-
-      if (entered !== String(rec.accessCode).toUpperCase()) {
-        err.textContent = 'የገባው የመለያ ኮድ ትክክል አይደለም! በኃላፊው የተሰጠውን ትክክለኛ ኮድ ያስገቡ።';
-        err.style.display = 'block';
-        return;
-      }
-
-      err.style.display = 'none';
-      mSession.verifiedCode = rec.accessCode;
-      try { localStorage.setItem(M_SESSION_KEY, JSON.stringify(mSession)); } catch (e) {}
-      document.getElementById('accessCodeForm').reset();
-      renderAppState();
-    }
-
-    function handleAppLogout() {
-      mSession = null;
-      try { localStorage.removeItem(M_SESSION_KEY); } catch (e) {}
-      renderAppState();
-    }
-
-    function regenerateUserAccessCode(username) {
-      if (!isMHeadAdmin()) return;
-      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
-      if (!u) return;
-      u.accessCode = generateAccessCode();
-      u.codeActive = true;
-      saveMData();
-      renderAdminUsers();
-    }
-
-    function toggleUserCodeActive(username, active) {
-      if (!isMHeadAdmin()) return;
-      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
-      if (!u) return;
-      u.codeActive = !!active;
-      saveMData();
-      renderAdminUsers();
-    }
-
-    function checkMobilePenaltyForm() {
-      const geoOk = isWithinGeoFence();
-      const fieldsOk = canMUseApp() &&
-        (document.getElementById('mPlate')?.value || '').trim() !== '' &&
-        (document.getElementById('mLicense')?.value || '').trim() !== '' &&
-        Number(document.getElementById('mAmount')?.value || 0) > 0 &&
-        (document.getElementById('mReason')?.value || '').trim() !== '' &&
-        (document.getElementById('mLocation')?.value || '').trim() !== '';
-
-      const ok = geoOk && fieldsOk;
-      const btn = document.getElementById('mPenaltyBtn');
-      const hint = document.getElementById('mPenaltyHint');
-      if (btn) btn.disabled = !ok;
-      if (hint) {
-        if (!geoOk) {
-          hint.className = 'hint';
-          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
-        } else if (ok) {
-          hint.className = 'hint ok';
-          hint.textContent = '✅ ሳጥኖቹ ተሞልተዋል — በቅጽበት መላክ ይችላሉ።';
-        } else {
-          hint.className = 'hint';
-          hint.textContent = '⚠️ ሁሉም ግዴታ ሳጥኖች ሲሞሉ ቁልፉ ይከፈታል።';
-        }
-      }
-    }
-
-    function handleCompressedPhoto(ev) {
-      const file = ev.target.files[0];
-      const img = document.getElementById('mPhotoPreview');
-      if (!file) {
-        compressedPhotoMeta = '';
-        if (img) img.style.display = 'none';
-        return;
-      }
-      compressImageFile(file, 640, 0.65, function (dataUrl, w, h) {
-        compressedPhotoMeta = file.name + ' (' + w + 'x' + h + ' ቀላል ፎቶ)';
-        if (img) {
-          img.src = dataUrl;
-          img.style.display = 'block';
-        }
-      });
-    }
-
-    function saveMobilePenalty(e) {
-      e.preventDefault();
-      if (!canMUseApp() || !isWithinGeoFence()) return;
-      const digCode = 'MADA-DIG-' + String(Date.now()).slice(-6);
-      mPenalties.unshift({
-        id: Date.now(),
-        digCode,
-        date: new Date().toISOString().slice(0, 10),
-        plate: document.getElementById('mPlate').value.trim().toUpperCase(),
-        license: document.getElementById('mLicense').value.trim().toUpperCase(),
-        amount: Number(document.getElementById('mAmount').value),
-        reason: document.getElementById('mReason').value.trim(),
-        location: document.getElementById('mLocation').value.trim(),
-        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon + ' (~' + currentGPS.distKm + ' ኪ.ሜ)') : '',
-        photoName: compressedPhotoMeta,
-        officerName: mSession.name,
-        officerUsername: mSession.username,
-        remitted: false
-      });
-      saveMData();
-      compressedPhotoMeta = '';
-      document.getElementById('mobilePenaltyForm').reset();
-      document.getElementById('mPhotoPreview').style.display = 'none';
-      checkMobilePenaltyForm();
-      document.getElementById('mPenaltyOk').style.display = 'block';
-      renderMobileLists();
-    }
-
-    function toggleMobilePenaltyGreen(id, toGreen) {
-      if (!isMHeadAdmin()) {
-        alert('ቀይ ቅጣትን ማጽደቅ ወይም ማንሳት የሚችለው ዋና Admin (`admin1`) ብቻ ነው።');
-        return;
-      }
-      const item = mPenalties.find(x => x.id === id);
-      if (!item) return;
-      item.remitted = !!toGreen;
-      saveMData();
-      renderMobileLists();
-    }
-
-    function checkMobileReportForm() {
-      const geoOk = isWithinGeoFence();
-      const ok = canMUseApp() &&
-        geoOk &&
-        (document.getElementById('mArea')?.value || '').trim() !== '' &&
-        (document.getElementById('mDetails')?.value || '').trim() !== '';
-      const btn = document.getElementById('mReportBtn');
-      const hint = document.getElementById('mReportHint');
-      if (btn) btn.disabled = !ok;
-      if (hint) {
-        if (!geoOk) {
-          hint.className = 'hint';
-          hint.textContent = '⚠️ የቦታ ገደብ (' + geoFenceMode + ') በርቷል — "ቦታ አድስ" ይጫኑ።';
-        } else {
-          hint.className = ok ? 'hint ok' : 'hint';
-          hint.textContent = ok ? '✅ ሪፖርት ሳጥኖች ተሞልተዋል።' : '⚠️ የሥራ ቦታ እና ዝርዝር ሪፖርት ሲሞሉ ቁልፉ ይከፈታል።';
-        }
-      }
-    }
-
-    function saveMobileReport(e) {
-      e.preventDefault();
-      if (!canMUseApp() || !isWithinGeoFence()) return;
-      const digCode = 'MADA-RPT-' + String(Date.now()).slice(-6);
-      mReports.unshift({
-        id: Date.now(),
-        digCode,
-        date: new Date().toISOString().slice(0, 10),
-        area: document.getElementById('mArea').value.trim(),
-        details: document.getElementById('mDetails').value.trim(),
-        gpsText: currentGPS ? (currentGPS.lat + ', ' + currentGPS.lon) : '',
-        officerName: mSession.name,
-        officerUsername: mSession.username
-      });
-      saveMData();
-      document.getElementById('mobileReportForm').reset();
-      checkMobileReportForm();
-      document.getElementById('mReportOk').style.display = 'block';
-      renderMobileLists();
-    }
-
-    function setMobileUserApproval(username, approved) {
-      if (!isMHeadAdmin()) return;
-      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
-      if (!u) return;
-      u.approvedByAdmin = !!approved;
-      saveMData();
-      renderAdminUsers();
-    }
-
-    function resetBoundDevice(username) {
-      if (!isMHeadAdmin()) return;
-      const u = mUsers.find(x => x.username.toLowerCase() === String(username).toLowerCase() && !x.isAdmin);
-      if (!u) return;
-      u.boundDeviceId = '';
-      saveMData();
-      renderAdminUsers();
-    }
-
-    function renderAdminUsers() {
-      const box = document.getElementById('adminMobileUsersList');
-      const geoSel = document.getElementById('geoFenceSelect');
-      if (geoSel) geoSel.value = geoFenceMode;
-      if (!box) return;
-
-      const list = mUsers.filter(x => !x.isAdmin);
-      box.innerHTML = list.map(u => {
-        const badge = u.approvedByAdmin
-          ? '<span class="badge-green">🟢 እውቅና ተሰጥቷል</span>'
-          : '<span class="badge-red">🔴 እውቅና አልተሰጠም</span>';
-        const codeStatusBadge = u.codeActive
-          ? '<span class="badge-green">🔑 ኮድ ንቁ ነው</span>'
-          : '<span class="badge-red">🔒 ኮድ ተሰርዟል</span>';
-        const devLabel = u.boundDeviceId
-          ? '📱 የተያዘ ስልክ: <code>' + esc(u.boundDeviceId) + '</code>'
-          : '📱 ስልክ አልተያዘም';
-
-        const authBtn = u.approvedByAdmin
-          ? '<button type="button" class="btn-red" onclick="setMobileUserApproval(\'' + esc(u.username) + '\', false)">እውቅና አንሳ</button>'
-          : '<button type="button" class="btn-green" onclick="setMobileUserApproval(\'' + esc(u.username) + '\', true)">እውቅና ስጥ</button>';
-
-        const resetBtn = u.boundDeviceId
-          ? '<button type="button" class="btn-green" onclick="resetBoundDevice(\'' + esc(u.username) + '\')">ስልክ ቀይር / አድስ</button>'
-          : '';
-
-        const newCodeBtn = '<button type="button" class="btn-green" onclick="regenerateUserAccessCode(\'' + esc(u.username) + '\')">አዲስ የመለያ ኮድ ስጥ</button>';
-        const toggleCodeBtn = u.codeActive
-          ? '<button type="button" class="btn-red" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', false)">ኮድ አቁም</button>'
-          : '<button type="button" class="btn-green" onclick="toggleUserCodeActive(\'' + esc(u.username) + '\', true)">ኮድ አንቃ</button>';
-
-        return (
-          '<div class="item-box">' +
-            '<strong>' + esc(u.name) + '</strong> (<code>' + esc(u.username) + '</code>)<br>' +
-            '<small style="color:var(--muted);">' + devLabel + '</small><br>' +
-            '<div style="margin-top:5px;">🔑 የኃላፊ መለያ ኮድ፡ <code>' + esc(u.accessCode || 'የለም') + '</code> ' +
-            '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(u.accessCode || '') + '\')">Copy</button></div>' +
-            '<div style="margin-top:6px;">' + badge + ' ' + codeStatusBadge + '</div>' +
-            '<div>' + newCodeBtn + toggleCodeBtn + authBtn + resetBtn + '</div>' +
-          '</div>'
-        );
-      }).join('');
-    }
-
-    function renderMobileLists() {
-      const penBox = document.getElementById('mobilePenaltyList');
-      const repBox = document.getElementById('mobileReportList');
-      if (!penBox || !repBox) return;
-
-      const visiblePenalties = isMHeadAdmin()
-        ? mPenalties
-        : mPenalties.filter(p => p.officerUsername === mSession?.username);
-
-      const visibleReports = isMHeadAdmin()
-        ? mReports
-        : mReports.filter(r => r.officerUsername === mSession?.username);
-
-      const redCount = visiblePenalties.filter(p => !p.remitted).length;
-      const greenCount = visiblePenalties.filter(p => p.remitted).length;
-      const kpiRed = document.getElementById('kpiRedCount');
-      const kpiGreen = document.getElementById('kpiGreenCount');
-      const kpiRep = document.getElementById('kpiReportCount');
-      if (kpiRed) kpiRed.textContent = String(redCount);
-      if (kpiGreen) kpiGreen.textContent = String(greenCount);
-      if (kpiRep) kpiRep.textContent = String(visibleReports.length);
-
-      const q = (document.getElementById('penaltySearchInput')?.value || '').trim().toLowerCase();
-      const filteredPenalties = q
-        ? visiblePenalties.filter(p =>
-            p.plate.toLowerCase().includes(q) ||
-            p.license.toLowerCase().includes(q) ||
-            String(p.digCode || '').toLowerCase().includes(q) ||
-            p.location.toLowerCase().includes(q)
-          )
-        : visiblePenalties;
-
-      penBox.innerHTML = filteredPenalties.map(p => {
-        const codeStr = p.digCode || ('MADA-DIG-' + p.id);
-        const st = p.remitted
-          ? '<span class="badge-green">🟢 በ Admin ተፈቅዷል</span>'
-          : '<span class="badge-red">🔴 ቀይ (በ Admin ፍቃድ በመጠባበቅ ላይ)</span>';
-        const adminControls = isMHeadAdmin()
-          ? (p.remitted
-              ? '<div><button type="button" class="btn-red" onclick="toggleMobilePenaltyGreen(' + p.id + ', false)">ወደ ቀይ መልስ</button></div>'
-              : '<div><button type="button" class="btn-green" onclick="toggleMobilePenaltyGreen(' + p.id + ', true)">ፈቅድ -> አረንጓዴ (🟢)</button></div>')
-          : '<div><span class="badge-warn">🔒 ዋና Admin ብቻ ይቀይራል</span></div>';
-
-        return (
-          '<div class="item-box' + (p.remitted ? '' : ' red-item') + '">' +
-            '<strong>ታርጋ: ' + esc(p.plate) + '</strong> | ፈቃድ: ' + esc(p.license) + '<br>' +
-            '<small>' + esc(p.date) + ' — ' + esc(p.location) + ' — <strong>' + esc(p.amount) + ' ብር</strong></small><br>' +
-            '<span>' + esc(p.reason) + '</span>' +
-            (p.gpsText ? '<br><small style="color:var(--muted);">📍 ' + esc(p.gpsText) + '</small>' : '') +
-            (p.photoName ? '<br><small style="color:var(--blue);">📷 ፎቶ: ' + esc(p.photoName) + '</small>' : '') +
-            '<div class="digital-slip">' +
-              '<span>📄 <strong>Mada Digital:</strong> <code>' + esc(codeStr) + '</code> | ' + esc(p.officerName) + '</span>' +
-              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(codeStr) + '\')">Copy</button>' +
-            '</div>' +
-            '<div style="margin-top:6px;">' + st + '</div>' +
-            adminControls +
-          '</div>'
-        );
-      }).join('') || '<p style="font-size:13px; color:var(--muted);">የተመዘገበ ቅጣት የለም።</p>';
-
-      repBox.innerHTML = visibleReports.map(r => {
-        const rptCode = r.digCode || ('MADA-RPT-' + r.id);
-        return (
-          '<div class="item-box">' +
-            '<strong>' + esc(r.date) + ' — ' + esc(r.area) + '</strong><br>' +
-            '<small style="color:var(--muted);">ባለሙያ: ' + esc(r.officerName) + (r.gpsText ? ' | 📍 ' + esc(r.gpsText) : '') + '</small>' +
-            '<p style="margin-top:5px; font-size:13.5px;">' + esc(r.details) + '</p>' +
-            '<div class="digital-slip">' +
-              '<span>📄 <strong>Mada Digital ሪፖርት:</strong> <code>' + esc(rptCode) + '</code></span>' +
-              '<button type="button" class="btn-copy" onclick="copyCode(\'' + esc(rptCode) + '\')">Copy</button>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('') || '<p style="font-size:13px; color:var(--muted);">የገባ የሥራ ሪፖርት የለም።</p>';
-    }
-
-    function renderAppState() {
-      updateNetworkBadge();
-      applyProfilePhoto();
-      const loginDevInfo = document.getElementById('loginDeviceInfo');
-      if (loginDevInfo) {
-        loginDevInfo.textContent = '📱 ስልክ መለያ (Device ID): ' + deviceId + ' | Mada Digital — በኃላፊ ኮድ ይከፈታል';
-      }
-
-      const loginCard = document.getElementById('loginCard');
-      const codeCard = document.getElementById('accessCodeGateCard');
-      const ws = document.getElementById('appWorkspace');
-      const nav = document.getElementById('appBottomNav');
-      const adminBtn = document.getElementById('navBtnAdmin');
-
-      if (!mSession) {
-        loginCard.style.display = 'block';
-        codeCard.style.display = 'none';
-        ws.style.display = 'none';
-        nav.style.display = 'none';
-        return;
-      }
-
-      if (!hasValidAccessCode()) {
-        loginCard.style.display = 'none';
-        codeCard.style.display = 'block';
-        ws.style.display = 'none';
-        nav.style.display = 'none';
-        document.getElementById('lockedAccountInfo').textContent =
-          '👤 ባለሙያ፡ ' + mSession.name + ' (' + mSession.username + ') | 📱 ስልክ፡ ' + mSession.deviceId;
-        return;
-      }
-
-      loginCard.style.display = 'none';
-      codeCard.style.display = 'none';
-      ws.style.display = 'block';
-      nav.style.display = 'flex';
-      adminBtn.style.display = isMHeadAdmin() ? 'block' : 'none';
-
-      const statusTxt = mSession.approvedByAdmin ? '🟢 Admin ፈቃድ አለው' : '🔴 እውቅና አልተሰጠም';
-      document.getElementById('sessionInfo').textContent =
-        '👤 ' + mSession.name + ' (' + statusTxt + ' | ' + mSession.deviceId + ')';
-
-      checkMobilePenaltyForm();
-      checkMobileReportForm();
-      renderMobileLists();
-      renderAdminUsers();
-      switchAppTab('penalty');
-    }
-
-    renderAppState();
-  </script>
-      <!-- ====== ማዳ ዲጂታል — ዘመናዊ የፖርታል ሲስተም፣ የመጫን/የመውጫ ቁጥጥር እና የአድሚን ማዕከል (v7) ====== -->
-<style>
-  #mada-portal-v7 {
-    max-width: 1080px;
-    margin: 18px auto 36px;
-    padding: 16px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #0f172a;
-  }
-  .mp7-hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    background: linear-gradient(135deg, #090d16, #1e3a8a 60%, #0284c7);
-    color: #ffffff;
-    padding: 16px 20px;
-    border-radius: 14px;
-    margin-bottom: 14px;
-  }
-  .mp7-hero h2 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 800;
-  }
-  .mp7-hero p {
-    margin: 4px 0 0;
-    font-size: 0.82rem;
-    color: #e2e8f0;
-  }
-  .mp7-btn {
-    border: none;
-    border-radius: 9px;
-    padding: 8px 13px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .mp7-btn-gold {
-    background: rgba(253, 224, 71, 0.18);
-    color: #fde047;
-    border: 1px solid rgba(253, 224, 71, 0.5);
-  }
-  .mp7-btn-light {
-    background: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-  }
-  /* የፖርታል ታቦች (Portal Tabs) */
-  .mp7-portal-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    background: #ffffff;
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 14px;
-  }
-  .mp7-tab-btn {
-    flex: 1;
-    min-width: 170px;
-    padding: 10px 14px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    background: transparent;
-    color: #334155;
-    font-weight: 700;
-    font-size: 0.86rem;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .mp7-tab-btn.active {
-    background: #1e3a8a;
-    color: #ffffff;
-    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
-  }
-  .mp7-portal-view {
-    display: none;
-  }
-  .mp7-portal-view.active {
-    display: block;
-  }
-  .mp7-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  .mp7-card h3 {
-    margin: 0 0 10px;
-    font-size: 0.95rem;
-    color: #1e3a8a;
-  }
-  .mp7-session-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    font-size: 0.86rem;
-  }
-  .mp7-auth-panel {
-    display: none;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #1e3a8a;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 14px;
-  }
-  .mp7-admin-console {
-    display: none;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    border-left: 4px solid #eab308;
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 16px;
-  }
-  .mp7-staff-split {
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 12px;
-    align-items: start;
-  }
-  @media (max-width: 780px) {
-    .mp7-staff-split {
-      grid-template-columns: 1fr;
-    }
-  }
-  .mp7-side-cred {
-    background: #eff6ff;
-    border: 1px solid #93c5fd;
-    border-left: 4px solid #1d4ed8;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .mp7-side-cred h4 {
-    margin: 0 0 8px;
-    font-size: 0.88rem;
-    color: #1e3a8a;
-  }
-  .mp7-form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 10px;
-  }
-  .mp7-field label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 4px;
-  }
-  .mp7-input, .mp7-select, .mp7-textarea {
-    width: 100%;
-    padding: 9px 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    background: #ffffff;
-    color: #0f172a;
-    box-sizing: border-box;
-    font-family: inherit;
-  }
-  .mp7-textarea {
-    min-height: 62px;
-    resize: vertical;
-  }
-  .mp7-photo-3x4 {
-    width: 54px;
-    height: 72px;
-    object-fit: cover;
-    border-radius: 6px;
-    border: 2px solid #1e3a8a;
-    background: #e2e8f0;
-    display: block;
-  }
-  .mp7-photo-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 6px;
-  }
-  .mp7-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .mp7-stat-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 10px 12px;
-    cursor: pointer;
-  }
-  .mp7-stat-label {
-    font-size: 0.76rem;
-    color: #475569;
-    font-weight: 600;
-  }
-  .mp7-stat-val {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin-top: 2px;
-  }
-  .mp7-inline-write {
-    margin-top: 10px;
-    padding: 10px 12px;
-    background: #eff6ff;
-    border: 1px dashed #3b82f6;
-    border-radius: 8px;
-  }
-  .mp7-primary-btn {
-    width: 100%;
-    margin-top: 12px;
-    background: #1e3a8a;
-    color: #ffffff;
-    border: none;
-    padding: 12px 16px;
-    border-radius: 9px;
-    font-size: 0.96rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .mp7-ticket-box {
-    display: none;
-    margin-top: 14px;
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    border-left: 5px solid #16a34a;
-    border-radius: 10px;
-    padding: 12px 14px;
-  }
-  .mp7-filter-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 14px 0;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    padding: 10px;
-    border-radius: 10px;
-  }
-  .mp7-city-block {
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    background: #ffffff;
-  }
-  .mp7-city-head {
-    background: #0f172a;
-    color: #ffffff;
-    padding: 10px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .mp7-city-name {
-    font-weight: 800;
-    font-size: 0.98rem;
-    color: #fde047;
-  }
-  .mp7-table-scroll {
-    width: 100%;
-    overflow-x: auto;
-  }
-  .mp7-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.84rem;
-    min-width: 660px;
-  }
-  .mp7-table th {
-    background: #f8fafc;
-    color: #1e293b;
-    font-weight: 700;
-    text-align: left;
-    padding: 9px 10px;
-    border-bottom: 2px solid #e2e8f0;
-  }
-  .mp7-table td {
-    padding: 9px 10px;
-    border-bottom: 1px solid #f1f5f9;
-    vertical-align: middle;
-  }
-  .mp7-badge {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .b7-wait { background: #fef3c7; color: #92400e; }
-  .b7-load { background: #dbeafe; color: #1e40af; }
-  .b7-done { background: #dcfce7; color: #166534; }
-  .mp7-act-btn {
-    border: none;
-    padding: 5px 9px;
-    border-radius: 7px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: #ffffff;
-    cursor: pointer;
-    margin-right: 4px;
-    margin-bottom: 3px;
-  }
-  .mp7-notice-item {
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #0284c7;
-    background: #f8fafc;
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  @media print {
-    body * { visibility: hidden; }
-    #mada-portal-v7, #mada-portal-v7 * { visibility: visible; }
-    #mada-portal-v7 { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
-    .no-print { display: none !important; }
-  }
-</style>
-
-<section id="mada-portal-v7" aria-label="ማዳ ዲጂታል ዘመናዊ ፖርታል እና መቆጣጠሪያ">
-  <!-- ራስጌ -->
-  <div class="mp7-hero">
-    <div>
-      <h2>🌐 ማዳ ዲጂታል — ዘመናዊ የመናኸሪያ እና የተራ ፖርታል ሲስተም</h2>
-      <p>የተራ እና የመጫን/የመውጫ ፖርታል | የማስታወቂያ ፖርታል | ያለገደብ የዋና አድሚን ቁጥጥር እና የባለሙያ 3×4 መገለጫ</p>
-    </div>
-    <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" class="mp7-btn mp7-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
-      <button type="button" class="mp7-btn mp7-btn-gold" onclick="mp7ToggleAuth()">🔐 መግቢያ / መለያ</button>
-    </div>
-  </div>
-
-  <!-- የገባው ተጠቃሚ መረጃ እና 3x4 ፎቶ -->
-  <div id="mp7-session-bar" class="mp7-session-bar no-print">
-    <div id="mp7-who-box" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-      <span>👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong></span>
-    </div>
-    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-      <button type="button" class="mp7-act-btn" style="background: #1e3a8a; margin: 0;" onclick="mp7OpenAuth()">ግባ (Login)</button>
-      <button type="button" id="mp7-logout-btn" class="mp7-act-btn" style="background: #b91c1c; margin: 0; display: none;" onclick="mp7Logout()">ውጣ (Logout)</button>
-    </div>
-  </div>
-
-  <!-- የመግቢያ ፎርም -->
-  <div id="mp7-auth-panel" class="mp7-auth-panel no-print">
-    <h3 style="margin: 0 0 10px; font-size: 0.95rem; color: #1e3a8a;">🔑 በተመዘገበ ስም (ዩዘር)፣ በአድሚን በተሰጠ ፓስወርድ እና መለያ ኮድ ይግቡ</h3>
-    <form onsubmit="mp7Login(event)">
-      <div class="mp7-form-grid">
-        <div class="mp7-field">
-          <label for="mp7-in-user">ዩዘር / የተመዘገበ ስም *</label>
-          <input type="text" id="mp7-in-user" class="mp7-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ ወይም admin" required>
-        </div>
-        <div class="mp7-field">
-          <label for="mp7-in-pass">ፓስወርድ (በአድሚን የተሰጠ) *</label>
-          <input type="password" id="mp7-in-pass" class="mp7-input" placeholder="ፓስወርድ ያስገቡ" required>
-        </div>
-        <div class="mp7-field">
-          <label for="mp7-in-code">የመለያ ኮድ (በአድሚን የተሰጠ) *</label>
-          <input type="text" id="mp7-in-code" class="mp7-input" placeholder="የተሰጠውን መለያ ኮድ ያስገቡ" required>
-        </div>
-      </div>
-      <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="submit" class="mp7-act-btn" style="background: #15803d; padding: 9px 16px; margin: 0;">✅ ወደ ፖርታሉ ግባ</button>
-        <button type="button" class="mp7-act-btn" style="background: #64748b; padding: 9px 14px; margin: 0;" onclick="mp7CloseAuth()">ዝጋ</button>
-      </div>
-    </form>
-    <div style="margin-top: 8px; font-size: 0.78rem; color: #475569;">
-      * የዋናው አድሚን መነሻ መረጃ፦ ዩዘር <code>admin</code> | ፓስወርድ <code>1234</code> | መለያ ኮድ <code>admin1</code>
-    </div>
-  </div>
-
-  <!-- ዘመናዊ የፖርታል ክፍል መቀያየሪያ (Navigation Tabs) -->
-  <div class="mp7-portal-tabs no-print">
-    <button type="button" id="tab-btn-queue" class="mp7-tab-btn active" onclick="mp7SwitchTab('queue')">
-      🚌 የተራ እና የመጫን/መውጫ ፖርታል
-    </button>
-    <button type="button" id="tab-btn-portal" class="mp7-tab-btn" onclick="mp7SwitchTab('portal')">
-      📢 የመረጃ እና የማስታወቂያ ፖርታል
-    </button>
-    <button type="button" id="tab-btn-staff" class="mp7-tab-btn" onclick="mp7SwitchTab('staff')">
-      👑 የባለሙያ እና የአድሚን ፖርታል
-    </button>
-  </div>
-
-  <!-- የዕለቱ ማጠቃለያ ካርዶች -->
-  <div class="mp7-stats-grid" id="mp7-stats-area"></div>
-
-  <!-- ====== ፖርታል 1፦ የተራ እና የመጫን/የመውጫ ፖርታል ====== -->
-  <div id="mp7-view-queue" class="mp7-portal-view active">
-    <div class="mp7-card no-print">
-      <h3>🎫 የሹፌር ተራ መመዝገቢያ</h3>
-      <form id="mp7-register-form" onsubmit="mp7RegisterVehicle(event)">
-        <div class="mp7-form-grid">
-          <div class="mp7-field">
-            <label for="mp7-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
-            <select id="mp7-city-select" class="mp7-select" required></select>
-          </div>
-          <div class="mp7-field">
-            <label for="mp7-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
-            <input type="text" id="mp7-plate-input" class="mp7-input" placeholder="ለምሳሌ፦ 3-A12345" required>
-          </div>
-          <div class="mp7-field">
-            <label for="mp7-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
-            <input type="tel" id="mp7-phone-input" class="mp7-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
-          </div>
-        </div>
-
-        <div class="mp7-inline-write">
-          <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
-            ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች/አድሚኖች እዚህ መጻፍ ይችላሉ)፦
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="mp7-quick-city" class="mp7-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
-            <button type="button" class="mp7-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="mp7AddCity('mp7-quick-city')">
-              + ከተማ ጨምር እና ምረጥ
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" class="mp7-primary-btn">
-          🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
-        </button>
-      </form>
-
-      <div id="mp7-ticket-card" class="mp7-ticket-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
-          <button type="button" class="mp7-act-btn" style="background: #15803d; margin: 0;" onclick="mp7CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
-        </div>
-        <div id="mp7-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
+      <div class="mt9-card">
+        <h3>📢 የመናኸሪያ ፖርታል ማስታወቂያዎች እና መመሪያዎች</h3>
+        <div id="mt9-notices-list"></div>
       </div>
     </div>
 
-    <div class="mp7-filter-bar no-print">
-      <input type="text" id="mp7-search" class="mp7-input" oninput="mp7RenderAll()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
-      <select id="mp7-filter-city" class="mp7-select" onchange="mp7RenderAll()" style="width: auto; min-width: 165px;">
-        <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
-      </select>
-      <select id="mp7-filter-status" class="mp7-select" onchange="mp7RenderAll()" style="width: auto; min-width: 155px;">
-        <option value="ALL">ሁሉም ሁኔታዎች</option>
-        <option value="WAITING">🟡 በተራ ላይ</option>
-        <option value="LOADING">🔵 እየጫኑ ያሉ</option>
-        <option value="DISPATCHED">🟢 ጭኖ የወጡ</option>
-      </select>
-    </div>
-
-    <div id="mp7-tables-area"></div>
-  </div>
-
-  <!-- ====== ፖርታል 2፦ የመረጃ እና የማስታወቂያ ፖርታል ====== -->
-  <div id="mp7-view-portal" class="mp7-portal-view">
-    <div id="mp7-notice-composer" class="mp7-card no-print" style="display: none; border-left: 4px solid #1e3a8a;">
-      <h3>✍️ አዲስ የፖርታል ማስታወቂያ ወይም መመሪያ ያስተላልፉ (በአድሚን / ባለሙያ)</h3>
-      <form onsubmit="mp7AddNotice(event)">
-        <div class="mp7-form-grid">
-          <div class="mp7-field">
-            <label for="mp7-nt-title">ርዕስ *</label>
-            <input type="text" id="mp7-nt-title" class="mp7-input" placeholder="ለምሳሌ፦ የመጫኛ ቦታ መመሪያ ወይም የመንገድ ሁኔታ" required>
-          </div>
-          <div class="mp7-field">
-            <label for="mp7-nt-tag">የመረጃ አይነት</label>
-            <select id="mp7-nt-tag" class="mp7-select">
-              <option value="ማስታወቂያ">📢 ማስታወቂያ</option>
-              <option value="የደህንነት መመሪያ">🛡️ የደህንነት መመሪያ</option>
-              <option value="የመስመር መረጃ">🛣️ የመስመር መረጃ</option>
-            </select>
-          </div>
+    <div id="mt9-ws-admin" class="mt9-ws-panel">
+      <div id="mt9-admin-console" class="mt9-admin-wrap no-print" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <strong style="color: #92400e; font-size: 0.96rem;">👑 ዘመናዊ የመናኸሪያ ሲስተም — ያለገደብ የአስተዳደር ማዕከል</strong>
+          <button type="button" class="mt9-act-btn" style="background: #334155; margin: 0;" onclick="mt9ToggleConsole()">ማዕከሉን ክፈት / ደብቅ</button>
         </div>
-        <div class="mp7-field" style="margin-top: 10px;">
-          <label for="mp7-nt-body">ዝርዝር መረጃ *</label>
-          <textarea id="mp7-nt-body" class="mp7-textarea" placeholder="መረጃውን እዚህ ይጻፉ..." required></textarea>
-        </div>
-        <button type="submit" class="mp7-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin-top: 10px;">
-          📌 ወደ ፖርታል አስገባ
-        </button>
-      </form>
-    </div>
 
-    <div class="mp7-card">
-      <h3>📢 የማዳ ዲጂታል ፖርታል ማስታወቂያዎች እና መመሪያዎች</h3>
-      <div id="mp7-notices-list"></div>
-    </div>
-  </div>
-
-  <!-- ====== ፖርታል 3፦ የባለሙያ እና የአድሚን ፖርታል ====== -->
-  <div id="mp7-view-staff" class="mp7-portal-view">
-    <div id="mp7-admin-console" class="mp7-admin-console no-print">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <strong style="color: #92400e; font-size: 0.96rem;">👑 ማዳ ዲጂታል — ያለገደብ የአድሚን ቁጥጥር ማዕከል</strong>
-        <button type="button" class="mp7-act-btn" style="background: #334155; margin: 0;" onclick="mp7ToggleConsole()">ማዕከሉን ክፈት / ደብቅ</button>
-      </div>
-
-      <div id="mp7-console-body">
-        <!-- 1. የባለሙያ መረጃ + ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መስጫ -->
-        <div class="mp7-card" style="margin-top: 10px;">
-          <h3>1. የባለሙያ / አድሚን መረጃ፣ 3×4 ፎቶ፣ ስም (ዩዘር) እና ከጎን የመለያ ኮድ + ፓስወርድ መስጫ</h3>
-          <form onsubmit="mp7SaveStaff(event)">
-            <div class="mp7-staff-split">
-              <div>
-                <div class="mp7-form-grid">
-                  <div class="mp7-field">
-                    <label for="mp7-st-name">ሙሉ ስም (እንደ ዩዘር ይሆናል) *</label>
-                    <input type="text" id="mp7-st-name" class="mp7-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ" required>
-                  </div>
-                  <div class="mp7-field">
-                    <label for="mp7-st-phone">ስልክ ቁጥር *</label>
-                    <input type="tel" id="mp7-st-phone" class="mp7-input" placeholder="09xxxxxxxx" required>
-                  </div>
-                </div>
-
-                <div class="mp7-form-grid" style="margin-top: 10px;">
-                  <div class="mp7-field">
-                    <label for="mp7-st-photo">3×4 ፎቶ ይምረጡ</label>
-                    <input type="file" id="mp7-st-photo" accept="image/*" class="mp7-input" onchange="mp7Handle3x4(event)">
-                    <div class="mp7-photo-row">
-                      <img id="mp7-st-preview" src="" alt="3x4" class="mp7-photo-3x4">
-                      <span style="font-size: 0.75rem; color: #475569;">3×4 (300×400px) ይቀመጣል</span>
+        <div id="mt9-console-body">
+          <div class="mt9-card" style="margin-top: 10px;">
+            <h3>1. ሰራተኛ በኃላፊነቱ መመዝገብ፣ 3×4 ፎቶ፣ ስም (ዩዘር) እና ከጎን የመለያ ኮድ + ፓስወርድ መስጫ</h3>
+            <form onsubmit="mt9SaveStaff(event)">
+              <div class="mt9-staff-split">
+                <div>
+                  <div class="mt9-form-grid">
+                    <div class="mt9-field">
+                      <label for="mt9-st-name">ሙሉ ስም (እንደ ዩዘር ይሆናል) *</label>
+                      <input type="text" id="mt9-st-name" class="mt9-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ" required>
+                    </div>
+                    <div class="mt9-field">
+                      <label for="mt9-st-phone">ስልክ ቁጥር *</label>
+                      <input type="tel" id="mt9-st-phone" class="mt9-input" placeholder="09xxxxxxxx" required>
                     </div>
                   </div>
-                  <div class="mp7-field">
-                    <label for="mp7-st-bio">ስለ ባለሙያው ራሱ መረጃዎች</label>
-                    <textarea id="mp7-st-bio" class="mp7-textarea" placeholder="የሥራ ቦታ/መስመር፣ የመታወቂያ ቁጥር ወይም ማስታወሻ..."></textarea>
+
+                  <div class="mt9-form-grid" style="margin-top: 10px;">
+                    <div class="mt9-field">
+                      <label for="mt9-st-photo">3×4 ፎቶ ይምረጡ</label>
+                      <input type="file" id="mt9-st-photo" accept="image/*" class="mt9-input" onchange="mt9Handle3x4(event)">
+                      <div class="mt9-photo-row">
+                        <img id="mt9-st-preview" src="" alt="3x4" class="mt9-photo-3x4">
+                        <span style="font-size: 0.75rem; color: #475569;">3×4 (300×400px) ይቀመጣል</span>
+                      </div>
+                    </div>
+                    <div class="mt9-field">
+                      <label for="mt9-st-bio">ስለ ሰራተኛው ራሱ መረጃዎች</label>
+                      <textarea id="mt9-st-bio" class="mt9-textarea" placeholder="የሥራ ቦታ/መስመር፣ የመታወቂያ ቁጥር ወይም ማስታወሻ..."></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt9-side-cred">
+                  <h4>🔐 ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መፍጠሪያ (በአድሚን ብቻ)</h4>
+                  <div class="mt9-field" style="margin-bottom: 8px;">
+                    <label for="mt9-st-code">የተሰጠ መለያ ኮድ *</label>
+                    <div style="display: flex; gap: 6px;">
+                      <input type="text" id="mt9-st-code" class="mt9-input" placeholder="ለምሳሌ፦ MADA-205" required>
+                      <button type="button" class="mt9-act-btn" style="background: #1d4ed8; margin: 0; white-space: nowrap;" onclick="mt9GenCode()">ኮድ ፍጠር</button>
+                    </div>
+                  </div>
+                  <div class="mt9-field" style="margin-bottom: 8px;">
+                    <label for="mt9-st-pass">የተሰጠ ፓስወርድ *</label>
+                    <div style="display: flex; gap: 6px;">
+                      <input type="text" id="mt9-st-pass" class="mt9-input" placeholder="ፓስወርድ ያስገቡ" required>
+                      <button type="button" class="mt9-act-btn" style="background: #0f766e; margin: 0; white-space: nowrap;" onclick="mt9GenPass()">ፓስወርድ ፍጠር</button>
+                    </div>
+                  </div>
+                  <div class="mt9-field">
+                    <label for="mt9-st-role">የሰራተኛ ኃላፊነት (Role) *</label>
+                    <select id="mt9-st-role" class="mt9-select">
+                      <option value="TRAFFIC_OFFICER">🚦 የመጫን እና የመውጫ ተቆጣጣሪ</option>
+                      <option value="QUEUE_OFFICER">🎫 የተራ እና የቲኬት ባለሙያ</option>
+                      <option value="ADMIN">🛡️ ረዳት / አጠቃላይ አድሚን</option>
+                    </select>
                   </div>
                 </div>
               </div>
 
-              <div class="mp7-side-cred">
-                <h4>🔐 ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መፍጠሪያ (በአድሚን ብቻ)</h4>
-                <div class="mp7-field" style="margin-bottom: 8px;">
-                  <label for="mp7-st-code">የተሰጠ መለያ ኮድ *</label>
-                  <div style="display: flex; gap: 6px;">
-                    <input type="text" id="mp7-st-code" class="mp7-input" placeholder="ለምሳሌ፦ MADA-205" required>
-                    <button type="button" class="mp7-act-btn" style="background: #1d4ed8; margin: 0; white-space: nowrap;" onclick="mp7GenCode()">ኮድ ፍጠር</button>
-                  </div>
-                </div>
-                <div class="mp7-field" style="margin-bottom: 8px;">
-                  <label for="mp7-st-pass">የተሰጠ ፓስወርድ *</label>
-                  <div style="display: flex; gap: 6px;">
-                    <input type="text" id="mp7-st-pass" class="mp7-input" placeholder="ፓስወርድ ያስገቡ" required>
-                    <button type="button" class="mp7-act-btn" style="background: #0f766e; margin: 0; white-space: nowrap;" onclick="mp7GenPass()">ፓስወርድ ፍጠር</button>
-                  </div>
-                </div>
-                <div class="mp7-field">
-                  <label for="mp7-st-role">የመለያ ደረጃ *</label>
-                  <select id="mp7-st-role" class="mp7-select">
-                    <option value="OFFICER">ባለሙያ (በስሙ ዩዘር ገብቶ ይቆጣጠራል)</option>
-                    <option value="ADMIN">አድሚን (አጠቃላይ ስርዓት የሚያግዝ አድሚን)</option>
-                  </select>
-                </div>
+              <button type="submit" class="mt9-act-btn" style="background: #15803d; padding: 10px 16px; margin-top: 12px;">
+                💾 ሰራተኛውን፣ ኃላፊነቱን፣ 3×4 ፎቶውን፣ ኮድ እና ፓስወርድ አስቀምጥ
+              </button>
+            </form>
+          </div>
+
+          <div class="mt9-card">
+            <h3>2. የጠፋ ፓስወርድ እና መለያ ኮድ ማደሻ (በአድሚን ብቻ)</h3>
+            <div class="mt9-form-grid">
+              <div class="mt9-field">
+                <label for="mt9-rst-acc">ሰራተኛ / መለያ ይምረጡ</label>
+                <select id="mt9-rst-acc" class="mt9-select"></select>
+              </div>
+              <div class="mt9-field">
+                <label for="mt9-rst-pass">አዲስ ፓስወርድ ይፍጠሩ *</label>
+                <input type="text" id="mt9-rst-pass" class="mt9-input" placeholder="አዲስ ፓስወርድ">
+              </div>
+              <div class="mt9-field">
+                <label for="mt9-rst-code">አዲስ መለያ ኮድ (አማራጭ)</label>
+                <input type="text" id="mt9-rst-code" class="mt9-input" placeholder="ካልተቀየረ የነበረው ይቆያል">
               </div>
             </div>
-
-            <button type="submit" class="mp7-act-btn" style="background: #15803d; padding: 10px 16px; margin-top: 12px;">
-              💾 መለያውን፣ 3×4 ፎቶውን፣ የመለያ ኮድ እና ፓስወርድ አስቀምጥ
+            <button type="button" class="mt9-act-btn" style="background: #d97706; padding: 9px 15px; margin-top: 10px;" onclick="mt9ResetCreds()">
+              🔄 አዲስ ፓስወርድ / ኮድ አዘጋጅ
             </button>
-          </form>
-        </div>
+          </div>
 
-        <!-- 2. ፓስወርድ እና መለያ ኮድ ሲጠፋ ማደሻ -->
-        <div class="mp7-card">
-          <h3>2. የጠፋ ፓስወርድ እና መለያ ኮድ ማደሻ (በአድሚን ብቻ)</h3>
-          <div class="mp7-form-grid">
-            <div class="mp7-field">
-              <label for="mp7-rst-acc">ባለሙያ / መለያ ይምረጡ</label>
-              <select id="mp7-rst-acc" class="mp7-select"></select>
-            </div>
-            <div class="mp7-field">
-              <label for="mp7-rst-pass">አዲስ ፓስወርድ ይፍጠሩ *</label>
-              <input type="text" id="mp7-rst-pass" class="mp7-input" placeholder="አዲስ ፓስወርድ">
-            </div>
-            <div class="mp7-field">
-              <label for="mp7-rst-code">አዲስ መለያ ኮድ (አማራጭ)</label>
-              <input type="text" id="mp7-rst-code" class="mp7-input" placeholder="ካልተቀየረ የነበረው ይቆያል">
+          <div class="mt9-card">
+            <h3>3. የተመዘገቡ ሰራተኞች እና ኃላፊነቶች ዝርዝር</h3>
+            <div class="mt9-table-scroll">
+              <table class="mt9-table">
+                <thead>
+                  <tr>
+                    <th>3×4 ፎቶ</th>
+                    <th>ስም (ዩዘር) እና ስልክ</th>
+                    <th>ፓስወርድ እና መለያ ኮድ</th>
+                    <th>ስለ ሰራተኛው መረጃ</th>
+                    <th>ኃላፊነት</th>
+                    <th>የአድሚን እርምጃ</th>
+                  </tr>
+                </thead>
+                <tbody id="mt9-staff-tbody"></tbody>
+              </table>
             </div>
           </div>
-          <button type="button" class="mp7-act-btn" style="background: #d97706; padding: 9px 15px; margin-top: 10px;" onclick="mp7ResetCreds()">
-            🔄 አዲስ ፓስወርድ / ኮድ አዘጋጅ
-          </button>
-        </div>
 
-        <!-- 3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር -->
-        <div class="mp7-card">
-          <h3>3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር</h3>
-          <div class="mp7-table-scroll">
-            <table class="mp7-table">
-              <thead>
-                <tr>
-                  <th>3×4 ፎቶ</th>
-                  <th>ስም (ዩዘር) እና ስልክ</th>
-                  <th>ፓስወርድ እና መለያ ኮድ</th>
-                  <th>ስለ ራሱ መረጃ</th>
-                  <th>ደረጃ</th>
-                  <th>የአድሚን ቁጥጥር</th>
-                </tr>
-              </thead>
-              <tbody id="mp7-staff-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 4. አዲስ የመዳረሻ ከተማ መጨመሪያ -->
-        <div class="mp7-card" style="margin-bottom: 0;">
-          <h3>4. በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ ያክሉ</h3>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="mp7-panel-city" class="mp7-input" placeholder="አዲስ የመዳረሻ ከተማ ስም..." style="flex: 1; min-width: 180px;">
-            <button type="button" class="mp7-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin: 0;" onclick="mp7AddCity('mp7-panel-city')">
-              + ከተማ ጨምር
-            </button>
+          <div class="mt9-card" style="margin-bottom: 0;">
+            <h3>4. በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ ያክሉ</h3>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="text" id="mt9-panel-city" class="mt9-input" placeholder="አዲስ የመዳረሻ ከተማ ስም..." style="flex: 1; min-width: 180px;">
+              <button type="button" class="mt9-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin: 0;" onclick="mt9AddCity('mt9-panel-city')">
+                + ከተማ ጨምር
+              </button>
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="mt9-card">
+        <h3>🧑‍🔧 የመናኸሪያ ሰራተኞች እና ኃላፊዎች መገለጫ</h3>
+        <div id="mt9-public-staff-grid" class="mt9-form-grid"></div>
+      </div>
     </div>
+  </section>
 
-    <!-- የባለሙያዎች ይፋዊ መገለጫ ማውጫ (ለሁሉም ግልጽ) -->
-    <div class="mp7-card">
-      <h3>🧑‍🔧 የተመዘገቡ ባለሙያዎች መገለጫ</h3>
-      <div id="mp7-public-staff-grid" class="mp7-form-grid"></div>
-    </div>
-  </div>
-</section>
+  <script>
+    (function() {
+      const CITIES_LS = "mada_mt9_cities_v9";
+      const ENTRIES_LS = "mada_mt9_entries_v9";
+      const ACCOUNTS_LS = "mada_mt9_accounts_v9";
+      const SESSION_LS = "mada_mt9_session_v9";
+      const NOTICES_LS = "mada_mt9_notices_v9";
 
-<script>
-  (function() {
-    const CITIES_LS = "mada_mp7_cities_v7";
-    const ENTRIES_LS = "mada_mp7_entries_v7";
-    const ACCOUNTS_LS = "mada_mp7_accounts_v7";
-    const SESSION_LS = "mada_mp7_session_v7";
-    const NOTICES_LS = "mada_mp7_notices_v7";
+      let draftPhoto3x4 = "";
+      let lastTicketText = "";
 
-    let draftPhoto3x4 = "";
-    let lastTicketText = "";
-    let activeTab = "queue";
+      const DEFAULT_CITIES = [
+        "አዲስ አበባ",
+        "ሆሳዕና",
+        "ወልቂጤ",
+        "ዝዋይ",
+        "ወራቤ",
+        "ሀዋሳ"
+      ];
 
-    const DEFAULT_CITIES = [
-      "አዲስ አበባ",
-      "ሆሳዕና",
-      "ወልቂጤ",
-      "ዝዋይ",
-      "ወራቤ",
-      "ሀዋሳ"
-    ];
+      const DEFAULT_ACCOUNTS = [
+        {
+          id: "main_admin_mt9",
+          fullName: "ዋና አድሚን",
+          phone: "-",
+          username: "admin",
+          password: "1234",
+          accessCode: "admin1",
+          role: "MAIN_ADMIN",
+          photo3x4: "",
+          bio: "የመናኸሪያ ዲጂታል ሲስተም ዋና አድሚን (ያለገደብ ቁጥጥር)"
+        }
+      ];
 
-    const DEFAULT_ACCOUNTS = [
-      {
-        id: "main_admin_mada",
-        fullName: "ዋና አድሚን",
-        phone: "-",
-        username: "admin",
-        password: "1234",
-        accessCode: "admin1",
-        role: "MAIN_ADMIN",
-        photo3x4: "",
-        bio: "የማዳ ዲጂታል ፖርታል እና አጠቃላይ መቆጣጠሪያ ዋና አድሚን"
+      const DEFAULT_NOTICES = [
+        {
+          id: "nt9_1",
+          title: "እንኳን ወደ ዘመናዊ የመናኸሪያ ዲጂታል ሲስተም በደህና መጡ",
+          tag: "ማስታወቂያ",
+          body: "እያንዳንዱ ሰራተኛ በተመዘገበ ስሙ (ዩዘር)፣ በተሰጠው ፓስወርድ እና መለያ ኮድ ሲገባ እንደ ኃላፊነቱ ተስማሚ የሥራ መጠቀሚያ ይከፈትለታል።",
+          time: "ዛሬ"
+        }
+      ];
+
+      const ROLE_META = {
+        MAIN_ADMIN: { label: "👑 ዋና አድሚን", wsLabel: "ያለገደብ የዋና አድሚን መጠቀሚያ" },
+        ADMIN: { label: "🛡️ ረዳት አድሚን", wsLabel: "የአስተዳደር እና የቁጥጥር መጠቀሚያ" },
+        TRAFFIC_OFFICER: { label: "🚦 የመጫን/መውጫ ተቆጣጣሪ", wsLabel: "የመጫን እና የመውጫ ምልክት መጠቀሚያ" },
+        QUEUE_OFFICER: { label: "🎫 የተራ እና ቲኬት ባለሙያ", wsLabel: "የተራ ምዝገባ እና ቲኬት መጠቀሚያ" }
+      };
+
+      function nowClock() {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       }
-    ];
 
-    const DEFAULT_NOTICES = [
-      {
-        id: "nt_1",
-        title: "የመናኸሪያ የተራ እና የመጫን/የመውጫ አሠራር",
-        tag: "ማስታወቂያ",
-        body: "ተሽከርካሪዎች በመዳረሻ ከተማቸው መሠረት በቅደም ተራ ተመዝግበው መጫን ሲጀምሩ «መጫን ጀመረ» እና ጭነው ሲወጡ «ጭኖ ወጣ» ምልክት ይደረግላቸዋል።",
-        time: "ዛሬ"
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-    ];
 
-    function nowClock() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getAccounts() {
-      const raw = localStorage.getItem(ACCOUNTS_LS);
-      if (!raw) {
-        localStorage.setItem(ACCOUNTS_LS, JSON.stringify(DEFAULT_ACCOUNTS));
-        return DEFAULT_ACCOUNTS.slice();
-      }
-      try {
-        const list = JSON.parse(raw);
-        if (!Array.isArray(list) || list.length === 0) {
+      function getAccounts() {
+        const raw = localStorage.getItem(ACCOUNTS_LS);
+        if (!raw) {
           localStorage.setItem(ACCOUNTS_LS, JSON.stringify(DEFAULT_ACCOUNTS));
           return DEFAULT_ACCOUNTS.slice();
         }
-        return list;
-      } catch (e) {
-        return DEFAULT_ACCOUNTS.slice();
-      }
-    }
-
-    function saveAccounts(list) {
-      localStorage.setItem(ACCOUNTS_LS, JSON.stringify(list));
-    }
-
-    function getSession() {
-      try {
-        return JSON.parse(localStorage.getItem(SESSION_LS) || "null");
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function setSession(s) {
-      if (s) localStorage.setItem(SESSION_LS, JSON.stringify(s));
-      else localStorage.removeItem(SESSION_LS);
-    }
-
-    function isAnyAdmin() {
-      const s = getSession();
-      return !!(s && (s.role === "MAIN_ADMIN" || s.role === "ADMIN"));
-    }
-
-    function isStaff() {
-      const s = getSession();
-      return !!(s && (s.role === "MAIN_ADMIN" || s.role === "ADMIN" || s.role === "OFFICER"));
-    }
-
-    function getCities() {
-      const raw = localStorage.getItem(CITIES_LS);
-      if (!raw) {
-        localStorage.setItem(CITIES_LS, JSON.stringify(DEFAULT_CITIES));
-        return DEFAULT_CITIES.slice();
-      }
-      try {
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) && arr.length ? arr : DEFAULT_CITIES.slice();
-      } catch (e) {
-        return DEFAULT_CITIES.slice();
-      }
-    }
-
-    function saveCities(list) {
-      localStorage.setItem(CITIES_LS, JSON.stringify(list));
-    }
-
-    function getEntries() {
-      try {
-        return JSON.parse(localStorage.getItem(ENTRIES_LS) || "[]");
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveEntries(list) {
-      localStorage.setItem(ENTRIES_LS, JSON.stringify(list));
-    }
-
-    function getNotices() {
-      const raw = localStorage.getItem(NOTICES_LS);
-      if (!raw) {
-        localStorage.setItem(NOTICES_LS, JSON.stringify(DEFAULT_NOTICES));
-        return DEFAULT_NOTICES.slice();
-      }
-      try {
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? arr : DEFAULT_NOTICES.slice();
-      } catch (e) {
-        return DEFAULT_NOTICES.slice();
-      }
-    }
-
-    function saveNotices(list) {
-      localStorage.setItem(NOTICES_LS, JSON.stringify(list));
-    }
-
-    window.mp7SwitchTab = function(tabName) {
-      activeTab = tabName;
-      ["queue", "portal", "staff"].forEach(t => {
-        const btn = document.getElementById("tab-btn-" + t);
-        const view = document.getElementById("mp7-view-" + t);
-        if (btn) btn.classList.toggle("active", t === tabName);
-        if (view) view.classList.toggle("active", t === tabName);
-      });
-      mp7RenderAll();
-    };
-
-    window.mp7GenCode = function() {
-      const inp = document.getElementById("mp7-st-code");
-      if (!inp) return;
-      inp.value = "MD-" + Math.floor(1000 + Math.random() * 9000);
-    };
-
-    window.mp7GenPass = function() {
-      const inp = document.getElementById("mp7-st-pass");
-      if (!inp) return;
-      inp.value = "P@" + Math.floor(100000 + Math.random() * 900000);
-    };
-
-    window.mp7Handle3x4 = function(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const w = 300;
-          const h = 400;
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-
-          const srcRatio = img.width / img.height;
-          const dstRatio = w / h;
-          let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
-          if (srcRatio > dstRatio) {
-            sw = img.height * dstRatio;
-            sx = (img.width - sw) / 2;
-          } else {
-            sh = img.width / dstRatio;
-            sy = (img.height - sh) / 2;
+        try {
+          const list = JSON.parse(raw);
+          if (!Array.isArray(list) || list.length === 0) {
+            localStorage.setItem(ACCOUNTS_LS, JSON.stringify(DEFAULT_ACCOUNTS));
+            return DEFAULT_ACCOUNTS.slice();
           }
+          return list;
+        } catch (e) {
+          return DEFAULT_ACCOUNTS.slice();
+        }
+      }
 
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-          draftPhoto3x4 = canvas.toDataURL("image/jpeg", 0.78);
-          const prev = document.getElementById("mp7-st-preview");
-          if (prev) prev.src = draftPhoto3x4;
-        };
-        img.src = e.target.result;
+      function saveAccounts(list) {
+        localStorage.setItem(ACCOUNTS_LS, JSON.stringify(list));
+      }
+
+      function getSession() {
+        try {
+          return JSON.parse(localStorage.getItem(SESSION_LS) || "null");
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setSession(s) {
+        if (s) localStorage.setItem(SESSION_LS, JSON.stringify(s));
+        else localStorage.removeItem(SESSION_LS);
+      }
+
+      function roleOf() {
+        const s = getSession();
+        return s ? s.role : "PUBLIC";
+      }
+
+      function isAnyAdmin() {
+        const r = roleOf();
+        return r === "MAIN_ADMIN" || r === "ADMIN";
+      }
+
+      function canMarkLoadOrDepart() {
+        const r = roleOf();
+        return r === "MAIN_ADMIN" || r === "ADMIN" || r === "TRAFFIC_OFFICER";
+      }
+
+      function canManageQueueAndCities() {
+        const r = roleOf();
+        return r === "MAIN_ADMIN" || r === "ADMIN" || r === "QUEUE_OFFICER" || r === "TRAFFIC_OFFICER";
+      }
+
+      function isStaffLoggedIn() {
+        return roleOf() !== "PUBLIC";
+      }
+
+      function getCities() {
+        const raw = localStorage.getItem(CITIES_LS);
+        if (!raw) {
+          localStorage.setItem(CITIES_LS, JSON.stringify(DEFAULT_CITIES));
+          return DEFAULT_CITIES.slice();
+        }
+        try {
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) && arr.length ? arr : DEFAULT_CITIES.slice();
+        } catch (e) {
+          return DEFAULT_CITIES.slice();
+        }
+      }
+
+      function saveCities(list) {
+        localStorage.setItem(CITIES_LS, JSON.stringify(list));
+      }
+
+      function getEntries() {
+        try {
+          return JSON.parse(localStorage.getItem(ENTRIES_LS) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEntries(list) {
+        localStorage.setItem(ENTRIES_LS, JSON.stringify(list));
+      }
+
+      function getNotices() {
+        const raw = localStorage.getItem(NOTICES_LS);
+        if (!raw) {
+          localStorage.setItem(NOTICES_LS, JSON.stringify(DEFAULT_NOTICES));
+          return DEFAULT_NOTICES.slice();
+        }
+        try {
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr : DEFAULT_NOTICES.slice();
+        } catch (e) {
+          return DEFAULT_NOTICES.slice();
+        }
+      }
+
+      function saveNotices(list) {
+        localStorage.setItem(NOTICES_LS, JSON.stringify(list));
+      }
+
+      window.mt9SwitchWorkspace = function(ws) {
+        ["dispatch", "portal", "admin"].forEach(k => {
+          const btn = document.getElementById("ws9-btn-" + k);
+          const pnl = document.getElementById("mt9-ws-" + k);
+          if (btn) btn.classList.toggle("active", k === ws);
+          if (pnl) pnl.classList.toggle("active", k === ws);
+        });
+        mt9RenderAll();
       };
-      reader.readAsDataURL(file);
-    };
 
-    function syncCitySelects(pickCity) {
-      const cities = getCities();
-      const sel = document.getElementById("mp7-city-select");
-      const flt = document.getElementById("mp7-filter-city");
-      if (!sel || !flt) return;
+      window.mt9GenCode = function() {
+        const inp = document.getElementById("mt9-st-code");
+        if (!inp) return;
+        inp.value = "MD-" + Math.floor(1000 + Math.random() * 9000);
+      };
 
-      const prevSel = pickCity || sel.value;
-      const prevFlt = flt.value;
+      window.mt9GenPass = function() {
+        const inp = document.getElementById("mt9-st-pass");
+        if (!inp) return;
+        inp.value = "P@" + Math.floor(100000 + Math.random() * 900000);
+      };
 
-      sel.innerHTML = '<option value="">-- የመዳረሻ ከተማ ይምረጡ --</option>';
-      flt.innerHTML = '<option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>';
+      window.mt9Handle3x4 = function(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const w = 300;
+            const h = 400;
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
 
-      cities.forEach(c => {
-        const o1 = document.createElement("option");
-        o1.value = c;
-        o1.textContent = c;
-        sel.appendChild(o1);
+            const srcRatio = img.width / img.height;
+            const dstRatio = w / h;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
 
-        const o2 = document.createElement("option");
-        o2.value = c;
-        o2.textContent = "ሰንጠረዥ፦ " + c;
-        flt.appendChild(o2);
-      });
+            if (srcRatio > dstRatio) {
+              sw = img.height * dstRatio;
+              sx = (img.width - sw) / 2;
+            } else {
+              sh = img.width / dstRatio;
+              sy = (img.height - sh) / 2;
+            }
 
-      if (cities.includes(prevSel)) sel.value = prevSel;
-      if (prevFlt === "ALL" || cities.includes(prevFlt)) flt.value = prevFlt;
-    }
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+            draftPhoto3x4 = canvas.toDataURL("image/jpeg", 0.78);
+            const prev = document.getElementById("mt9-st-preview");
+            if (prev) prev.src = draftPhoto3x4;
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
 
-    function syncResetSelect() {
-      const sel = document.getElementById("mp7-rst-acc");
-      if (!sel) return;
-      const accs = getAccounts();
-      sel.innerHTML = accs
-        .map(a => '<option value="' + a.id + '">' + esc(a.fullName) + ' (ዩዘር፦ ' + esc(a.username) + ')</option>')
-        .join("");
-    }
+      function syncCitySelects(pickCity) {
+        const cities = getCities();
+        const sel = document.getElementById("mt9-city-select");
+        const flt = document.getElementById("mt9-filter-city");
+        if (!sel || !flt) return;
 
-    window.mp7ToggleAuth = function() {
-      const p = document.getElementById("mp7-auth-panel");
-      if (p) p.style.display = (p.style.display === "block") ? "none" : "block";
-    };
+        const prevSel = pickCity || sel.value;
+        const prevFlt = flt.value;
 
-    window.mp7OpenAuth = function() {
-      const p = document.getElementById("mp7-auth-panel");
-      if (p) p.style.display = "block";
-    };
+        sel.innerHTML = '<option value="">-- የመዳረሻ ከተማ ይምረጡ --</option>';
+        flt.innerHTML = '<option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>';
 
-    window.mp7CloseAuth = function() {
-      const p = document.getElementById("mp7-auth-panel");
-      if (p) p.style.display = "none";
-    };
+        cities.forEach(c => {
+          const o1 = document.createElement("option");
+          o1.value = c;
+          o1.textContent = c;
+          sel.appendChild(o1);
 
-    window.mp7Login = function(ev) {
-      ev.preventDefault();
-      const u = (document.getElementById("mp7-in-user").value || "").trim();
-      const p = (document.getElementById("mp7-in-pass").value || "").trim();
-      const c = (document.getElementById("mp7-in-code").value || "").trim();
-
-      const accs = getAccounts();
-      const found = accs.find(a => {
-        const uLower = u.toLowerCase();
-        const nameMatch = a.fullName && a.fullName.toLowerCase() === uLower;
-        const userMatch = a.username && a.username.toLowerCase() === uLower;
-        return (nameMatch || userMatch) && a.password === p && a.accessCode === c;
-      });
-
-      if (!found) {
-        alert("❌ የተመዘገበ ስም (ዩዘር)፣ ፓስወርድ ወይም በአድሚኑ የተሰጠ መለያ ኮድ ትክክል አይደለም።");
-        return;
-      }
-
-      setSession({
-        id: found.id,
-        fullName: found.fullName,
-        phone: found.phone || "",
-        username: found.username,
-        role: found.role,
-        photo3x4: found.photo3x4 || "",
-        bio: found.bio || ""
-      });
-
-      document.getElementById("mp7-in-pass").value = "";
-      document.getElementById("mp7-in-code").value = "";
-      document.getElementById("mp7-auth-panel").style.display = "none";
-      mp7RenderAll();
-      alert("✅ እንኳን ደህና መጡ፣ " + found.fullName + "!");
-    };
-
-    window.mp7Logout = function() {
-      setSession(null);
-      mp7RenderAll();
-    };
-
-    window.mp7ToggleConsole = function() {
-      const body = document.getElementById("mp7-console-body");
-      if (body) body.style.display = (body.style.display === "none") ? "block" : "none";
-    };
-
-    window.mp7SaveStaff = function(ev) {
-      ev.preventDefault();
-      if (!isAnyAdmin()) {
-        alert("ይህን የሚያደርገው አድሚን ብቻ ነው።");
-        return;
-      }
-
-      const fullName = document.getElementById("mp7-st-name").value.trim();
-      const phone = document.getElementById("mp7-st-phone").value.trim();
-      const accessCode = document.getElementById("mp7-st-code").value.trim();
-      const password = document.getElementById("mp7-st-pass").value.trim();
-      const role = document.getElementById("mp7-st-role").value;
-      const bio = document.getElementById("mp7-st-bio").value.trim();
-
-      if (!fullName || !phone || !accessCode || !password) return;
-
-      const username = fullName;
-      const accs = getAccounts();
-      const idx = accs.findIndex(a => a.fullName.toLowerCase() === fullName.toLowerCase() || a.username.toLowerCase() === username.toLowerCase());
-
-      if (idx !== -1) {
-        const old = accs[idx];
-        accs[idx] = Object.assign({}, old, {
-          fullName: fullName,
-          phone: phone,
-          username: old.role === "MAIN_ADMIN" ? old.username : username,
-          password: password,
-          accessCode: accessCode,
-          role: old.role === "MAIN_ADMIN" ? "MAIN_ADMIN" : role,
-          photo3x4: draftPhoto3x4 || old.photo3x4 || "",
-          bio: bio || old.bio || ""
+          const o2 = document.createElement("option");
+          o2.value = c;
+          o2.textContent = "ሰንጠረዥ፦ " + c;
+          flt.appendChild(o2);
         });
-      } else {
-        accs.push({
-          id: "staff_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-          fullName: fullName,
-          phone: phone,
-          username: username,
-          password: password,
-          accessCode: accessCode,
-          role: role,
-          photo3x4: draftPhoto3x4 || "",
-          bio: bio
-        });
+
+        if (cities.includes(prevSel)) sel.value = prevSel;
+        if (prevFlt === "ALL" || cities.includes(prevFlt)) flt.value = prevFlt;
       }
 
-      saveAccounts(accs);
-      draftPhoto3x4 = "";
-      document.getElementById("mp7-st-name").value = "";
-      document.getElementById("mp7-st-phone").value = "";
-      document.getElementById("mp7-st-code").value = "";
-      document.getElementById("mp7-st-pass").value = "";
-      document.getElementById("mp7-st-bio").value = "";
-      const fileInp = document.getElementById("mp7-st-photo");
-      if (fileInp) fileInp.value = "";
-      const prev = document.getElementById("mp7-st-preview");
-      if (prev) prev.src = "";
-
-      mp7RenderAll();
-      alert("✅ የ«" + fullName + "» መለያ ተቀምጧል!\nዩዘር (ስም)፦ " + fullName + "\nፓስወርድ፦ " + password + "\nመለያ ኮድ፦ " + accessCode);
-    };
-
-    window.mp7ResetCreds = function() {
-      if (!isAnyAdmin()) {
-        alert("ፓስወርድ እና ኮድ ማደስ የሚችለው አድሚን ብቻ ነው።");
-        return;
-      }
-
-      const id = document.getElementById("mp7-rst-acc").value;
-      const newPass = document.getElementById("mp7-rst-pass").value.trim();
-      const newCode = document.getElementById("mp7-rst-code").value.trim();
-
-      if (!id || !newPass) {
-        alert("እባክዎ መለያ ይምረጡ እና አዲስ ፓስወርድ ያስገቡ።");
-        return;
-      }
-
-      let targetName = "";
-      const nextList = getAccounts().map(a => {
-        if (a.id !== id) return a;
-        targetName = a.fullName;
-        return Object.assign({}, a, {
-          password: newPass,
-          accessCode: newCode ? newCode : a.accessCode
-        });
-      });
-
-      saveAccounts(nextList);
-      document.getElementById("mp7-rst-pass").value = "";
-      document.getElementById("mp7-rst-code").value = "";
-      mp7RenderAll();
-      alert("✅ ለ«" + targetName + "» አዲስ ፓስወርድ ተዘጋጅቷል።");
-    };
-
-    window.mp7ToggleAdmin = function(accId) {
-      if (!isAnyAdmin()) return;
-      const nextList = getAccounts().map(a => {
-        if (a.id !== accId || a.role === "MAIN_ADMIN") return a;
-        return Object.assign({}, a, { role: a.role === "ADMIN" ? "OFFICER" : "ADMIN" });
-      });
-      saveAccounts(nextList);
-      mp7RenderAll();
-    };
-
-    window.mp7DeleteAcc = function(accId) {
-      if (!isAnyAdmin()) return;
-      const accs = getAccounts();
-      const target = accs.find(a => a.id === accId);
-      if (!target) return;
-      if (target.role === "MAIN_ADMIN") {
-        alert("ዋናው አድሚን መለያ አይሰረዝም።");
-        return;
-      }
-      if (!confirm("የ«" + target.fullName + "» መለያ ይሰረዝ?")) return;
-      saveAccounts(accs.filter(a => a.id !== accId));
-      mp7RenderAll();
-    };
-
-    window.mp7AddCity = function(inputId) {
-      if (!isStaff()) {
-        alert("መዳረሻ ከተማ ለመጨመር በአድሚኑ በተሰጠ መለያ ይግቡ።");
-        mp7OpenAuth();
-        return;
-      }
-
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const clean = inp.value.trim();
-      if (!clean) {
-        alert("እባክዎ የመዳረሻ ከተማ ስም ይጻፉ።");
-        return;
-      }
-
-      const cities = getCities();
-      const existing = cities.find(c => c.toLowerCase() === clean.toLowerCase());
-      const finalCity = existing || clean;
-
-      if (!existing) {
-        cities.push(finalCity);
-        saveCities(cities);
-      }
-
-      inp.value = "";
-      syncCitySelects(finalCity);
-      mp7RenderAll();
-      alert("✅ «" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
-    };
-
-    window.mp7RenameCity = function(oldCity) {
-      if (!isAnyAdmin()) {
-        alert("የከተማ ስም መቀየር የሚችለው አድሚን ብቻ ነው።");
-        return;
-      }
-      const nextName = prompt("አዲሱን የከተማ ስም ያስገቡ፦", oldCity);
-      if (!nextName) return;
-      const clean = nextName.trim();
-      if (!clean || clean === oldCity) return;
-
-      saveCities(getCities().map(c => (c === oldCity ? clean : c)));
-      saveEntries(getEntries().map(e => (e.city === oldCity ? Object.assign({}, e, { city: clean }) : e)));
-      syncCitySelects(clean);
-      mp7RenderAll();
-    };
-
-    window.mp7DeleteCity = function(cityName) {
-      if (!isAnyAdmin()) {
-        alert("ከተማ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
-        return;
-      }
-      const cities = getCities();
-      if (cities.length <= 1) {
-        alert("ቢያንስ አንድ የመዳረሻ ከተማ መቆየት አለበት።");
-        return;
-      }
-      if (!confirm("«" + cityName + "» ከተማ እና ሰንጠረዡ ይጥፋ?")) return;
-      saveCities(cities.filter(c => c !== cityName));
-      saveEntries(getEntries().filter(e => e.city !== cityName));
-      syncCitySelects();
-      mp7RenderAll();
-    };
-
-    window.mp7RegisterVehicle = function(ev) {
-      ev.preventDefault();
-      const city = document.getElementById("mp7-city-select").value;
-      const plate = document.getElementById("mp7-plate-input").value.trim().toUpperCase();
-      const phone = document.getElementById("mp7-phone-input").value.trim();
-      if (!city || !plate || !phone) return;
-
-      const entries = getEntries();
-      const dup = entries.find(e => e.plate === plate && e.status !== "DISPATCHED");
-      if (dup) {
-        alert("ታርጋ " + plate + " አሁን በ«" + dup.city + "» ሰንጠረዥ ላይ ተመዝግቦ አለ።");
-        return;
-      }
-
-      const citySeq = entries.filter(e => e.city === city).length + 1;
-      const tNow = nowClock();
-
-      entries.push({
-        id: Date.now() + Math.floor(Math.random() * 1000),
-        city: city,
-        seq: citySeq,
-        plate: plate,
-        phone: phone,
-        status: "WAITING",
-        regTime: tNow,
-        loadStartTime: "",
-        departTime: ""
-      });
-
-      saveEntries(entries);
-      document.getElementById("mp7-plate-input").value = "";
-      document.getElementById("mp7-phone-input").value = "";
-
-      lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + tNow;
-      const card = document.getElementById("mp7-ticket-card");
-      const det = document.getElementById("mp7-ticket-details");
-      if (card && det) {
-        det.innerHTML =
-          "📍 መዳረሻ ከተማ፦ <strong>" + esc(city) + "</strong> &nbsp;|&nbsp; " +
-          "🎫 የተራ ቁጥር፦ <strong>#" + citySeq + "</strong><br>" +
-          "🚘 ታርጋ፦ <strong>" + esc(plate) + "</strong> &nbsp;|&nbsp; " +
-          "📞 ስልክ፦ <strong>" + esc(phone) + "</strong> &nbsp;|&nbsp; " +
-          "🕒 ሰዓት፦ <strong>" + esc(tNow) + "</strong>";
-        card.style.display = "block";
-      }
-
-      mp7RenderAll();
-    };
-
-    window.mp7CopyTicket = function() {
-      if (!lastTicketText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastTicketText).then(() => alert("የተራ ቲኬት ኮፒ ተደርጓል።")).catch(() => {
-          prompt("ቲኬቱን ኮፒ ያድርጉ፦", lastTicketText);
-        });
-      } else {
-        prompt("ቲኬቱን ኮፒ ያድርጉ፦", lastTicketText);
-      }
-    };
-
-    window.mp7MarkStatus = function(entryId, nextStatus) {
-      if (!isStaff()) {
-        alert("መኪና ሲጭን ወይም ጭኖ ሲወጣ ምልክት ለማድረግ በአድሚኑ በተሰጠ መለያ ይግቡ።");
-        mp7OpenAuth();
-        return;
-      }
-
-      const tNow = nowClock();
-      const entries = getEntries().map(e => {
-        if (e.id !== entryId) return e;
-        const copy = Object.assign({}, e, { status: nextStatus });
-        if (nextStatus === "LOADING") {
-          copy.loadStartTime = copy.loadStartTime || tNow;
-        } else if (nextStatus === "DISPATCHED") {
-          copy.loadStartTime = copy.loadStartTime || copy.regTime || tNow;
-          copy.departTime = tNow;
-        } else if (nextStatus === "WAITING") {
-          copy.departTime = "";
-        }
-        return copy;
-      });
-      saveEntries(entries);
-      mp7RenderAll();
-    };
-
-    window.mp7DeleteEntry = function(entryId) {
-      if (!isAnyAdmin()) {
-        alert("መዝገብ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
-        return;
-      }
-      if (!confirm("ይህ የተሽከርካሪ ተራ መዝገብ ይሰረዝ?")) return;
-      saveEntries(getEntries().filter(e => e.id !== entryId));
-      mp7RenderAll();
-    };
-
-    window.mp7FilterStat = function(st) {
-      mp7SwitchTab("queue");
-      const sel = document.getElementById("mp7-filter-status");
-      if (sel) {
-        sel.value = st;
-        mp7RenderAll();
-      }
-    };
-
-    window.mp7AddNotice = function(ev) {
-      ev.preventDefault();
-      if (!isStaff()) {
-        alert("ማስታወቂያ ለማስገባት በመለያ ይግቡ።");
-        return;
-      }
-      const title = document.getElementById("mp7-nt-title").value.trim();
-      const tag = document.getElementById("mp7-nt-tag").value;
-      const body = document.getElementById("mp7-nt-body").value.trim();
-      if (!title || !body) return;
-
-      const list = getNotices();
-      list.unshift({
-        id: "nt_" + Date.now(),
-        title: title,
-        tag: tag,
-        body: body,
-        time: nowClock()
-      });
-      saveNotices(list);
-      document.getElementById("mp7-nt-title").value = "";
-      document.getElementById("mp7-nt-body").value = "";
-      mp7RenderAll();
-    };
-
-    window.mp7DeleteNotice = function(id) {
-      if (!isAnyAdmin()) return;
-      saveNotices(getNotices().filter(n => n.id !== id));
-      mp7RenderAll();
-    };
-
-    function renderNotices() {
-      const comp = document.getElementById("mp7-notice-composer");
-      if (comp) comp.style.display = isStaff() ? "block" : "none";
-
-      const listEl = document.getElementById("mp7-notices-list");
-      if (!listEl) return;
-      const notices = getNotices();
-      const adminOk = isAnyAdmin();
-
-      listEl.innerHTML = notices.map(n =>
-        '<div class="mp7-notice-item">' +
-          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
-            '<strong>' + esc(n.title) + '</strong>' +
-            '<span style="font-size:0.75rem; color:#1e3a8a; font-weight:700;">' + esc(n.tag) + ' • ' + esc(n.time) + '</span>' +
-          '</div>' +
-          '<p style="margin:6px 0 0; font-size:0.86rem; color:#334155;">' + esc(n.body) + '</p>' +
-          (adminOk
-            ? '<button type="button" class="mp7-act-btn" style="background:#dc2626; margin-top:8px;" onclick="mp7DeleteNotice(\'' + n.id + '\')">አጥፋ</button>'
-            : '') +
-        '</div>'
-      ).join("");
-    }
-
-    function renderSessionAndAdmin() {
-      const sess = getSession();
-      const whoBox = document.getElementById("mp7-who-box");
-      const logoutBtn = document.getElementById("mp7-logout-btn");
-      const consoleEl = document.getElementById("mp7-admin-console");
-
-      if (!sess) {
-        if (whoBox) whoBox.innerHTML = '<span>👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong></span>';
-        if (logoutBtn) logoutBtn.style.display = "none";
-        if (consoleEl) consoleEl.style.display = "none";
-      } else {
-        const rLabel = (sess.role === "MAIN_ADMIN")
-          ? "👑 ዋና አድሚን (ያለገደብ ቁጥጥር)"
-          : (sess.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
-
-        const avatarHtml = sess.photo3x4
-          ? '<img src="' + sess.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">'
-          : '';
-
-        if (whoBox) {
-          whoBox.innerHTML =
-            avatarHtml +
-            '<div>' +
-              '<div><strong>' + esc(sess.fullName) + '</strong> — <span style="color:#1e3a8a; font-weight:800;">' + rLabel + '</span></div>' +
-              (sess.phone ? '<div style="font-size:0.78rem; color:#334155;">📞 ስልክ፦ ' + esc(sess.phone) + '</div>' : '') +
-              (sess.bio ? '<div style="font-size:0.76rem; color:#475569;">ℹ️ ' + esc(sess.bio) + '</div>' : '') +
-            '</div>';
-        }
-        if (logoutBtn) logoutBtn.style.display = "inline-block";
-
-        const adminActive = isAnyAdmin();
-        if (consoleEl) consoleEl.style.display = adminActive ? "block" : "none";
-
-        if (adminActive) {
-          syncResetSelect();
-          const tbody = document.getElementById("mp7-staff-tbody");
-          if (tbody) {
-            const accs = getAccounts();
-            tbody.innerHTML = accs.map(a => {
-              const badgeRole = (a.role === "MAIN_ADMIN")
-                ? "👑 ዋና አድሚን"
-                : (a.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
-
-              const photoCell = a.photo3x4
-                ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">'
-                : '<span style="font-size:0.74rem; color:#94a3b8;">ፎቶ የለም</span>';
-
-              const ctrlBtns = (a.role === "MAIN_ADMIN")
-                ? '<span style="color:#64748b; font-size:0.76rem; font-weight:700;">ዋና አድሚን</span>'
-                : (
-                    '<button type="button" class="mp7-act-btn" style="background:#1e3a8a;" onclick="mp7ToggleAdmin(\'' + a.id + '\')">' +
-                      (a.role === "ADMIN" ? "ወደ ባለሙያ" : "አድሚን አድርግ") +
-                    '</button>' +
-                    '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteAcc(\'' + a.id + '\')">ሰርዝ</button>'
-                  );
-
-              return '<tr>' +
-                '<td>' + photoCell + '</td>' +
-                '<td><strong>' + esc(a.fullName) + '</strong><br><span style="font-size:0.76rem; color:#1d4ed8;">ዩዘር፦ ' + esc(a.username) + '</span><br><span style="font-size:0.78rem; color:#475569;">📞 ' + esc(a.phone || "-") + '</span></td>' +
-                '<td style="font-size:0.78rem;">ፓስወርድ፦ <code>' + esc(a.password) + '</code><br>መለያ ኮድ፦ <code>' + esc(a.accessCode) + '</code></td>' +
-                '<td style="font-size:0.78rem; color:#334155;">' + esc(a.bio || "-") + '</td>' +
-                '<td><strong>' + badgeRole + '</strong></td>' +
-                '<td>' + ctrlBtns + '</td>' +
-              '</tr>';
-            }).join("");
-          }
-        }
-      }
-
-      const grid = document.getElementById("mp7-public-staff-grid");
-      if (grid) {
+      function syncResetSelect() {
+        const sel = document.getElementById("mt9-rst-acc");
+        if (!sel) return;
         const accs = getAccounts();
-        grid.innerHTML = accs.map(a =>
-          '<div style="display:flex; gap:10px; align-items:center; border:1px solid #e2e8f0; border-radius:10px; padding:10px; background:#f8fafc;">' +
-            (a.photo3x4 ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">' : '<div class="mp7-photo-3x4" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#64748b;">3×4</div>') +
-            '<div>' +
-              '<div style="font-weight:800; font-size:0.9rem;">' + esc(a.fullName) + '</div>' +
-              '<div style="font-size:0.76rem; color:#1e3a8a; font-weight:700;">' + (a.role === "MAIN_ADMIN" ? "ዋና አድሚን" : (a.role === "ADMIN" ? "አድሚን" : "ባለሙያ")) + '</div>' +
-              (a.phone && a.phone !== "-" ? '<div style="font-size:0.76rem; color:#334155;">📞 ' + esc(a.phone) + '</div>' : '') +
-              (a.bio ? '<div style="font-size:0.74rem; color:#475569;">' + esc(a.bio) + '</div>' : '') +
+        sel.innerHTML = accs
+          .map(a => '<option value="' + a.id + '">' + esc(a.fullName) + '</option>')
+          .join("");
+      }
+
+      window.mt9ToggleAuth = function() {
+        const p = document.getElementById("mt9-auth-box");
+        if (p) p.style.display = (p.style.display === "block") ? "none" : "block";
+      };
+
+      window.mt9OpenAuth = function() {
+        const p = document.getElementById("mt9-auth-box");
+        if (p) p.style.display = "block";
+      };
+
+      window.mt9CloseAuth = function() {
+        const p = document.getElementById("mt9-auth-box");
+        if (p) p.style.display = "none";
+      };
+
+      window.mt9Login = function(ev) {
+        ev.preventDefault();
+        const u = (document.getElementById("mt9-in-user").value || "").trim();
+        const p = (document.getElementById("mt9-in-pass").value || "").trim();
+        const c = (document.getElementById("mt9-in-code").value || "").trim();
+
+        const accs = getAccounts();
+        const found = accs.find(a => {
+          const uLower = u.toLowerCase();
+          const nameMatch = a.fullName && a.fullName.toLowerCase() === uLower;
+          const userMatch = a.username && a.username.toLowerCase() === uLower;
+          return (nameMatch || userMatch) && a.password === p && a.accessCode === c;
+        });
+
+        if (!found) {
+          alert("❌ የተመዘገበ ስም (ዩዘር)፣ ፓስወርድ ወይም በአድሚኑ የተሰጠ መለያ ኮድ ትክክል አይደለም።");
+          return;
+        }
+
+        setSession({
+          id: found.id,
+          fullName: found.fullName,
+          phone: found.phone || "",
+          username: found.username,
+          role: found.role,
+          photo3x4: found.photo3x4 || "",
+          bio: found.bio || ""
+        });
+
+        document.getElementById("mt9-in-pass").value = "";
+        document.getElementById("mt9-in-code").value = "";
+        document.getElementById("mt9-auth-box").style.display = "none";
+
+        if (found.role === "MAIN_ADMIN" || found.role === "ADMIN") {
+          mt9SwitchWorkspace("admin");
+        } else {
+          mt9SwitchWorkspace("dispatch");
+        }
+
+        mt9RenderAll();
+        alert("✅ እንኳን ደህና መጡ፣ " + found.fullName + "!");
+      };
+
+      window.mt9Logout = function() {
+        setSession(null);
+        mt9SwitchWorkspace("dispatch");
+        mt9RenderAll();
+      };
+
+      window.mt9ToggleConsole = function() {
+        const body = document.getElementById("mt9-console-body");
+        if (body) body.style.display = (body.style.display === "none") ? "block" : "none";
+      };
+
+      window.mt9SaveStaff = function(ev) {
+        ev.preventDefault();
+        if (!isAnyAdmin()) {
+          alert("ይህን የሚያደርገው አድሚን ብቻ ነው።");
+          return;
+        }
+
+        const fullName = document.getElementById("mt9-st-name").value.trim();
+        const phone = document.getElementById("mt9-st-phone").value.trim();
+        const accessCode = document.getElementById("mt9-st-code").value.trim();
+        const password = document.getElementById("mt9-st-pass").value.trim();
+        const role = document.getElementById("mt9-st-role").value;
+        const bio = document.getElementById("mt9-st-bio").value.trim();
+
+        if (!fullName || !phone || !accessCode || !password) return;
+
+        const username = fullName;
+        const accs = getAccounts();
+        const idx = accs.findIndex(a => a.fullName.toLowerCase() === fullName.toLowerCase() || a.username.toLowerCase() === username.toLowerCase());
+
+        if (idx !== -1) {
+          const old = accs[idx];
+          accs[idx] = Object.assign({}, old, {
+            fullName: fullName,
+            phone: phone,
+            username: old.role === "MAIN_ADMIN" ? old.username : username,
+            password: password,
+            accessCode: accessCode,
+            role: old.role === "MAIN_ADMIN" ? "MAIN_ADMIN" : role,
+            photo3x4: draftPhoto3x4 || old.photo3x4 || "",
+            bio: bio || old.bio || ""
+          });
+        } else {
+          accs.push({
+            id: "staff_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            fullName: fullName,
+            phone: phone,
+            username: username,
+            password: password,
+            accessCode: accessCode,
+            role: role,
+            photo3x4: draftPhoto3x4 || "",
+            bio: bio
+          });
+        }
+
+        saveAccounts(accs);
+        draftPhoto3x4 = "";
+        document.getElementById("mt9-st-name").value = "";
+        document.getElementById("mt9-st-phone").value = "";
+        document.getElementById("mt9-st-code").value = "";
+        document.getElementById("mt9-st-pass").value = "";
+        document.getElementById("mt9-st-bio").value = "";
+        const fileInp = document.getElementById("mt9-st-photo");
+        if (fileInp) fileInp.value = "";
+        const prev = document.getElementById("mt9-st-preview");
+        if (prev) prev.src = "";
+
+        mt9RenderAll();
+        alert("✅ የ«" + fullName + "» መለያ ተቀምጧል!\nዩዘር (ስም)፦ " + fullName + "\nፓስወርድ፦ " + password + "\nመለያ ኮድ፦ " + accessCode);
+      };
+
+      window.mt9ResetCreds = function() {
+        if (!isAnyAdmin()) {
+          alert("ፓስወርድ እና ኮድ ማደስ የሚችለው አድሚን ብቻ ነው።");
+          return;
+        }
+
+        const id = document.getElementById("mt9-rst-acc").value;
+        const newPass = document.getElementById("mt9-rst-pass").value.trim();
+        const newCode = document.getElementById("mt9-rst-code").value.trim();
+
+        if (!id || !newPass) {
+          alert("እባክዎ መለያ ይምረጡ እና አዲስ ፓስወርድ ያስገቡ።");
+          return;
+        }
+
+        let targetName = "";
+        const nextList = getAccounts().map(a => {
+          if (a.id !== id) return a;
+          targetName = a.fullName;
+          return Object.assign({}, a, {
+            password: newPass,
+            accessCode: newCode ? newCode : a.accessCode
+          });
+        });
+
+        saveAccounts(nextList);
+        document.getElementById("mt9-rst-pass").value = "";
+        document.getElementById("mt9-rst-code").value = "";
+        mt9RenderAll();
+        alert("✅ ለ«" + targetName + "» አዲስ ፓስወርድ ተዘጋጅቷል።");
+      };
+
+      window.mt9ChangeRole = function(accId, nextRole) {
+        if (!isAnyAdmin()) return;
+        const nextList = getAccounts().map(a => {
+          if (a.id !== accId || a.role === "MAIN_ADMIN") return a;
+          return Object.assign({}, a, { role: nextRole });
+        });
+        saveAccounts(nextList);
+        mt9RenderAll();
+      };
+
+      window.mt9DeleteAcc = function(accId) {
+        if (!isAnyAdmin()) return;
+        const accs = getAccounts();
+        const target = accs.find(a => a.id === accId);
+        if (!target) return;
+        if (target.role === "MAIN_ADMIN") {
+          alert("ዋናው አድሚን መለያ አይሰረዝም።");
+          return;
+        }
+        if (!confirm("የ«" + target.fullName + "» መለያ ይሰረዝ?")) return;
+        saveAccounts(accs.filter(a => a.id !== accId));
+        mt9RenderAll();
+      };
+
+      window.mt9AddCity = function(inputId) {
+        if (!canManageQueueAndCities()) {
+          alert("አዲስ መዳረሻ ከተማ ለመጨመር በሰራተኛ ወይም በአድሚን መለያ ይግቡ።");
+          mt9OpenAuth();
+          return;
+        }
+
+        const inp = document.getElementById(inputId);
+        if (!inp) return;
+        const clean = inp.value.trim();
+        if (!clean) {
+          alert("እባክዎ የመዳረሻ ከተማ ስም ይጻፉ።");
+          return;
+        }
+
+        const cities = getCities();
+        const existing = cities.find(c => c.toLowerCase() === clean.toLowerCase());
+        const finalCity = existing || clean;
+
+        if (!existing) {
+          cities.push(finalCity);
+          saveCities(cities);
+        }
+
+        inp.value = "";
+        syncCitySelects(finalCity);
+        mt9RenderAll();
+        alert("✅ «" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
+      };
+
+      window.mt9RenameCity = function(oldCity) {
+        if (!isAnyAdmin()) {
+          alert("የከተማ ስም መቀየር የሚችለው አድሚን ብቻ ነው።");
+          return;
+        }
+        const nextName = prompt("አዲሱን የከተማ ስም ያስገቡ፦", oldCity);
+        if (!nextName) return;
+        const clean = nextName.trim();
+        if (!clean || clean === oldCity) return;
+
+        saveCities(getCities().map(c => (c === oldCity ? clean : c)));
+        saveEntries(getEntries().map(e => (e.city === oldCity ? Object.assign({}, e, { city: clean }) : e)));
+        syncCitySelects(clean);
+        mt9RenderAll();
+      };
+
+      window.mt9DeleteCity = function(cityName) {
+        if (!isAnyAdmin()) {
+          alert("ከተማ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
+          return;
+        }
+        const cities = getCities();
+        if (cities.length <= 1) {
+          alert("ቢያንስ አንድ የመዳረሻ ከተማ መቆየት አለበት።");
+          return;
+        }
+        if (!confirm("«" + cityName + "» ከተማ እና ሰንጠረዡ ይጥፋ?")) return;
+        saveCities(cities.filter(c => c !== cityName));
+        saveEntries(getEntries().filter(e => e.city !== cityName));
+        syncCitySelects();
+        mt9RenderAll();
+      };
+
+      window.mt9RegisterVehicle = function(ev) {
+        ev.preventDefault();
+        const city = document.getElementById("mt9-city-select").value;
+        const plate = document.getElementById("mt9-plate-input").value.trim().toUpperCase();
+        const phone = document.getElementById("mt9-phone-input").value.trim();
+        if (!city || !plate || !phone) return;
+
+        const entries = getEntries();
+        const dup = entries.find(e => e.plate === plate && e.status !== "DISPATCHED");
+        if (dup) {
+          alert("ታርጋ " + plate + " አሁን በ«" + dup.city + "» ሰንጠረዥ ላይ ተመዝግቦ አለ።");
+          return;
+        }
+
+        const citySeq = entries.filter(e => e.city === city).length + 1;
+        const tNow = nowClock();
+
+        entries.push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          city: city,
+          seq: citySeq,
+          plate: plate,
+          phone: phone,
+          status: "WAITING",
+          regTime: tNow,
+          loadStartTime: "",
+          departTime: ""
+        });
+
+        saveEntries(entries);
+        document.getElementById("mt9-plate-input").value = "";
+        document.getElementById("mt9-phone-input").value = "";
+
+        lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + tNow;
+        const card = document.getElementById("mt9-ticket-card");
+        const det = document.getElementById("mt9-ticket-details");
+        if (card && det) {
+          det.innerHTML =
+            "📍 መዳረሻ ከተማ፦ <strong>" + esc(city) + "</strong> &nbsp;|&nbsp; " +
+            "🎫 የተራ ቁጥር፦ <strong>#" + citySeq + "</strong><br>" +
+            "🚘 ታርጋ፦ <strong>" + esc(plate) + "</strong> &nbsp;|&nbsp; " +
+            "📞 ስልክ፦ <strong>" + esc(phone) + "</strong> &nbsp;|&nbsp; " +
+            "🕒 ሰዓት፦ <strong>" + esc(tNow) + "</strong>";
+          card.style.display = "block";
+        }
+
+        mt9RenderAll();
+      };
+
+      window.mt9CopyTicket = function() {
+        if (!lastTicketText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastTicketText).then(() => alert("የተራ ቲኬት ኮፒ ተደርጓል።")).catch(() => {
+            prompt("ቲኬቱን ኮፒ ያድርጉ፦", lastTicketText);
+          });
+        } else {
+          prompt("ቲኬቱን ኮፒ ያድርጉ፦", lastTicketText);
+        }
+      };
+
+      window.mt9MarkStatus = function(entryId, nextStatus) {
+        if (!canMarkLoadOrDepart()) {
+          alert("መኪና ሲጭን ወይም ጭኖ ሲወጣ ምልክት ለማድረግ በተቆጣጣሪ ወይም በአድሚን መለያ ይግቡ።");
+          mt9OpenAuth();
+          return;
+        }
+
+        const tNow = nowClock();
+        const entries = getEntries().map(e => {
+          if (e.id !== entryId) return e;
+          const copy = Object.assign({}, e, { status: nextStatus });
+          if (nextStatus === "LOADING") {
+            copy.loadStartTime = copy.loadStartTime || tNow;
+          } else if (nextStatus === "DISPATCHED") {
+            copy.loadStartTime = copy.loadStartTime || copy.regTime || tNow;
+            copy.departTime = tNow;
+          } else if (nextStatus === "WAITING") {
+            copy.departTime = "";
+          }
+          return copy;
+        });
+        saveEntries(entries);
+        mt9RenderAll();
+      };
+
+      window.mt9DeleteEntry = function(entryId) {
+        if (!isAnyAdmin()) {
+          alert("መዝገብ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
+          return;
+        }
+        if (!confirm("ይህ የተሽከርካሪ ተራ መዝገብ ይሰረዝ?")) return;
+        saveEntries(getEntries().filter(e => e.id !== entryId));
+        mt9RenderAll();
+      };
+
+      window.mt9FilterStat = function(st) {
+        mt9SwitchWorkspace("dispatch");
+        const sel = document.getElementById("mt9-filter-status");
+        if (sel) {
+          sel.value = st;
+          mt9RenderAll();
+        }
+      };
+
+      window.mt9AddNotice = function(ev) {
+        ev.preventDefault();
+        if (!isStaffLoggedIn()) {
+          alert("ማስታወቂያ ለማስገባት በሰራተኛ መለያ ይግቡ።");
+          return;
+        }
+        const title = document.getElementById("mt9-nt-title").value.trim();
+        const tag = document.getElementById("mt9-nt-tag").value;
+        const body = document.getElementById("mt9-nt-body").value.trim();
+        if (!title || !body) return;
+
+        const list = getNotices();
+        list.unshift({
+          id: "nt9_" + Date.now(),
+          title: title,
+          tag: tag,
+          body: body,
+          time: nowClock()
+        });
+        saveNotices(list);
+        document.getElementById("mt9-nt-title").value = "";
+        document.getElementById("mt9-nt-body").value = "";
+        mt9RenderAll();
+      };
+
+      window.mt9DeleteNotice = function(id) {
+        if (!isAnyAdmin()) return;
+        saveNotices(getNotices().filter(n => n.id !== id));
+        mt9RenderAll();
+      };
+
+      function renderNotices() {
+        const comp = document.getElementById("mt9-notice-composer");
+        if (comp) comp.style.display = isStaffLoggedIn() ? "block" : "none";
+
+        const listEl = document.getElementById("mt9-notices-list");
+        if (!listEl) return;
+        const notices = getNotices();
+        const adminOk = isAnyAdmin();
+
+        listEl.innerHTML = notices.map(n =>
+          '<div class="mt9-notice-item">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+              '<strong>' + esc(n.title) + '</strong>' +
+              '<span style="font-size:0.75rem; color:#1e3a8a; font-weight:700;">' + esc(n.tag) + ' • ' + esc(n.time) + '</span>' +
             '</div>' +
+            '<p style="margin:6px 0 0; font-size:0.86rem; color:#334155;">' + esc(n.body) + '</p>' +
+            (adminOk
+              ? '<button type="button" class="mt9-act-btn" style="background:#dc2626; margin-top:8px;" onclick="mt9DeleteNotice(\'' + n.id + '\')">አጥፋ</button>'
+              : '') +
           '</div>'
         ).join("");
       }
-    }
 
-    function renderStats(entries) {
-      const box = document.getElementById("mp7-stats-area");
-      if (!box) return;
-      const total = entries.length;
-      const waiting = entries.filter(e => e.status === "WAITING").length;
-      const loading = entries.filter(e => e.status === "LOADING").length;
-      const dispatched = entries.filter(e => e.status === "DISPATCHED").length;
+      function renderSessionAndAdmin() {
+        const sess = getSession();
+        const whoBox = document.getElementById("mt9-who-box");
+        const logoutBtn = document.getElementById("mt9-logout-btn");
+        const consoleEl = document.getElementById("mt9-admin-console");
+        const addCityBar = document.getElementById("mt9-add-city-bar");
 
-      box.innerHTML =
-        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'ALL\')"><div class="mp7-stat-label">ጠቅላላ የተመዘገቡ</div><div class="mp7-stat-val">' + total + '</div></div>' +
-        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'WAITING\')"><div class="mp7-stat-label">🟡 በተራ ላይ</div><div class="mp7-stat-val">' + waiting + '</div></div>' +
-        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'LOADING\')"><div class="mp7-stat-label">🔵 እየጫኑ ያሉ</div><div class="mp7-stat-val">' + loading + '</div></div>' +
-        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'DISPATCHED\')"><div class="mp7-stat-label">🟢 ጭኖ የወጡ</div><div class="mp7-stat-val">' + dispatched + '</div></div>';
-    }
+        if (!sess) {
+          if (whoBox) {
+            whoBox.innerHTML =
+              '<span>👤 ሁኔታ፦ <strong>ተመልካች / ሹፌር</strong></span>' +
+              '<span class="mt9-role-chip">የተመልካች መጠቀሚያ</span>';
+          }
+          if (logoutBtn) logoutBtn.style.display = "none";
+          if (consoleEl) consoleEl.style.display = "none";
+          if (addCityBar) addCityBar.style.display = "none";
+        } else {
+          const meta = ROLE_META[sess.role] || { label: "ሰራተኛ", wsLabel: "የሰራተኛ መጠቀሚያ" };
+          const avatarHtml = sess.photo3x4
+            ? '<img src="' + sess.photo3x4 + '" alt="3x4" class="mt9-photo-3x4">'
+            : '';
 
-    window.mp7RenderAll = function() {
-      renderSessionAndAdmin();
-      renderNotices();
+          if (whoBox) {
+            whoBox.innerHTML =
+              avatarHtml +
+              '<div>' +
+                '<div><strong>' + esc(sess.fullName) + '</strong> — <span class="mt9-role-chip">' + meta.label + '</span> <span style="font-size:0.78rem; color:#1e3a8a; font-weight:700;">(' + meta.wsLabel + ')</span></div>' +
+                (sess.phone ? '<div style="font-size:0.78rem; color:#334155;">📞 ስልክ፦ ' + esc(sess.phone) + '</div>' : '') +
+                (sess.bio ? '<div style="font-size:0.76rem; color:#475569;">ℹ️ ' + esc(sess.bio) + '</div>' : '') +
+              '</div>';
+          }
+          if (logoutBtn) logoutBtn.style.display = "inline-block";
 
-      const cities = getCities();
-      const entries = getEntries();
-      renderStats(entries);
+          const adminActive = isAnyAdmin();
+          if (consoleEl) consoleEl.style.display = adminActive ? "block" : "none";
+          if (addCityBar) addCityBar.style.display = canManageQueueAndCities() ? "block" : "none";
 
-      const area = document.getElementById("mp7-tables-area");
-      if (!area) return;
+          if (adminActive) {
+            syncResetSelect();
+            const tbody = document.getElementById("mt9-staff-tbody");
+            if (tbody) {
+              const accs = getAccounts();
+              tbody.innerHTML = accs.map(a => {
+                const rMeta = ROLE_META[a.role] || { label: "ሰራተኛ" };
+                const photoCell = a.photo3x4
+                  ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mt9-photo-3x4">'
+                  : '<span style="font-size:0.74rem; color:#94a3b8;">ፎቶ የለም</span>';
 
-      const q = (document.getElementById("mp7-search")?.value || "").trim().toUpperCase();
-      const fltCity = document.getElementById("mp7-filter-city")?.value || "ALL";
-      const fltStat = document.getElementById("mp7-filter-status")?.value || "ALL";
-      const visibleCities = (fltCity === "ALL") ? cities : cities.filter(c => c === fltCity);
-      const adminMode = isAnyAdmin();
-      const staffMode = isStaff();
+                const ctrlBtns = (a.role === "MAIN_ADMIN")
+                  ? '<span style="color:#64748b; font-size:0.76rem; font-weight:700;">ዋና አድሚን</span>'
+                  : (
+                      '<select class="mt9-select" style="width:auto; padding:4px 7px; font-size:0.75rem; margin-bottom:4px;" onchange="mt9ChangeRole(\'' + a.id + '\', this.value)">' +
+                        '<option value="TRAFFIC_OFFICER"' + (a.role === "TRAFFIC_OFFICER" ? " selected" : "") + '>መጫን/መውጫ ተቆጣጣሪ</option>' +
+                        '<option value="QUEUE_OFFICER"' + (a.role === "QUEUE_OFFICER" ? " selected" : "") + '>የተራ/ቲኬት ባለሙያ</option>' +
+                        '<option value="ADMIN"' + (a.role === "ADMIN" ? " selected" : "") + '>ረዳት አድሚን</option>' +
+                      '</select><br>' +
+                      '<button type="button" class="mt9-act-btn" style="background:#dc2626;" onclick="mt9DeleteAcc(\'' + a.id + '\')">ሰርዝ</button>'
+                    );
 
-      area.innerHTML = visibleCities.map(city => {
-        const allCityRows = entries.filter(e => e.city === city);
-        const filteredRows = allCityRows.filter(e => {
-          const statOk = (fltStat === "ALL") || (e.status === fltStat);
-          if (!statOk) return false;
-          if (!q) return true;
-          return e.plate.includes(q) || e.phone.includes(q) || ("#" + e.seq).includes(q) || String(e.seq) === q;
-        });
+                return '<tr>' +
+                  '<td>' + photoCell + '</td>' +
+                  '<td><strong>' + esc(a.fullName) + '</strong><br><span style="font-size:0.76rem; color:#1d4ed8;">ዩዘር፦ ' + esc(a.username) + '</span><br><span style="font-size:0.78rem; color:#475569;">📞 ' + esc(a.phone || "-") + '</span></td>' +
+                  '<td style="font-size:0.78rem;">ፓስወርድ፦ <code>' + esc(a.password) + '</code><br>መለያ ኮድ፦ <code>' + esc(a.accessCode) + '</code></td>' +
+                  '<td style="font-size:0.78rem; color:#334155;">' + esc(a.bio || "-") + '</td>' +
+                  '<td><strong>' + rMeta.label + '</strong></td>' +
+                  '<td>' + ctrlBtns + '</td>' +
+                '</tr>';
+              }).join("");
+            }
+          }
+        }
 
-        const waitCnt = allCityRows.filter(e => e.status === "WAITING").length;
-        const loadCnt = allCityRows.filter(e => e.status === "LOADING").length;
-        const doneCnt = allCityRows.filter(e => e.status === "DISPATCHED").length;
-        const safeCity = esc(city).replace(/'/g, "\\'");
-
-        const cityManageBtns = adminMode
-          ? '<span class="no-print">' +
-              '<button type="button" class="mp7-act-btn" style="background:#0284c7;" onclick="mp7RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
-              '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
-            '</span>'
-          : '';
-
-        const rowsHtml = filteredRows.length === 0
-          ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + esc(city) + '» ሰንጠረዥ የሚታይ ተሽከርካሪ የለም።</td></tr>'
-          : filteredRows.map(r => {
-              let cls = "b7-wait";
-              let lbl = "🟡 በተራ ላይ";
-              if (r.status === "LOADING") {
-                cls = "b7-load";
-                lbl = "🔵 እየጫነ ነው";
-              } else if (r.status === "DISPATCHED") {
-                cls = "b7-done";
-                lbl = "🟢 ጭኖ ወጣ";
-              }
-
-              let timeTxt = "ተራ፦ " + (r.regTime || "-");
-              if (r.loadStartTime) timeTxt += " | መጫን፦ " + r.loadStartTime;
-              if (r.departTime) timeTxt += " | የወጣበት፦ " + r.departTime;
-
-              const actHtml = staffMode
-                ? '<div class="no-print">' +
-                    '<button type="button" class="mp7-act-btn" style="background:#1d4ed8;" onclick="mp7MarkStatus(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
-                    '<button type="button" class="mp7-act-btn" style="background:#15803d;" onclick="mp7MarkStatus(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
-                    (adminMode
-                      ? '<button type="button" class="mp7-act-btn" style="background:#d97706;" onclick="mp7MarkStatus(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
-                        '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteEntry(' + r.id + ')">ሰርዝ</button>'
-                      : '') +
-                  '</div>'
-                : '<span style="color:#94a3b8; font-size:0.76rem;">በመለያ ሲገቡ ይታያል</span>';
-
-              return '<tr>' +
-                '<td><strong>#' + r.seq + '</strong></td>' +
-                '<td><strong>' + esc(r.plate) + '</strong></td>' +
-                '<td>' + esc(r.phone) + '</td>' +
-                '<td style="font-size:0.78rem; color:#1e293b; font-weight:600;">' + esc(timeTxt) + '</td>' +
-                '<td><span class="mp7-badge ' + cls + '">' + lbl + '</span></td>' +
-                '<td>' + actHtml + '</td>' +
-              '</tr>';
-            }).join("");
-
-        return '<div class="mp7-city-block">' +
-          '<div class="mp7-city-head">' +
-            '<div>' +
-              '<span class="mp7-city-name">📍 መዳረሻ ከተማ፦ ' + esc(city) + '</span>' +
-              '<div style="font-size:0.78rem; color:#cbd5e1; margin-top:2px;">' +
-                'ጠቅላላ፦ <strong>' + allCityRows.length + '</strong> | ' +
-                'በተራ፦ <strong>' + waitCnt + '</strong> | ' +
-                'እየጫነ፦ <strong>' + loadCnt + '</strong> | ' +
-                'ጭኖ የወጣ፦ <strong>' + doneCnt + '</strong>' +
+        const grid = document.getElementById("mt9-public-staff-grid");
+        if (grid) {
+          const accs = getAccounts();
+          grid.innerHTML = accs.map(a => {
+            const rMeta = ROLE_META[a.role] || { label: "ሰራተኛ" };
+            return '<div style="display:flex; gap:10px; align-items:center; border:1px solid #e2e8f0; border-radius:10px; padding:10px; background:#f8fafc;">' +
+              (a.photo3x4 ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mt9-photo-3x4">' : '<div class="mt9-photo-3x4" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#64748b;">3×4</div>') +
+              '<div>' +
+                '<div style="font-weight:800; font-size:0.9rem;">' + esc(a.fullName) + '</div>' +
+                '<div style="font-size:0.76rem; color:#1e3a8a; font-weight:700;">' + rMeta.label + '</div>' +
+                (a.phone && a.phone !== "-" ? '<div style="font-size:0.76rem; color:#334155;">📞 ' + esc(a.phone) + '</div>' : '') +
+                (a.bio ? '<div style="font-size:0.74rem; color:#475569;">' + esc(a.bio) + '</div>' : '') +
               '</div>' +
-            '</div>' +
-            cityManageBtns +
-          '</div>' +
-          '<div class="mp7-table-scroll">' +
-            '<table class="mp7-table">' +
-              '<thead>' +
-                '<tr>' +
-                  '<th>ተራ #</th>' +
-                  '<th>ታርጋ ቁጥር</th>' +
-                  '<th>የሹፌር ስልክ</th>' +
-                  '<th>የሰዓት መዝገብ</th>' +
-                  '<th>ሁኔታ</th>' +
-                  '<th>የባለሙያ ምልክት</th>' +
-                '</tr>' +
-              '</thead>' +
-              '<tbody>' + rowsHtml + '</tbody>' +
-            '</table>' +
-          '</div>' +
-        '</div>';
-      }).join("");
-    };
+            '</div>';
+          }).join("");
+        }
+      }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
+      function renderStats(entries) {
+        const box = document.getElementById("mt9-stats-area");
+        if (!box) return;
+        const total = entries.length;
+        const waiting = entries.filter(e => e.status === "WAITING").length;
+        const loading = entries.filter(e => e.status === "LOADING").length;
+        const dispatched = entries.filter(e => e.status === "DISPATCHED").length;
+
+        box.innerHTML =
+          '<div class="mt9-stat-card" onclick="mt9FilterStat(\'ALL\')"><div class="mt9-stat-label">ጠቅላላ የተመዘገቡ</div><div class="mt9-stat-val">' + total + '</div></div>' +
+          '<div class="mt9-stat-card" onclick="mt9FilterStat(\'WAITING\')"><div class="mt9-stat-label">🟡 በተራ ላይ</div><div class="mt9-stat-val">' + waiting + '</div></div>' +
+          '<div class="mt9-stat-card" onclick="mt9FilterStat(\'LOADING\')"><div class="mt9-stat-label">🔵 እየጫኑ ያሉ</div><div class="mt9-stat-val">' + loading + '</div></div>' +
+          '<div class="mt9-stat-card" onclick="mt9FilterStat(\'DISPATCHED\')"><div class="mt9-stat-label">🟢 ጭኖ የወጡ</div><div class="mt9-stat-val">' + dispatched + '</div></div>';
+      }
+
+      window.mt9RenderAll = function() {
+        renderSessionAndAdmin();
+        renderNotices();
+
+        const cities = getCities();
+        const entries = getEntries();
+        renderStats(entries);
+
+        const area = document.getElementById("mt9-tables-area");
+        if (!area) return;
+
+        const q = (document.getElementById("mt9-search")?.value || "").trim().toUpperCase();
+        const fltCity = document.getElementById("mt9-filter-city")?.value || "ALL";
+        const fltStat = document.getElementById("mt9-filter-status")?.value || "ALL";
+        const visibleCities = (fltCity === "ALL") ? cities : cities.filter(c => c === fltCity);
+        const adminMode = isAnyAdmin();
+        const canLoadDepart = canMarkLoadOrDepart();
+
+        area.innerHTML = visibleCities.map(city => {
+          const allCityRows = entries.filter(e => e.city === city);
+          const filteredRows = allCityRows.filter(e => {
+            const statOk = (fltStat === "ALL") || (e.status === fltStat);
+            if (!statOk) return false;
+            if (!q) return true;
+            return e.plate.includes(q) || e.phone.includes(q) || ("#" + e.seq).includes(q) || String(e.seq) === q;
+          });
+
+          const waitCnt = allCityRows.filter(e => e.status === "WAITING").length;
+          const loadCnt = allCityRows.filter(e => e.status === "LOADING").length;
+          const doneCnt = allCityRows.filter(e => e.status === "DISPATCHED").length;
+          const safeCity = esc(city).replace(/'/g, "\\'");
+
+          const cityManageBtns = adminMode
+            ? '<span class="no-print">' +
+                '<button type="button" class="mt9-act-btn" style="background:#0284c7;" onclick="mt9RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
+                '<button type="button" class="mt9-act-btn" style="background:#dc2626;" onclick="mt9DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
+              '</span>'
+            : '';
+
+          const rowsHtml = filteredRows.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + esc(city) + '» ሰንጠረዥ የሚታይ ተሽከርካሪ የለም።</td></tr>'
+            : filteredRows.map(r => {
+                let cls = "b9-wait";
+                let lbl = "🟡 በተራ ላይ";
+                if (r.status === "LOADING") {
+                  cls = "b9-load";
+                  lbl = "🔵 እየጫነ ነው";
+                } else if (r.status === "DISPATCHED") {
+                  cls = "b9-done";
+                  lbl = "🟢 ጭኖ ወጣ";
+                }
+
+                let timeTxt = "ተራ፦ " + (r.regTime || "-");
+                if (r.loadStartTime) timeTxt += " | መጫን፦ " + r.loadStartTime;
+                if (r.departTime) timeTxt += " | የወጣበት፦ " + r.departTime;
+
+                const actHtml = canLoadDepart
+                  ? '<div class="no-print">' +
+                      '<button type="button" class="mt9-act-btn" style="background:#1d4ed8;" onclick="mt9MarkStatus(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
+                      '<button type="button" class="mt9-act-btn" style="background:#15803d;" onclick="mt9MarkStatus(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
+                      (adminMode
+                        ? '<button type="button" class="mt9-act-btn" style="background:#d97706;" onclick="mt9MarkStatus(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
+                          '<button type="button" class="mt9-act-btn" style="background:#dc2626;" onclick="mt9DeleteEntry(' + r.id + ')">ሰርዝ</button>'
+                        : '') +
+                    '</div>'
+                  : '<span style="color:#94a3b8; font-size:0.76rem;">የመጫን/መውጫ ተቆጣጣሪ ወይም አድሚን ሲገባ ይታያል</span>';
+
+                return '<tr>' +
+                  '<td><strong>#' + r.seq + '</strong></td>' +
+                  '<td><strong>' + esc(r.plate) + '</strong></td>' +
+                  '<td>' + esc(r.phone) + '</td>' +
+                  '<td style="font-size:0.78rem; color:#1e293b; font-weight:600;">' + esc(timeTxt) + '</td>' +
+                  '<td><span class="mt9-badge ' + cls + '">' + lbl + '</span></td>' +
+                  '<td>' + actHtml + '</td>' +
+                '</tr>';
+              }).join("");
+
+          return '<div class="mt9-city-block">' +
+            '<div class="mt9-city-head">' +
+              '<div>' +
+                '<span class="mt9-city-name">📍 መዳረሻ ከተማ፦ ' + esc(city) + '</span>' +
+                '<div style="font-size:0.78rem; color:#cbd5e1; margin-top:2px;">' +
+                  'ጠቅላላ፦ <strong>' + allCityRows.length + '</strong> | ' +
+                  'በተራ፦ <strong>' + waitCnt + '</strong> | ' +
+                  'እየጫነ፦ <strong>' + loadCnt + '</strong> | ' +
+                  'ጭኖ የወጣ፦ <strong>' + doneCnt + '</strong>' +
+                '</div>' +
+              '</div>' +
+              cityManageBtns +
+            '</div>' +
+            '<div class="mt9-table-scroll">' +
+              '<table class="mt9-table">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>ተራ #</th>' +
+                    '<th>ታርጋ ቁጥር</th>' +
+                    '<th>የሹፌር ስልክ</th>' +
+                    '<th>የሰዓት መዝገብ</th>' +
+                    '<th>ሁኔታ</th>' +
+                    '<th>የባለሙያ ምልክት</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          syncCitySelects();
+          mt9RenderAll();
+        });
+      } else {
         syncCitySelects();
-        mp7RenderAll();
-      });
-    } else {
-      syncCitySelects();
-      mp7RenderAll();
-    }
-  })();
-</script>
+        mt9RenderAll();
+      }
+    })();
+  </script>
 </body>
 </html>
