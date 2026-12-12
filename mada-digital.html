@@ -998,85 +998,132 @@
 
     renderAppState();
   </script>
-      <!-- ====== ሙሉ የተሻሻለ ማዳ ዲጂታል መቆጣጠሪያ — ያለገደብ ዋና አድሚን፣ 3x4 ፎቶ እና በስም የሚገባ ባለሙያ (v6) ====== -->
+      <!-- ====== ማዳ ዲጂታል — ዘመናዊ የፖርታል ሲስተም፣ የመጫን/የመውጫ ቁጥጥር እና የአድሚን ማዕከል (v7) ====== -->
 <style>
-  #mada-ctrl-v6 {
-    max-width: 1060px;
-    margin: 18px auto 34px;
+  #mada-portal-v7 {
+    max-width: 1080px;
+    margin: 18px auto 36px;
     padding: 16px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #0f172a;
   }
-  .m6-header {
+  .mp7-hero {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    background: linear-gradient(135deg, #090d16, #1e3a8a 65%, #0284c7);
+    gap: 12px;
+    background: linear-gradient(135deg, #090d16, #1e3a8a 60%, #0284c7);
     color: #ffffff;
-    padding: 15px 18px;
-    border-radius: 12px;
+    padding: 16px 20px;
+    border-radius: 14px;
     margin-bottom: 14px;
   }
-  .m6-header h2 {
+  .mp7-hero h2 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 800;
   }
-  .m6-header p {
+  .mp7-hero p {
     margin: 4px 0 0;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: #e2e8f0;
   }
-  .m6-btn {
+  .mp7-btn {
     border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
+    border-radius: 9px;
+    padding: 8px 13px;
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
   }
-  .m6-btn-gold {
-    background: rgba(253, 224, 71, 0.16);
+  .mp7-btn-gold {
+    background: rgba(253, 224, 71, 0.18);
     color: #fde047;
-    border: 1px solid rgba(253, 224, 71, 0.45);
+    border: 1px solid rgba(253, 224, 71, 0.5);
   }
-  .m6-btn-light {
-    background: rgba(255, 255, 255, 0.15);
+  .mp7-btn-light {
+    background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.32);
   }
-  .m6-session-bar {
+  /* የፖርታል ታቦች (Portal Tabs) */
+  .mp7-portal-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .mp7-tab-btn {
+    flex: 1;
+    min-width: 170px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mp7-tab-btn.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+  }
+  .mp7-portal-view {
+    display: none;
+  }
+  .mp7-portal-view.active {
+    display: block;
+  }
+  .mp7-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .mp7-card h3 {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    color: #1e3a8a;
+  }
+  .mp7-session-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 10px 14px;
     margin-bottom: 14px;
     font-size: 0.86rem;
   }
-  .m6-auth-panel {
+  .mp7-auth-panel {
     display: none;
-    background: #f8fafc;
+    background: #ffffff;
     border: 1px solid #cbd5e1;
     border-left: 4px solid #1e3a8a;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 14px;
     margin-bottom: 14px;
   }
-  .m6-admin-console {
+  .mp7-admin-console {
     display: none;
     background: #fffbeb;
     border: 1px solid #fde68a;
@@ -1085,55 +1132,42 @@
     padding: 14px;
     margin-bottom: 16px;
   }
-  .m6-subcard {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 10px;
-  }
-  .m6-subcard h3 {
-    margin: 0 0 10px;
-    font-size: 0.93rem;
-    color: #1e3a8a;
-  }
-  /* የባለሙያ መመዝገቢያ እና ከጎን በኩል የመለያ ኮድ + ፓስወርድ መስጫ */
-  .m6-staff-split {
+  .mp7-staff-split {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
     gap: 12px;
     align-items: start;
   }
   @media (max-width: 780px) {
-    .m6-staff-split {
+    .mp7-staff-split {
       grid-template-columns: 1fr;
     }
   }
-  .m6-side-cred-box {
+  .mp7-side-cred {
     background: #eff6ff;
     border: 1px solid #93c5fd;
     border-left: 4px solid #1d4ed8;
     border-radius: 10px;
     padding: 12px;
   }
-  .m6-side-cred-box h4 {
+  .mp7-side-cred h4 {
     margin: 0 0 8px;
     font-size: 0.88rem;
     color: #1e3a8a;
   }
-  .m6-form-grid {
+  .mp7-form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     gap: 10px;
   }
-  .m6-field label {
+  .mp7-field label {
     display: block;
     font-size: 0.82rem;
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 4px;
   }
-  .m6-input, .m6-select, .m6-textarea {
+  .mp7-input, .mp7-select, .mp7-textarea {
     width: 100%;
     padding: 9px 11px;
     border: 1px solid #cbd5e1;
@@ -1144,11 +1178,11 @@
     box-sizing: border-box;
     font-family: inherit;
   }
-  .m6-textarea {
+  .mp7-textarea {
     min-height: 62px;
     resize: vertical;
   }
-  .m6-photo-3x4 {
+  .mp7-photo-3x4 {
     width: 54px;
     height: 72px;
     object-fit: cover;
@@ -1157,44 +1191,44 @@
     background: #e2e8f0;
     display: block;
   }
-  .m6-photo-row {
+  .mp7-photo-row {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-top: 6px;
   }
-  .m6-stats-grid {
+  .mp7-stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 10px;
     margin-bottom: 14px;
   }
-  .m6-stat-card {
-    background: #f8fafc;
+  .mp7-stat-card {
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 10px 12px;
     cursor: pointer;
   }
-  .m6-stat-label {
+  .mp7-stat-label {
     font-size: 0.76rem;
     color: #475569;
     font-weight: 600;
   }
-  .m6-stat-val {
+  .mp7-stat-val {
     font-size: 1.25rem;
     font-weight: 800;
     color: #0f172a;
     margin-top: 2px;
   }
-  .m6-inline-write {
+  .mp7-inline-write {
     margin-top: 10px;
     padding: 10px 12px;
     background: #eff6ff;
     border: 1px dashed #3b82f6;
     border-radius: 8px;
   }
-  .m6-primary-btn {
+  .mp7-primary-btn {
     width: 100%;
     margin-top: 12px;
     background: #1e3a8a;
@@ -1206,7 +1240,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .m6-ticket-box {
+  .mp7-ticket-box {
     display: none;
     margin-top: 14px;
     background: #f0fdf4;
@@ -1215,23 +1249,24 @@
     border-radius: 10px;
     padding: 12px 14px;
   }
-  .m6-filter-bar {
+  .mp7-filter-bar {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     margin: 14px 0;
-    background: #f1f5f9;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     padding: 10px;
     border-radius: 10px;
   }
-  .m6-city-block {
+  .mp7-city-block {
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
     background: #ffffff;
   }
-  .m6-city-head {
+  .mp7-city-head {
     background: #0f172a;
     color: #ffffff;
     padding: 10px 14px;
@@ -1241,22 +1276,22 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .m6-city-name {
+  .mp7-city-name {
     font-weight: 800;
     font-size: 0.98rem;
     color: #fde047;
   }
-  .m6-table-scroll {
+  .mp7-table-scroll {
     width: 100%;
     overflow-x: auto;
   }
-  .m6-table {
+  .mp7-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.84rem;
     min-width: 660px;
   }
-  .m6-table th {
+  .mp7-table th {
     background: #f8fafc;
     color: #1e293b;
     font-weight: 700;
@@ -1264,12 +1299,12 @@
     padding: 9px 10px;
     border-bottom: 2px solid #e2e8f0;
   }
-  .m6-table td {
+  .mp7-table td {
     padding: 9px 10px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
   }
-  .m6-badge {
+  .mp7-badge {
     display: inline-block;
     padding: 3px 9px;
     border-radius: 999px;
@@ -1277,10 +1312,10 @@
     font-weight: 700;
     white-space: nowrap;
   }
-  .b6-wait { background: #fef3c7; color: #92400e; }
-  .b6-load { background: #dbeafe; color: #1e40af; }
-  .b6-done { background: #dcfce7; color: #166534; }
-  .m6-act-btn {
+  .b7-wait { background: #fef3c7; color: #92400e; }
+  .b7-load { background: #dbeafe; color: #1e40af; }
+  .b7-done { background: #dcfce7; color: #166534; }
+  .mp7-act-btn {
     border: none;
     padding: 5px 9px;
     border-radius: 7px;
@@ -1291,59 +1326,67 @@
     margin-right: 4px;
     margin-bottom: 3px;
   }
+  .mp7-notice-item {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
   @media print {
     body * { visibility: hidden; }
-    #mada-ctrl-v6, #mada-ctrl-v6 * { visibility: visible; }
-    #mada-ctrl-v6 { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    #mada-portal-v7, #mada-portal-v7 * { visibility: visible; }
+    #mada-portal-v7 { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
     .no-print { display: none !important; }
   }
 </style>
 
-<section id="mada-ctrl-v6" aria-label="ማዳ ዲጂታል አጠቃላይ መቆጣጠሪያ">
+<section id="mada-portal-v7" aria-label="ማዳ ዲጂታል ዘመናዊ ፖርታል እና መቆጣጠሪያ">
   <!-- ራስጌ -->
-  <div class="m6-header">
+  <div class="mp7-hero">
     <div>
-      <h2>🚌 ማዳ ዲጂታል — አጠቃላይ መቆጣጠሪያ እና የመዳረሻ ከተሞች ሰንጠረዥ</h2>
-      <p>ያለገደብ የዋና አድሚን ቁጥጥር | የባለሙያ 3×4 ፎቶ፣ ስም፣ ስልክ እና መረጃ | በስም የሚገባ ዩዘር እና በአድሚን የሚሰጥ ፓስወርድ/ኮድ</p>
+      <h2>🌐 ማዳ ዲጂታል — ዘመናዊ የመናኸሪያ እና የተራ ፖርታል ሲስተም</h2>
+      <p>የተራ እና የመጫን/የመውጫ ፖርታል | የማስታወቂያ ፖርታል | ያለገደብ የዋና አድሚን ቁጥጥር እና የባለሙያ 3×4 መገለጫ</p>
     </div>
     <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" class="m6-btn m6-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
-      <button type="button" class="m6-btn m6-btn-gold" onclick="m6ToggleAuth()">🔐 መግቢያ / መለያ</button>
+      <button type="button" class="mp7-btn mp7-btn-light" onclick="window.print()">🖨️ ሪፖርት አትም</button>
+      <button type="button" class="mp7-btn mp7-btn-gold" onclick="mp7ToggleAuth()">🔐 መግቢያ / መለያ</button>
     </div>
   </div>
 
   <!-- የገባው ተጠቃሚ መረጃ እና 3x4 ፎቶ -->
-  <div id="m6-session-bar" class="m6-session-bar no-print">
-    <div id="m6-who-box" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+  <div id="mp7-session-bar" class="mp7-session-bar no-print">
+    <div id="mp7-who-box" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
       <span>👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong></span>
     </div>
     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-      <button type="button" class="m6-act-btn" style="background: #1e3a8a; margin: 0;" onclick="m6OpenAuth()">ግባ (Login)</button>
-      <button type="button" id="m6-logout-btn" class="m6-act-btn" style="background: #b91c1c; margin: 0; display: none;" onclick="m6Logout()">ውጣ (Logout)</button>
+      <button type="button" class="mp7-act-btn" style="background: #1e3a8a; margin: 0;" onclick="mp7OpenAuth()">ግባ (Login)</button>
+      <button type="button" id="mp7-logout-btn" class="mp7-act-btn" style="background: #b91c1c; margin: 0; display: none;" onclick="mp7Logout()">ውጣ (Logout)</button>
     </div>
   </div>
 
-  <!-- መግቢያ ፎርም (ባለሙያው የተመዘገበ ስሙን እንደ ዩዘር፣ ፓስወርዱን እና መለያ ኮዱን ያስገባል) -->
-  <div id="m6-auth-panel" class="m6-auth-panel no-print">
+  <!-- የመግቢያ ፎርም -->
+  <div id="mp7-auth-panel" class="mp7-auth-panel no-print">
     <h3 style="margin: 0 0 10px; font-size: 0.95rem; color: #1e3a8a;">🔑 በተመዘገበ ስም (ዩዘር)፣ በአድሚን በተሰጠ ፓስወርድ እና መለያ ኮድ ይግቡ</h3>
-    <form onsubmit="m6Login(event)">
-      <div class="m6-form-grid">
-        <div class="m6-field">
-          <label for="m6-in-user">ዩዘር / የተመዘገበ ስም *</label>
-          <input type="text" id="m6-in-user" class="m6-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ ወይም admin" required>
+    <form onsubmit="mp7Login(event)">
+      <div class="mp7-form-grid">
+        <div class="mp7-field">
+          <label for="mp7-in-user">ዩዘር / የተመዘገበ ስም *</label>
+          <input type="text" id="mp7-in-user" class="mp7-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ ወይም admin" required>
         </div>
-        <div class="m6-field">
-          <label for="m6-in-pass">ፓስወርድ (በአድሚን የተሰጠ) *</label>
-          <input type="password" id="m6-in-pass" class="m6-input" placeholder="ፓስወርድ ያስገቡ" required>
+        <div class="mp7-field">
+          <label for="mp7-in-pass">ፓስወርድ (በአድሚን የተሰጠ) *</label>
+          <input type="password" id="mp7-in-pass" class="mp7-input" placeholder="ፓስወርድ ያስገቡ" required>
         </div>
-        <div class="m6-field">
-          <label for="m6-in-code">የመለያ ኮድ (በአድሚን የተሰጠ) *</label>
-          <input type="text" id="m6-in-code" class="m6-input" placeholder="የተሰጠውን መለያ ኮድ ያስገቡ" required>
+        <div class="mp7-field">
+          <label for="mp7-in-code">የመለያ ኮድ (በአድሚን የተሰጠ) *</label>
+          <input type="text" id="mp7-in-code" class="mp7-input" placeholder="የተሰጠውን መለያ ኮድ ያስገቡ" required>
         </div>
       </div>
       <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="submit" class="m6-act-btn" style="background: #15803d; padding: 9px 16px; margin: 0;">✅ ወደ ስርዓቱ ግባ</button>
-        <button type="button" class="m6-act-btn" style="background: #64748b; padding: 9px 14px; margin: 0;" onclick="m6CloseAuth()">ዝጋ</button>
+        <button type="submit" class="mp7-act-btn" style="background: #15803d; padding: 9px 16px; margin: 0;">✅ ወደ ፖርታሉ ግባ</button>
+        <button type="button" class="mp7-act-btn" style="background: #64748b; padding: 9px 14px; margin: 0;" onclick="mp7CloseAuth()">ዝጋ</button>
       </div>
     </form>
     <div style="margin-top: 8px; font-size: 0.78rem; color: #475569;">
@@ -1351,210 +1394,267 @@
     </div>
   </div>
 
-  <!-- ያለገደብ የአድሚን መቆጣጠሪያ ማዕከል -->
-  <div id="m6-admin-console" class="m6-admin-console no-print">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-      <strong style="color: #92400e; font-size: 0.96rem;">👑 ማዳ ዲጂታል — ያለገደብ የአድሚን ቁጥጥር ማዕከል</strong>
-      <button type="button" class="m6-act-btn" style="background: #334155; margin: 0;" onclick="m6ToggleConsole()">ማዕከሉን ክፈት / ደብቅ</button>
-    </div>
-
-    <div id="m6-console-body">
-      <!-- 1. የባለሙያ/ረዳት አድሚን መረጃ + ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መፍጠሪያ -->
-      <div class="m6-subcard">
-        <h3>1. የባለሙያ / አድሚን መረጃ፣ 3×4 ፎቶ፣ ስም (ዩዘር) እና ከጎን የመለያ ኮድ + ፓስወርድ መስጫ</h3>
-        <form onsubmit="m6SaveStaff(event)">
-          <div class="m6-staff-split">
-            <!-- ግራ በኩል፦ ስም፣ ስልክ፣ 3x4 ፎቶ እና ስለ ራሱ መረጃ -->
-            <div>
-              <div class="m6-form-grid">
-                <div class="m6-field">
-                  <label for="m6-st-name">ሙሉ ስም (እንደ ዩዘር ይሆናል) *</label>
-                  <input type="text" id="m6-st-name" class="m6-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ" required>
-                </div>
-                <div class="m6-field">
-                  <label for="m6-st-phone">ስልክ ቁጥር *</label>
-                  <input type="tel" id="m6-st-phone" class="m6-input" placeholder="09xxxxxxxx" required>
-                </div>
-              </div>
-
-              <div class="m6-form-grid" style="margin-top: 10px;">
-                <div class="m6-field">
-                  <label for="m6-st-photo">3×4 ፎቶ ይምረጡ</label>
-                  <input type="file" id="m6-st-photo" accept="image/*" class="m6-input" onchange="m6Handle3x4(event)">
-                  <div class="m6-photo-row">
-                    <img id="m6-st-preview" src="" alt="3x4" class="m6-photo-3x4">
-                    <span style="font-size: 0.75rem; color: #475569;">3×4 (300×400px) ይቀመጣል</span>
-                  </div>
-                </div>
-                <div class="m6-field">
-                  <label for="m6-st-bio">ስለ ባለሙያው ራሱ መረጃዎች</label>
-                  <textarea id="m6-st-bio" class="m6-textarea" placeholder="የሥራ ቦታ/መስመር፣ የመታወቂያ ቁጥር ወይም ማስታወሻ..."></textarea>
-                </div>
-              </div>
-            </div>
-
-            <!-- ቀኝ በኩል (ከጎን)፦ አድሚኑ የሚፈጥረው መለያ ኮድ፣ ፓስወርድ እና ኃላፊነት -->
-            <div class="m6-side-cred-box">
-              <h4>🔐 ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መፍጠሪያ (በአድሚን ብቻ)</h4>
-              <div class="m6-field" style="margin-bottom: 8px;">
-                <label for="m6-st-code">የተሰጠ መለያ ኮድ *</label>
-                <div style="display: flex; gap: 6px;">
-                  <input type="text" id="m6-st-code" class="m6-input" placeholder="ለምሳሌ፦ MADA-205" required>
-                  <button type="button" class="m6-act-btn" style="background: #1d4ed8; margin: 0; white-space: nowrap;" onclick="m6GenCode()">ኮድ ፍጠር</button>
-                </div>
-              </div>
-              <div class="m6-field" style="margin-bottom: 8px;">
-                <label for="m6-st-pass">የተሰጠ ፓስወርድ *</label>
-                <div style="display: flex; gap: 6px;">
-                  <input type="text" id="m6-st-pass" class="m6-input" placeholder="ፓስወርድ ያስገቡ" required>
-                  <button type="button" class="m6-act-btn" style="background: #0f766e; margin: 0; white-space: nowrap;" onclick="m6GenPass()">ፓስወርድ ፍጠር</button>
-                </div>
-              </div>
-              <div class="m6-field">
-                <label for="m6-st-role">የመለያ ደረጃ *</label>
-                <select id="m6-st-role" class="m6-select">
-                  <option value="OFFICER">ባለሙያ (በስሙ ዩዘር ገብቶ ይቆጣጠራል)</option>
-                  <option value="ADMIN">አድሚን (አጠቃላይ ስርዓት የሚያግዝ አድሚን)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="m6-act-btn" style="background: #15803d; padding: 10px 16px; margin-top: 12px;">
-            💾 መለያውን፣ 3×4 ፎቶውን፣ የመለያ ኮድ እና ፓስወርድ አስቀምጥ
-          </button>
-        </form>
-      </div>
-
-      <!-- 2. ፓስወርድ እና መለያ ኮድ ሲጠፋ ማደሻ -->
-      <div class="m6-subcard">
-        <h3>2. የጠፋ ፓስወርድ እና መለያ ኮድ ማደሻ (በአድሚን ብቻ)</h3>
-        <div class="m6-form-grid">
-          <div class="m6-field">
-            <label for="m6-rst-acc">ባለሙያ / መለያ ይምረጡ</label>
-            <select id="m6-rst-acc" class="m6-select"></select>
-          </div>
-          <div class="m6-field">
-            <label for="m6-rst-pass">አዲስ ፓስወርድ ይፍጠሩ *</label>
-            <input type="text" id="m6-rst-pass" class="m6-input" placeholder="አዲስ ፓስወርድ">
-          </div>
-          <div class="m6-field">
-            <label for="m6-rst-code">አዲስ መለያ ኮድ (አማራጭ)</label>
-            <input type="text" id="m6-rst-code" class="m6-input" placeholder="ካልተቀየረ የነበረው ይቆያል">
-          </div>
-        </div>
-        <button type="button" class="m6-act-btn" style="background: #d97706; padding: 9px 15px; margin-top: 10px;" onclick="m6ResetCreds()">
-          🔄 አዲስ ፓስወርድ / ኮድ አዘጋጅ
-        </button>
-      </div>
-
-      <!-- 3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር -->
-      <div class="m6-subcard">
-        <h3>3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር</h3>
-        <div class="m6-table-scroll">
-          <table class="m6-table">
-            <thead>
-              <tr>
-                <th>3×4 ፎቶ</th>
-                <th>ስም (ዩዘር) እና ስልክ</th>
-                <th>ፓስወርድ እና መለያ ኮድ</th>
-                <th>ስለ ራሱ መረጃ</th>
-                <th>ደረጃ</th>
-                <th>የአድሚን ቁጥጥር</th>
-              </tr>
-            </thead>
-            <tbody id="m6-staff-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 4. አዲስ የመዳረሻ ከተማ መጨመሪያ -->
-      <div class="m6-subcard">
-        <h3>4. በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ ያክሉ</h3>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" id="m6-panel-city" class="m6-input" placeholder="አዲስ የመዳረሻ ከተማ ስም..." style="flex: 1; min-width: 180px;">
-          <button type="button" class="m6-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin: 0;" onclick="m6AddCity('m6-panel-city')">
-            + ከተማ ጨምር
-          </button>
-        </div>
-      </div>
-    </div>
+  <!-- ዘመናዊ የፖርታል ክፍል መቀያየሪያ (Navigation Tabs) -->
+  <div class="mp7-portal-tabs no-print">
+    <button type="button" id="tab-btn-queue" class="mp7-tab-btn active" onclick="mp7SwitchTab('queue')">
+      🚌 የተራ እና የመጫን/መውጫ ፖርታል
+    </button>
+    <button type="button" id="tab-btn-portal" class="mp7-tab-btn" onclick="mp7SwitchTab('portal')">
+      📢 የመረጃ እና የማስታወቂያ ፖርታል
+    </button>
+    <button type="button" id="tab-btn-staff" class="mp7-tab-btn" onclick="mp7SwitchTab('staff')">
+      👑 የባለሙያ እና የአድሚን ፖርታል
+    </button>
   </div>
 
   <!-- የዕለቱ ማጠቃለያ ካርዶች -->
-  <div class="m6-stats-grid" id="m6-stats-area"></div>
+  <div class="mp7-stats-grid" id="mp7-stats-area"></div>
 
-  <!-- የሹፌር ተራ መመዝገቢያ ፎርማት -->
-  <form id="m6-register-form" class="no-print" onsubmit="m6RegisterVehicle(event)">
-    <div class="m6-form-grid">
-      <div class="m6-field">
-        <label for="m6-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
-        <select id="m6-city-select" class="m6-select" required></select>
-      </div>
-      <div class="m6-field">
-        <label for="m6-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
-        <input type="text" id="m6-plate-input" class="m6-input" placeholder="ለምሳሌ፦ 3-A12345" required>
-      </div>
-      <div class="m6-field">
-        <label for="m6-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
-        <input type="tel" id="m6-phone-input" class="m6-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
-      </div>
-    </div>
+  <!-- ====== ፖርታል 1፦ የተራ እና የመጫን/የመውጫ ፖርታል ====== -->
+  <div id="mp7-view-queue" class="mp7-portal-view active">
+    <div class="mp7-card no-print">
+      <h3>🎫 የሹፌር ተራ መመዝገቢያ</h3>
+      <form id="mp7-register-form" onsubmit="mp7RegisterVehicle(event)">
+        <div class="mp7-form-grid">
+          <div class="mp7-field">
+            <label for="mp7-city-select">1. የመዳረሻ ከተማ ይምረጡ *</label>
+            <select id="mp7-city-select" class="mp7-select" required></select>
+          </div>
+          <div class="mp7-field">
+            <label for="mp7-plate-input">2. የተሽከርካሪ ታርጋ ቁጥር *</label>
+            <input type="text" id="mp7-plate-input" class="mp7-input" placeholder="ለምሳሌ፦ 3-A12345" required>
+          </div>
+          <div class="mp7-field">
+            <label for="mp7-phone-input">3. የሹፌር ስልክ ቁጥር *</label>
+            <input type="tel" id="mp7-phone-input" class="mp7-input" placeholder="09xxxxxxxx" pattern="[0-9+]{9,13}" required>
+          </div>
+        </div>
 
-    <!-- በምርጫ ሳጥን ውስጥ ከሌለ ባለሙያዎች/አድሚኖች በቀጥታ የሚጽፉበት መስጫ -->
-    <div class="m6-inline-write">
-      <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
-        ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች/አድሚኖች እዚህ መጻፍ ይችላሉ)፦
-      </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <input type="text" id="m6-quick-city" class="m6-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
-        <button type="button" class="m6-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="m6AddCity('m6-quick-city')">
-          + ከተማ ጨምር እና ምረጥ
+        <div class="mp7-inline-write">
+          <div style="font-size: 0.82rem; font-weight: 700; color: #1e40af; margin-bottom: 6px;">
+            ✍️ የሚፈለገው የመዳረሻ ከተማ በምርጫው ውስጥ ከሌለ (ባለሙያዎች/አድሚኖች እዚህ መጻፍ ይችላሉ)፦
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="mp7-quick-city" class="mp7-input" placeholder="አዲስ የመዳረሻ ከተማ ስም እዚህ ይጻፉ..." style="flex: 1; min-width: 180px;">
+            <button type="button" class="mp7-act-btn" style="background: #1d4ed8; padding: 9px 14px; margin: 0;" onclick="mp7AddCity('mp7-quick-city')">
+              + ከተማ ጨምር እና ምረጥ
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="mp7-primary-btn">
+          🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
         </button>
+      </form>
+
+      <div id="mp7-ticket-card" class="mp7-ticket-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
+          <button type="button" class="mp7-act-btn" style="background: #15803d; margin: 0;" onclick="mp7CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
+        </div>
+        <div id="mp7-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
       </div>
     </div>
 
-    <button type="submit" class="m6-primary-btn">
-      🎫 ተራ ይመዝግቡ እና የተራ ቲኬት ያውጡ
-    </button>
-  </form>
-
-  <!-- የተራ ቲኬት ማሳያ -->
-  <div id="m6-ticket-card" class="m6-ticket-box no-print">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <strong style="color: #166534; font-size: 0.95rem;">🎟️ የተመዘገበ የተራ ቲኬት</strong>
-      <button type="button" class="m6-act-btn" style="background: #15803d; margin: 0;" onclick="m6CopyTicket()">📋 ቲኬት ኮፒ አድርግ</button>
+    <div class="mp7-filter-bar no-print">
+      <input type="text" id="mp7-search" class="mp7-input" oninput="mp7RenderAll()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
+      <select id="mp7-filter-city" class="mp7-select" onchange="mp7RenderAll()" style="width: auto; min-width: 165px;">
+        <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
+      </select>
+      <select id="mp7-filter-status" class="mp7-select" onchange="mp7RenderAll()" style="width: auto; min-width: 155px;">
+        <option value="ALL">ሁሉም ሁኔታዎች</option>
+        <option value="WAITING">🟡 በተራ ላይ</option>
+        <option value="LOADING">🔵 እየጫኑ ያሉ</option>
+        <option value="DISPATCHED">🟢 ጭኖ የወጡ</option>
+      </select>
     </div>
-    <div id="m6-ticket-details" style="margin-top: 6px; font-size: 0.88rem; color: #0f172a;"></div>
+
+    <div id="mp7-tables-area"></div>
   </div>
 
-  <!-- ፍለጋ፣ የከተማ ሰንጠረዥ ማጣሪያ እና የሁኔታ ማጣሪያ -->
-  <div class="m6-filter-bar no-print">
-    <input type="text" id="m6-search" class="m6-input" oninput="m6RenderAll()" placeholder="🔍 በታርጋ፣ በስልክ ቁጥር ወይም በተራ ቁጥር ይፈልጉ..." style="flex: 1; min-width: 185px;">
-    <select id="m6-filter-city" class="m6-select" onchange="m6RenderAll()" style="width: auto; min-width: 165px;">
-      <option value="ALL">ሁሉም የከተማ ሰንጠረዦች</option>
-    </select>
-    <select id="m6-filter-status" class="m6-select" onchange="m6RenderAll()" style="width: auto; min-width: 155px;">
-      <option value="ALL">ሁሉም ሁኔታዎች</option>
-      <option value="WAITING">🟡 በተራ ላይ</option>
-      <option value="LOADING">🔵 እየጫኑ ያሉ</option>
-      <option value="DISPATCHED">🟢 ጭኖ የወጡ</option>
-    </select>
+  <!-- ====== ፖርታል 2፦ የመረጃ እና የማስታወቂያ ፖርታል ====== -->
+  <div id="mp7-view-portal" class="mp7-portal-view">
+    <div id="mp7-notice-composer" class="mp7-card no-print" style="display: none; border-left: 4px solid #1e3a8a;">
+      <h3>✍️ አዲስ የፖርታል ማስታወቂያ ወይም መመሪያ ያስተላልፉ (በአድሚን / ባለሙያ)</h3>
+      <form onsubmit="mp7AddNotice(event)">
+        <div class="mp7-form-grid">
+          <div class="mp7-field">
+            <label for="mp7-nt-title">ርዕስ *</label>
+            <input type="text" id="mp7-nt-title" class="mp7-input" placeholder="ለምሳሌ፦ የመጫኛ ቦታ መመሪያ ወይም የመንገድ ሁኔታ" required>
+          </div>
+          <div class="mp7-field">
+            <label for="mp7-nt-tag">የመረጃ አይነት</label>
+            <select id="mp7-nt-tag" class="mp7-select">
+              <option value="ማስታወቂያ">📢 ማስታወቂያ</option>
+              <option value="የደህንነት መመሪያ">🛡️ የደህንነት መመሪያ</option>
+              <option value="የመስመር መረጃ">🛣️ የመስመር መረጃ</option>
+            </select>
+          </div>
+        </div>
+        <div class="mp7-field" style="margin-top: 10px;">
+          <label for="mp7-nt-body">ዝርዝር መረጃ *</label>
+          <textarea id="mp7-nt-body" class="mp7-textarea" placeholder="መረጃውን እዚህ ይጻፉ..." required></textarea>
+        </div>
+        <button type="submit" class="mp7-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin-top: 10px;">
+          📌 ወደ ፖርታል አስገባ
+        </button>
+      </form>
+    </div>
+
+    <div class="mp7-card">
+      <h3>📢 የማዳ ዲጂታል ፖርታል ማስታወቂያዎች እና መመሪያዎች</h3>
+      <div id="mp7-notices-list"></div>
+    </div>
   </div>
 
-  <!-- የእያንዳንዱ መዳረሻ ከተማ ሰንጠረዦች -->
-  <div id="m6-tables-area"></div>
+  <!-- ====== ፖርታል 3፦ የባለሙያ እና የአድሚን ፖርታል ====== -->
+  <div id="mp7-view-staff" class="mp7-portal-view">
+    <div id="mp7-admin-console" class="mp7-admin-console no-print">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <strong style="color: #92400e; font-size: 0.96rem;">👑 ማዳ ዲጂታል — ያለገደብ የአድሚን ቁጥጥር ማዕከል</strong>
+        <button type="button" class="mp7-act-btn" style="background: #334155; margin: 0;" onclick="mp7ToggleConsole()">ማዕከሉን ክፈት / ደብቅ</button>
+      </div>
+
+      <div id="mp7-console-body">
+        <!-- 1. የባለሙያ መረጃ + ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መስጫ -->
+        <div class="mp7-card" style="margin-top: 10px;">
+          <h3>1. የባለሙያ / አድሚን መረጃ፣ 3×4 ፎቶ፣ ስም (ዩዘር) እና ከጎን የመለያ ኮድ + ፓስወርድ መስጫ</h3>
+          <form onsubmit="mp7SaveStaff(event)">
+            <div class="mp7-staff-split">
+              <div>
+                <div class="mp7-form-grid">
+                  <div class="mp7-field">
+                    <label for="mp7-st-name">ሙሉ ስም (እንደ ዩዘር ይሆናል) *</label>
+                    <input type="text" id="mp7-st-name" class="mp7-input" placeholder="ለምሳሌ፦ ዳዊት ተስፋዬ" required>
+                  </div>
+                  <div class="mp7-field">
+                    <label for="mp7-st-phone">ስልክ ቁጥር *</label>
+                    <input type="tel" id="mp7-st-phone" class="mp7-input" placeholder="09xxxxxxxx" required>
+                  </div>
+                </div>
+
+                <div class="mp7-form-grid" style="margin-top: 10px;">
+                  <div class="mp7-field">
+                    <label for="mp7-st-photo">3×4 ፎቶ ይምረጡ</label>
+                    <input type="file" id="mp7-st-photo" accept="image/*" class="mp7-input" onchange="mp7Handle3x4(event)">
+                    <div class="mp7-photo-row">
+                      <img id="mp7-st-preview" src="" alt="3x4" class="mp7-photo-3x4">
+                      <span style="font-size: 0.75rem; color: #475569;">3×4 (300×400px) ይቀመጣል</span>
+                    </div>
+                  </div>
+                  <div class="mp7-field">
+                    <label for="mp7-st-bio">ስለ ባለሙያው ራሱ መረጃዎች</label>
+                    <textarea id="mp7-st-bio" class="mp7-textarea" placeholder="የሥራ ቦታ/መስመር፣ የመታወቂያ ቁጥር ወይም ማስታወሻ..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mp7-side-cred">
+                <h4>🔐 ከጎን በኩል የመለያ ኮድ እና ፓስወርድ መፍጠሪያ (በአድሚን ብቻ)</h4>
+                <div class="mp7-field" style="margin-bottom: 8px;">
+                  <label for="mp7-st-code">የተሰጠ መለያ ኮድ *</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="text" id="mp7-st-code" class="mp7-input" placeholder="ለምሳሌ፦ MADA-205" required>
+                    <button type="button" class="mp7-act-btn" style="background: #1d4ed8; margin: 0; white-space: nowrap;" onclick="mp7GenCode()">ኮድ ፍጠር</button>
+                  </div>
+                </div>
+                <div class="mp7-field" style="margin-bottom: 8px;">
+                  <label for="mp7-st-pass">የተሰጠ ፓስወርድ *</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="text" id="mp7-st-pass" class="mp7-input" placeholder="ፓስወርድ ያስገቡ" required>
+                    <button type="button" class="mp7-act-btn" style="background: #0f766e; margin: 0; white-space: nowrap;" onclick="mp7GenPass()">ፓስወርድ ፍጠር</button>
+                  </div>
+                </div>
+                <div class="mp7-field">
+                  <label for="mp7-st-role">የመለያ ደረጃ *</label>
+                  <select id="mp7-st-role" class="mp7-select">
+                    <option value="OFFICER">ባለሙያ (በስሙ ዩዘር ገብቶ ይቆጣጠራል)</option>
+                    <option value="ADMIN">አድሚን (አጠቃላይ ስርዓት የሚያግዝ አድሚን)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="mp7-act-btn" style="background: #15803d; padding: 10px 16px; margin-top: 12px;">
+              💾 መለያውን፣ 3×4 ፎቶውን፣ የመለያ ኮድ እና ፓስወርድ አስቀምጥ
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. ፓስወርድ እና መለያ ኮድ ሲጠፋ ማደሻ -->
+        <div class="mp7-card">
+          <h3>2. የጠፋ ፓስወርድ እና መለያ ኮድ ማደሻ (በአድሚን ብቻ)</h3>
+          <div class="mp7-form-grid">
+            <div class="mp7-field">
+              <label for="mp7-rst-acc">ባለሙያ / መለያ ይምረጡ</label>
+              <select id="mp7-rst-acc" class="mp7-select"></select>
+            </div>
+            <div class="mp7-field">
+              <label for="mp7-rst-pass">አዲስ ፓስወርድ ይፍጠሩ *</label>
+              <input type="text" id="mp7-rst-pass" class="mp7-input" placeholder="አዲስ ፓስወርድ">
+            </div>
+            <div class="mp7-field">
+              <label for="mp7-rst-code">አዲስ መለያ ኮድ (አማራጭ)</label>
+              <input type="text" id="mp7-rst-code" class="mp7-input" placeholder="ካልተቀየረ የነበረው ይቆያል">
+            </div>
+          </div>
+          <button type="button" class="mp7-act-btn" style="background: #d97706; padding: 9px 15px; margin-top: 10px;" onclick="mp7ResetCreds()">
+            🔄 አዲስ ፓስወርድ / ኮድ አዘጋጅ
+          </button>
+        </div>
+
+        <!-- 3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር -->
+        <div class="mp7-card">
+          <h3>3. የተመዘገቡ ባለሙያዎች እና አድሚኖች ዝርዝር</h3>
+          <div class="mp7-table-scroll">
+            <table class="mp7-table">
+              <thead>
+                <tr>
+                  <th>3×4 ፎቶ</th>
+                  <th>ስም (ዩዘር) እና ስልክ</th>
+                  <th>ፓስወርድ እና መለያ ኮድ</th>
+                  <th>ስለ ራሱ መረጃ</th>
+                  <th>ደረጃ</th>
+                  <th>የአድሚን ቁጥጥር</th>
+                </tr>
+              </thead>
+              <tbody id="mp7-staff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. አዲስ የመዳረሻ ከተማ መጨመሪያ -->
+        <div class="mp7-card" style="margin-bottom: 0;">
+          <h3>4. በምርጫ ሳጥኑ የሌለ አዲስ የመዳረሻ ከተማ ያክሉ</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="text" id="mp7-panel-city" class="mp7-input" placeholder="አዲስ የመዳረሻ ከተማ ስም..." style="flex: 1; min-width: 180px;">
+            <button type="button" class="mp7-act-btn" style="background: #1e3a8a; padding: 9px 15px; margin: 0;" onclick="mp7AddCity('mp7-panel-city')">
+              + ከተማ ጨምር
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- የባለሙያዎች ይፋዊ መገለጫ ማውጫ (ለሁሉም ግልጽ) -->
+    <div class="mp7-card">
+      <h3>🧑‍🔧 የተመዘገቡ ባለሙያዎች መገለጫ</h3>
+      <div id="mp7-public-staff-grid" class="mp7-form-grid"></div>
+    </div>
+  </div>
 </section>
 
 <script>
   (function() {
-    const CITIES_LS = "mada_cqs6_cities_v6";
-    const ENTRIES_LS = "mada_cqs6_entries_v6";
-    const ACCOUNTS_LS = "mada_cqs6_accounts_v6";
-    const SESSION_LS = "mada_cqs6_session_v6";
+    const CITIES_LS = "mada_mp7_cities_v7";
+    const ENTRIES_LS = "mada_mp7_entries_v7";
+    const ACCOUNTS_LS = "mada_mp7_accounts_v7";
+    const SESSION_LS = "mada_mp7_session_v7";
+    const NOTICES_LS = "mada_mp7_notices_v7";
 
     let draftPhoto3x4 = "";
     let lastTicketText = "";
+    let activeTab = "queue";
 
     const DEFAULT_CITIES = [
       "አዲስ አበባ",
@@ -1575,7 +1675,17 @@
         accessCode: "admin1",
         role: "MAIN_ADMIN",
         photo3x4: "",
-        bio: "የማዳ ዲጂታል አጠቃላይ መቆጣጠሪያ ዋና አድሚን"
+        bio: "የማዳ ዲጂታል ፖርታል እና አጠቃላይ መቆጣጠሪያ ዋና አድሚን"
+      }
+    ];
+
+    const DEFAULT_NOTICES = [
+      {
+        id: "nt_1",
+        title: "የመናኸሪያ የተራ እና የመጫን/የመውጫ አሠራር",
+        tag: "ማስታወቂያ",
+        body: "ተሽከርካሪዎች በመዳረሻ ከተማቸው መሠረት በቅደም ተራ ተመዝግበው መጫን ሲጀምሩ «መጫን ጀመረ» እና ጭነው ሲወጡ «ጭኖ ወጣ» ምልክት ይደረግላቸዋል።",
+        time: "ዛሬ"
       }
     ];
 
@@ -1666,21 +1776,48 @@
       localStorage.setItem(ENTRIES_LS, JSON.stringify(list));
     }
 
-    window.m6GenCode = function() {
-      const inp = document.getElementById("m6-st-code");
-      if (!inp) return;
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      inp.value = "MD-" + rand;
+    function getNotices() {
+      const raw = localStorage.getItem(NOTICES_LS);
+      if (!raw) {
+        localStorage.setItem(NOTICES_LS, JSON.stringify(DEFAULT_NOTICES));
+        return DEFAULT_NOTICES.slice();
+      }
+      try {
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : DEFAULT_NOTICES.slice();
+      } catch (e) {
+        return DEFAULT_NOTICES.slice();
+      }
+    }
+
+    function saveNotices(list) {
+      localStorage.setItem(NOTICES_LS, JSON.stringify(list));
+    }
+
+    window.mp7SwitchTab = function(tabName) {
+      activeTab = tabName;
+      ["queue", "portal", "staff"].forEach(t => {
+        const btn = document.getElementById("tab-btn-" + t);
+        const view = document.getElementById("mp7-view-" + t);
+        if (btn) btn.classList.toggle("active", t === tabName);
+        if (view) view.classList.toggle("active", t === tabName);
+      });
+      mp7RenderAll();
     };
 
-    window.m6GenPass = function() {
-      const inp = document.getElementById("m6-st-pass");
+    window.mp7GenCode = function() {
+      const inp = document.getElementById("mp7-st-code");
       if (!inp) return;
-      const rand = Math.floor(100000 + Math.random() * 900000);
-      inp.value = "P@" + rand;
+      inp.value = "MD-" + Math.floor(1000 + Math.random() * 9000);
     };
 
-    window.m6Handle3x4 = function(ev) {
+    window.mp7GenPass = function() {
+      const inp = document.getElementById("mp7-st-pass");
+      if (!inp) return;
+      inp.value = "P@" + Math.floor(100000 + Math.random() * 900000);
+    };
+
+    window.mp7Handle3x4 = function(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1708,7 +1845,7 @@
 
           ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
           draftPhoto3x4 = canvas.toDataURL("image/jpeg", 0.78);
-          const prev = document.getElementById("m6-st-preview");
+          const prev = document.getElementById("mp7-st-preview");
           if (prev) prev.src = draftPhoto3x4;
         };
         img.src = e.target.result;
@@ -1718,8 +1855,8 @@
 
     function syncCitySelects(pickCity) {
       const cities = getCities();
-      const sel = document.getElementById("m6-city-select");
-      const flt = document.getElementById("m6-filter-city");
+      const sel = document.getElementById("mp7-city-select");
+      const flt = document.getElementById("mp7-filter-city");
       if (!sel || !flt) return;
 
       const prevSel = pickCity || sel.value;
@@ -1745,7 +1882,7 @@
     }
 
     function syncResetSelect() {
-      const sel = document.getElementById("m6-rst-acc");
+      const sel = document.getElementById("mp7-rst-acc");
       if (!sel) return;
       const accs = getAccounts();
       sel.innerHTML = accs
@@ -1753,27 +1890,26 @@
         .join("");
     }
 
-    window.m6ToggleAuth = function() {
-      const p = document.getElementById("m6-auth-panel");
+    window.mp7ToggleAuth = function() {
+      const p = document.getElementById("mp7-auth-panel");
       if (p) p.style.display = (p.style.display === "block") ? "none" : "block";
     };
 
-    window.m6OpenAuth = function() {
-      const p = document.getElementById("m6-auth-panel");
+    window.mp7OpenAuth = function() {
+      const p = document.getElementById("mp7-auth-panel");
       if (p) p.style.display = "block";
     };
 
-    window.m6CloseAuth = function() {
-      const p = document.getElementById("m6-auth-panel");
+    window.mp7CloseAuth = function() {
+      const p = document.getElementById("mp7-auth-panel");
       if (p) p.style.display = "none";
     };
 
-    // ባለሙያው የተመዘገበ ስሙን እንደ ዩዘር፣ ፓስወርዱን እና መለያ ኮዱን አስገብቶ ይገባል
-    window.m6Login = function(ev) {
+    window.mp7Login = function(ev) {
       ev.preventDefault();
-      const u = (document.getElementById("m6-in-user").value || "").trim();
-      const p = (document.getElementById("m6-in-pass").value || "").trim();
-      const c = (document.getElementById("m6-in-code").value || "").trim();
+      const u = (document.getElementById("mp7-in-user").value || "").trim();
+      const p = (document.getElementById("mp7-in-pass").value || "").trim();
+      const c = (document.getElementById("mp7-in-code").value || "").trim();
 
       const accs = getAccounts();
       const found = accs.find(a => {
@@ -1798,43 +1934,40 @@
         bio: found.bio || ""
       });
 
-      document.getElementById("m6-in-pass").value = "";
-      document.getElementById("m6-in-code").value = "";
-      document.getElementById("m6-auth-panel").style.display = "none";
-      m6RenderAll();
+      document.getElementById("mp7-in-pass").value = "";
+      document.getElementById("mp7-in-code").value = "";
+      document.getElementById("mp7-auth-panel").style.display = "none";
+      mp7RenderAll();
       alert("✅ እንኳን ደህና መጡ፣ " + found.fullName + "!");
     };
 
-    window.m6Logout = function() {
+    window.mp7Logout = function() {
       setSession(null);
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6ToggleConsole = function() {
-      const body = document.getElementById("m6-console-body");
+    window.mp7ToggleConsole = function() {
+      const body = document.getElementById("mp7-console-body");
       if (body) body.style.display = (body.style.display === "none") ? "block" : "none";
     };
 
-    // የባለሙያውን ሙሉ ስም (እንደ ዩዘር)፣ ስልክ፣ 3x4 ፎቶ፣ መረጃ፣ መለያ ኮድ እና ፓስወርድ ማስቀመጥ
-    window.m6SaveStaff = function(ev) {
+    window.mp7SaveStaff = function(ev) {
       ev.preventDefault();
       if (!isAnyAdmin()) {
         alert("ይህን የሚያደርገው አድሚን ብቻ ነው።");
         return;
       }
 
-      const fullName = document.getElementById("m6-st-name").value.trim();
-      const phone = document.getElementById("m6-st-phone").value.trim();
-      const accessCode = document.getElementById("m6-st-code").value.trim();
-      const password = document.getElementById("m6-st-pass").value.trim();
-      const role = document.getElementById("m6-st-role").value;
-      const bio = document.getElementById("m6-st-bio").value.trim();
+      const fullName = document.getElementById("mp7-st-name").value.trim();
+      const phone = document.getElementById("mp7-st-phone").value.trim();
+      const accessCode = document.getElementById("mp7-st-code").value.trim();
+      const password = document.getElementById("mp7-st-pass").value.trim();
+      const role = document.getElementById("mp7-st-role").value;
+      const bio = document.getElementById("mp7-st-bio").value.trim();
 
       if (!fullName || !phone || !accessCode || !password) return;
 
-      // ባለሙያው ስሙ ካስመዘገበ በኋላ ስሙ እንደ ዩዘር እንዲጠቀም ይደረጋል
       const username = fullName;
-
       const accs = getAccounts();
       const idx = accs.findIndex(a => a.fullName.toLowerCase() === fullName.toLowerCase() || a.username.toLowerCase() === username.toLowerCase());
 
@@ -1866,29 +1999,29 @@
 
       saveAccounts(accs);
       draftPhoto3x4 = "";
-      document.getElementById("m6-st-name").value = "";
-      document.getElementById("m6-st-phone").value = "";
-      document.getElementById("m6-st-code").value = "";
-      document.getElementById("m6-st-pass").value = "";
-      document.getElementById("m6-st-bio").value = "";
-      const fileInp = document.getElementById("m6-st-photo");
+      document.getElementById("mp7-st-name").value = "";
+      document.getElementById("mp7-st-phone").value = "";
+      document.getElementById("mp7-st-code").value = "";
+      document.getElementById("mp7-st-pass").value = "";
+      document.getElementById("mp7-st-bio").value = "";
+      const fileInp = document.getElementById("mp7-st-photo");
       if (fileInp) fileInp.value = "";
-      const prev = document.getElementById("m6-st-preview");
+      const prev = document.getElementById("mp7-st-preview");
       if (prev) prev.src = "";
 
-      m6RenderAll();
+      mp7RenderAll();
       alert("✅ የ«" + fullName + "» መለያ ተቀምጧል!\nዩዘር (ስም)፦ " + fullName + "\nፓስወርድ፦ " + password + "\nመለያ ኮድ፦ " + accessCode);
     };
 
-    window.m6ResetCreds = function() {
+    window.mp7ResetCreds = function() {
       if (!isAnyAdmin()) {
         alert("ፓስወርድ እና ኮድ ማደስ የሚችለው አድሚን ብቻ ነው።");
         return;
       }
 
-      const id = document.getElementById("m6-rst-acc").value;
-      const newPass = document.getElementById("m6-rst-pass").value.trim();
-      const newCode = document.getElementById("m6-rst-code").value.trim();
+      const id = document.getElementById("mp7-rst-acc").value;
+      const newPass = document.getElementById("mp7-rst-pass").value.trim();
+      const newCode = document.getElementById("mp7-rst-code").value.trim();
 
       if (!id || !newPass) {
         alert("እባክዎ መለያ ይምረጡ እና አዲስ ፓስወርድ ያስገቡ።");
@@ -1906,23 +2039,23 @@
       });
 
       saveAccounts(nextList);
-      document.getElementById("m6-rst-pass").value = "";
-      document.getElementById("m6-rst-code").value = "";
-      m6RenderAll();
+      document.getElementById("mp7-rst-pass").value = "";
+      document.getElementById("mp7-rst-code").value = "";
+      mp7RenderAll();
       alert("✅ ለ«" + targetName + "» አዲስ ፓስወርድ ተዘጋጅቷል።");
     };
 
-    window.m6ToggleAdmin = function(accId) {
+    window.mp7ToggleAdmin = function(accId) {
       if (!isAnyAdmin()) return;
       const nextList = getAccounts().map(a => {
         if (a.id !== accId || a.role === "MAIN_ADMIN") return a;
         return Object.assign({}, a, { role: a.role === "ADMIN" ? "OFFICER" : "ADMIN" });
       });
       saveAccounts(nextList);
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6DeleteAcc = function(accId) {
+    window.mp7DeleteAcc = function(accId) {
       if (!isAnyAdmin()) return;
       const accs = getAccounts();
       const target = accs.find(a => a.id === accId);
@@ -1933,13 +2066,13 @@
       }
       if (!confirm("የ«" + target.fullName + "» መለያ ይሰረዝ?")) return;
       saveAccounts(accs.filter(a => a.id !== accId));
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6AddCity = function(inputId) {
+    window.mp7AddCity = function(inputId) {
       if (!isStaff()) {
         alert("መዳረሻ ከተማ ለመጨመር በአድሚኑ በተሰጠ መለያ ይግቡ።");
-        m6OpenAuth();
+        mp7OpenAuth();
         return;
       }
 
@@ -1962,11 +2095,11 @@
 
       inp.value = "";
       syncCitySelects(finalCity);
-      m6RenderAll();
+      mp7RenderAll();
       alert("✅ «" + finalCity + "» በምርጫው ተመርጧል እና የራሱ ሰንጠረዥ ዝግጁ ነው።");
     };
 
-    window.m6RenameCity = function(oldCity) {
+    window.mp7RenameCity = function(oldCity) {
       if (!isAnyAdmin()) {
         alert("የከተማ ስም መቀየር የሚችለው አድሚን ብቻ ነው።");
         return;
@@ -1979,10 +2112,10 @@
       saveCities(getCities().map(c => (c === oldCity ? clean : c)));
       saveEntries(getEntries().map(e => (e.city === oldCity ? Object.assign({}, e, { city: clean }) : e)));
       syncCitySelects(clean);
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6DeleteCity = function(cityName) {
+    window.mp7DeleteCity = function(cityName) {
       if (!isAnyAdmin()) {
         alert("ከተማ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
         return;
@@ -1996,14 +2129,14 @@
       saveCities(cities.filter(c => c !== cityName));
       saveEntries(getEntries().filter(e => e.city !== cityName));
       syncCitySelects();
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6RegisterVehicle = function(ev) {
+    window.mp7RegisterVehicle = function(ev) {
       ev.preventDefault();
-      const city = document.getElementById("m6-city-select").value;
-      const plate = document.getElementById("m6-plate-input").value.trim().toUpperCase();
-      const phone = document.getElementById("m6-phone-input").value.trim();
+      const city = document.getElementById("mp7-city-select").value;
+      const plate = document.getElementById("mp7-plate-input").value.trim().toUpperCase();
+      const phone = document.getElementById("mp7-phone-input").value.trim();
       if (!city || !plate || !phone) return;
 
       const entries = getEntries();
@@ -2029,12 +2162,12 @@
       });
 
       saveEntries(entries);
-      document.getElementById("m6-plate-input").value = "";
-      document.getElementById("m6-phone-input").value = "";
+      document.getElementById("mp7-plate-input").value = "";
+      document.getElementById("mp7-phone-input").value = "";
 
       lastTicketText = "MADA DIGITAL ተራ ቲኬት | ከተማ: " + city + " | ተራ #" + citySeq + " | ታርጋ: " + plate + " | ስልክ: " + phone + " | ሰዓት: " + tNow;
-      const card = document.getElementById("m6-ticket-card");
-      const det = document.getElementById("m6-ticket-details");
+      const card = document.getElementById("mp7-ticket-card");
+      const det = document.getElementById("mp7-ticket-details");
       if (card && det) {
         det.innerHTML =
           "📍 መዳረሻ ከተማ፦ <strong>" + esc(city) + "</strong> &nbsp;|&nbsp; " +
@@ -2045,10 +2178,10 @@
         card.style.display = "block";
       }
 
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6CopyTicket = function() {
+    window.mp7CopyTicket = function() {
       if (!lastTicketText) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastTicketText).then(() => alert("የተራ ቲኬት ኮፒ ተደርጓል።")).catch(() => {
@@ -2059,10 +2192,10 @@
       }
     };
 
-    window.m6MarkStatus = function(entryId, nextStatus) {
+    window.mp7MarkStatus = function(entryId, nextStatus) {
       if (!isStaff()) {
         alert("መኪና ሲጭን ወይም ጭኖ ሲወጣ ምልክት ለማድረግ በአድሚኑ በተሰጠ መለያ ይግቡ።");
-        m6OpenAuth();
+        mp7OpenAuth();
         return;
       }
 
@@ -2081,101 +2214,170 @@
         return copy;
       });
       saveEntries(entries);
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6DeleteEntry = function(entryId) {
+    window.mp7DeleteEntry = function(entryId) {
       if (!isAnyAdmin()) {
         alert("መዝገብ ማጥፋት የሚችለው አድሚን ብቻ ነው።");
         return;
       }
       if (!confirm("ይህ የተሽከርካሪ ተራ መዝገብ ይሰረዝ?")) return;
       saveEntries(getEntries().filter(e => e.id !== entryId));
-      m6RenderAll();
+      mp7RenderAll();
     };
 
-    window.m6FilterStat = function(st) {
-      const sel = document.getElementById("m6-filter-status");
+    window.mp7FilterStat = function(st) {
+      mp7SwitchTab("queue");
+      const sel = document.getElementById("mp7-filter-status");
       if (sel) {
         sel.value = st;
-        m6RenderAll();
+        mp7RenderAll();
       }
     };
 
+    window.mp7AddNotice = function(ev) {
+      ev.preventDefault();
+      if (!isStaff()) {
+        alert("ማስታወቂያ ለማስገባት በመለያ ይግቡ።");
+        return;
+      }
+      const title = document.getElementById("mp7-nt-title").value.trim();
+      const tag = document.getElementById("mp7-nt-tag").value;
+      const body = document.getElementById("mp7-nt-body").value.trim();
+      if (!title || !body) return;
+
+      const list = getNotices();
+      list.unshift({
+        id: "nt_" + Date.now(),
+        title: title,
+        tag: tag,
+        body: body,
+        time: nowClock()
+      });
+      saveNotices(list);
+      document.getElementById("mp7-nt-title").value = "";
+      document.getElementById("mp7-nt-body").value = "";
+      mp7RenderAll();
+    };
+
+    window.mp7DeleteNotice = function(id) {
+      if (!isAnyAdmin()) return;
+      saveNotices(getNotices().filter(n => n.id !== id));
+      mp7RenderAll();
+    };
+
+    function renderNotices() {
+      const comp = document.getElementById("mp7-notice-composer");
+      if (comp) comp.style.display = isStaff() ? "block" : "none";
+
+      const listEl = document.getElementById("mp7-notices-list");
+      if (!listEl) return;
+      const notices = getNotices();
+      const adminOk = isAnyAdmin();
+
+      listEl.innerHTML = notices.map(n =>
+        '<div class="mp7-notice-item">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<strong>' + esc(n.title) + '</strong>' +
+            '<span style="font-size:0.75rem; color:#1e3a8a; font-weight:700;">' + esc(n.tag) + ' • ' + esc(n.time) + '</span>' +
+          '</div>' +
+          '<p style="margin:6px 0 0; font-size:0.86rem; color:#334155;">' + esc(n.body) + '</p>' +
+          (adminOk
+            ? '<button type="button" class="mp7-act-btn" style="background:#dc2626; margin-top:8px;" onclick="mp7DeleteNotice(\'' + n.id + '\')">አጥፋ</button>'
+            : '') +
+        '</div>'
+      ).join("");
+    }
+
     function renderSessionAndAdmin() {
       const sess = getSession();
-      const whoBox = document.getElementById("m6-who-box");
-      const logoutBtn = document.getElementById("m6-logout-btn");
-      const consoleEl = document.getElementById("m6-admin-console");
+      const whoBox = document.getElementById("mp7-who-box");
+      const logoutBtn = document.getElementById("mp7-logout-btn");
+      const consoleEl = document.getElementById("mp7-admin-console");
 
       if (!sess) {
         if (whoBox) whoBox.innerHTML = '<span>👤 ሁኔታ፦ <strong>ያልገባ (ተመልካች / ሹፌር)</strong></span>';
         if (logoutBtn) logoutBtn.style.display = "none";
         if (consoleEl) consoleEl.style.display = "none";
-        return;
-      }
+      } else {
+        const rLabel = (sess.role === "MAIN_ADMIN")
+          ? "👑 ዋና አድሚን (ያለገደብ ቁጥጥር)"
+          : (sess.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
 
-      const rLabel = (sess.role === "MAIN_ADMIN")
-        ? "👑 ዋና አድሚን (ያለገደብ ቁጥጥር)"
-        : (sess.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
+        const avatarHtml = sess.photo3x4
+          ? '<img src="' + sess.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">'
+          : '';
 
-      const avatarHtml = sess.photo3x4
-        ? '<img src="' + sess.photo3x4 + '" alt="3x4" class="m6-photo-3x4">'
-        : '';
-
-      if (whoBox) {
-        whoBox.innerHTML =
-          avatarHtml +
-          '<div>' +
-            '<div><strong>' + esc(sess.fullName) + '</strong> — <span style="color:#1e3a8a; font-weight:800;">' + rLabel + '</span></div>' +
-            (sess.phone ? '<div style="font-size:0.78rem; color:#334155;">📞 ስልክ፦ ' + esc(sess.phone) + '</div>' : '') +
-            (sess.bio ? '<div style="font-size:0.76rem; color:#475569;">ℹ️ ' + esc(sess.bio) + '</div>' : '') +
-          '</div>';
-      }
-
-      if (logoutBtn) logoutBtn.style.display = "inline-block";
-
-      const adminActive = isAnyAdmin();
-      if (consoleEl) consoleEl.style.display = adminActive ? "block" : "none";
-
-      if (adminActive) {
-        syncResetSelect();
-        const tbody = document.getElementById("m6-staff-tbody");
-        if (tbody) {
-          const accs = getAccounts();
-          tbody.innerHTML = accs.map(a => {
-            const badgeRole = (a.role === "MAIN_ADMIN")
-              ? "👑 ዋና አድሚን"
-              : (a.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
-
-            const photoCell = a.photo3x4
-              ? '<img src="' + a.photo3x4 + '" alt="3x4" class="m6-photo-3x4">'
-              : '<span style="font-size:0.74rem; color:#94a3b8;">ፎቶ የለም</span>';
-
-            const ctrlBtns = (a.role === "MAIN_ADMIN")
-              ? '<span style="color:#64748b; font-size:0.76rem; font-weight:700;">ዋና አድሚን</span>'
-              : (
-                  '<button type="button" class="m6-act-btn" style="background:#1e3a8a;" onclick="m6ToggleAdmin(\'' + a.id + '\')">' +
-                    (a.role === "ADMIN" ? "ወደ ባለሙያ" : "አድሚን አድርግ") +
-                  '</button>' +
-                  '<button type="button" class="m6-act-btn" style="background:#dc2626;" onclick="m6DeleteAcc(\'' + a.id + '\')">ሰርዝ</button>'
-                );
-
-            return '<tr>' +
-              '<td>' + photoCell + '</td>' +
-              '<td><strong>' + esc(a.fullName) + '</strong><br><span style="font-size:0.76rem; color:#1d4ed8;">ዩዘር፦ ' + esc(a.username) + '</span><br><span style="font-size:0.78rem; color:#475569;">📞 ' + esc(a.phone || "-") + '</span></td>' +
-              '<td style="font-size:0.78rem;">ፓስወርድ፦ <code>' + esc(a.password) + '</code><br>መለያ ኮድ፦ <code>' + esc(a.accessCode) + '</code></td>' +
-              '<td style="font-size:0.78rem; color:#334155;">' + esc(a.bio || "-") + '</td>' +
-              '<td><strong>' + badgeRole + '</strong></td>' +
-              '<td>' + ctrlBtns + '</td>' +
-            '</tr>';
-          }).join("");
+        if (whoBox) {
+          whoBox.innerHTML =
+            avatarHtml +
+            '<div>' +
+              '<div><strong>' + esc(sess.fullName) + '</strong> — <span style="color:#1e3a8a; font-weight:800;">' + rLabel + '</span></div>' +
+              (sess.phone ? '<div style="font-size:0.78rem; color:#334155;">📞 ስልክ፦ ' + esc(sess.phone) + '</div>' : '') +
+              (sess.bio ? '<div style="font-size:0.76rem; color:#475569;">ℹ️ ' + esc(sess.bio) + '</div>' : '') +
+            '</div>';
         }
+        if (logoutBtn) logoutBtn.style.display = "inline-block";
+
+        const adminActive = isAnyAdmin();
+        if (consoleEl) consoleEl.style.display = adminActive ? "block" : "none";
+
+        if (adminActive) {
+          syncResetSelect();
+          const tbody = document.getElementById("mp7-staff-tbody");
+          if (tbody) {
+            const accs = getAccounts();
+            tbody.innerHTML = accs.map(a => {
+              const badgeRole = (a.role === "MAIN_ADMIN")
+                ? "👑 ዋና አድሚን"
+                : (a.role === "ADMIN" ? "🛡️ አድሚን" : "🧑‍🔧 ባለሙያ");
+
+              const photoCell = a.photo3x4
+                ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">'
+                : '<span style="font-size:0.74rem; color:#94a3b8;">ፎቶ የለም</span>';
+
+              const ctrlBtns = (a.role === "MAIN_ADMIN")
+                ? '<span style="color:#64748b; font-size:0.76rem; font-weight:700;">ዋና አድሚን</span>'
+                : (
+                    '<button type="button" class="mp7-act-btn" style="background:#1e3a8a;" onclick="mp7ToggleAdmin(\'' + a.id + '\')">' +
+                      (a.role === "ADMIN" ? "ወደ ባለሙያ" : "አድሚን አድርግ") +
+                    '</button>' +
+                    '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteAcc(\'' + a.id + '\')">ሰርዝ</button>'
+                  );
+
+              return '<tr>' +
+                '<td>' + photoCell + '</td>' +
+                '<td><strong>' + esc(a.fullName) + '</strong><br><span style="font-size:0.76rem; color:#1d4ed8;">ዩዘር፦ ' + esc(a.username) + '</span><br><span style="font-size:0.78rem; color:#475569;">📞 ' + esc(a.phone || "-") + '</span></td>' +
+                '<td style="font-size:0.78rem;">ፓስወርድ፦ <code>' + esc(a.password) + '</code><br>መለያ ኮድ፦ <code>' + esc(a.accessCode) + '</code></td>' +
+                '<td style="font-size:0.78rem; color:#334155;">' + esc(a.bio || "-") + '</td>' +
+                '<td><strong>' + badgeRole + '</strong></td>' +
+                '<td>' + ctrlBtns + '</td>' +
+              '</tr>';
+            }).join("");
+          }
+        }
+      }
+
+      const grid = document.getElementById("mp7-public-staff-grid");
+      if (grid) {
+        const accs = getAccounts();
+        grid.innerHTML = accs.map(a =>
+          '<div style="display:flex; gap:10px; align-items:center; border:1px solid #e2e8f0; border-radius:10px; padding:10px; background:#f8fafc;">' +
+            (a.photo3x4 ? '<img src="' + a.photo3x4 + '" alt="3x4" class="mp7-photo-3x4">' : '<div class="mp7-photo-3x4" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#64748b;">3×4</div>') +
+            '<div>' +
+              '<div style="font-weight:800; font-size:0.9rem;">' + esc(a.fullName) + '</div>' +
+              '<div style="font-size:0.76rem; color:#1e3a8a; font-weight:700;">' + (a.role === "MAIN_ADMIN" ? "ዋና አድሚን" : (a.role === "ADMIN" ? "አድሚን" : "ባለሙያ")) + '</div>' +
+              (a.phone && a.phone !== "-" ? '<div style="font-size:0.76rem; color:#334155;">📞 ' + esc(a.phone) + '</div>' : '') +
+              (a.bio ? '<div style="font-size:0.74rem; color:#475569;">' + esc(a.bio) + '</div>' : '') +
+            '</div>' +
+          '</div>'
+        ).join("");
       }
     }
 
     function renderStats(entries) {
-      const box = document.getElementById("m6-stats-area");
+      const box = document.getElementById("mp7-stats-area");
       if (!box) return;
       const total = entries.length;
       const waiting = entries.filter(e => e.status === "WAITING").length;
@@ -2183,24 +2385,26 @@
       const dispatched = entries.filter(e => e.status === "DISPATCHED").length;
 
       box.innerHTML =
-        '<div class="m6-stat-card" onclick="m6FilterStat(\'ALL\')"><div class="m6-stat-label">ጠቅላላ የተመዘገቡ</div><div class="m6-stat-val">' + total + '</div></div>' +
-        '<div class="m6-stat-card" onclick="m6FilterStat(\'WAITING\')"><div class="m6-stat-label">🟡 በተራ ላይ</div><div class="m6-stat-val">' + waiting + '</div></div>' +
-        '<div class="m6-stat-card" onclick="m6FilterStat(\'LOADING\')"><div class="m6-stat-label">🔵 እየጫኑ ያሉ</div><div class="m6-stat-val">' + loading + '</div></div>' +
-        '<div class="m6-stat-card" onclick="m6FilterStat(\'DISPATCHED\')"><div class="m6-stat-label">🟢 ጭኖ የወጡ</div><div class="m6-stat-val">' + dispatched + '</div></div>';
+        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'ALL\')"><div class="mp7-stat-label">ጠቅላላ የተመዘገቡ</div><div class="mp7-stat-val">' + total + '</div></div>' +
+        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'WAITING\')"><div class="mp7-stat-label">🟡 በተራ ላይ</div><div class="mp7-stat-val">' + waiting + '</div></div>' +
+        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'LOADING\')"><div class="mp7-stat-label">🔵 እየጫኑ ያሉ</div><div class="mp7-stat-val">' + loading + '</div></div>' +
+        '<div class="mp7-stat-card" onclick="mp7FilterStat(\'DISPATCHED\')"><div class="mp7-stat-label">🟢 ጭኖ የወጡ</div><div class="mp7-stat-val">' + dispatched + '</div></div>';
     }
 
-    window.m6RenderAll = function() {
+    window.mp7RenderAll = function() {
       renderSessionAndAdmin();
+      renderNotices();
+
       const cities = getCities();
       const entries = getEntries();
       renderStats(entries);
 
-      const area = document.getElementById("m6-tables-area");
+      const area = document.getElementById("mp7-tables-area");
       if (!area) return;
 
-      const q = (document.getElementById("m6-search")?.value || "").trim().toUpperCase();
-      const fltCity = document.getElementById("m6-filter-city")?.value || "ALL";
-      const fltStat = document.getElementById("m6-filter-status")?.value || "ALL";
+      const q = (document.getElementById("mp7-search")?.value || "").trim().toUpperCase();
+      const fltCity = document.getElementById("mp7-filter-city")?.value || "ALL";
+      const fltStat = document.getElementById("mp7-filter-status")?.value || "ALL";
       const visibleCities = (fltCity === "ALL") ? cities : cities.filter(c => c === fltCity);
       const adminMode = isAnyAdmin();
       const staffMode = isStaff();
@@ -2221,21 +2425,21 @@
 
         const cityManageBtns = adminMode
           ? '<span class="no-print">' +
-              '<button type="button" class="m6-act-btn" style="background:#0284c7;" onclick="m6RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
-              '<button type="button" class="m6-act-btn" style="background:#dc2626;" onclick="m6DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
+              '<button type="button" class="mp7-act-btn" style="background:#0284c7;" onclick="mp7RenameCity(\'' + safeCity + '\')">✏️ ስም ቀይር</button>' +
+              '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteCity(\'' + safeCity + '\')">🗑️ ከተማ አጥፋ</button>' +
             '</span>'
           : '';
 
         const rowsHtml = filteredRows.length === 0
           ? '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:14px;">በ«' + esc(city) + '» ሰንጠረዥ የሚታይ ተሽከርካሪ የለም።</td></tr>'
           : filteredRows.map(r => {
-              let cls = "b6-wait";
+              let cls = "b7-wait";
               let lbl = "🟡 በተራ ላይ";
               if (r.status === "LOADING") {
-                cls = "b6-load";
+                cls = "b7-load";
                 lbl = "🔵 እየጫነ ነው";
               } else if (r.status === "DISPATCHED") {
-                cls = "b6-done";
+                cls = "b7-done";
                 lbl = "🟢 ጭኖ ወጣ";
               }
 
@@ -2245,11 +2449,11 @@
 
               const actHtml = staffMode
                 ? '<div class="no-print">' +
-                    '<button type="button" class="m6-act-btn" style="background:#1d4ed8;" onclick="m6MarkStatus(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
-                    '<button type="button" class="m6-act-btn" style="background:#15803d;" onclick="m6MarkStatus(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
+                    '<button type="button" class="mp7-act-btn" style="background:#1d4ed8;" onclick="mp7MarkStatus(' + r.id + ', \'LOADING\')">🚛 መጫን ጀመረ</button>' +
+                    '<button type="button" class="mp7-act-btn" style="background:#15803d;" onclick="mp7MarkStatus(' + r.id + ', \'DISPATCHED\')">🏁 ጭኖ ወጣ</button>' +
                     (adminMode
-                      ? '<button type="button" class="m6-act-btn" style="background:#d97706;" onclick="m6MarkStatus(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
-                        '<button type="button" class="m6-act-btn" style="background:#dc2626;" onclick="m6DeleteEntry(' + r.id + ')">ሰርዝ</button>'
+                      ? '<button type="button" class="mp7-act-btn" style="background:#d97706;" onclick="mp7MarkStatus(' + r.id + ', \'WAITING\')">↩️ በተራ መልስ</button>' +
+                        '<button type="button" class="mp7-act-btn" style="background:#dc2626;" onclick="mp7DeleteEntry(' + r.id + ')">ሰርዝ</button>'
                       : '') +
                   '</div>'
                 : '<span style="color:#94a3b8; font-size:0.76rem;">በመለያ ሲገቡ ይታያል</span>';
@@ -2259,15 +2463,15 @@
                 '<td><strong>' + esc(r.plate) + '</strong></td>' +
                 '<td>' + esc(r.phone) + '</td>' +
                 '<td style="font-size:0.78rem; color:#1e293b; font-weight:600;">' + esc(timeTxt) + '</td>' +
-                '<td><span class="m6-badge ' + cls + '">' + lbl + '</span></td>' +
+                '<td><span class="mp7-badge ' + cls + '">' + lbl + '</span></td>' +
                 '<td>' + actHtml + '</td>' +
               '</tr>';
             }).join("");
 
-        return '<div class="m6-city-block">' +
-          '<div class="m6-city-head">' +
+        return '<div class="mp7-city-block">' +
+          '<div class="mp7-city-head">' +
             '<div>' +
-              '<span class="m6-city-name">📍 መዳረሻ ከተማ፦ ' + esc(city) + '</span>' +
+              '<span class="mp7-city-name">📍 መዳረሻ ከተማ፦ ' + esc(city) + '</span>' +
               '<div style="font-size:0.78rem; color:#cbd5e1; margin-top:2px;">' +
                 'ጠቅላላ፦ <strong>' + allCityRows.length + '</strong> | ' +
                 'በተራ፦ <strong>' + waitCnt + '</strong> | ' +
@@ -2277,8 +2481,8 @@
             '</div>' +
             cityManageBtns +
           '</div>' +
-          '<div class="m6-table-scroll">' +
-            '<table class="m6-table">' +
+          '<div class="mp7-table-scroll">' +
+            '<table class="mp7-table">' +
               '<thead>' +
                 '<tr>' +
                   '<th>ተራ #</th>' +
@@ -2299,11 +2503,11 @@
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", () => {
         syncCitySelects();
-        m6RenderAll();
+        mp7RenderAll();
       });
     } else {
       syncCitySelects();
-      m6RenderAll();
+      mp7RenderAll();
     }
   })();
 </script>
