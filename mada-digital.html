@@ -127,6 +127,14 @@
     th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: #f8f9fb; font-weight: 700; color: var(--muted); }
     .table-wrap { overflow-x: auto; }
+    .slip-box {
+      border: 1px dashed var(--primary); border-radius: 12px; padding: 12px;
+      background: #f8fbff; margin-top: 10px; display: none;
+    }
+    .qr-box {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    }
     .toast {
       position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
       background: #1b2432; color: #fff; padding: 9px 16px; border-radius: 999px;
@@ -152,7 +160,7 @@
     @media print {
       .app-header, .role-strip, .bottom-nav, .toast, button, input, select, textarea { display: none !important; }
       body { background: #fff; padding: 0; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
+      .card, .slip-box { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
 </head>
@@ -192,19 +200,22 @@
         <div class="stat-card"><div id="statQueueCount" class="stat-num">0</div><div class="stat-label">በወረፋ ያሉ</div></div>
         <div class="stat-card"><div id="statBoardingCount" class="stat-num amber">0</div><div class="stat-label">ቢጫ (የመጫን/ጥበቃ)</div></div>
         <div class="stat-card"><div id="statDispatchedCount" class="stat-num green">0</div><div class="stat-label">የወጡ (ስምሪት)</div></div>
-        <div class="stat-card"><div id="statUnpaidCount" class="stat-num red">0</div><div class="stat-label">ቀይ (ቅጣት/እገዳ)</div></div>
+        <div class="stat-card"><div id="statUnpaidCount" class="stat-num red">0</div><div class="stat-label">ቀይ (ቅጣት/ፍተሻ/ሰነድ)</div></div>
       </div>
 
       <div id="checkinCard" class="card">
-        <h2 class="card-title">የመግቢያ ቼክ-ኢን እና ወረፋ ምዝገባ (FIFO)</h2>
+        <h2 class="card-title">
+          <span>የመግቢያ ቼክ-ኢን እና ወረፋ ምዝገባ (FIFO / QR)</span>
+          <button id="qrQuickCheckinBtn" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button">📷 QR ቼክ-ኢን</button>
+        </h2>
         <form id="queueForm">
           <div class="form-grid">
             <div class="field">
-              <label for="plateInput">የተመዘገበ ተሽከርካሪ ይምረጡ ወይም ታርጋ ያስገቡ *</label>
-              <input id="plateInput" list="registeredPlatesList" type="text" placeholder="ለምሳሌ 3-A-10245" required />
+              <label for="plateInput">ታርጋ ወይም QR ኮድ (MADA-VEH-...) *</label>
+              <input id="plateInput" list="registeredPlatesList" type="text" placeholder="ለምሳሌ 3-A-10245 ወይም MADA-VEH-3-A-10245" required />
               <datalist id="registeredPlatesList"></datalist>
             </div>
-            <div class="field"><label for="routeSelect">የመድረሻ መስመር *</label><select id="routeSelect" required></select></div>
+            <div class="field"><label for="routeSelect">የመድረሻ መስመር (ክፍት መስመሮች) *</label><select id="routeSelect" required></select></div>
             <div class="field"><label for="driverInput">የአሽከርካሪ ስም</label><input id="driverInput" type="text" placeholder="በራስ-ሰር ይሞላል" /></div>
           </div>
           <div id="routeStopsPreview" class="meta-line" style="margin-bottom:10px;"></div>
@@ -266,16 +277,34 @@
         </form>
       </div>
 
+      <!-- የማህበር ተወካይ መረጃ ማሻሻያ ጥያቄ እና የአድሚን ማጽደቂያ -->
+      <div id="assocRequestCard" class="card" style="display:none;">
+        <h2 class="card-title">የማህበር አባል ተሽከርካሪ መረጃ ማሻሻያ ጥያቄ</h2>
+        <form id="assocReqForm" class="form-grid">
+          <div class="field"><label for="reqPlate">የተሽከርካሪ ታርጋ *</label><input id="reqPlate" type="text" placeholder="3-A-10245" required /></div>
+          <div class="field"><label for="reqNewDriver">አዲስ አሽከርካሪ ስም (ካለ)</label><input id="reqNewDriver" type="text" placeholder="አዲስ አሽከርካሪ" /></div>
+          <div class="field"><label for="reqNewCap">አዲስ መቀመጫ ብዛት (ካለ)</label><input id="reqNewCap" type="number" min="4" max="80" placeholder="14" /></div>
+          <div class="field"><label for="reqNote">የማሻሻያ ምክንያት *</label><input id="reqNote" type="text" placeholder="የአሽከርካሪ ለውጥ / የመቀመጫ ማስተካከያ" required /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">ጥያቄ ላክ</button></div>
+        </form>
+      </div>
+
+      <div id="assocRequestsListCard" class="card" style="display:none;">
+        <h2 class="card-title">የማህበር ማሻሻያ ጥያቄዎች (Association Update Requests)</h2>
+        <div id="assocRequestsList"></div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">
-          <span>የተመዘገቡ ተሽከርካሪዎች እና የሰነድ ሁኔታ</span>
+          <span>የተመዘገቡ ተሽከርካሪዎች፣ ዲጂታል QR እና የሰነድ ሁኔታ</span>
           <input id="vehicleSearchInput" type="search" placeholder="ታርጋ፣ አሽከርካሪ ወይም ማህበር ፈልግ..." style="width:220px;padding:5px 8px;font-size:12px;" />
         </h2>
+        <div id="vehicleQrModal" class="slip-box" style="margin-bottom:10px;"></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>ታርጋ / ጎን / ቴክኒክ</th>
+                <th>ታርጋ / ጎን / QR</th>
                 <th>ማህበር / ባለቤት / መቀመጫ</th>
                 <th>አሽከርካሪ / ፈቃድ / ድንገተኛ</th>
                 <th>ቦሎ እና ኢንሹራንስ</th>
@@ -288,8 +317,30 @@
       </div>
     </section>
 
-    <!-- 3. ቅጣት (Violations) -->
+    <!-- 3. ቅጣት እና የቴክኒክ ብቃት ፍተሻ (Violations & Technical Inspection) -->
     <section id="tab-violations" class="tab-panel">
+      <div id="techInspectCard" class="card">
+        <h2 class="card-title">የተሽከርካሪ ቴክኒክ ብቃት ፍተሻ (Technical Inspection)</h2>
+        <form id="techInspectForm" class="form-grid">
+          <div class="field"><label for="inspPlate">የታርጋ ቁጥር *</label><input id="inspPlate" type="text" placeholder="3-A-10245" required /></div>
+          <div class="field">
+            <label for="inspResult">የፍተሻ ውጤት *</label>
+            <select id="inspResult" required>
+              <option value="Pass">አልፏል (Pass — ብቁ ነው)</option>
+              <option value="Fail">ወድቋል (Fail — አገልግሎት ይታገድ)</option>
+            </select>
+          </div>
+          <div class="field"><label for="inspNotes">የፍተሻ ዝርዝር (ፍሬን፣ ጎማ፣ መብራት)</label><input id="inspNotes" type="text" placeholder="ፍሬን እና ጎማ ተፈትሿል" /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">የፍተሻ ውጤት መዝግብ</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>ታርጋ</th><th>ውጤት</th><th>ዝርዝር / ባለሙያ</th><th>ሰዓት</th></tr></thead>
+            <tbody id="inspectionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div id="violationFormCard" class="card">
         <h2 class="card-title">የትራፊክ ጥሰት እና ቅጣት መመዝገቢያ</h2>
         <form id="violationForm">
@@ -331,13 +382,13 @@
     <section id="tab-tariff" class="tab-panel">
       <div class="card">
         <h2 class="card-title">
-          <span>የመስመሮች፣ መካከለኛ ማቆሚያዎች፣ ታሪፍ እና የመናኸሪያ ክፍያ</span>
+          <span>የመስመሮች፣ የመንገድ ዓይነት፣ ታሪፍ እና የመናኸሪያ ክፍያ</span>
           <input id="routeSearchInput" type="search" placeholder="መድረሻ ወይም ማቆሚያ ፈልግ..." style="width:200px;padding:5px 8px;font-size:12px;" />
         </h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>መድረሻ / ማቆሚያዎች</th><th>ርቀት</th><th>ታሪፍ</th><th>የመናኸሪያ ክፍያ</th><th>ጠቅላላ</th><th id="tariffActionCol" style="display:none;">ማስተካከል</th></tr>
+              <tr><th>መነሻ → መድረሻ / ማቆሚያ</th><th>ርቀት / መንገድ</th><th>ታሪፍ</th><th>መናኸሪያ ክፍያ</th><th>ጠቅላላ</th><th>ሁኔታ</th><th id="tariffActionCol" style="display:none;">ማስተካከል</th></tr>
             </thead>
             <tbody id="tariffBody"></tbody>
           </table>
@@ -347,8 +398,16 @@
       <div id="adminRouteCard" class="card" style="display:none;">
         <h2 class="card-title">አዲስ መስመር ጨምር (Super Admin ብቻ)</h2>
         <form id="addRouteForm" class="form-grid">
+          <div class="field"><label for="newOrigin">መነሻ ከተማ *</label><input id="newOrigin" type="text" value="ቡታጅራ" required /></div>
           <div class="field"><label for="newDest">መድረሻ ከተማ *</label><input id="newDest" type="text" required /></div>
           <div class="field"><label for="newStops">መካከለኛ ማቆሚያዎች (በኮማ ይለዩ)</label><input id="newStops" type="text" placeholder="ለምሳሌ ቡኢ፣ ቱሉ ቦሎ" /></div>
+          <div class="field">
+            <label for="newRoadType">የመንገድ ዓይነት *</label>
+            <select id="newRoadType">
+              <option value="አስፋልት">አስፋልት (Asphalt)</option>
+              <option value="ጠጠር">ጠጠር (Gravel)</option>
+            </select>
+          </div>
           <div class="field"><label for="newDist">ርቀት (ኪ.ሜ) *</label><input id="newDist" type="number" min="1" required /></div>
           <div class="field"><label for="newTariff">የጸደቀ ታሪፍ (ብር) *</label><input id="newTariff" type="number" min="1" required /></div>
           <div class="field"><label for="newFee">የመናኸሪያ ክፍያ (ብር)</label><input id="newFee" type="number" min="0" value="25" /></div>
@@ -408,8 +467,23 @@
       </div>
     </section>
 
-    <!-- 5. ሪፖርት፣ የስምሪት ታሪክ፣ ክላውድ ማመሳሰል እና ኦዲት ሎግ -->
+    <!-- 5. ሪፖርት፣ የመስመር ፍላጎት/አቅርቦት፣ የስምሪት ታሪክ፣ ክላውድ ማመሳሰል እና ኦዲት ሎግ -->
     <section id="tab-reports" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">የዕለት ገቢ እና የስምሪት ማጠቃለያ (Daily Summary)</h2>
+        <div id="dailySummaryText" class="meta-line" style="font-size:13px;color:var(--text);"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">በመስመር የተከፋፈለ የፍላጎት እና አቅርቦት ትንተና (Route Demand & Supply)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>መስመር (መድረሻ)</th><th>በወረፋ ያሉ (አቅርቦት)</th><th>የተሰማሩ (ፍላጎት)</th><th>የተጓጓዙ መቀመጫዎች</th></tr></thead>
+            <tbody id="routeAnalyticsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">
           <span>ዝቅተኛ ዳታ እና የክላውድ ማመሳሰል (Low-Bandwidth Cloud Sync)</span>
@@ -438,13 +512,14 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">የተሰማሩ ተሽከርካሪዎች እና የመውጫ ፍቃድ (Dispatch Clearance)</h2>
+        <h2 class="card-title">የተሰማሩ ተሽከርካሪዎች እና የመውጫ ፍቃድ (Dispatch Clearance & Terminal Receipt)</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>ታርጋ / ማህበር</th><th>መድረሻ / ማቆሚያ</th><th>ሰዓት / አቅም / ታሪፍ</th><th>የመውጫ ፍቃድ / አረጋጋጭ</th></tr></thead>
+            <thead><tr><th>ታርጋ / ማህበር</th><th>መድረሻ / ማቆሚያ</th><th>ሰዓት / አቅም / ታሪፍ</th><th>የመውጫ ፍቃድ / ደረሰኝ</th></tr></thead>
             <tbody id="dispatchedBody"></tbody>
           </table>
         </div>
+        <div id="clearanceSlipBox" class="slip-box"></div>
       </div>
 
       <div class="card">
@@ -459,29 +534,29 @@
   <nav class="bottom-nav" aria-label="ዋና ማውጫ">
     <button class="nav-btn active" data-tab="tab-queue" type="button"><span class="nav-icon">🚌</span><span>ወረፋ</span></button>
     <button class="nav-btn" data-tab="tab-registry" type="button"><span class="nav-icon">🚘</span><span>ምዝገባ</span></button>
-    <button class="nav-btn" data-tab="tab-violations" type="button"><span class="nav-icon">🚨</span><span>ቅጣት</span></button>
+    <button class="nav-btn" data-tab="tab-violations" type="button"><span class="nav-icon">🚨</span><span>ቅጣት/ፍተሻ</span></button>
     <button class="nav-btn" data-tab="tab-tariff" type="button"><span class="nav-icon">🎫</span><span>ታሪፍ/ህዝብ</span></button>
     <button class="nav-btn" data-tab="tab-reports" type="button"><span class="nav-icon">📊</span><span>ሪፖርት</span></button>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v9';
+    const STORAGE_KEY = 'mada_digital_app_v11';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
     const DEFAULT_ROUTES = [
-      { id: 'r1', dest: 'አዲስ አበባ', stops: 'ቡኢ፣ ቱሉ ቦሎ፣ ዓለም ገና', km: 130, tariff: 260, fee: 30 },
-      { id: 'r2', dest: 'ወልቂጤ', stops: 'እንሰኖ፣ ጊቤ', km: 28, tariff: 65, fee: 15 },
-      { id: 'r3', dest: 'ሆሳዕና', stops: 'ዳሎቻ፣ ሊሙ', km: 102, tariff: 210, fee: 25 },
-      { id: 'r4', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', km: 155, tariff: 320, fee: 30 },
-      { id: 'r5', dest: 'ዝዋይ', stops: 'መቂ', km: 82, tariff: 170, fee: 20 },
-      { id: 'r6', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣ ቡልቡላ', km: 130, tariff: 265, fee: 30 },
-      { id: 'r7', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', km: 42, tariff: 90, fee: 15 },
-      { id: 'r8', dest: 'አርባ ምንጭ', stops: 'ሶዶ፣ ቦዲቲ', km: 245, tariff: 490, fee: 35 },
-      { id: 'r9', dest: 'ወላይታ ሶዶ', stops: 'ሆሳዕና፣ ዱራሜ', km: 155, tariff: 315, fee: 30 },
-      { id: 'r10', dest: 'ጅማ', stops: 'ወልቂጤ፣ ወንጪ', km: 240, tariff: 480, fee: 35 },
-      { id: 'r11', dest: 'ባህር ዳር', stops: 'አዲስ አበባ፣ ደብረ ማርቆስ', km: 560, tariff: 1080, fee: 45 },
-      { id: 'r12', dest: 'ድሬዳዋ', stops: 'አዲስ አበባ፣ አዳማ፣ አዋሽ', km: 515, tariff: 990, fee: 45 }
+      { id: 'r1', origin: 'ቡታጅራ', dest: 'አዲስ አበባ', stops: 'ቡኢ፣ ቱሉ ቦሎ፣ ዓለም ገና', roadType: 'አስፋልት', km: 130, tariff: 260, fee: 30, active: true },
+      { id: 'r2', origin: 'ቡታጅራ', dest: 'ወልቂጤ', stops: 'እንሰኖ፣ ጊቤ', roadType: 'አስፋልት', km: 28, tariff: 65, fee: 15, active: true },
+      { id: 'r3', origin: 'ቡታጅራ', dest: 'ሆሳዕና', stops: 'ዳሎቻ፣ ሊሙ', roadType: 'አስፋልት', km: 102, tariff: 210, fee: 25, active: true },
+      { id: 'r4', origin: 'ቡታጅራ', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', roadType: 'አስፋልት', km: 155, tariff: 320, fee: 30, active: true },
+      { id: 'r5', origin: 'ቡታጅራ', dest: 'ዝዋይ', stops: 'መቂ', roadType: 'አስፋልት', km: 82, tariff: 170, fee: 20, active: true },
+      { id: 'r6', origin: 'ቡታጅራ', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣ ቡልቡላ', roadType: 'አስፋልት', km: 130, tariff: 265, fee: 30, active: true },
+      { id: 'r7', origin: 'ቡታጅራ', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', roadType: 'አስፋልት', km: 42, tariff: 90, fee: 15, active: true },
+      { id: 'r8', origin: 'ቡታጅራ', dest: 'አርባ ምንጭ', stops: 'ሶዶ፣ ቦዲቲ', roadType: 'አስፋልት', km: 245, tariff: 490, fee: 35, active: true },
+      { id: 'r9', origin: 'ቡታጅራ', dest: 'ወላይታ ሶዶ', stops: 'ሆሳዕና፣ ዱራሜ', roadType: 'አስፋልት', km: 155, tariff: 315, fee: 30, active: true },
+      { id: 'r10', origin: 'ቡታጅራ', dest: 'ጅማ', stops: 'ወልቂጤ፣ ወንጪ', roadType: 'ጠጠር', km: 240, tariff: 480, fee: 35, active: true },
+      { id: 'r11', origin: 'ቡታጅራ', dest: 'ባህር ዳር', stops: 'አዲስ አበባ፣ ደብረ ማርቆስ', roadType: 'አስፋልት', km: 560, tariff: 1080, fee: 45, active: true },
+      { id: 'r12', origin: 'ቡታጅራ', dest: 'ድሬዳዋ', stops: 'አዲስ አበባ፣ አዳማ፣ አዋሽ', roadType: 'አስፋልት', km: 515, tariff: 990, fee: 45, active: true }
     ];
 
     const DEFAULT_STAFF = [
@@ -509,11 +584,17 @@
         { id: 'q3', plate: '3-B-33104', dest: 'ወልቂጤ', driver: 'ሰላም ታደሰ', time: '06:40', boarding: false }
       ],
       dispatched: [
-        { plate: '3-A-09112', assoc: 'ጉራጌ ትራንስፖርት ማህበር', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', time: '05:50', detail: '12 መቀመጫ • 350 ብር', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }
+        { id: 'd1', plate: '3-A-09112', driver: 'አበበ ተስፋዬ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', time: '05:50', capacity: 12, farePerSeat: 350, terminalFee: 30, terminalReceipt: 'TF-0550', detail: '12 መቀመጫ • 350 ብር', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }
+      ],
+      inspections: [
+        { id: 'in1', plate: '3-A-10245', result: 'Pass', notes: 'ፍሬን፣ ጎማ እና መብራት ብቁ ናቸው', inspector: 'ትዕግስት ትራፊክ', time: '06:05' }
+      ],
+      assocRequests: [
+        { id: 'ar1', plate: '3-A-20891', newDriver: 'ተክሌ ካሳ', newCap: 14, note: 'የረዳት/አሽከርካሪ መረጃ ማሻሻያ', status: 'Pending', time: 'ዛሬ' }
       ],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
       reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V9 ተጀምሯል', time: 'መነሻ' }],
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V11 ተጀምሯል', time: 'መነሻ' }],
       syncConfig: { endpoint: '', token: '', lastSync: '' },
       pendingSyncCount: 0
     };
@@ -552,7 +633,30 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    function normPlate(p) { return (p || '').trim().toUpperCase(); }
+    function normPlate(p) {
+      const raw = (p || '').trim().toUpperCase();
+      return raw.startsWith('MADA-VEH-') ? raw.replace('MADA-VEH-', '') : raw;
+    }
+
+    function buildDeterministicQrSvg(text, size = 84) {
+      const n = 15;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const cell = size / n;
+      let rects = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const isFinder = (r < 4 && c < 4) || (r < 4 && c >= n - 4) || (r >= n - 4 && c < 4);
+          const bit = isFinder || (((hash >>> ((r * n + c) % 24)) ^ (r * 7 + c * 13)) & 1) === 1;
+          if (bit) rects += `<rect x="${(c * cell).toFixed(1)}" y="${(r * cell).toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="#1b2432"/>`;
+        }
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code">${rects}</svg>`;
+    }
+
     function findVehicle(plate) { return state.vehicles.find((v) => normPlate(v.plate) === normPlate(plate)); }
     function findRoute(dest) { return state.routes.find((r) => r.dest === dest); }
     function isDocExpired(vehicle) {
@@ -565,6 +669,11 @@
     function hasUnpaidViolation(plate) {
       const target = normPlate(plate);
       return state.violations.some((v) => !v.paid && normPlate(v.plate) === target);
+    }
+    function hasFailedInspection(plate) {
+      const target = normPlate(plate);
+      const latest = state.inspections.find((i) => normPlate(i.plate) === target);
+      return Boolean(latest && latest.result === 'Fail');
     }
 
     const ROLE_NAMES = {
@@ -614,9 +723,13 @@
       const canQueue = state.role === 'admin' || state.role === 'dispatcher';
       const canRegister = state.role === 'admin' || state.role === 'dispatcher' || state.role === 'association';
       const canInspect = state.role === 'admin' || state.role === 'inspector';
+      const isAssoc = state.role === 'association';
 
       document.getElementById('checkinCard').style.display = canQueue ? '' : 'none';
       document.getElementById('registryFormCard').style.display = canRegister ? '' : 'none';
+      document.getElementById('assocRequestCard').style.display = isAssoc ? '' : 'none';
+      document.getElementById('assocRequestsListCard').style.display = (isAssoc || isAdmin) ? '' : 'none';
+      document.getElementById('techInspectCard').style.display = canInspect ? '' : 'none';
       document.getElementById('violationFormCard').style.display = canInspect ? '' : 'none';
       document.getElementById('tariffActionCol').style.display = isAdmin ? '' : 'none';
       document.getElementById('adminRouteCard').style.display = isAdmin ? '' : 'none';
@@ -662,7 +775,7 @@
       const preview = document.getElementById('routeStopsPreview');
       if (!r) { preview.textContent = ''; return; }
       const total = Number(r.tariff) + Number(r.fee || 0);
-      preview.textContent = `መካከለኛ ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'} • ርቀት፦ ${r.km} ኪ.ሜ • ታሪፍ + ክፍያ፦ ${total} ብር`;
+      preview.textContent = `መነሻ፦ ${r.origin || 'ቡታጅራ'} • ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'} • መንገድ፦ ${r.roadType || 'አስፋልት'} (${r.km} ኪ.ሜ) • ታሪፍ + ክፍያ፦ ${total} ብር`;
     }
 
     function renderRouteOptions() {
@@ -670,7 +783,8 @@
       const filterSelect = document.getElementById('filterRouteSelect');
       const currentRoute = routeSelect.value;
       const currentFilter = filterSelect.value || 'ALL';
-      routeSelect.innerHTML = state.routes.map((r) => {
+      const activeRoutes = state.routes.filter((r) => r.active !== false);
+      routeSelect.innerHTML = activeRoutes.map((r) => {
         const total = Number(r.tariff) + Number(r.fee || 0);
         return `<option value="${r.dest}">${r.dest} — ታሪፍ ${r.tariff} + ክፍያ ${r.fee || 0} = ${total} ብር</option>`;
       }).join('');
@@ -688,7 +802,7 @@
       let blocked = state.violations.filter((v) => !v.paid).length;
       state.queue.forEach((q) => {
         const veh = findVehicle(q.plate);
-        if (hasUnpaidViolation(q.plate) || isDocExpired(veh)) blocked++;
+        if (hasUnpaidViolation(q.plate) || isDocExpired(veh) || hasFailedInspection(q.plate)) blocked++;
         else if (q.boarding) boarding++;
       });
       document.getElementById('statQueueCount').textContent = state.queue.length;
@@ -719,12 +833,14 @@
         const routeObj = findRoute(q.dest);
         const unpaid = hasUnpaidViolation(q.plate);
         const expired = isDocExpired(veh);
-        const isRed = unpaid || expired;
+        const failedInsp = hasFailedInspection(q.plate);
+        const isRed = unpaid || expired || failedInsp;
         const isGreen = !isRed && isFirst && q.boarding;
 
+        const redReason = unpaid ? 'ያልተከፈለ ቅጣት' : failedInsp ? 'ቴክኒክ ፍተሻ ወድቋል' : 'ሰነድ ያበቃበት';
         const flagClass = isRed ? 'flag-red' : isGreen ? 'flag-green' : '';
         const statusBadge = isRed
-          ? `<span class="badge badge-red">ቀይ • ${unpaid ? 'ያልተከፈለ ቅጣት' : 'ሰነድ ያበቃበት'}</span>`
+          ? `<span class="badge badge-red">ቀይ • ${redReason}</span>`
           : isGreen
             ? `<span class="badge badge-green">አረንጓዴ • ለስምሪት ዝግጁ</span>`
             : `<span class="badge badge-yellow">ቢጫ • ${q.boarding ? 'በመጫን ላይ' : 'በወረፋ ጠባቂ'}</span>`;
@@ -780,26 +896,140 @@
       const veh = findVehicle(item.plate);
       if (hasUnpaidViolation(item.plate)) { showToast('ቀይ እገዳ! ያልተከፈለ ቅጣት ስላለበት ማስወጣት አይቻልም።'); return; }
       if (isDocExpired(veh)) { showToast('ቀይ እገዳ! የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።'); return; }
+      if (hasFailedInspection(item.plate)) { showToast('ቀይ እገዳ! የቴክኒክ ብቃት ፍተሻ ወድቋል።'); return; }
 
       const routeObj = findRoute(item.dest);
-      const totalFare = routeObj ? Number(routeObj.tariff) + Number(routeObj.fee || 0) : 0;
-      const capText = veh && veh.capacity ? `${veh.capacity} መቀመጫ` : 'መቀመጫ አልተጠቀሰም';
+      const tFee = routeObj ? Number(routeObj.fee || 0) : 0;
+      const totalFare = routeObj ? Number(routeObj.tariff) + tFee : 0;
+      const capNum = veh && veh.capacity ? Number(veh.capacity) : 0;
+      const capText = capNum ? `${capNum} መቀመጫ` : 'መቀመጫ አልተጠቀሰም';
       const now = new Date().toTimeString().slice(0, 5);
-      const code = 'CLR-' + String(Math.floor(1000 + Math.random() * 9000));
+      const rand4 = String(Math.floor(1000 + Math.random() * 9000));
+      const code = 'CLR-' + rand4;
+      const tfReceipt = 'TF-' + rand4;
 
       state.queue.splice(idx, 1);
       state.dispatched.unshift({
+        id: 'd_' + Date.now(),
         plate: item.plate,
+        driver: item.driver || (veh ? veh.driver : '—'),
         assoc: veh ? veh.assoc : '—',
         dest: item.dest,
         stops: routeObj && routeObj.stops ? routeObj.stops : '—',
         time: now,
+        capacity: capNum,
+        farePerSeat: totalFare,
+        terminalFee: tFee,
+        terminalReceipt: tfReceipt,
         detail: `${capText}${totalFare ? ' • ' + totalFare + ' ብር' : ''}`,
         clearance: `${code} (${ROLE_NAMES[state.role]})`
       });
-      addAudit(`የመውጫ ፍቃድ (${code}) ተሰጠ፦ ${item.plate} ወደ ${item.dest} (${totalFare} ብር) ተሰማርቷል።`);
+      addAudit(`የመውጫ ፍቃድ (${code}) እና የመናኸሪያ ክፍያ ደረሰኝ (${tfReceipt} - ${tFee} ብር) ተሰጠ፦ ${item.plate} ወደ ${item.dest}።`);
       markDirtyForSync(); saveState(); renderAll();
       showToast(`${item.plate} የመውጫ ፍቃድ (${code}) አግኝቶ ወጥቷል።`);
+    };
+
+    window.openClearanceSlip = function (idx) {
+      const d = state.dispatched[idx];
+      if (!d) return;
+      const seats = Number(d.capacity || 0);
+      const fare = Number(d.farePerSeat || 0);
+      const estTotal = seats && fare ? seats * fare : 0;
+      const qrToken = `MADA-PASS-${d.plate}-${d.clearance ? d.clearance.split(' ')[0] : 'CLR'}`;
+      const box = document.getElementById('clearanceSlipBox');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>የመውጫ ፍቃድ እና የመናኸሪያ ክፍያ ደረሰኝ (Dispatch Gate Pass)</strong>
+            <div class="meta-line" style="margin-top:6px;">
+              <strong>ፍቃድ፦</strong> ${d.clearance || '—'} • <strong>የመናኸሪያ ክፍያ ደረሰኝ፦</strong> ${d.terminalReceipt || '—'} (${d.terminalFee || 0} ብር)<br/>
+              <strong>ታርጋ፦</strong> ${d.plate} • <strong>አሽከርካሪ፦</strong> ${d.driver || '—'}<br/>
+              <strong>ማህበር፦</strong> ${d.assoc || '—'} • <strong>መድረሻ፦</strong> ${d.dest} (${d.stops || '—'})<br/>
+              <strong>ሰዓት፦</strong> ${d.time} • <strong>አቅም/ታሪፍ፦</strong> ${d.detail || '—'}${estTotal ? ` • <strong>ሙሉ መጫን ግምት፦</strong> ${estTotal} ብር` : ''}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="window.print()">🖨 አትም</button>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="document.getElementById('clearanceSlipBox').style.display='none'">ዝጋ</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            ${buildDeterministicQrSvg(qrToken, 78)}
+            <span style="font-size:9.5px;font-weight:700;margin-top:3px;">${qrToken}</span>
+          </div>
+        </div>
+      `;
+    };
+
+    window.showVehicleQr = function (plate) {
+      const v = findVehicle(plate);
+      if (!v) return;
+      const qrCodeStr = `MADA-VEH-${v.plate}`;
+      const box = document.getElementById('vehicleQrModal');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>የተሽከርካሪ ዲጂታል መለያ QR (Vehicle Check-in QR)</strong>
+            <div class="meta-line" style="margin-top:4px;">
+              <strong>ታርጋ፦</strong> ${v.plate} (${v.sideNo || '—'}) • <strong>ማህበር፦</strong> ${v.assoc}<br/>
+              <strong>አሽከርካሪ፦</strong> ${v.driver} • <strong>QR መለያ፦</strong> <code>${qrCodeStr}</code>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="window.print()">🖨 QR አትም</button>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="document.getElementById('vehicleQrModal').style.display='none'">ዝጋ</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            ${buildDeterministicQrSvg(qrCodeStr, 86)}
+            <span style="font-size:10px;font-weight:700;margin-top:3px;">${qrCodeStr}</span>
+          </div>
+        </div>
+      `;
+    };
+
+    function renderAssocRequests() {
+      const container = document.getElementById('assocRequestsList');
+      if (!container) return;
+      if (!state.assocRequests.length) {
+        container.innerHTML = `<p class="meta-line">ምንም የማሻሻያ ጥያቄ የለም።</p>`;
+        return;
+      }
+      const isAdmin = state.role === 'admin';
+      container.innerHTML = state.assocRequests.map((req) => {
+        const badgeCls = req.status === 'Approved' ? 'badge-green' : req.status === 'Rejected' ? 'badge-red' : 'badge-yellow';
+        return `
+          <div class="queue-item" style="border-left-color:var(--primary);margin-bottom:7px;">
+            <div>
+              <div class="plate-tag">${req.plate} <span class="badge ${badgeCls}">${req.status}</span></div>
+              <div class="meta-line">${req.newDriver ? 'አዲስ አሽከርካሪ፦ ' + req.newDriver + ' • ' : ''}${req.newCap ? 'አዲስ መቀመጫ፦ ' + req.newCap + ' • ' : ''}ምክንያት፦ ${req.note} (${req.time})</div>
+            </div>
+            ${isAdmin && req.status === 'Pending' ? `
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-success" style="padding:5px 8px;font-size:11px;" type="button" onclick="resolveAssocRequest('${req.id}', true)">አጽድቅ</button>
+                <button class="btn btn-danger" style="padding:5px 8px;font-size:11px;" type="button" onclick="resolveAssocRequest('${req.id}', false)">ውድቅ</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.resolveAssocRequest = function (id, approve) {
+      if (state.role !== 'admin') return;
+      const req = state.assocRequests.find((r) => r.id === id);
+      if (!req) return;
+      req.status = approve ? 'Approved' : 'Rejected';
+      if (approve) {
+        const v = findVehicle(req.plate);
+        if (v) {
+          if (req.newDriver) v.driver = req.newDriver;
+          if (req.newCap) v.capacity = Number(req.newCap);
+        }
+      }
+      addAudit(`የማህበር ማሻሻያ ጥያቄ (${req.plate}) ${approve ? 'ጸድቋል' : 'ውድቅ ተደርጓል'}።`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`ጥያቄው ${approve ? 'ጸድቋል' : 'ውድቅ ተደርጓል'}።`);
     };
 
     function renderVehicles() {
@@ -827,13 +1057,14 @@
         const insBad = v.insExpiry && v.insExpiry < today;
         const expired = boloBad || insBad;
         const unpaid = hasUnpaidViolation(v.plate);
-        const red = expired || unpaid;
+        const failedInsp = hasFailedInspection(v.plate);
+        const red = expired || unpaid || failedInsp;
         return `
           <tr>
             <td>
               <strong>${v.plate}</strong> • <span class="meta-line">${v.sideNo || '—'}</span>
               <div class="meta-line">ሻሲ፦ ${v.chassis || '—'} • ሞተር፦ ${v.engine || '—'}</div>
-              <div class="meta-line">ዓመት፦ ${v.year || '—'}</div>
+              <button class="btn btn-outline" style="padding:3px 7px;font-size:10.5px;margin-top:4px;" type="button" onclick="showVehicleQr('${v.plate}')">QR ኮድ</button>
             </td>
             <td>
               <strong>${v.assoc}</strong>
@@ -842,8 +1073,7 @@
             <td>
               <strong>${v.driver}</strong>
               <div class="meta-line">ፈቃድ፦ ${v.license || '—'} (${v.licenseLevel || '—'})</div>
-              <div class="meta-line">ስልክ፦ ${v.phone || '—'} • አድራሻ፦ ${v.address || '—'}</div>
-              <div class="meta-line">ድንገተኛ፦ ${v.emergency || '—'}</div>
+              <div class="meta-line">ስልክ፦ ${v.phone || '—'} • ድንገተኛ፦ ${v.emergency || '—'}</div>
             </td>
             <td>
               <div class="meta-line">ቦሎ፦ ${v.boloExpiry || '—'} ${boloBad ? `<span class="badge badge-red">አልፏል</span>` : ''}</div>
@@ -854,6 +1084,21 @@
           </tr>
         `;
       }).join('');
+    }
+
+    function renderInspections() {
+      const tbody = document.getElementById('inspectionsBody');
+      if (!tbody) return;
+      tbody.innerHTML = state.inspections.length
+        ? state.inspections.map((i) => `
+          <tr>
+            <td><strong>${i.plate}</strong></td>
+            <td><span class="badge ${i.result === 'Pass' ? 'badge-green' : 'badge-red'}">${i.result === 'Pass' ? 'አልፏል (Pass)' : 'ወድቋል (Fail)'}</span></td>
+            <td>${i.notes || '—'}<div class="meta-line">ባለሙያ፦ ${i.inspector || '—'}</div></td>
+            <td>${i.time}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="4" class="meta-line">የተመዘገበ ፍተሻ የለም።</td></tr>`;
     }
 
     function renderViolations() {
@@ -897,25 +1142,42 @@
         ? filteredRoutes.map((r) => {
           const fee = Number(r.fee || 0);
           const total = Number(r.tariff) + fee;
+          const isAct = r.active !== false;
           return `
             <tr>
               <td>
-                <strong>${r.dest}</strong>
+                <strong>${r.origin || 'ቡታጅራ'} → ${r.dest}</strong>
                 <div class="meta-line">ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'}</div>
               </td>
-              <td>${r.km} ኪ.ሜ</td>
+              <td>${r.km} ኪ.ሜ<div class="meta-line">${r.roadType || 'አስፋልት'}</div></td>
               <td>${r.tariff} ብር</td>
               <td>${fee} ብር</td>
               <td><strong>${total} ብር</strong></td>
-              ${isAdmin ? `<td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px;" onclick="editTariff('${r.id}')">ቀይር</button></td>` : ''}
+              <td><span class="badge ${isAct ? 'badge-green' : 'badge-red'}">${isAct ? 'ክፍት' : 'ዝግ'}</span></td>
+              ${isAdmin ? `
+                <td>
+                  <button class="btn btn-outline" style="padding:4px 7px;font-size:11px;" onclick="editTariff('${r.id}')">ታሪፍ</button>
+                  <button class="btn btn-outline" style="padding:4px 7px;font-size:11px;margin-top:3px;" onclick="toggleRouteActive('${r.id}')">${isAct ? 'ዝጋ' : 'ክፈት'}</button>
+                </td>
+              ` : ''}
             </tr>
           `;
         }).join('')
-        : `<tr><td colspan="${isAdmin ? 6 : 5}" class="meta-line">የተገኘ መስመር የለም።</td></tr>`;
+        : `<tr><td colspan="${isAdmin ? 7 : 6}" class="meta-line">የተገኘ መስመር የለም።</td></tr>`;
 
       document.getElementById('tariffHistoryList').innerHTML = state.tariffHistory
         .map((h) => `<div style="margin-bottom:4px;">• ${h.text} <span style="opacity:0.75;">(${h.time})</span></div>`).join('');
     }
+
+    window.toggleRouteActive = function (id) {
+      if (state.role !== 'admin') return;
+      const r = state.routes.find((x) => x.id === id);
+      if (!r) return;
+      r.active = r.active === false;
+      addAudit(`የመስመር ሁኔታ (${r.dest}) ወደ "${r.active ? 'ክፍት (Active)' : 'ዝግ (Inactive)'}" ተቀይሯል።`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`${r.dest} መስመር ${r.active ? 'ተከፍቷል' : 'ተዘግቷል'}።`);
+    };
 
     window.editTariff = function (id) {
       if (state.role !== 'admin') return;
@@ -945,14 +1207,43 @@
     };
 
     function renderReportsAndHistory() {
+      const dispCount = state.dispatched.length;
+      const estFareSum = state.dispatched.reduce((acc, d) => acc + (Number(d.capacity || 0) * Number(d.farePerSeat || 0)), 0);
+      const terminalFeeSum = state.dispatched.reduce((acc, d) => acc + Number(d.terminalFee || 0), 0);
+      const unpaidFineSum = state.violations.filter((v) => !v.paid).reduce((acc, v) => acc + Number(v.amount || 0), 0);
+      const openReports = state.reports.filter((r) => (r.status || 'Pending') !== 'Resolved').length;
+      document.getElementById('dailySummaryText').innerHTML =
+        `የወጡ ተሽከርካሪዎች፦ <strong>${dispCount}</strong> • የመናኸሪያ ክፍያ ገቢ፦ <strong>${terminalFeeSum.toLocaleString()} ብር</strong> • ` +
+        `የሙሉ መጫን ታሪፍ ግምት፦ <strong>${estFareSum.toLocaleString()} ብር</strong> • ` +
+        `ያልተከፈለ ቅጣት፦ <strong>${unpaidFineSum.toLocaleString()} ብር</strong> • ክፍት ቅሬታዎች፦ <strong>${openReports}</strong>`;
+
+      const analyticsBody = document.getElementById('routeAnalyticsBody');
+      analyticsBody.innerHTML = state.routes.map((r) => {
+        const inQueue = state.queue.filter((q) => q.dest === r.dest).length;
+        const dispList = state.dispatched.filter((d) => d.dest === r.dest);
+        const seatsMoved = dispList.reduce((acc, d) => acc + Number(d.capacity || 0), 0);
+        return `
+          <tr>
+            <td><strong>${r.dest}</strong></td>
+            <td>${inQueue}</td>
+            <td>${dispList.length}</td>
+            <td>${seatsMoved} መቀመጫ</td>
+          </tr>
+        `;
+      }).join('');
+
       const dispBody = document.getElementById('dispatchedBody');
       dispBody.innerHTML = state.dispatched.length
-        ? state.dispatched.map((d) => `
+        ? state.dispatched.map((d, idx) => `
           <tr>
             <td><strong>${d.plate}</strong><div class="meta-line">${d.assoc || '—'}</div></td>
             <td><strong>${d.dest}</strong><div class="meta-line">ማቆሚያ፦ ${d.stops || '—'}</div></td>
             <td>${d.time}<div class="meta-line">${d.detail || ''}</div></td>
-            <td>${d.clearance || '—'}</td>
+            <td>
+              <div>${d.clearance || '—'}</div>
+              <div class="meta-line">ደረሰኝ፦ ${d.terminalReceipt || '—'} (${d.terminalFee || 0} ብር)</div>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;margin-top:4px;" type="button" onclick="openClearanceSlip(${idx})">ደረሰኝ / QR ፍቃድ</button>
+            </td>
           </tr>
         `).join('')
         : `<tr><td colspan="4" class="meta-line">ዛሬ የወጣ ተሽከርካሪ የለም።</td></tr>`;
@@ -987,7 +1278,9 @@
       renderSyncUI();
       renderStats();
       renderQueue();
+      renderAssocRequests();
       renderVehicles();
+      renderInspections();
       renderViolations();
       renderTariffs();
       renderReportsAndHistory();
@@ -996,6 +1289,61 @@
     document.getElementById('queueSearchInput').addEventListener('input', renderQueue);
     document.getElementById('vehicleSearchInput').addEventListener('input', renderVehicles);
     document.getElementById('routeSearchInput').addEventListener('input', renderTariffs);
+
+    document.getElementById('qrQuickCheckinBtn').addEventListener('click', () => {
+      const code = prompt('የተሽከርካሪ QR ኮድ ወይም ታርጋ ያስገቡ (ለምሳሌ MADA-VEH-3-A-10245)፦');
+      if (!code || !code.trim()) return;
+      const plate = normPlate(code);
+      document.getElementById('plateInput').value = plate;
+      const veh = findVehicle(plate);
+      if (veh && veh.driver) document.getElementById('driverInput').value = veh.driver;
+      showToast(`QR ተነቧል፦ ${plate}`);
+    });
+
+    document.getElementById('techInspectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('inspPlate').value);
+      const result = document.getElementById('inspResult').value;
+      const notes = document.getElementById('inspNotes').value.trim();
+      if (!plate) return;
+      const st = getActiveStaffMember();
+      const now = new Date().toTimeString().slice(0, 5);
+      state.inspections.unshift({
+        id: 'in_' + Date.now(),
+        plate,
+        result,
+        notes: notes || (result === 'Pass' ? 'ቴክኒክ ብቁ ነው' : 'የቴክኒክ ጉድለት ተገኝቷል'),
+        inspector: st ? st.name : ROLE_NAMES[state.role],
+        time: now
+      });
+      if (result === 'Fail') {
+        state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
+      }
+      addAudit(`የቴክኒክ ፍተሻ (${result})፦ ${plate}${notes ? ' — ' + notes : ''}።`);
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
+      showToast(`${plate} የፍተሻ ውጤት (${result}) ተመዝግቧል።`);
+    });
+
+    document.getElementById('assocReqForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('reqPlate').value);
+      const newDriver = document.getElementById('reqNewDriver').value.trim();
+      const newCap = document.getElementById('reqNewCap').value.trim();
+      const note = document.getElementById('reqNote').value.trim();
+      if (!plate || !note) return;
+      state.assocRequests.unshift({
+        id: 'ar_' + Date.now(),
+        plate,
+        newDriver,
+        newCap: newCap ? Number(newCap) : 0,
+        note,
+        status: 'Pending',
+        time: new Date().toTimeString().slice(0, 5)
+      });
+      addAudit(`የማህበር ማሻሻያ ጥያቄ ቀረበ፦ ${plate} (${note})።`);
+      markDirtyForSync(); saveState(); renderAssocRequests(); e.target.reset();
+      showToast('የማሻሻያ ጥያቄ ለአድሚን ተልኳል።');
+    });
 
     document.getElementById('saveSyncConfigBtn').addEventListener('click', () => {
       if (state.role !== 'admin') return;
@@ -1016,6 +1364,7 @@
         routes: state.routes,
         queue: state.queue,
         dispatched: state.dispatched.slice(0, 50),
+        inspections: state.inspections.slice(0, 50),
         violations: state.violations.map(({ photo, ...rest }) => rest),
         reports: state.reports,
         vehicles: state.vehicles.map(({ docPhoto, ...rest }) => rest)
@@ -1104,8 +1453,9 @@
       const plate = normPlate(document.getElementById('plateInput').value);
       const dest = document.getElementById('routeSelect').value;
       const driver = document.getElementById('driverInput').value.trim();
-      if (!plate) return;
+      if (!plate || !dest) return;
       if (hasUnpaidViolation(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} ያልተከፈለ ቅጣት አለበት።`); return; }
+      if (hasFailedInspection(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቴክኒክ ብቃት ፍተሻ ወድቋል።`); return; }
       const veh = findVehicle(plate);
       if (isDocExpired(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።`); return; }
 
@@ -1190,17 +1540,20 @@
     document.getElementById('addRouteForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (state.role !== 'admin') return;
+      const origin = document.getElementById('newOrigin').value.trim() || 'ቡታጅራ';
       const dest = document.getElementById('newDest').value.trim();
       const stops = document.getElementById('newStops').value.trim() || 'ቀጥታ';
+      const roadType = document.getElementById('newRoadType').value;
       const km = Number(document.getElementById('newDist').value);
       const tariff = Number(document.getElementById('newTariff').value);
       const fee = Number(document.getElementById('newFee').value || 0);
       if (!dest || !km || !tariff) return;
-      state.routes.push({ id: 'r_' + Date.now(), dest, stops, km, tariff, fee });
+      state.routes.push({ id: 'r_' + Date.now(), origin, dest, stops, roadType, km, tariff, fee, active: true });
       const now = new Date().toTimeString().slice(0, 5);
-      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `አዲስ መስመር "${dest}" (ማቆሚያ፦ ${stops}፣ ታሪፍ ${tariff} + ክፍያ ${fee} ብር) ተጨምሯል።`, time: now });
-      addAudit(`አዲስ መስመር ተጨመረ፦ ${dest} (${tariff + fee} ብር)።`);
+      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `አዲስ መስመር "${origin} → ${dest}" (${roadType}፣ ታሪፍ ${tariff} + ክፍያ ${fee} ብር) ተጨምሯል።`, time: now });
+      addAudit(`አዲስ መስመር ተጨመረ፦ ${origin} → ${dest} (${tariff + fee} ብር)።`);
       markDirtyForSync(); saveState(); renderAll(); e.target.reset();
+      document.getElementById('newOrigin').value = 'ቡታጅራ';
       showToast(`${dest} መስመር ተጨምሯል።`);
     });
 
@@ -1221,7 +1574,7 @@
       const rows = [
         ['ዓይነት', 'ታርጋ', 'መስመር/ጥሰት', 'ዝርዝር/ሁኔታ'],
         ...state.queue.map((q) => ['በወረፋ', q.plate, q.dest, `ሰዓት ${q.time} • ${q.driver || ''}`]),
-        ...state.dispatched.map((d) => ['የወጣ', d.plate, d.dest, `ሰዓት ${d.time} • ${d.detail || ''} • ${d.clearance || ''}`]),
+        ...state.dispatched.map((d) => ['የወጣ', d.plate, d.dest, `ሰዓት ${d.time} • ${d.detail || ''} • ${d.clearance || ''} • ደረሰኝ ${d.terminalReceipt || ''}`]),
         ...state.violations.map((v) => ['ቅጣት', v.plate, v.type, `${v.amount} ብር (${v.paid ? 'ተከፍሏል - ደረሰኝ ' + v.receipt : 'ያልተከፈለ'})`])
       ];
       const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
