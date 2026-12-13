@@ -399,8 +399,24 @@
       </div>
     </section>
 
-    <!-- 5. ሪፖርት፣ የስምሪት ታሪክ እና ኦዲት ሎግ (Reports & Audit) -->
+    <!-- 5. ሪፖርት፣ የስምሪት ታሪክ፣ ክላውድ ማመሳሰል እና ኦዲት ሎግ -->
     <section id="tab-reports" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">
+          <span>ዝቅተኛ ዳታ እና የክላውድ ማመሳሰል (Low-Bandwidth Cloud Sync)</span>
+          <span id="pendingSyncBadge" class="badge badge-yellow">0 በማመሳሰል ላይ</span>
+        </h2>
+        <div id="syncStatusMeta" class="meta-line" style="margin-bottom:10px;">የመጨረሻ ማመሳሰል፦ አልተከናወነም</div>
+        <div id="adminSyncConfig" class="form-grid" style="display:none;">
+          <div class="field"><label for="syncEndpointInput">የክላውድ Endpoint URL (አማራጭ)</label><input id="syncEndpointInput" type="url" placeholder="https://your-api.example.com/sync" /></div>
+          <div class="field"><label for="syncTokenInput">API Key / Bearer Token (አማራጭ)</label><input id="syncTokenInput" type="password" placeholder="Token..." /></div>
+          <div class="field" style="justify-content:flex-end;"><button id="saveSyncConfigBtn" class="btn btn-outline" type="button">ቅንብር አስቀምጥ</button></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="syncNowBtn" class="btn btn-primary" type="button">🔄 አሁን አመሳስል (Sync Now)</button>
+        </div>
+      </div>
+
       <div class="card">
         <h2 class="card-title">ሪፖርት፣ ማተም እና የመረጃ ማስቀመጫ (Backup/Restore)</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -440,7 +456,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v7';
+    const STORAGE_KEY = 'mada_digital_app_v8';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -483,14 +499,18 @@
       ],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
       reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V7 ተጀምሯል', time: 'መነሻ' }]
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V8 ተጀምሯል', time: 'መነሻ' }],
+      syncConfig: { endpoint: '', token: '', lastSync: '' },
+      pendingSyncCount: 0
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_DATA);
-        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+        const merged = { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+        merged.syncConfig = { ...structuredClone(DEFAULT_DATA.syncConfig), ...(merged.syncConfig || {}) };
+        return merged;
       } catch {
         return structuredClone(DEFAULT_DATA);
       }
@@ -503,6 +523,11 @@
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
       catch { showToast('ማከማቻ ሞልቷል፤ የፎቶ መጠን ይቀንሱ።'); }
+    }
+
+    function markDirtyForSync() {
+      state.pendingSyncCount = Number(state.pendingSyncCount || 0) + 1;
+      renderSyncUI();
     }
 
     function showToast(msg) {
@@ -553,6 +578,16 @@
       if (state.auditLogs.length > 150) state.auditLogs.length = 150;
     }
 
+    function renderSyncUI() {
+      const cnt = Number(state.pendingSyncCount || 0);
+      const badge = document.getElementById('pendingSyncBadge');
+      badge.textContent = `${cnt} በማመሳሰል ላይ`;
+      badge.className = `badge ${cnt > 0 ? 'badge-yellow' : 'badge-green'}`;
+      const last = state.syncConfig && state.syncConfig.lastSync ? state.syncConfig.lastSync : 'አልተከናወነም';
+      const mode = state.syncConfig && state.syncConfig.endpoint ? 'Cloud Endpoint' : 'Local Snapshot';
+      document.getElementById('syncStatusMeta').textContent = `ሁነታ፦ ${mode} • የመጨረሻ ማመሳሰል፦ ${last}`;
+    }
+
     function applyRoleUI() {
       document.getElementById('roleSelect').value = state.role;
       document.getElementById('activeRoleLabel').textContent = ROLE_NAMES[state.role] || state.role;
@@ -572,6 +607,11 @@
       document.getElementById('tariffActionCol').style.display = isAdmin ? '' : 'none';
       document.getElementById('adminRouteCard').style.display = isAdmin ? '' : 'none';
       document.getElementById('adminStaffCard').style.display = isAdmin ? '' : 'none';
+      document.getElementById('adminSyncConfig').style.display = isAdmin ? '' : 'none';
+      if (isAdmin && state.syncConfig) {
+        document.getElementById('syncEndpointInput').value = state.syncConfig.endpoint || '';
+        document.getElementById('syncTokenInput').value = state.syncConfig.token || '';
+      }
       renderAll();
     }
 
@@ -598,7 +638,7 @@
       if (!s) return;
       s.status = s.status === 'Active' ? 'Suspended' : 'Active';
       addAudit(`የሰራተኛ መለያ (${s.name}) ሁኔታ ወደ "${s.status}" ተቀይሯል።`);
-      saveState(); applyRoleUI();
+      markDirtyForSync(); saveState(); applyRoleUI();
       showToast(`${s.name} ሁኔታ ${s.status} ሆኗል።`);
     };
 
@@ -698,7 +738,7 @@
       if (!item) return;
       item.boarding = true;
       addAudit(`${item.plate} (${item.dest}) በመጫን ላይ ተመዝግቧል።`);
-      saveState(); renderAll();
+      markDirtyForSync(); saveState(); renderAll();
       showToast(`${item.plate} ወደ መጫን ተሸጋግሯል።`);
     };
 
@@ -711,7 +751,7 @@
       const [moved] = state.queue.splice(idx, 1);
       state.queue.splice(idx - 1, 0, moved);
       addAudit(`ወረፋ ተቀየረ፦ ${moved.plate} ወደፊት መጣ። ምክንያት፦ ${reason.trim()}`);
-      saveState(); renderAll();
+      markDirtyForSync(); saveState(); renderAll();
       showToast(`${moved.plate} ወረፋ በኦዲት ምክንያት ተስተካክሏል።`);
     };
 
@@ -740,7 +780,7 @@
         clearance: `${code} (${ROLE_NAMES[state.role]})`
       });
       addAudit(`የመውጫ ፍቃድ (${code}) ተሰጠ፦ ${item.plate} ወደ ${item.dest} (${totalFare} ብር) ተሰማርቷል።`);
-      saveState(); renderAll();
+      markDirtyForSync(); saveState(); renderAll();
       showToast(`${item.plate} የመውጫ ፍቃድ (${code}) አግኝቶ ወጥቷል።`);
     };
 
@@ -815,7 +855,7 @@
       v.paid = true;
       v.receipt = receipt.trim();
       addAudit(`ቅጣት ተከፍሏል (ደረሰኝ ${v.receipt})፦ ${v.plate} (${v.amount} ብር)።`);
-      saveState(); renderAll();
+      markDirtyForSync(); saveState(); renderAll();
       showToast(`${v.plate} ቅጣት ተከፍሏል።`);
     };
 
@@ -856,7 +896,7 @@
       const now = new Date().toTimeString().slice(0, 5);
       state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `${r.dest} ታሪፍ ከ ${oldVal} ብር ወደ ${val} ብር ተቀይሯል።`, time: now });
       addAudit(`${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር ተቀይሯል።`);
-      saveState(); renderAll();
+      markDirtyForSync(); saveState(); renderAll();
       showToast(`${r.dest} ታሪፍ ወደ ${val} ብር ተቀይሯል።`);
     };
 
@@ -867,7 +907,7 @@
       const nextMap = { Pending: 'Reviewed', Reviewed: 'Resolved', Resolved: 'Pending' };
       rep.status = nextMap[rep.status || 'Pending'];
       addAudit(`የህዝብ ቅሬታ (${rep.plate}) ሁኔታ ወደ "${rep.status}" ተቀይሯል።`);
-      saveState(); renderReportsAndHistory();
+      markDirtyForSync(); saveState(); renderReportsAndHistory();
       showToast(`ቅሬታ ወደ ${rep.status} ተሸጋግሯል።`);
     };
 
@@ -911,6 +951,7 @@
     function renderAll() {
       renderRouteOptions();
       renderStaffTable();
+      renderSyncUI();
       renderStats();
       renderQueue();
       renderVehicles();
@@ -918,6 +959,56 @@
       renderTariffs();
       renderReportsAndHistory();
     }
+
+    document.getElementById('saveSyncConfigBtn').addEventListener('click', () => {
+      if (state.role !== 'admin') return;
+      state.syncConfig.endpoint = document.getElementById('syncEndpointInput').value.trim();
+      state.syncConfig.token = document.getElementById('syncTokenInput').value.trim();
+      addAudit('የክላውድ ማመሳሰል ቅንብር ተዘምኗል።');
+      saveState(); renderSyncUI();
+      showToast('የማመሳሰል ቅንብር ተቀምጧል።');
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      if (!navigator.onLine) {
+        showToast('ኢንተርኔት የለም፤ ለውጦች በPending Queue ተጠብቀዋል።');
+        return;
+      }
+      const compactPayload = {
+        syncedAt: new Date().toISOString(),
+        routes: state.routes,
+        queue: state.queue,
+        dispatched: state.dispatched.slice(0, 50),
+        violations: state.violations.map(({ photo, ...rest }) => rest),
+        reports: state.reports,
+        vehicles: state.vehicles.map(({ docPhoto, ...rest }) => rest)
+      };
+
+      if (state.syncConfig && state.syncConfig.endpoint) {
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (state.syncConfig.token) headers['Authorization'] = `Bearer ${state.syncConfig.token}`;
+          const res = await fetch(state.syncConfig.endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(compactPayload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json().catch(() => null);
+          if (remote && Array.isArray(remote.routes)) state.routes = remote.routes;
+          if (remote && Array.isArray(remote.queue)) state.queue = remote.queue;
+        } catch {
+          showToast('ከክላውድ ጋር ማገናኘት አልተቻለም፤ በLocal ተቀምጧል።');
+          return;
+        }
+      }
+
+      state.pendingSyncCount = 0;
+      state.syncConfig.lastSync = new Date().toTimeString().slice(0, 5);
+      addAudit('ዝቅተኛ ዳታ ማመሳሰል (Low-Bandwidth Sync) ተጠናቋል።');
+      saveState(); renderAll();
+      showToast('መረጃዎች በስኬት ተመሳስለዋል።');
+    });
 
     document.getElementById('roleSelect').addEventListener('change', (e) => {
       const nextRole = e.target.value;
@@ -958,7 +1049,7 @@
       if (!name || !phone || !pin) return;
       state.staff.unshift({ id: 'st_' + Date.now(), name, phone, role, pin, status: 'Active' });
       addAudit(`አዲስ የሰራተኛ መለያ ተጨመረ፦ ${name} (${ROLE_NAMES[role]})።`);
-      saveState(); renderStaffTable(); e.target.reset();
+      markDirtyForSync(); saveState(); renderStaffTable(); e.target.reset();
       document.getElementById('staffPin').value = '1234';
       showToast(`${name} መለያ ተመዝግቧል።`);
     });
@@ -983,7 +1074,7 @@
 
       state.queue.push({ id: 'q_' + Date.now(), plate, dest, driver: driver || (veh ? veh.driver : ''), time: new Date().toTimeString().slice(0, 5), boarding: false });
       addAudit(`ቼክ-ኢን፦ ${plate} ወደ ${dest} ወረፋ ገባ።`);
-      saveState(); renderAll(); e.target.reset();
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
       showToast(`${plate} ወደ ${dest} ወረፋ ገብቷል።`);
     });
 
@@ -1030,7 +1121,7 @@
       pendingDocPhoto = '';
       document.getElementById('regDocPreview').style.display = 'none';
       addAudit(`ተሽከርካሪ እና አሽከርካሪ ተመዘገበ/ታደሰ፦ ${plate} (${assoc})።`);
-      saveState(); renderAll(); e.target.reset();
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
       showToast(`${plate} በተሽከርካሪ መዝገብ ተቀምጧል።`);
     });
 
@@ -1055,7 +1146,7 @@
       pendingViolationPhoto = '';
       document.getElementById('violPhotoPreview').style.display = 'none';
       addAudit(`ቅጣት ተመዘገበ እና ታገደ፦ ${plate} (${type} - ${amount} ብር)።`);
-      saveState(); renderAll(); e.target.reset();
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
       showToast(`${plate} በቅጣት ተመዝግቦ ከወረፋ ታግዷል።`);
     });
 
@@ -1072,7 +1163,7 @@
       const now = new Date().toTimeString().slice(0, 5);
       state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `አዲስ መስመር "${dest}" (ማቆሚያ፦ ${stops}፣ ታሪፍ ${tariff} + ክፍያ ${fee} ብር) ተጨምሯል።`, time: now });
       addAudit(`አዲስ መስመር ተጨመረ፦ ${dest} (${tariff + fee} ብር)።`);
-      saveState(); renderAll(); e.target.reset();
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
       showToast(`${dest} መስመር ተጨምሯል።`);
     });
 
@@ -1085,7 +1176,7 @@
       if (!plate || !desc) return;
       state.reports.unshift({ id: 'rep_' + Date.now(), plate, issue, phone, desc, status: 'Pending', time: new Date().toTimeString().slice(0, 5) });
       addAudit(`የህዝብ ቅሬታ ቀረበ፦ ${plate} (${issue})።`);
-      saveState(); renderReportsAndHistory(); e.target.reset();
+      markDirtyForSync(); saveState(); renderReportsAndHistory(); e.target.reset();
       showToast('ቅሬታዎ ተመዝግቧል። እናመሰግናለን!');
     });
 
@@ -1165,7 +1256,12 @@
       const el = document.getElementById('netStatus');
       el.textContent = navigator.onLine ? '● ኦንላይን / Local' : '○ ከመስመር ውጭ (Offline)';
     }
-    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('online', () => {
+      updateNetStatus();
+      if (Number(state.pendingSyncCount || 0) > 0) {
+        showToast('ኢንተርኔት ተመልሷል፤ በሪፖርት ታብ "አሁን አመሳስል" ይጫኑ።');
+      }
+    });
     window.addEventListener('offline', updateNetStatus);
     updateNetStatus();
 
