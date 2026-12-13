@@ -225,7 +225,7 @@
 
       <div class="card">
         <h2 class="card-title">
-          <span>የወረፋ ቅደም ተከተል (FIFO + Anti-Skip Audit)</span>
+          <span>የወረፋ ቅደም ተከተል (FIFO + Anti-Skip & Cancel Audit)</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <input id="queueSearchInput" type="search" placeholder="ታርጋ ፈልግ..." style="width:140px;padding:5px 8px;font-size:12px;" />
             <select id="filterRouteSelect" style="width:auto;padding:5px 8px;font-size:12px;"><option value="ALL">ሁሉም መስመሮች</option></select>
@@ -277,7 +277,6 @@
         </form>
       </div>
 
-      <!-- የማህበር ተወካይ መረጃ ማሻሻያ ጥያቄ እና የአድሚን ማጽደቂያ -->
       <div id="assocRequestCard" class="card" style="display:none;">
         <h2 class="card-title">የማህበር አባል ተሽከርካሪ መረጃ ማሻሻያ ጥያቄ</h2>
         <form id="assocReqForm" class="form-grid">
@@ -450,6 +449,7 @@
         <form id="reportForm">
           <div class="form-grid">
             <div class="field"><label for="repPlate">የተሽከርካሪ ታርጋ *</label><input id="repPlate" type="text" required /></div>
+            <div class="field"><label for="repRoute">የጉዞ መስመር</label><select id="repRoute"></select></div>
             <div class="field">
               <label for="repIssue">የቅሬታ ዓይነት *</label>
               <select id="repIssue" required>
@@ -540,7 +540,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v11';
+    const STORAGE_KEY = 'mada_digital_app_v12';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -579,9 +579,9 @@
         { id: 'veh4', plate: '3-D-77810', sideNo: 'S-22', owner: 'በቀለ መኮንን', assoc: 'ስልጤ አንድነት ማህበር', capacity: 12, year: 2015, chassis: 'CHS-77810', engine: 'ENG-2219', driver: 'ካሳሁን በቀለ', license: 'DL-8821', licenseLevel: 'ደረጃ 3', phone: '0914556677', address: 'ቡታጅራ 02', emergency: 'መኮንን - 0914554433', boloExpiry: PAST_DATE, insExpiry: FUTURE_DATE, docPhoto: '' }
       ],
       queue: [
-        { id: 'q1', plate: '3-A-10245', dest: 'አዲስ አበባ', driver: 'አበበ ተስፋዬ', time: '06:15', boarding: true },
-        { id: 'q2', plate: '3-A-20891', dest: 'አዲስ አበባ', driver: 'ዳዊት ካሳ', time: '06:30', boarding: false },
-        { id: 'q3', plate: '3-B-33104', dest: 'ወልቂጤ', driver: 'ሰላም ታደሰ', time: '06:40', boarding: false }
+        { id: 'q1', plate: '3-A-10245', dest: 'አዲስ አበባ', driver: 'አበበ ተስፋዬ', time: '06:15', boarding: true, status: 'Loading' },
+        { id: 'q2', plate: '3-A-20891', dest: 'አዲስ አበባ', driver: 'ዳዊት ካሳ', time: '06:30', boarding: false, status: 'Waiting' },
+        { id: 'q3', plate: '3-B-33104', dest: 'ወልቂጤ', driver: 'ሰላም ታደሰ', time: '06:40', boarding: false, status: 'Waiting' }
       ],
       dispatched: [
         { id: 'd1', plate: '3-A-09112', driver: 'አበበ ተስፋዬ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', time: '05:50', capacity: 12, farePerSeat: 350, terminalFee: 30, terminalReceipt: 'TF-0550', detail: '12 መቀመጫ • 350 ብር', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }
@@ -593,8 +593,8 @@
         { id: 'ar1', plate: '3-A-20891', newDriver: 'ተክሌ ካሳ', newCap: 14, note: 'የረዳት/አሽከርካሪ መረጃ ማሻሻያ', status: 'Pending', time: 'ዛሬ' }
       ],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
-      reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V11 ተጀምሯል', time: 'መነሻ' }],
+      reports: [{ id: 'rep1', plate: '3-C-50112', route: 'አዲስ አበባ', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V12 ተጀምሯል', time: 'መነሻ' }],
       syncConfig: { endpoint: '', token: '', lastSync: '' },
       pendingSyncCount: 0
     };
@@ -636,6 +636,11 @@
     function normPlate(p) {
       const raw = (p || '').trim().toUpperCase();
       return raw.startsWith('MADA-VEH-') ? raw.replace('MADA-VEH-', '') : raw;
+    }
+
+    function isValidPlate(p) {
+      const clean = normPlate(p);
+      return clean.length >= 4 && clean.length <= 20;
     }
 
     function buildDeterministicQrSvg(text, size = 84) {
@@ -781,8 +786,11 @@
     function renderRouteOptions() {
       const routeSelect = document.getElementById('routeSelect');
       const filterSelect = document.getElementById('filterRouteSelect');
+      const repRouteSelect = document.getElementById('repRoute');
       const currentRoute = routeSelect.value;
       const currentFilter = filterSelect.value || 'ALL';
+      const currentRepRoute = repRouteSelect ? repRouteSelect.value : '';
+
       const activeRoutes = state.routes.filter((r) => r.active !== false);
       routeSelect.innerHTML = activeRoutes.map((r) => {
         const total = Number(r.tariff) + Number(r.fee || 0);
@@ -792,6 +800,11 @@
 
       filterSelect.innerHTML = `<option value="ALL">ሁሉም መስመሮች</option>` + state.routes.map((r) => `<option value="${r.dest}">${r.dest}</option>`).join('');
       if ([...filterSelect.options].some((o) => o.value === currentFilter)) filterSelect.value = currentFilter;
+
+      if (repRouteSelect) {
+        repRouteSelect.innerHTML = `<option value="">መስመር ይምረጡ (አማራጭ)</option>` + state.routes.map((r) => `<option value="${r.dest}">${r.origin || 'ቡታጅራ'} → ${r.dest}</option>`).join('');
+        if ([...repRouteSelect.options].some((o) => o.value === currentRepRoute)) repRouteSelect.value = currentRepRoute;
+      }
 
       document.getElementById('registeredPlatesList').innerHTML = state.vehicles.map((v) => `<option value="${v.plate}">${v.driver} (${v.assoc})</option>`).join('');
       updateRouteStopsPreview();
@@ -843,13 +856,14 @@
           ? `<span class="badge badge-red">ቀይ • ${redReason}</span>`
           : isGreen
             ? `<span class="badge badge-green">አረንጓዴ • ለስምሪት ዝግጁ</span>`
-            : `<span class="badge badge-yellow">ቢጫ • ${q.boarding ? 'በመጫን ላይ' : 'በወረፋ ጠባቂ'}</span>`;
+            : `<span class="badge badge-yellow">ቢጫ • ${q.boarding ? 'በመጫን ላይ (Loading)' : 'በወረፋ ጠባቂ (Waiting)'}</span>`;
 
         const actionBtns = canDispatch ? `
-          <div style="display:flex;flex-direction:column;gap:5px;min-width:104px;">
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:108px;">
             ${!isRed && isFirst && !q.boarding ? `<button class="btn btn-warning" style="padding:6px 9px;font-size:11.5px;" type="button" onclick="startBoarding('${q.id}')">መጫን ጀምር</button>` : ''}
             <button class="btn btn-success" style="padding:6px 9px;font-size:11.5px;" type="button" ${!isFirst || isRed ? 'disabled' : ''} onclick="dispatchVehicle('${q.id}')">ስምሪት አጽድቅ</button>
-            ${!isFirst ? `<button class="btn btn-outline" style="padding:5px 8px;font-size:11px;" type="button" onclick="moveUpQueue('${q.id}')">ወደ ፊት አምጣ (Audit)</button>` : ''}
+            ${!isFirst ? `<button class="btn btn-outline" style="padding:5px 8px;font-size:11px;" type="button" onclick="moveUpQueue('${q.id}')">ወደ ፊት አምጣ</button>` : ''}
+            <button class="btn btn-outline" style="padding:5px 8px;font-size:11px;color:var(--danger);" type="button" onclick="cancelQueueItem('${q.id}')">ወረፋ ሰርዝ</button>
           </div>
         ` : '';
 
@@ -871,9 +885,22 @@
       const item = state.queue.find((q) => q.id === id);
       if (!item) return;
       item.boarding = true;
-      addAudit(`${item.plate} (${item.dest}) በመጫን ላይ ተመዝግቧል።`);
+      item.status = 'Loading';
+      addAudit(`${item.plate} (${item.dest}) ወደ መጫን (Loading) ተሸጋግሯል።`);
       markDirtyForSync(); saveState(); renderAll();
       showToast(`${item.plate} ወደ መጫን ተሸጋግሯል።`);
+    };
+
+    window.cancelQueueItem = function (id) {
+      if (state.role !== 'dispatcher' && state.role !== 'admin') return;
+      const idx = state.queue.findIndex((q) => q.id === id);
+      if (idx === -1) return;
+      const reason = prompt(`የ "${state.queue[idx].plate}" ወረፋ የመሰረዝ (Cancelled) ምክንያት ያስገቡ፦`);
+      if (!reason || !reason.trim()) { showToast('የወረፋ መሰረዝ ምክንያት በግዴታ ይመዘገባል።'); return; }
+      const [removed] = state.queue.splice(idx, 1);
+      addAudit(`ወረፋ ተሰረዘ (Cancelled)፦ ${removed.plate} ወደ ${removed.dest}። ምክንያት፦ ${reason.trim()}`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`${removed.plate} ከወረፋ ተሰርዟል።`);
     };
 
     window.moveUpQueue = function (id) {
@@ -924,7 +951,7 @@
         detail: `${capText}${totalFare ? ' • ' + totalFare + ' ብር' : ''}`,
         clearance: `${code} (${ROLE_NAMES[state.role]})`
       });
-      addAudit(`የመውጫ ፍቃድ (${code}) እና የመናኸሪያ ክፍያ ደረሰኝ (${tfReceipt} - ${tFee} ብር) ተሰጠ፦ ${item.plate} ወደ ${item.dest}።`);
+      addAudit(`ስምሪት ተጠናቀቀ (Dispatched) • ፍቃድ (${code}) እና ደረሰኝ (${tfReceipt} - ${tFee} ብር)፦ ${item.plate} ወደ ${item.dest}።`);
       markDirtyForSync(); saveState(); renderAll();
       showToast(`${item.plate} የመውጫ ፍቃድ (${code}) አግኝቶ ወጥቷል።`);
     };
@@ -1256,7 +1283,7 @@
         return `
           <div class="queue-item" style="border-left-color:var(--warning);margin-bottom:7px;">
             <div>
-              <div class="plate-tag">${rep.plate} • <span style="font-size:12px;font-weight:600;">${rep.issue}</span> <span class="badge ${badgeCls}">${st}</span></div>
+              <div class="plate-tag">${rep.plate}${rep.route ? ' • <span style="font-size:12px;color:var(--primary-dark);">መስመር፦ ' + rep.route + '</span>' : ''} • <span style="font-size:12px;font-weight:600;">${rep.issue}</span> <span class="badge ${badgeCls}">${st}</span></div>
               <div class="meta-line">${rep.desc}${rep.phone ? ' • ስልክ፦ ' + rep.phone : ''} (${rep.time})</div>
             </div>
             ${canManageReports ? `<button class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button" onclick="cycleReportStatus('${rep.id}')">ሁኔታ ቀይር</button>` : ''}
@@ -1294,6 +1321,7 @@
       const code = prompt('የተሽከርካሪ QR ኮድ ወይም ታርጋ ያስገቡ (ለምሳሌ MADA-VEH-3-A-10245)፦');
       if (!code || !code.trim()) return;
       const plate = normPlate(code);
+      if (!isValidPlate(plate)) { showToast('የታርጋ ወይም የQR መለያ ቅርጸት ትክክል አይደለም።'); return; }
       document.getElementById('plateInput').value = plate;
       const veh = findVehicle(plate);
       if (veh && veh.driver) document.getElementById('driverInput').value = veh.driver;
@@ -1305,7 +1333,7 @@
       const plate = normPlate(document.getElementById('inspPlate').value);
       const result = document.getElementById('inspResult').value;
       const notes = document.getElementById('inspNotes').value.trim();
-      if (!plate) return;
+      if (!isValidPlate(plate)) { showToast('እባክዎ ትክክለኛ የታርጋ ቁጥር ያስገቡ።'); return; }
       const st = getActiveStaffMember();
       const now = new Date().toTimeString().slice(0, 5);
       state.inspections.unshift({
@@ -1330,7 +1358,7 @@
       const newDriver = document.getElementById('reqNewDriver').value.trim();
       const newCap = document.getElementById('reqNewCap').value.trim();
       const note = document.getElementById('reqNote').value.trim();
-      if (!plate || !note) return;
+      if (!isValidPlate(plate) || !note) { showToast('ታርጋ እና የማሻሻያ ምክንያት በትክክል ያስገቡ።'); return; }
       state.assocRequests.unshift({
         id: 'ar_' + Date.now(),
         plate,
@@ -1432,7 +1460,7 @@
       const phone = document.getElementById('staffPhone').value.trim();
       const role = document.getElementById('staffRole').value;
       const pin = document.getElementById('staffPin').value.trim();
-      if (!name || !phone || !pin) return;
+      if (!name || !phone || pin.length < 4) { showToast('ስም፣ ስልክ እና ቢያንስ 4 አሃዝ PIN ያስገቡ።'); return; }
       state.staff.unshift({ id: 'st_' + Date.now(), name, phone, role, pin, status: 'Active' });
       addAudit(`አዲስ የሰራተኛ መለያ ተጨመረ፦ ${name} (${ROLE_NAMES[role]})።`);
       markDirtyForSync(); saveState(); renderStaffTable(); e.target.reset();
@@ -1453,14 +1481,14 @@
       const plate = normPlate(document.getElementById('plateInput').value);
       const dest = document.getElementById('routeSelect').value;
       const driver = document.getElementById('driverInput').value.trim();
-      if (!plate || !dest) return;
+      if (!isValidPlate(plate) || !dest) { showToast('እባክዎ ትክክለኛ ታርጋ እና መስመር ይምረጡ።'); return; }
       if (hasUnpaidViolation(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} ያልተከፈለ ቅጣት አለበት።`); return; }
       if (hasFailedInspection(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቴክኒክ ብቃት ፍተሻ ወድቋል።`); return; }
       const veh = findVehicle(plate);
       if (isDocExpired(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።`); return; }
 
-      state.queue.push({ id: 'q_' + Date.now(), plate, dest, driver: driver || (veh ? veh.driver : ''), time: new Date().toTimeString().slice(0, 5), boarding: false });
-      addAudit(`ቼክ-ኢን፦ ${plate} ወደ ${dest} ወረፋ ገባ።`);
+      state.queue.push({ id: 'q_' + Date.now(), plate, dest, driver: driver || (veh ? veh.driver : ''), time: new Date().toTimeString().slice(0, 5), boarding: false, status: 'Waiting' });
+      addAudit(`ቼክ-ኢን (Waiting)፦ ${plate} ወደ ${dest} ወረፋ ገባ።`);
       markDirtyForSync(); saveState(); renderAll(); e.target.reset();
       showToast(`${plate} ወደ ${dest} ወረፋ ገብቷል።`);
     });
@@ -1492,7 +1520,10 @@
       const emergency = document.getElementById('regEmergency').value.trim();
       const boloExpiry = document.getElementById('regBoloExpiry').value;
       const insExpiry = document.getElementById('regInsExpiry').value;
-      if (!plate || !assoc || !driver) return;
+      if (!isValidPlate(plate) || !assoc || !driver || capacity < 4) {
+        showToast('ታርጋ፣ ማህበር፣ አሽከርካሪ እና ትክክለኛ የመቀመጫ ብዛት ያስፈልጋል።');
+        return;
+      }
 
       const existingIdx = state.vehicles.findIndex((v) => normPlate(v.plate) === plate);
       const rec = {
@@ -1527,7 +1558,10 @@
       const type = document.getElementById('violType').value;
       const location = document.getElementById('violLocation').value.trim();
       const amount = Number(document.getElementById('violAmount').value);
-      if (!plate || !amount) return;
+      if (!isValidPlate(plate) || Number.isNaN(amount) || amount < 50) {
+        showToast('ትክክለኛ ታርጋ እና ቢያንስ 50 ብር የቅጣት መጠን ያስገቡ።');
+        return;
+      }
       state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
       state.violations.unshift({ id: 'v_' + Date.now(), plate, type, location, amount, paid: false, receipt: '', photo: pendingViolationPhoto });
       pendingViolationPhoto = '';
@@ -1547,7 +1581,7 @@
       const km = Number(document.getElementById('newDist').value);
       const tariff = Number(document.getElementById('newTariff').value);
       const fee = Number(document.getElementById('newFee').value || 0);
-      if (!dest || !km || !tariff) return;
+      if (!dest || km <= 0 || tariff <= 0) { showToast('መድረሻ፣ ርቀት እና ታሪፍ በትክክል ያስገቡ።'); return; }
       state.routes.push({ id: 'r_' + Date.now(), origin, dest, stops, roadType, km, tariff, fee, active: true });
       const now = new Date().toTimeString().slice(0, 5);
       state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `አዲስ መስመር "${origin} → ${dest}" (${roadType}፣ ታሪፍ ${tariff} + ክፍያ ${fee} ብር) ተጨምሯል።`, time: now });
@@ -1560,12 +1594,13 @@
     document.getElementById('reportForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const plate = normPlate(document.getElementById('repPlate').value);
+      const route = document.getElementById('repRoute').value;
       const issue = document.getElementById('repIssue').value;
       const phone = document.getElementById('repPhone').value.trim();
       const desc = document.getElementById('repDesc').value.trim();
-      if (!plate || !desc) return;
-      state.reports.unshift({ id: 'rep_' + Date.now(), plate, issue, phone, desc, status: 'Pending', time: new Date().toTimeString().slice(0, 5) });
-      addAudit(`የህዝብ ቅሬታ ቀረበ፦ ${plate} (${issue})።`);
+      if (!isValidPlate(plate) || !desc) { showToast('እባክዎ ትክክለኛ ታርጋ እና የቅሬታ መግለጫ ያስገቡ።'); return; }
+      state.reports.unshift({ id: 'rep_' + Date.now(), plate, route, issue, phone, desc, status: 'Pending', time: new Date().toTimeString().slice(0, 5) });
+      addAudit(`የህዝብ ቅሬታ ቀረበ፦ ${plate}${route ? ' (' + route + ')' : ''} - ${issue}።`);
       markDirtyForSync(); saveState(); renderReportsAndHistory(); e.target.reset();
       showToast('ቅሬታዎ ተመዝግቧል። እናመሰግናለን!');
     });
