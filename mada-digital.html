@@ -172,14 +172,17 @@
   </header>
 
   <div class="role-strip">
-    <span><strong>ሚና (RBAC)፦</strong> <span id="activeRoleLabel">የስምሪት ሰራተኛ</span></span>
-    <select id="roleSelect" aria-label="የተጠቃሚ ሚና ይምረጡ">
-      <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
-      <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
-      <option value="admin">ሲስተም አድሚን (Super Admin)</option>
-      <option value="association">የማህበር ተወካይ (Association Rep)</option>
-      <option value="passenger">ተሳፋሪ / ህዝብ (Public)</option>
-    </select>
+    <span><strong>ሚና (RBAC)፦</strong> <span id="activeRoleLabel">የስምሪት ሰራተኛ</span> <span id="activeStaffMeta" class="meta-line"></span></span>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <select id="roleSelect" aria-label="የተጠቃሚ ሚና ይምረጡ">
+        <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
+        <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+        <option value="admin">ሲስተም አድሚን (Super Admin)</option>
+        <option value="association">የማህበር ተወካይ (Association Rep)</option>
+        <option value="passenger">ተሳፋሪ / ህዝብ (Public)</option>
+      </select>
+      <button id="pinVerifyBtn" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button">PIN አረጋግጥ</button>
+    </div>
   </div>
 
   <main class="container">
@@ -218,7 +221,7 @@
       </div>
     </section>
 
-    <!-- 2. ተሽከርካሪ እና አሽከርካሪ ምዝገባ (Registry - ዝርዝር 3.1 & 4.2) -->
+    <!-- 2. ተሽከርካሪ እና አሽከርካሪ ምዝገባ (Registry) -->
     <section id="tab-registry" class="tab-panel">
       <div id="registryFormCard" class="card">
         <h2 class="card-title">የተሽከርካሪ እና የአሽከርካሪ ሙሉ ምዝገባ</h2>
@@ -318,7 +321,7 @@
       </div>
     </section>
 
-    <!-- 4. ታሪፍ እና የህዝብ ቅሬታ (Tariff & Public) -->
+    <!-- 4. ታሪፍ፣ የህዝብ ቅሬታ እና የሰራተኞች መለያ (Tariff, Public & Staff) -->
     <section id="tab-tariff" class="tab-panel">
       <div class="card">
         <h2 class="card-title">የመስመሮች፣ መካከለኛ ማቆሚያዎች፣ ታሪፍ እና የመናኸሪያ ክፍያ</h2>
@@ -342,6 +345,31 @@
           <div class="field"><label for="newFee">የመናኸሪያ ክፍያ (ብር)</label><input id="newFee" type="number" min="0" value="25" /></div>
           <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">+ መስመር ጨምር</button></div>
         </form>
+      </div>
+
+      <div id="adminStaffCard" class="card" style="display:none;">
+        <h2 class="card-title">የሰራተኞች መለያ አስተዳደር (Staff Accounts & PIN)</h2>
+        <form id="addStaffForm" class="form-grid">
+          <div class="field"><label for="staffName">የሰራተኛ ስም *</label><input id="staffName" type="text" placeholder="ሙሉ ስም" required /></div>
+          <div class="field"><label for="staffPhone">ስልክ ቁጥር *</label><input id="staffPhone" type="tel" placeholder="09..." required /></div>
+          <div class="field">
+            <label for="staffRole">ሚና *</label>
+            <select id="staffRole">
+              <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
+              <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+              <option value="association">የማህበር ተወካይ (Association Rep)</option>
+              <option value="admin">ሲስተም አድሚን (Super Admin)</option>
+            </select>
+          </div>
+          <div class="field"><label for="staffPin">PIN (4 አሃዝ) *</label><input id="staffPin" type="text" maxlength="6" value="1234" required /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">+ መለያ ጨምር</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>ስም / ስልክ</th><th>ሚና</th><th>PIN</th><th>ሁኔታ</th><th>እርምጃ</th></tr></thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
@@ -412,7 +440,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v6';
+    const STORAGE_KEY = 'mada_digital_app_v7';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -422,12 +450,21 @@
       { id: 'r3', dest: 'ሆሳዕና', stops: 'ዳሎቻ፣ ሊሙ', km: 102, tariff: 210, fee: 25 },
       { id: 'r4', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', km: 155, tariff: 320, fee: 30 },
       { id: 'r5', dest: 'ዝዋይ', stops: 'መቂ', km: 82, tariff: 170, fee: 20 },
-      { id: 'r6', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣  bulbula', km: 130, tariff: 265, fee: 30 },
+      { id: 'r6', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣ ቡልቡላ', km: 130, tariff: 265, fee: 30 },
       { id: 'r7', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', km: 42, tariff: 90, fee: 15 }
+    ];
+
+    const DEFAULT_STAFF = [
+      { id: 'st1', name: 'አበበ አስተዳዳሪ', phone: '0911000001', role: 'admin', pin: '0000', status: 'Active' },
+      { id: 'st2', name: 'መኮንን ስምሪት', phone: '0911000002', role: 'dispatcher', pin: '1111', status: 'Active' },
+      { id: 'st3', name: 'ትዕግስት ትራፊክ', phone: '0911000003', role: 'inspector', pin: '2222', status: 'Active' },
+      { id: 'st4', name: 'ብርሃኑ ማህበር', phone: '0911000004', role: 'association', pin: '3333', status: 'Active' }
     ];
 
     const DEFAULT_DATA = {
       role: 'dispatcher',
+      verifiedSession: false,
+      staff: DEFAULT_STAFF,
       routes: DEFAULT_ROUTES,
       tariffHistory: [{ id: 'th1', text: 'የመጀመሪያ የጸደቀ ታሪፍ እና የመናኸሪያ ክፍያ ተመዝግቧል።', time: 'መነሻ' }],
       vehicles: [
@@ -446,7 +483,7 @@
       ],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
       reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V6 ተጀምሯል', time: 'መነሻ' }]
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V7 ተጀምሯል', time: 'መነሻ' }]
     };
 
     function loadState() {
@@ -499,11 +536,17 @@
       passenger: 'ተሳፋሪ / ህዝብ (Public)'
     };
 
+    function getActiveStaffMember() {
+      return state.staff.find((s) => s.role === state.role);
+    }
+
     function addAudit(actionText) {
       const now = new Date().toTimeString().slice(0, 5);
+      const st = getActiveStaffMember();
+      const actorLabel = st ? `${st.name} (${ROLE_NAMES[state.role] || state.role})` : (ROLE_NAMES[state.role] || state.role);
       state.auditLogs.unshift({
         id: 'al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        actor: ROLE_NAMES[state.role] || state.role,
+        actor: actorLabel,
         action: actionText,
         time: now
       });
@@ -513,6 +556,11 @@
     function applyRoleUI() {
       document.getElementById('roleSelect').value = state.role;
       document.getElementById('activeRoleLabel').textContent = ROLE_NAMES[state.role] || state.role;
+      const st = getActiveStaffMember();
+      document.getElementById('activeStaffMeta').textContent = st
+        ? `• ${st.name} [${st.status}]${state.verifiedSession ? ' ✓' : ''}`
+        : '';
+
       const isAdmin = state.role === 'admin';
       const canQueue = state.role === 'admin' || state.role === 'dispatcher';
       const canRegister = state.role === 'admin' || state.role === 'dispatcher' || state.role === 'association';
@@ -523,8 +571,36 @@
       document.getElementById('violationFormCard').style.display = canInspect ? '' : 'none';
       document.getElementById('tariffActionCol').style.display = isAdmin ? '' : 'none';
       document.getElementById('adminRouteCard').style.display = isAdmin ? '' : 'none';
+      document.getElementById('adminStaffCard').style.display = isAdmin ? '' : 'none';
       renderAll();
     }
+
+    function renderStaffTable() {
+      const tbody = document.getElementById('staffBody');
+      if (!tbody) return;
+      tbody.innerHTML = state.staff.map((s) => {
+        const isAct = s.status === 'Active';
+        return `
+          <tr>
+            <td><strong>${s.name}</strong><div class="meta-line">${s.phone}</div></td>
+            <td>${ROLE_NAMES[s.role] || s.role}</td>
+            <td><code>${s.pin}</code></td>
+            <td><span class="badge ${isAct ? 'badge-green' : 'badge-red'}">${s.status}</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="toggleStaffStatus('${s.id}')">${isAct ? 'አግድ' : 'አንቃ'}</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.toggleStaffStatus = function (id) {
+      if (state.role !== 'admin') return;
+      const s = state.staff.find((x) => x.id === id);
+      if (!s) return;
+      s.status = s.status === 'Active' ? 'Suspended' : 'Active';
+      addAudit(`የሰራተኛ መለያ (${s.name}) ሁኔታ ወደ "${s.status}" ተቀይሯል።`);
+      saveState(); applyRoleUI();
+      showToast(`${s.name} ሁኔታ ${s.status} ሆኗል።`);
+    };
 
     function updateRouteStopsPreview() {
       const dest = document.getElementById('routeSelect').value;
@@ -834,6 +910,7 @@
 
     function renderAll() {
       renderRouteOptions();
+      renderStaffTable();
       renderStats();
       renderQueue();
       renderVehicles();
@@ -843,9 +920,47 @@
     }
 
     document.getElementById('roleSelect').addEventListener('change', (e) => {
-      state.role = e.target.value;
+      const nextRole = e.target.value;
+      const member = state.staff.find((s) => s.role === nextRole);
+      if (member && member.status === 'Suspended') {
+        showToast(`የ "${member.name}" መለያ ታግዷል (Suspended)።`);
+        e.target.value = state.role;
+        return;
+      }
+      state.role = nextRole;
+      state.verifiedSession = false;
       addAudit(`ሚና ወደ "${ROLE_NAMES[state.role]}" ተቀይሯል።`);
       saveState(); applyRoleUI();
+    });
+
+    document.getElementById('pinVerifyBtn').addEventListener('click', () => {
+      const member = getActiveStaffMember();
+      if (!member) { showToast('ለዚህ ሚና የተመዘገበ PIN የለም።'); return; }
+      const entered = prompt(`የ "${member.name}" PIN ያስገቡ (ለምሳሌ ${member.pin})፦`);
+      if (entered === null) return;
+      if (entered.trim() === String(member.pin)) {
+        state.verifiedSession = true;
+        addAudit(`PIN ተረጋግጧል፦ ${member.name}።`);
+        saveState(); applyRoleUI();
+        showToast('PIN በትክክል ተረጋግጧል።');
+      } else {
+        showToast('የተሳሳተ PIN ነው።');
+      }
+    });
+
+    document.getElementById('addStaffForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.role !== 'admin') return;
+      const name = document.getElementById('staffName').value.trim();
+      const phone = document.getElementById('staffPhone').value.trim();
+      const role = document.getElementById('staffRole').value;
+      const pin = document.getElementById('staffPin').value.trim();
+      if (!name || !phone || !pin) return;
+      state.staff.unshift({ id: 'st_' + Date.now(), name, phone, role, pin, status: 'Active' });
+      addAudit(`አዲስ የሰራተኛ መለያ ተጨመረ፦ ${name} (${ROLE_NAMES[role]})።`);
+      saveState(); renderStaffTable(); e.target.reset();
+      document.getElementById('staffPin').value = '1234';
+      showToast(`${name} መለያ ተመዝግቧል።`);
     });
 
     document.getElementById('routeSelect').addEventListener('change', updateRouteStopsPreview);
