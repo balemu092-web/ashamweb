@@ -66,7 +66,7 @@
       padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg); font-size: 13px; font-weight: 600; color: var(--text);
     }
-    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 14px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -87,6 +87,10 @@
     .card-title {
       margin: 0 0 12px; font-size: 15px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sub-heading {
+      margin: 12px 0 8px; font-size: 13px; font-weight: 700; color: var(--primary-dark);
+      border-bottom: 1px solid var(--border); padding-bottom: 4px;
     }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
@@ -120,7 +124,7 @@
     .badge-red { background: #f8d7da; color: #842029; }
     .badge-blue { background: #cfe2ff; color: #084298; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: #f8f9fb; font-weight: 700; color: var(--muted); }
     .table-wrap { overflow-x: auto; }
     .toast {
@@ -213,26 +217,45 @@
       </div>
     </section>
 
-    <!-- 2. ተሽከርካሪ እና አሽከርካሪ ምዝገባ (Registry) -->
+    <!-- 2. ተሽከርካሪ እና አሽከርካሪ ምዝገባ (Registry - ዝርዝር 3.1 & 4.2) -->
     <section id="tab-registry" class="tab-panel">
       <div id="registryFormCard" class="card">
-        <h2 class="card-title">የተሽከርካሪ እና የአሽከርካሪ ምዝገባ</h2>
+        <h2 class="card-title">የተሽከርካሪ እና የአሽከርካሪ ሙሉ ምዝገባ</h2>
         <form id="vehicleForm">
+          <div class="sub-heading">የተሽከርካሪ መረጃ (Vehicle Details)</div>
           <div class="form-grid">
             <div class="field"><label for="regPlate">የታርጋ ቁጥር *</label><input id="regPlate" type="text" placeholder="3-A-55100" required /></div>
             <div class="field"><label for="regSideNo">የጎን ቁጥር (Side No.)</label><input id="regSideNo" type="text" placeholder="S-042" /></div>
+            <div class="field"><label for="regOwner">የባለቤት ስም</label><input id="regOwner" type="text" placeholder="የባለቤት ሙሉ ስም" /></div>
             <div class="field"><label for="regAssoc">የትራንስፖርት ማህበር *</label><input id="regAssoc" type="text" placeholder="ለምሳሌ ጉራጌ ትራንስፖርት ማህበር" required /></div>
             <div class="field"><label for="regCapacity">የመቀመጫ ብዛት *</label><input id="regCapacity" type="number" min="4" max="80" value="12" required /></div>
+            <div class="field"><label for="regYear">የተመረተበት ዘመን</label><input id="regYear" type="number" min="1980" max="2030" placeholder="2018" /></div>
+            <div class="field"><label for="regChassis">የሻሲ ቁጥር (Chassis No.)</label><input id="regChassis" type="text" placeholder="JTF..." /></div>
+            <div class="field"><label for="regEngine">የሞተር ቁጥር (Engine No.)</label><input id="regEngine" type="text" placeholder="ENG..." /></div>
+          </div>
+
+          <div class="sub-heading">የአሽከርካሪ መረጃ (Driver Details)</div>
+          <div class="form-grid">
             <div class="field"><label for="regDriver">የአሽከርካሪ ሙሉ ስም *</label><input id="regDriver" type="text" placeholder="ሙሉ ስም" required /></div>
             <div class="field"><label for="regLicense">የመንጃ ፈቃድ ቁጥር</label><input id="regLicense" type="text" placeholder="DL-00123" /></div>
-            <div class="field"><label for="regBoloExpiry">የቦሎ/ኢንሹራንስ ማብቂያ ቀን *</label><input id="regBoloExpiry" type="date" required /></div>
+            <div class="field"><label for="regLicenseLevel">የፈቃድ ደረጃ</label><input id="regLicenseLevel" type="text" placeholder="ደረጃ 3 / ህዝብ ማመላለሻ" /></div>
+            <div class="field"><label for="regDriverPhone">የአሽከርካሪ ስልክ</label><input id="regDriverPhone" type="tel" placeholder="09..." /></div>
+            <div class="field"><label for="regDriverAddr">አድራሻ</label><input id="regDriverAddr" type="text" placeholder="ከተማ / ክፍለ ከተማ / ቀበሌ" /></div>
+            <div class="field"><label for="regEmergency">የድንገተኛ አደጋ ተጠሪ (ስም/ስልክ)</label><input id="regEmergency" type="text" placeholder="ስም - 09..." /></div>
           </div>
-          <div class="field">
-            <label for="regDocPhoto">የቦሎ/ኢንሹራንስ ሰነድ ፎቶ (አማራጭ)</label>
-            <input id="regDocPhoto" type="file" accept="image/*" capture="environment" />
-            <img id="regDocPreview" class="photo-preview" alt="የሰነድ ፎቶ" />
+
+          <div class="sub-heading">የሰነድ ማረጋገጫ ቀኖች እና ፎቶ (Bolo, Insurance & Document Photo)</div>
+          <div class="form-grid">
+            <div class="field"><label for="regBoloExpiry">የቦሎ ማብቂያ ቀን *</label><input id="regBoloExpiry" type="date" required /></div>
+            <div class="field"><label for="regInsExpiry">የኢንሹራንስ ማብቂያ ቀን *</label><input id="regInsExpiry" type="date" required /></div>
+            <div class="field">
+              <label for="regDocPhoto">የሰነድ ፎቶ (አማራጭ)</label>
+              <input id="regDocPhoto" type="file" accept="image/*" capture="environment" />
+              <img id="regDocPreview" class="photo-preview" alt="የሰነድ ፎቶ" />
+            </div>
           </div>
-          <button class="btn btn-primary" type="submit">+ ተሽከርካሪ መዝግብ</button>
+
+          <button class="btn btn-primary" type="submit">+ ተሽከርካሪ እና አሽከርካሪ መዝግብ</button>
         </form>
       </div>
 
@@ -241,7 +264,13 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>ታርጋ / ጎን</th><th>ማህበር / መቀመጫ</th><th>አሽከርካሪ</th><th>ሰነድ (ቦሎ/ኢንሹራንስ)</th><th>ሁኔታ</th></tr>
+              <tr>
+                <th>ታርጋ / ጎን / ቴክኒክ</th>
+                <th>ማህበር / ባለቤት / መቀመጫ</th>
+                <th>አሽከርካሪ / ፈቃድ / ድንገተኛ</th>
+                <th>ቦሎ እና ኢንሹራንስ</th>
+                <th>ሁኔታ</th>
+              </tr>
             </thead>
             <tbody id="vehiclesBody"></tbody>
           </table>
@@ -381,7 +410,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v4';
+    const STORAGE_KEY = 'mada_digital_app_v5';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -400,10 +429,10 @@
       routes: DEFAULT_ROUTES,
       tariffHistory: [{ id: 'th1', text: 'የመጀመሪያ የጸደቀ ታሪፍ እና የመናኸሪያ ክፍያ ተመዝግቧል።', time: 'መነሻ' }],
       vehicles: [
-        { id: 'veh1', plate: '3-A-10245', sideNo: 'S-01', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, driver: 'አበበ ተስፋዬ', license: 'DL-4012', boloExpiry: FUTURE_DATE, docPhoto: '' },
-        { id: 'veh2', plate: '3-A-20891', sideNo: 'S-08', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, driver: 'ዳዊት ካሳ', license: 'DL-5190', boloExpiry: FUTURE_DATE, docPhoto: '' },
-        { id: 'veh3', plate: '3-B-33104', sideNo: 'S-14', assoc: 'ስልጤ አንድነት ማህበር', capacity: 27, driver: 'ሰላም ታደሰ', license: 'DL-2988', boloExpiry: FUTURE_DATE, docPhoto: '' },
-        { id: 'veh4', plate: '3-D-77810', sideNo: 'S-22', assoc: 'ስልጤ አንድነት ማህበር', capacity: 12, driver: 'ካሳሁን በቀለ', license: 'DL-8821', boloExpiry: PAST_DATE, docPhoto: '' }
+        { id: 'veh1', plate: '3-A-10245', sideNo: 'S-01', owner: 'ተስፋዬ ኃይሉ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, year: 2019, chassis: 'CHS-10245', engine: 'ENG-8841', driver: 'አበበ ተስፋዬ', license: 'DL-4012', licenseLevel: 'ደረጃ 3', phone: '0911223344', address: 'ቡታጅራ 01', emergency: 'መስፍን - 0911998877', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '' },
+        { id: 'veh2', plate: '3-A-20891', sideNo: 'S-08', owner: 'ካሳ አለሙ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, year: 2020, chassis: 'CHS-20891', engine: 'ENG-3190', driver: 'ዳዊት ካሳ', license: 'DL-5190', licenseLevel: 'ደረጃ 3', phone: '0912334455', address: 'ወልቂጤ 02', emergency: 'አለሙ - 0912776655', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '' },
+        { id: 'veh3', plate: '3-B-33104', sideNo: 'S-14', owner: 'ታደሰ ገብሬ', assoc: 'ስልጤ አንድነት ማህበር', capacity: 27, year: 2018, chassis: 'CHS-33104', engine: 'ENG-7742', driver: 'ሰላም ታደሰ', license: 'DL-2988', licenseLevel: 'ህዝብ ማመላለሻ', phone: '0913445566', address: 'ወራቤ 01', emergency: 'ገብሬ - 0913665544', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '' },
+        { id: 'veh4', plate: '3-D-77810', sideNo: 'S-22', owner: 'በቀለ መኮንን', assoc: 'ስልጤ አንድነት ማህበር', capacity: 12, year: 2015, chassis: 'CHS-77810', engine: 'ENG-2219', driver: 'ካሳሁን በቀለ', license: 'DL-8821', licenseLevel: 'ደረጃ 3', phone: '0914556677', address: 'ቡታጅራ 02', emergency: 'መኮንን - 0914554433', boloExpiry: PAST_DATE, insExpiry: FUTURE_DATE, docPhoto: '' }
       ],
       queue: [
         { id: 'q1', plate: '3-A-10245', dest: 'አዲስ አበባ', driver: 'አበበ ተስፋዬ', time: '06:15', boarding: true },
@@ -413,7 +442,7 @@
       dispatched: [{ plate: '3-A-09112', dest: 'ሀዋሳ', time: '05:50', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
       reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V4 ተጀምሯል', time: 'መነሻ' }]
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V5 ተጀምሯል', time: 'መነሻ' }]
     };
 
     function loadState() {
@@ -446,9 +475,11 @@
     function normPlate(p) { return (p || '').trim().toUpperCase(); }
     function findVehicle(plate) { return state.vehicles.find((v) => normPlate(v.plate) === normPlate(plate)); }
     function isDocExpired(vehicle) {
-      if (!vehicle || !vehicle.boloExpiry) return false;
+      if (!vehicle) return false;
       const today = new Date().toISOString().slice(0, 10);
-      return vehicle.boloExpiry < today;
+      const boloExp = vehicle.boloExpiry && vehicle.boloExpiry < today;
+      const insExp = vehicle.insExpiry && vehicle.insExpiry < today;
+      return Boolean(boloExp || insExp);
     }
     function hasUnpaidViolation(plate) {
       const target = normPlate(plate);
@@ -594,7 +625,7 @@
       const item = state.queue[idx];
       const veh = findVehicle(item.plate);
       if (hasUnpaidViolation(item.plate)) { showToast('ቀይ እገዳ! ያልተከፈለ ቅጣት ስላለበት ማስወጣት አይቻልም።'); return; }
-      if (isDocExpired(veh)) { showToast('ቀይ እገዳ! የቦሎ/ኢንሹራንስ ሰነድ ጊዜው አልፏል።'); return; }
+      if (isDocExpired(veh)) { showToast('ቀይ እገዳ! የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።'); return; }
 
       const now = new Date().toTimeString().slice(0, 5);
       const code = 'CLR-' + String(Math.floor(1000 + Math.random() * 9000));
@@ -620,18 +651,33 @@
         tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ተሽከርካሪ የለም።</td></tr>`;
         return;
       }
+      const today = new Date().toISOString().slice(0, 10);
       tbody.innerHTML = list.map((v) => {
-        const expired = isDocExpired(v);
+        const boloBad = v.boloExpiry && v.boloExpiry < today;
+        const insBad = v.insExpiry && v.insExpiry < today;
+        const expired = boloBad || insBad;
         const unpaid = hasUnpaidViolation(v.plate);
         const red = expired || unpaid;
         return `
           <tr>
-            <td><strong>${v.plate}</strong><div class="meta-line">${v.sideNo || '—'}</div></td>
-            <td>${v.assoc}<div class="meta-line">${v.capacity} መቀመጫ</div></td>
-            <td>${v.driver}<div class="meta-line">${v.license || '—'}</div></td>
             <td>
-              ${v.boloExpiry || '—'}
-              ${expired ? `<div><span class="badge badge-red">ጊዜው ያለፈበት</span></div>` : ''}
+              <strong>${v.plate}</strong> • <span class="meta-line">${v.sideNo || '—'}</span>
+              <div class="meta-line">ሻሲ፦ ${v.chassis || '—'} • ሞተር፦ ${v.engine || '—'}</div>
+              <div class="meta-line">ዓመት፦ ${v.year || '—'}</div>
+            </td>
+            <td>
+              <strong>${v.assoc}</strong>
+              <div class="meta-line">ባለቤት፦ ${v.owner || '—'} • ${v.capacity} መቀመጫ</div>
+            </td>
+            <td>
+              <strong>${v.driver}</strong>
+              <div class="meta-line">ፈቃድ፦ ${v.license || '—'} (${v.licenseLevel || '—'})</div>
+              <div class="meta-line">ስልክ፦ ${v.phone || '—'} • አድራሻ፦ ${v.address || '—'}</div>
+              <div class="meta-line">ድንገተኛ፦ ${v.emergency || '—'}</div>
+            </td>
+            <td>
+              <div class="meta-line">ቦሎ፦ ${v.boloExpiry || '—'} ${boloBad ? `<span class="badge badge-red">አልፏል</span>` : ''}</div>
+              <div class="meta-line">ኢንሹራንስ፦ ${v.insExpiry || '—'} ${insBad ? `<span class="badge badge-red">አልፏል</span>` : ''}</div>
               ${v.docPhoto ? `<div><img src="${v.docPhoto}" alt="ሰነድ" style="width:48px;height:36px;object-fit:cover;border-radius:4px;margin-top:3px;" /></div>` : ''}
             </td>
             <td>${red ? `<span class="badge badge-red">ታግዷል (Red)</span>` : `<span class="badge badge-green">ዝግጁ (Active)</span>`}</td>
@@ -780,7 +826,7 @@
       if (!plate) return;
       if (hasUnpaidViolation(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} ያልተከፈለ ቅጣት አለበት።`); return; }
       const veh = findVehicle(plate);
-      if (isDocExpired(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቦሎ/ኢንሹራንስ ሰነድ ጊዜው አልፏል።`); return; }
+      if (isDocExpired(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።`); return; }
 
       state.queue.push({ id: 'q_' + Date.now(), plate, dest, driver: driver || (veh ? veh.driver : ''), time: new Date().toTimeString().slice(0, 5), boarding: false });
       addAudit(`ቼክ-ኢን፦ ${plate} ወደ ${dest} ወረፋ ገባ።`);
@@ -801,17 +847,28 @@
       e.preventDefault();
       const plate = normPlate(document.getElementById('regPlate').value);
       const sideNo = document.getElementById('regSideNo').value.trim();
+      const owner = document.getElementById('regOwner').value.trim();
       const assoc = document.getElementById('regAssoc').value.trim();
       const capacity = Number(document.getElementById('regCapacity').value);
+      const year = document.getElementById('regYear').value.trim();
+      const chassis = document.getElementById('regChassis').value.trim();
+      const engine = document.getElementById('regEngine').value.trim();
       const driver = document.getElementById('regDriver').value.trim();
       const license = document.getElementById('regLicense').value.trim();
+      const licenseLevel = document.getElementById('regLicenseLevel').value.trim();
+      const phone = document.getElementById('regDriverPhone').value.trim();
+      const address = document.getElementById('regDriverAddr').value.trim();
+      const emergency = document.getElementById('regEmergency').value.trim();
       const boloExpiry = document.getElementById('regBoloExpiry').value;
+      const insExpiry = document.getElementById('regInsExpiry').value;
       if (!plate || !assoc || !driver) return;
 
       const existingIdx = state.vehicles.findIndex((v) => normPlate(v.plate) === plate);
       const rec = {
         id: existingIdx >= 0 ? state.vehicles[existingIdx].id : 'veh_' + Date.now(),
-        plate, sideNo, assoc, capacity, driver, license, boloExpiry,
+        plate, sideNo, owner, assoc, capacity, year, chassis, engine,
+        driver, license, licenseLevel, phone, address, emergency,
+        boloExpiry, insExpiry,
         docPhoto: pendingDocPhoto || (existingIdx >= 0 ? state.vehicles[existingIdx].docPhoto : '')
       };
       if (existingIdx >= 0) state.vehicles[existingIdx] = rec;
@@ -819,7 +876,7 @@
 
       pendingDocPhoto = '';
       document.getElementById('regDocPreview').style.display = 'none';
-      addAudit(`ተሽከርካሪ ተመዘገበ/ታደሰ፦ ${plate} (${assoc})።`);
+      addAudit(`ተሽከርካሪ እና አሽከርካሪ ተመዘገበ/ታደሰ፦ ${plate} (${assoc})።`);
       saveState(); renderAll(); e.target.reset();
       showToast(`${plate} በተሽከርካሪ መዝገብ ተቀምጧል።`);
     });
