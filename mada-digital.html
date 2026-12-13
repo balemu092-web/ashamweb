@@ -343,11 +343,13 @@
     <!-- 5. ሪፖርት፣ የስምሪት ታሪክ እና ኦዲት ሎግ (Reports & Audit) -->
     <section id="tab-reports" class="tab-panel">
       <div class="card">
-        <h2 class="card-title">ሪፖርት፣ ማተም እና የመረጃ ማስቀመጫ</h2>
+        <h2 class="card-title">ሪፖርት፣ ማተም እና የመረጃ ማስቀመጫ (Backup/Restore)</h2>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button id="exportCsvBtn" class="btn btn-success" type="button">⬇ ሪፖርት አውርድ (CSV)</button>
-          <button id="printBtn" class="btn btn-primary" type="button">🖨 የስምሪት ሪፖርት አትም</button>
-          <button id="resetDemoBtn" class="btn btn-outline" type="button">ናሙና መረጃ አድስ</button>
+          <button id="exportJsonBtn" class="btn btn-primary" type="button">💾 Backup (JSON)</button>
+          <label class="btn btn-outline" style="margin:0;cursor:pointer;">📂 Restore (JSON)<input id="importJsonInput" type="file" accept="application/json" style="display:none;" /></label>
+          <button id="printBtn" class="btn btn-outline" type="button">🖨 አትም</button>
+          <button id="resetDemoBtn" class="btn btn-outline" type="button">ናሙና አድስ</button>
         </div>
       </div>
 
@@ -379,7 +381,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v3';
+    const STORAGE_KEY = 'mada_digital_app_v4';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -410,8 +412,8 @@
       ],
       dispatched: [{ plate: '3-A-09112', dest: 'ሀዋሳ', time: '05:50', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
-      reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V3 ተጀምሯል', time: 'መነሻ' }]
+      reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V4 ተጀምሯል', time: 'መነሻ' }]
     };
 
     function loadState() {
@@ -469,7 +471,7 @@
         action: actionText,
         time: now
       });
-      if (state.auditLogs.length > 100) state.auditLogs.length = 100;
+      if (state.auditLogs.length > 150) state.auditLogs.length = 150;
     }
 
     function applyRoleUI() {
@@ -706,21 +708,38 @@
       showToast(`${r.dest} ታሪፍ ወደ ${val} ብር ተቀይሯል።`);
     };
 
+    window.cycleReportStatus = function (id) {
+      if (state.role !== 'admin' && state.role !== 'dispatcher' && state.role !== 'inspector') return;
+      const rep = state.reports.find((x) => x.id === id);
+      if (!rep) return;
+      const nextMap = { Pending: 'Reviewed', Reviewed: 'Resolved', Resolved: 'Pending' };
+      rep.status = nextMap[rep.status || 'Pending'];
+      addAudit(`የህዝብ ቅሬታ (${rep.plate}) ሁኔታ ወደ "${rep.status}" ተቀይሯል።`);
+      saveState(); renderReportsAndHistory();
+      showToast(`ቅሬታ ወደ ${rep.status} ተሸጋግሯል።`);
+    };
+
     function renderReportsAndHistory() {
       const dispBody = document.getElementById('dispatchedBody');
       dispBody.innerHTML = state.dispatched.length
         ? state.dispatched.map((d) => `<tr><td><strong>${d.plate}</strong></td><td>${d.dest}</td><td>${d.time}</td><td>${d.clearance || '—'}</td></tr>`).join('')
         : `<tr><td colspan="4" class="meta-line">ዛሬ የወጣ ተሽከርካሪ የለም።</td></tr>`;
 
+      const canManageReports = state.role === 'admin' || state.role === 'dispatcher' || state.role === 'inspector';
       const repEl = document.getElementById('reportsList');
-      repEl.innerHTML = state.reports.map((rep) => `
-        <div class="queue-item" style="border-left-color:var(--warning);margin-bottom:7px;">
-          <div>
-            <div class="plate-tag">${rep.plate} • <span style="font-size:12px;font-weight:600;">${rep.issue}</span></div>
-            <div class="meta-line">${rep.desc}${rep.phone ? ' • ስልክ፦ ' + rep.phone : ''} (${rep.time})</div>
+      repEl.innerHTML = state.reports.map((rep) => {
+        const st = rep.status || 'Pending';
+        const badgeCls = st === 'Resolved' ? 'badge-green' : st === 'Reviewed' ? 'badge-blue' : 'badge-yellow';
+        return `
+          <div class="queue-item" style="border-left-color:var(--warning);margin-bottom:7px;">
+            <div>
+              <div class="plate-tag">${rep.plate} • <span style="font-size:12px;font-weight:600;">${rep.issue}</span> <span class="badge ${badgeCls}">${st}</span></div>
+              <div class="meta-line">${rep.desc}${rep.phone ? ' • ስልክ፦ ' + rep.phone : ''} (${rep.time})</div>
+            </div>
+            ${canManageReports ? `<button class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button" onclick="cycleReportStatus('${rep.id}')">ሁኔታ ቀይር</button>` : ''}
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       document.getElementById('auditLogList').innerHTML = state.auditLogs.map((a) => `
         <div class="audit-row">
@@ -853,7 +872,7 @@
       const phone = document.getElementById('repPhone').value.trim();
       const desc = document.getElementById('repDesc').value.trim();
       if (!plate || !desc) return;
-      state.reports.unshift({ id: 'rep_' + Date.now(), plate, issue, phone, desc, time: new Date().toTimeString().slice(0, 5) });
+      state.reports.unshift({ id: 'rep_' + Date.now(), plate, issue, phone, desc, status: 'Pending', time: new Date().toTimeString().slice(0, 5) });
       addAudit(`የህዝብ ቅሬታ ቀረበ፦ ${plate} (${issue})።`);
       saveState(); renderReportsAndHistory(); e.target.reset();
       showToast('ቅሬታዎ ተመዝግቧል። እናመሰግናለን!');
@@ -875,6 +894,42 @@
       addAudit('CSV ሪፖርት ወርዷል።');
       saveState(); renderReportsAndHistory();
       showToast('CSV ሪፖርት ወርዷል።');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mada-digital-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      addAudit('JSON Backup ወርዷል።');
+      saveState(); renderReportsAndHistory();
+      showToast('JSON Backup ተቀምጧል።');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.routes) || !Array.isArray(parsed.queue)) {
+            showToast('የJSON ፋይል መዋቅር ትክክል አይደለም።');
+            return;
+          }
+          state = { ...structuredClone(DEFAULT_DATA), ...parsed };
+          addAudit('JSON Backup በስኬት ተመልሷል።');
+          saveState(); applyRoleUI();
+          showToast('መረጃዎች በስኬት ተመልሰዋል።');
+        } catch {
+          showToast('JSON ፋይል ማንበብ አልተቻለም።');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     });
 
     document.getElementById('printBtn').addEventListener('click', () => window.print());
