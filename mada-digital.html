@@ -215,7 +215,10 @@
       <div class="card">
         <h2 class="card-title">
           <span>የወረፋ ቅደም ተከተል (FIFO + Anti-Skip Audit)</span>
-          <select id="filterRouteSelect" style="width:auto; padding:5px 8px; font-size:12px;"><option value="ALL">ሁሉም መስመሮች</option></select>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input id="queueSearchInput" type="search" placeholder="ታርጋ ፈልግ..." style="width:140px;padding:5px 8px;font-size:12px;" />
+            <select id="filterRouteSelect" style="width:auto;padding:5px 8px;font-size:12px;"><option value="ALL">ሁሉም መስመሮች</option></select>
+          </div>
         </h2>
         <div id="queueList"></div>
       </div>
@@ -264,7 +267,10 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">የተመዘገቡ ተሽከርካሪዎች እና የሰነድ ሁኔታ</h2>
+        <h2 class="card-title">
+          <span>የተመዘገቡ ተሽከርካሪዎች እና የሰነድ ሁኔታ</span>
+          <input id="vehicleSearchInput" type="search" placeholder="ታርጋ፣ አሽከርካሪ ወይም ማህበር ፈልግ..." style="width:220px;padding:5px 8px;font-size:12px;" />
+        </h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -324,7 +330,10 @@
     <!-- 4. ታሪፍ፣ የህዝብ ቅሬታ እና የሰራተኞች መለያ (Tariff, Public & Staff) -->
     <section id="tab-tariff" class="tab-panel">
       <div class="card">
-        <h2 class="card-title">የመስመሮች፣ መካከለኛ ማቆሚያዎች፣ ታሪፍ እና የመናኸሪያ ክፍያ</h2>
+        <h2 class="card-title">
+          <span>የመስመሮች፣ መካከለኛ ማቆሚያዎች፣ ታሪፍ እና የመናኸሪያ ክፍያ</span>
+          <input id="routeSearchInput" type="search" placeholder="መድረሻ ወይም ማቆሚያ ፈልግ..." style="width:200px;padding:5px 8px;font-size:12px;" />
+        </h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -456,7 +465,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'mada_digital_app_v8';
+    const STORAGE_KEY = 'mada_digital_app_v9';
     const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
     const PAST_DATE = '2024-01-15';
 
@@ -467,7 +476,12 @@
       { id: 'r4', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', km: 155, tariff: 320, fee: 30 },
       { id: 'r5', dest: 'ዝዋይ', stops: 'መቂ', km: 82, tariff: 170, fee: 20 },
       { id: 'r6', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣ ቡልቡላ', km: 130, tariff: 265, fee: 30 },
-      { id: 'r7', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', km: 42, tariff: 90, fee: 15 }
+      { id: 'r7', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', km: 42, tariff: 90, fee: 15 },
+      { id: 'r8', dest: 'አርባ ምንጭ', stops: 'ሶዶ፣ ቦዲቲ', km: 245, tariff: 490, fee: 35 },
+      { id: 'r9', dest: 'ወላይታ ሶዶ', stops: 'ሆሳዕና፣ ዱራሜ', km: 155, tariff: 315, fee: 30 },
+      { id: 'r10', dest: 'ጅማ', stops: 'ወልቂጤ፣ ወንጪ', km: 240, tariff: 480, fee: 35 },
+      { id: 'r11', dest: 'ባህር ዳር', stops: 'አዲስ አበባ፣ ደብረ ማርቆስ', km: 560, tariff: 1080, fee: 45 },
+      { id: 'r12', dest: 'ድሬዳዋ', stops: 'አዲስ አበባ፣ አዳማ፣ አዋሽ', km: 515, tariff: 990, fee: 45 }
     ];
 
     const DEFAULT_STAFF = [
@@ -499,7 +513,7 @@
       ],
       violations: [{ id: 'v1', plate: '3-C-50112', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '' }],
       reports: [{ id: 'rep1', plate: '3-C-50112', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
-      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V8 ተጀምሯል', time: 'መነሻ' }],
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V9 ተጀምሯል', time: 'መነሻ' }],
       syncConfig: { endpoint: '', token: '', lastSync: '' },
       pendingSyncCount: 0
     };
@@ -685,10 +699,14 @@
 
     function renderQueue() {
       const filter = document.getElementById('filterRouteSelect').value;
+      const qSearch = (document.getElementById('queueSearchInput').value || '').trim().toUpperCase();
       const listEl = document.getElementById('queueList');
-      const items = filter === 'ALL' ? state.queue : state.queue.filter((q) => q.dest === filter);
+      let items = filter === 'ALL' ? state.queue : state.queue.filter((q) => q.dest === filter);
+      if (qSearch) {
+        items = items.filter((q) => normPlate(q.plate).includes(qSearch) || (q.driver || '').toUpperCase().includes(qSearch));
+      }
       if (!items.length) {
-        listEl.innerHTML = `<p class="meta-line">በዚህ መስመር በወረፋ ያለ ተሽከርካሪ የለም።</p>`;
+        listEl.innerHTML = `<p class="meta-line">በዚህ ማጣሪያ በወረፋ ያለ ተሽከርካሪ የለም።</p>`;
         return;
       }
       const firstByDest = {};
@@ -786,12 +804,21 @@
 
     function renderVehicles() {
       const tbody = document.getElementById('vehiclesBody');
+      const vSearch = (document.getElementById('vehicleSearchInput').value || '').trim().toUpperCase();
       let list = state.vehicles;
       if (state.role === 'association') {
         list = list.filter((v) => v.assoc.includes('ጉራጌ') || v.assoc.includes('ማህበር'));
       }
+      if (vSearch) {
+        list = list.filter((v) =>
+          normPlate(v.plate).includes(vSearch) ||
+          (v.driver || '').toUpperCase().includes(vSearch) ||
+          (v.assoc || '').toUpperCase().includes(vSearch) ||
+          (v.sideNo || '').toUpperCase().includes(vSearch)
+        );
+      }
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ተሽከርካሪ የለም።</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ተሽከርካሪ አልተገኘም።</td></tr>`;
         return;
       }
       const today = new Date().toISOString().slice(0, 10);
@@ -861,24 +888,30 @@
 
     function renderTariffs() {
       const isAdmin = state.role === 'admin';
+      const rSearch = (document.getElementById('routeSearchInput').value || '').trim().toUpperCase();
+      const filteredRoutes = rSearch
+        ? state.routes.filter((r) => (r.dest || '').toUpperCase().includes(rSearch) || (r.stops || '').toUpperCase().includes(rSearch))
+        : state.routes;
       const tbody = document.getElementById('tariffBody');
-      tbody.innerHTML = state.routes.map((r) => {
-        const fee = Number(r.fee || 0);
-        const total = Number(r.tariff) + fee;
-        return `
-          <tr>
-            <td>
-              <strong>${r.dest}</strong>
-              <div class="meta-line">ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'}</div>
-            </td>
-            <td>${r.km} ኪ.ሜ</td>
-            <td>${r.tariff} ብር</td>
-            <td>${fee} ብር</td>
-            <td><strong>${total} ብር</strong></td>
-            ${isAdmin ? `<td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px;" onclick="editTariff('${r.id}')">ቀይር</button></td>` : ''}
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = filteredRoutes.length
+        ? filteredRoutes.map((r) => {
+          const fee = Number(r.fee || 0);
+          const total = Number(r.tariff) + fee;
+          return `
+            <tr>
+              <td>
+                <strong>${r.dest}</strong>
+                <div class="meta-line">ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'}</div>
+              </td>
+              <td>${r.km} ኪ.ሜ</td>
+              <td>${r.tariff} ብር</td>
+              <td>${fee} ብር</td>
+              <td><strong>${total} ብር</strong></td>
+              ${isAdmin ? `<td><button class="btn btn-outline" style="padding:5px 9px;font-size:12px;" onclick="editTariff('${r.id}')">ቀይር</button></td>` : ''}
+            </tr>
+          `;
+        }).join('')
+        : `<tr><td colspan="${isAdmin ? 6 : 5}" class="meta-line">የተገኘ መስመር የለም።</td></tr>`;
 
       document.getElementById('tariffHistoryList').innerHTML = state.tariffHistory
         .map((h) => `<div style="margin-bottom:4px;">• ${h.text} <span style="opacity:0.75;">(${h.time})</span></div>`).join('');
@@ -959,6 +992,10 @@
       renderTariffs();
       renderReportsAndHistory();
     }
+
+    document.getElementById('queueSearchInput').addEventListener('input', renderQueue);
+    document.getElementById('vehicleSearchInput').addEventListener('input', renderVehicles);
+    document.getElementById('routeSearchInput').addEventListener('input', renderTariffs);
 
     document.getElementById('saveSyncConfigBtn').addEventListener('click', () => {
       if (state.role !== 'admin') return;
