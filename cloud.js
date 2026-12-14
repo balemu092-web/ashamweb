@@ -1,19 +1,11 @@
-const MADA_SUPABASE_URL = 'https://bcwclxkufutprxbquidf.supabase.co';
-const MADA_SUPABASE_KEY = 'sb_publishable_DriMFF_fEXDPY-rjO4KQzg_EezutQPX';
+const SUPABASE_URL = "https://bcwclxkufutprxbquidf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DriMFF_fEXDPY-rjO4KQzg_EezutQPX";
 
-let madaClient = null;
+const madaSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function getMadaClient() {
-  if (madaClient) return madaClient;
-  if (!window.supabase || !window.supabase.createClient) {
-    console.error('Supabase SDK is not loaded yet.');
-    return null;
-  }
-  madaClient = window.supabase.createClient(MADA_SUPABASE_URL, MADA_SUPABASE_KEY);
-  return madaClient;
-}
+window.madaSupabase = madaSupabase;
 
-window.MadaCloud = {
-  url: MADA_SUPABASE_URL,
-  client: getMadaClient
-};
+console.log("Mada Digital Supabase Connected");
