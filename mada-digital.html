@@ -2458,5 +2458,130 @@ async function madaLoadVehicles() {
 madaLoadVehicles();
 </script>
 
+<section id="madaOnlineBooking" style="max-width:450px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የOnline ወረፋ ምዝገባ</h2>
+
+  <label>ተሽከርካሪ ምረጥ</label>
+  <select id="bookingVehicle" style="width:100%;padding:12px;margin:8px 0">
+    <option value="">ተሽከርካሪ በመጫን ላይ...</option>
+  </select>
+
+  <label>ተርሚናል</label>
+  <input id="bookingTerminal" placeholder="Terminal Code"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <label>የጉዞ ቀን</label>
+  <input id="bookingDate" type="date"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <button onclick="madaBookQueue()"
+    style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">
+    ወረፋ አስይዝ
+  </button>
+
+  <p id="bookingMessage"></p>
+  <h3>የእኔ የወረፋ ታሪክ</h3>
+  <div id="myBookings"></div>
+</section>
+
+<script>
+async function madaLoadBookingVehicles() {
+  const select = document.getElementById("bookingVehicle");
+  select.innerHTML = '<option value="">ተሽከርካሪ ምረጥ</option>';
+
+  const { data: { user } } = await window.madaSupabase.auth.getUser();
+  if (!user) return;
+
+  const { data, error } = await window.madaSupabase
+    .from("mada_registered_vehicles")
+    .select("id, plate_number")
+    .eq("owner_id", user.id)
+    .eq("verification_status", "verified");
+
+  if (error) {
+    document.getElementById("bookingMessage").textContent = error.message;
+    return;
+  }
+
+  (data || []).forEach(v => {
+    const option = document.createElement("option");
+    option.value = v.id;
+    option.textContent = v.plate_number;
+    select.appendChild(option);
+  });
+}
+
+async function madaBookQueue() {
+  const msg = document.getElementById("bookingMessage");
+  msg.textContent = "በመመዝገብ ላይ...";
+
+  try {
+    const { data: { user } } = await window.madaSupabase.auth.getUser();
+    if (!user) throw new Error("መጀመሪያ Login አድርግ።");
+
+    const vehicle = document.getElementById("bookingVehicle").value;
+    const terminal = document.getElementById("bookingTerminal").value.trim();
+    const date = document.getElementById("bookingDate").value;
+
+    if (!vehicle || !terminal || !date)
+      throw new Error("ሁሉንም ቦታ ሙላ።");
+
+    if (date < new Date().toLocaleDateString("en-CA"))
+      throw new Error("ያለፈ ቀን መምረጥ አይቻልም።");
+
+    const { error } = await window.madaSupabase
+      .from("mada_online_reservations")
+      .insert({
+        owner_id: user.id,
+        vehicle_id: vehicle,
+        terminal_code: terminal,
+        reservation_date: date,
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    msg.textContent = "የወረፋ ጥያቄዎ ተልኳል። የተርሚናሉን ማረጋገጫ ይጠብቁ።";
+    await madaLoadMyBookings();
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLoadMyBookings() {
+  const box = document.getElementById("myBookings");
+  const { data: { user } } = await window.madaSupabase.auth.getUser();
+  if (!user) {
+    box.textContent = "Login አድርግ።";
+    return;
+  }
+
+  const { data, error } = await window.madaSupabase
+    .from("mada_online_reservations")
+    .select("terminal_code, reservation_date, queue_number, status")
+    .eq("owner_id", user.id)
+    .order("reservation_date", { ascending: false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+  (data || []).forEach(r => {
+    const p = document.createElement("p");
+    p.textContent = r.terminal_code + " | " + r.reservation_date +
+      " | ወረፋ: " + (r.queue_number || "ገና አልተመደበም") +
+      " | " + r.status;
+    box.appendChild(p);
+  });
+
+  if (!data || !data.length) box.textContent = "ገና የወረፋ ጥያቄ የለም።";
+}
+
+madaLoadBookingVehicles();
+madaLoadMyBookings();
+</script>
+
 </body>
 </html>
