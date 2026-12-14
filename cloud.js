@@ -111,16 +111,17 @@ window.madaOperator = {
     };
   },
 
+  
   async getPendingReservations(terminalCode) {
     const { data, error } = await window.madaSupabase
-      .from("mada_online_reservations")
-      .select("id, vehicle_id, reservation_date, status")
-      .eq("terminal_code", terminalCode)
-      .eq("status", "pending")
-      .order("reservation_date");
+      .rpc("mada_get_pending_reservations", {
+        p_terminal_code: terminalCode
+      });
 
     if (error) throw error;
     return data;
+  }
+urn data;
   }
 };
 
