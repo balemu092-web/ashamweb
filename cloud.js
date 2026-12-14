@@ -1,5 +1,7 @@
-const SUPABASE_URL = "https://bcwclxkufutprxbquidf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_DriMFF_fEXDPY-rjO4KQzg_EezutQPX";
+// MADA DIGITAL - SUPABASE CLOUD CONNECTION
+
+const SUPABASE_URL = "የእርስዎ_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "የእርስዎ_SUPABASE_PUBLISHABLE_KEY";
 
 const madaSupabase = window.supabase.createClient(
   SUPABASE_URL,
@@ -8,15 +10,22 @@ const madaSupabase = window.supabase.createClient(
 
 window.madaSupabase = madaSupabase;
 
-console.log("Mada Digital Supabase Connected");
-madaSupabase
-  .from("connection_test")
-  .select("*")
-  .limit(1)
-  .then(({ data, error }) => {
-    if (error) {
-      alert("Connection Failed: " + error.message);
-    } else {
-      alert("Mada Digital Connected Successfully!");
-    }
-  });
+console.log("Mada Digital Cloud Connected");
+
+// Connection Test
+async function testMadaCloud() {
+  const { data, error } = await madaSupabase
+    .from("connection_test")
+    .select("*")
+    .limit(1);
+
+  if (error) {
+    console.error("Cloud Error:", error.message);
+    return false;
+  }
+
+  console.log("Mada Digital Cloud Connected Successfully!", data);
+  return true;
+}
+
+testMadaCloud();
