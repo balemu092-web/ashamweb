@@ -29,3 +29,67 @@ async function testMadaCloud() {
 }
 
 testMadaCloud();
+
+// MADA DIGITAL - DRIVER AUTHENTICATION
+
+window.madaDriverAuth = {
+  async register(fullName, phone, email, password) {
+    const { data, error } = await window.madaSupabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone
+        }
+      }
+    });
+
+    if (error) throw error;
+    return data;
+  },
+
+  async login(email, password) {
+    const { data, error } =
+      await window.madaSupabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    const user = data.user;
+
+    const { data: profile } = await window.madaSupabase
+      .from("mada_driver_profiles")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (!profile) {
+      const { error: profileError } = await window.madaSupabase
+        .from("mada_driver_profiles")
+        .insert({
+          user_id: user.id,
+          full_name: user.user_metadata.full_name || "",
+          phone: user.user_metadata.phone || "",
+          digital_id_status: "pending"
+        });
+
+      if (profileError) throw profileError;
+    }
+
+    return data;
+  },
+
+  async logout() {
+    const { error } = await window.madaSupabase.auth.signOut();
+    if (error) throw error;
+  },
+
+  async getSession() {
+    return await window.madaSupabase.auth.getSession();
+  }
+};
+
+console.log("MADA DRIVER AUTH READY");
