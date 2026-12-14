@@ -93,3 +93,35 @@ window.madaDriverAuth = {
 };
 
 console.log("MADA DRIVER AUTH READY");
+
+// MADA DIGITAL - OPERATOR QUEUE CONTROL
+
+window.madaOperator = {
+  async assignQueue(reservationId) {
+    const { data, error } = await window.madaSupabase
+      .rpc("mada_assign_queue", {
+        p_reservation_id: reservationId
+      });
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      queueNumber: data
+    };
+  },
+
+  async getPendingReservations(terminalCode) {
+    const { data, error } = await window.madaSupabase
+      .from("mada_online_reservations")
+      .select("id, vehicle_id, reservation_date, status")
+      .eq("terminal_code", terminalCode)
+      .eq("status", "pending")
+      .order("reservation_date");
+
+    if (error) throw error;
+    return data;
+  }
+};
+
+console.log("MADA OPERATOR CONTROL READY");
