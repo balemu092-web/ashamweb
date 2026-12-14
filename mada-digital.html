@@ -2282,5 +2282,86 @@
     applyRoleUI();
     migrateStaffPins();
   </script>
+  
+<!-- MADA DIGITAL - DRIVER PORTAL -->
+<section id="madaDriverPortal" style="max-width:450px;margin:25px auto;padding:20px;border:1px solid #ddd;border-radius:12px;font-family:Arial,sans-serif">
+  <h2 style="text-align:center">የአሽከርካሪ መግቢያ</h2>
+
+  <div id="driverRegister">
+    <h3>አዲስ ምዝገባ</h3>
+    <input id="driverName" placeholder="ሙሉ ስም" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverPhone" placeholder="ስልክ ቁጥር" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverEmail" type="email" placeholder="Email" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverPassword" type="password" placeholder="Password (ቢያንስ 6 ፊደል)" required style="width:100%;padding:12px;margin:5px 0">
+    <button onclick="madaRegister()" style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">ተመዝገብ</button>
+  </div>
+
+  <hr>
+
+  <div id="driverLogin">
+    <h3>ወደ መለያዬ ግባ</h3>
+    <input id="loginEmail" type="email" placeholder="Email" style="width:100%;padding:12px;margin:5px 0">
+    <input id="loginPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:5px 0">
+    <button onclick="madaLogin()" style="width:100%;padding:12px;background:#123d70;color:white;border:0;border-radius:6px">ግባ</button>
+  </div>
+
+  <div id="driverAccount" hidden>
+    <h3>የአሽከርካሪ መለያ</h3>
+    <p id="driverWelcome"></p>
+    <button onclick="madaLogout()" style="padding:12px;background:#b3261e;color:white;border:0;border-radius:6px">ውጣ</button>
+  </div>
+
+  <p id="driverMessage" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+async function madaRegister() {
+  const msg = document.getElementById("driverMessage");
+  msg.textContent = "በመመዝገብ ላይ...";
+  try {
+    const result = await window.madaDriverAuth.register(
+      document.getElementById("driverName").value.trim(),
+      document.getElementById("driverPhone").value.trim(),
+      document.getElementById("driverEmail").value.trim(),
+      document.getElementById("driverPassword").value
+    );
+    msg.textContent = result.session
+      ? "ምዝገባው ተሳክቷል። አሁን ግባ።"
+      : "ምዝገባው ተሳክቷል። Emailህን አረጋግጥና ግባ።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLogin() {
+  const msg = document.getElementById("driverMessage");
+  msg.textContent = "በመግባት ላይ...";
+  try {
+    const result = await window.madaDriverAuth.login(
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value
+    );
+    document.getElementById("driverRegister").hidden = true;
+    document.getElementById("driverLogin").hidden = true;
+    document.getElementById("driverAccount").hidden = false;
+    document.getElementById("driverWelcome").textContent =
+      "እንኳን ደህና መጡ፣ " +
+      (result.user.user_metadata.full_name || result.user.email);
+    msg.textContent = "በተሳካ ሁኔታ ገብተዋል።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLogout() {
+  try {
+    await window.madaDriverAuth.logout();
+    location.reload();
+  } catch (e) {
+    document.getElementById("driverMessage").textContent = e.message;
+  }
+}
+</script>
+
 </body>
 </html>
