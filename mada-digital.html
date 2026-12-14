@@ -163,11 +163,6 @@
       body { background: #fff; padding: 0; }
       .card, .slip-box { box-shadow: none; border: 1px solid #ccc; }
     }
-    @media print {
-      body.slip-print * { visibility: hidden; }
-      body.slip-print .only, body.slip-print .only * { visibility: visible; }
-      body.slip-print .only { position: absolute; top: 0; left: 0; right: 0; }
-    }
   </style>
 </head>
 <body>
@@ -191,6 +186,7 @@
       <select id="roleSelect" aria-label="የተጠቃሚ ሚና ይምረጡ">
         <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
         <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+          <option value="cashier">ገንዘብ ያዥ (Cashier)</option>
         <option value="admin">ሲስተም አድሚን (Super Admin)</option>
         <option value="association">የማህበር ተወካይ (Association Rep)</option>
         <option value="passenger">ተሳፋሪ / ህዝብ (Public)</option>
@@ -212,7 +208,6 @@
         <div class="stat-card"><div id="statUnpaidCount" class="stat-num red">0</div><div class="stat-label">ቀይ (ቅጣት/ፍተሻ/ሰነድ)</div></div>
       </div>
 
-      <div id="expiryCard" class="card" style="display:none;"></div>
       <div id="checkinCard" class="card">
         <h2 class="card-title">
           <span>የመግቢያ ቼክ-ኢን እና ወረፋ ምዝገባ (FIFO / QR)</span>
@@ -444,6 +439,7 @@
             <select id="staffRole">
               <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
               <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+          <option value="cashier">ገንዘብ ያዥ (Cashier)</option>
               <option value="association">የማህበር ተወካይ (Association Rep)</option>
               <option value="admin">ሲስተም አድሚን (Super Admin)</option>
             </select>
@@ -466,6 +462,9 @@
 
       <div class="card">
         <h2 class="card-title">የህዝብ ቅሬታ ወይም ጥቆማ ማስተላለፊያ</h2>
+        <div class="field"><label for="trackCode">የቅሬታ መከታተያ ቁጥር</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="trackCode" type="text" placeholder="RPT-XXXXXX" /><input id="trackPhone" type="text" inputmode="numeric" maxlength="4" placeholder="የስልክ የመጨረሻ 4 አሃዝ" /><button class="btn btn-outline" type="button" id="trackBtn">ፈትሽ</button></div>
+          <div id="trackResult" class="meta-line" aria-live="polite"></div></div>
         <form id="reportForm">
           <div class="form-grid">
             <div class="field"><label for="repPlate">የተሽከርካሪ ታርጋ *</label><input id="repPlate" type="text" required /></div>
@@ -484,8 +483,6 @@
           <button class="btn btn-primary" type="submit">ቅሬታ ላክ</button>
         </form>
         <div id="reportsList" style="margin-top:12px;"></div>
-        <div class="field"><label for="trackInput">የቅሬታ ክትትል ቁጥር</label><input id="trackInput" placeholder="RPT-..." /></div>
-        <button id="trackBtn" class="btn btn-outline" type="button">ሁኔታ አሳይ</button> <span id="trackOut" class="meta-line"></span>
       </div>
     </section>
 
@@ -507,7 +504,7 @@
         <h2 class="card-title">በመስመር የተከፋፈለ የፍላጎት እና አቅርቦት ትንተና (Route Demand & Supply)</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>መስመር (መድረሻ)</th><th>በወረፋ ያሉ (አቅርቦት)</th><th>የተሰማሩ (ፍላጎት)</th><th>የተጓጓዙ ተሳፋሪዎች</th></tr></thead>
+            <thead><tr><th>መስመር (መድረሻ)</th><th>በወረፋ ያሉ (አቅርቦት)</th><th>የተሰማሩ (ፍላጎት)</th><th>የተጓጓዙ መቀመጫዎች</th></tr></thead>
             <tbody id="routeAnalyticsBody"></tbody>
           </table>
         </div>
@@ -570,6 +567,41 @@
 
   <script>
     function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    const QUEUE_REASONS = ['የተሽከርካሪ ብልሽት', 'የአሽከርካሪ ጉዳይ', 'ድንገተኛ/የአምቡላንስ አገልግሎት', 'የአስተዳደር ውሳኔ', 'ሌላ'];
+    const MAX_LOAD_MIN = 45; // QUE-05: የመጫን ጊዜ ገደብ (ዒላማ)
+    function maskPlate(p) { p = String(p || ''); return p.length > 4 ? p.slice(0, -3) + '***' : p; }
+    function askText(title, o = {}) {
+      return new Promise((resolve) => {
+        const wrap = document.createElement('div');
+        wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+        wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+        const sel = o.options ? `<select id="atSel" style="width:100%;margin-bottom:8px;">${o.options.map((x) => `<option>${esc(x)}</option>`).join('')}</select>` : '';
+        wrap.innerHTML = `<div style="background:#fff;color:#111;border-radius:12px;padding:16px;width:100%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.3);"><p style="margin:0 0 10px;font-weight:600;">${esc(title)}</p>${sel}<input id="atIn" type="${o.type || 'text'}" placeholder="${esc(o.placeholder || '')}" style="width:100%;margin-bottom:10px;"><div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="atNo">ሰርዝ</button><button type="button" class="btn" id="atOk">እሺ</button></div></div>`;
+        document.body.appendChild(wrap);
+        const inp = wrap.querySelector('#atIn'); inp.focus();
+        const done = (v) => { wrap.remove(); resolve(v); };
+        wrap.querySelector('#atNo').onclick = () => done(null);
+        wrap.querySelector('#atOk').onclick = () => { const s = wrap.querySelector('#atSel'); const v = inp.value.trim(); done(s ? s.value + (v ? ': ' + v : '') : v); };
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') wrap.querySelector('#atOk').click(); });
+      });
+    }
+    function scanQr() {
+      return new Promise(async (resolve) => {
+        let stream;
+        try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return resolve(null); }
+        const wrap = document.createElement('div');
+        wrap.setAttribute('role', 'dialog');
+        wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+        wrap.innerHTML = '<video playsinline muted style="width:100%;max-width:420px;border-radius:12px"></video><button type="button" class="btn btn-outline" style="margin-top:12px;background:#fff">ሰርዝ (በእጅ ይጻፉ)</button>';
+        document.body.appendChild(wrap);
+        const v = wrap.querySelector('video'); v.srcObject = stream; try { await v.play(); } catch {}
+        const det = new BarcodeDetector({ formats: ['qr_code'] });
+        let stop = false;
+        const end = (val) => { stop = true; stream.getTracks().forEach((x) => x.stop()); wrap.remove(); resolve(val); };
+        wrap.querySelector('button').onclick = () => end(null);
+        (async function loop() { while (!stop) { try { const r = await det.detect(v); if (r.length) { end(r[0].rawValue); return; } } catch {} await new Promise((z) => setTimeout(z, 250)); } })();
+      });
+    }
     function csvSafe(c) { let s = String(c); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return s.replace(/"/g, '""'); }
     function compressImage(file, cb) {
       const r = new FileReader();
@@ -597,11 +629,10 @@
     }
     async function adminApproval() {
       if (state.role === 'admin') return true;
-      if (Date.now() < pinLockUntil) { showToast('ተቆልፏል፤ ከ5 ደቂቃ በኋላ ይሞክሩ።'); return false; }
       const pin = await askPin('የአድሚን PIN ማጽደቅ ያስፈልጋል');
       if (pin === null) return false;
       for (const a of state.staff.filter((s) => s.role === 'admin' && s.status === 'Active')) { if (await verifyPin(a, pin)) return a; }
-      if (++pinFails >= 5) { pinLockUntil = Date.now() + 300000; pinFails = 0; } savePinLock(); showToast('የአድሚን PIN ትክክል አይደለም።'); return false;
+      showToast('የአድሚን PIN ትክክል አይደለም።'); return false;
     }
     // ===== v15: ደህንነት፣ ሰዓት እና ረዳት ተግባራት =====
     // 1) innerHTML ማጽጃ (XSS መከላከያ): ስክሪፕት፣ የክስተት attribute እና አደገኛ ሊንክ ይወገዳሉ።
@@ -764,6 +795,7 @@
       { id: 'r12', origin: 'ቡታጅራ', dest: 'ድሬዳዋ', stops: 'አዲስ አበባ፣ አዳማ፣ አዋሽ', roadType: 'አስፋልት', km: 515, tariff: 990, fee: 45, active: true }
     ];
 
+    // PIN በhash ነው የሚቀመጠው። ነባሪ PIN: አድሚን 0000 • ስምሪት 1111 • ትራፊክ 2222 • ማህበር 3333
     // እውነተኛ ስራ ከመጀመርህ በፊት በአድሚን ገጽ "PIN ቀይር" ተጠቅመህ ቀይራቸው።
     const DEFAULT_STAFF = [
       { id: 'st1', name: 'አበበ አስተዳዳሪ', phone: '0911000001', role: 'admin', salt: 'mada-st1-v15', pinHash: 'ec35f389f7d1d4272a50ab415839ef14760ecf38718923c6ea12244aab5ac55a', status: 'Active', mustChange: true, createdAt: 'መነሻ' },
@@ -866,7 +898,7 @@
 
     function isValidPlate(p) {
       const clean = normPlate(p);
-      return /^(?=.*\d{4})[0-9A-Z\u1200-\u137F-]{4,20}$/.test(clean);
+      return clean.length >= 4 && clean.length <= 20;
     }
 
     function findVehicle(plate) { return state.vehicles.find((v) => normPlate(v.plate) === normPlate(plate)); }
@@ -905,6 +937,7 @@
       association: ['tab-queue', 'tab-registry', 'tab-tariff'],
       dispatcher: ['tab-queue', 'tab-registry', 'tab-tariff', 'tab-reports'],
       inspector: ['tab-queue', 'tab-registry', 'tab-violations', 'tab-tariff', 'tab-reports'],
+      cashier: ['tab-queue', 'tab-violations', 'tab-tariff', 'tab-reports'],
       admin: ['tab-queue', 'tab-registry', 'tab-violations', 'tab-tariff', 'tab-reports']
     };
     function isStaffRole() { return state.role !== 'passenger'; }
@@ -912,6 +945,7 @@
       admin: 'ሲስተም አድሚን (Super Admin)',
       dispatcher: 'የስምሪት ሰራተኛ (Dispatcher)',
       inspector: 'የትራፊክ ቁጥጥር ባለሙያ (Inspector)',
+      cashier: 'ገንዘብ ያዥ (Cashier)',
       association: 'የማህበር ተወካይ (Association Rep)',
       passenger: 'ተሳፋሪ / ህዝብ (Public)'
     };
@@ -1084,7 +1118,7 @@
       blocked = redPlates.size;
       document.getElementById('statQueueCount').textContent = state.queue.length;
       document.getElementById('statBoardingCount').textContent = boarding;
-      document.getElementById('statDispatchedCount').textContent = state.dispatched.filter((d) => inPeriod(d, 'daily')).length;
+      document.getElementById('statDispatchedCount').textContent = state.dispatched.length;
       document.getElementById('statUnpaidCount').textContent = blocked;
     }
 
@@ -1102,7 +1136,7 @@
         return;
       }
       const firstByDest = {};
-      state.queue.forEach((q) => { if (!firstByDest[q.dest] && !blockReasonFor(q)) firstByDest[q.dest] = q.id; });
+      state.queue.forEach((q) => { if (!firstByDest[q.dest]) firstByDest[q.dest] = q.id; });
       const canDispatch = state.role === 'dispatcher' || state.role === 'admin';
 
       listEl.innerHTML = items.map((q, idx) => {
@@ -1146,7 +1180,7 @@
         return `
           <div class="queue-item ${flagClass}">
             <div>
-              <div class="plate-tag">#${state.queue.filter((x) => x.dest === q.dest).indexOf(q) + 1} • ${esc(q.plate)}${veh && veh.sideNo ? ' (' + esc(veh.sideNo) + ')' : ''}</div>
+              <div class="plate-tag">#${state.queue.filter((x) => x.dest === q.dest).indexOf(q) + 1} • ${esc(isStaffRole() ? q.plate : maskPlate(q.plate))}${veh && veh.sideNo ? ' (' + esc(veh.sideNo) + ')' : ''}</div>
               <div class="meta-line">መድረሻ፦ <strong>${esc(q.dest)}</strong> • መግቢያ ሰዓት፦ ${inTime}${q.driver && isStaffRole() ? ' • ' + esc(q.driver) : ''}${veh ? ' • ' + esc(veh.assoc) + ' (' + veh.capacity + ' መቀመጫ)' : ''}</div>
               ${routeObj && routeObj.stops ? `<div class="meta-line">ማቆሚያዎች፦ ${esc(routeObj.stops)}</div>` : ''}
               <div style="margin-top:4px;">${statusBadge}</div>
@@ -1200,8 +1234,8 @@
       if (!canOperate()) return;
       const idx = state.queue.findIndex((q) => q.id === id);
       if (idx === -1) return;
-      const reason = prompt(`የ "${state.queue[idx].plate}" ወረፋ የመሰረዝ (Cancelled) ምክንያት ያስገቡ፦`);
-      if (!reason || !reason.trim()) { showToast('የወረፋ መሰረዝ ምክንያት በግዴታ ይመዘገባል።'); return; }
+      const reason = await askText(`የ "${state.queue[idx].plate}" ወረፋ የመሰረዝ ምክንያት`, { options: QUEUE_REASONS, placeholder: 'ማብራሪያ (ግዴታ)' });
+      if (!reason || !reason.includes(': ')) { showToast('ምክንያት እና ማብራሪያ በግዴታ ይመዘገባል።'); return; }
       const appr = await adminApproval(); if (!appr) return;
       const j = state.queue.findIndex((q) => q.id === id); if (j === -1) return;
       const [removed] = state.queue.splice(j, 1);
@@ -1223,8 +1257,8 @@
       }
       if (prevIdx < 0) return;
       if (state.queue[prevIdx].boarding) { showToast('በመጫን ላይ ያለን ተሽከርካሪ ማለፍ አይቻልም።'); return; }
-      const reason = prompt(`የ "${item.plate}" ወረፋ ቅደም ተከተል የማስተካከል ምክንያት ያስገቡ፦`);
-      if (!reason || !reason.trim()) { showToast('የወረፋ ለውጥ ምክንያት በግዴታ ይመዘገባል።'); return; }
+      const reason = await askText(`የ "${item.plate}" ወረፋ የማስተካከል ምክንያት`, { options: QUEUE_REASONS, placeholder: 'ማብራሪያ (ግዴታ)' });
+      if (!reason || !reason.includes(': ')) { showToast('ምክንያት እና ማብራሪያ በግዴታ ይመዘገባል።'); return; }
       const prevItem = state.queue[prevIdx];
       const appr = await adminApproval(); if (!appr) return;
       const a = state.queue.indexOf(item), b = state.queue.indexOf(prevItem); if (a < 0 || b < 0 || b > a) return;
@@ -1235,7 +1269,7 @@
       showToast(`${item.plate} ወረፋ በኦዲት ምክንያት ተስተካክሏል።`);
     };
 
-    window.dispatchVehicle = function (id) {
+    window.dispatchVehicle = async function (id) {
       if (!canOperate()) { showToast('ይህን ለማድረግ ፍቃድ የለዎትም።'); return; }
       const idx = state.queue.findIndex((q) => q.id === id);
       if (idx === -1) return;
@@ -1256,16 +1290,24 @@
       const totalFare = routeObj ? Number(routeObj.tariff) + tFee : 0;
       const capNum = veh && veh.capacity ? Number(veh.capacity) : 0;
       const capText = capNum ? `${capNum} መቀመጫ` : 'መቀመጫ አልተጠቀሰም';
+      const paxIn = await askText(`የተሳፈሩ ተሳፋሪዎች ብዛት (ከፍተኛ ${capNum || '—'})`, { type: 'number', placeholder: 'ለምሳሌ 12' });
+      if (paxIn === null) return;
+      const pax = Number(paxIn);
+      if (!Number.isInteger(pax) || pax < 1 || (capNum && pax > capNum)) { showToast('የተሳፋሪ ብዛት ከ1 እስከ የመቀመጫ ብዛት መሆን አለበት።'); return; }
+      let feeRc = '';
+      if (tFee > 0) {
+        feeRc = await askText(`የመናኸሪያ ክፍያ (${tFee} ብር) ደረሰኝ ቁጥር`, { placeholder: 'ግዴታ' });
+        if (!feeRc || feeRc.length < 4) { showToast('የክፍያ ደረሰኝ ቁጥር ያስፈልጋል።'); return; }
+        if (state.dispatched.some((d) => d.terminalReceipt === feeRc)) { showToast('ይህ ደረሰኝ ቁጥር ቀድሞ ጥቅም ላይ ውሏል።'); return; }
+      }
       const outTime = nowHM();
       const inTime = item.checkInTime || item.time || outTime;
       const rand4 = Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 5).toUpperCase();
       const code = 'CLR-' + rand4;
-      const tfReceipt = 'TF-' + Date.now().toString(36).toUpperCase().slice(-4) + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const tfReceipt = feeRc || '—';
 
-      const paxIn = prompt(`የተሳፋሪ ብዛት (ከ ${capNum} አይበልጥ)፦`, capNum);
-      const pax = Number(paxIn);
-      if (paxIn === null || !Number.isInteger(pax) || pax < 0 || pax > capNum) { showToast('ትክክለኛ የተሳፋሪ ብዛት ያስገቡ።'); return; }
-      state.queue.splice(idx, 1);
+      const ix = state.queue.findIndex((q) => q.id === id); if (ix === -1) return;
+      state.queue.splice(ix, 1);
       const rec = {
         id: 'd_' + Date.now(),
         plate: item.plate,
@@ -1279,11 +1321,11 @@
         at: nowIso(),
         checkInAt: item.at || '',
         capacity: capNum,
-        passengers: pax,
         farePerSeat: totalFare,
         terminalFee: tFee,
         terminalReceipt: tfReceipt,
-        detail: `${capText}${totalFare ? ' • ' + totalFare + ' ብር' : ''}`,
+        passengers: pax,
+        detail: `${pax} ተሳፋሪ / ${capText}${totalFare ? ' • ' + totalFare + ' ብር' : ''}`,
         clearance: `${code} (${ROLE_NAMES[state.role]})`
       };
       state.dispatched.unshift(rec);
@@ -1296,7 +1338,7 @@
     window.openClearanceSlip = function (idx) {
       const d = state.dispatched[idx];
       if (!d) return;
-      const seats = Number(d.capacity || 0);
+      const seats = Number(d.passengers ?? 0);
       const fare = Number(d.farePerSeat || 0);
       const estTotal = seats && fare ? seats * fare : 0;
       const qrToken = `MADA-PASS-${d.plate}-${d.clearance ? d.clearance.split(' ')[0] : 'CLR'}`;
@@ -1361,10 +1403,6 @@
       const v = state.vehicles.find((x) => x.id === id);
       if (!v) return;
       const curr = v.regStatus || 'Active';
-      if (curr !== 'Active' && state.role !== 'admin') { showToast('መልሶ ማንቃት የሚችለው አድሚን ብቻ ነው።'); return; }
-      const why = prompt('ምክንያት ያስገቡ፦');
-      if (!why || !why.trim()) return;
-      addAudit(`${v.plate} ሁኔታ የመቀየር ምክንያት፦ ${why.trim()}`);
       v.regStatus = curr === 'Active' ? 'Inactive' : 'Active';
       addAudit(`የተሽከርካሪ (${v.plate}) የስራ ሁኔታ ወደ "${v.regStatus}" ተቀይሯል።`);
       markDirtyForSync(); saveState(); renderAll();
@@ -1379,7 +1417,7 @@
         return;
       }
       const isAdmin = state.role === 'admin';
-      container.innerHTML = state.assocRequests.filter((q) => isAdmin || (findVehicle(q.plate) || {}).assoc === state.assocScope).map((req) => {
+      container.innerHTML = state.assocRequests.map((req) => {
         const badgeCls = req.status === 'Approved' ? 'badge-green' : req.status === 'Rejected' ? 'badge-red' : 'badge-yellow';
         return `
           <div class="queue-item" style="border-left-color:var(--primary);margin-bottom:7px;">
@@ -1495,7 +1533,7 @@
     function renderViolations() {
       const tbody = document.getElementById('violationsBody');
       if (!state.violations.length) { tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ቅጣት የለም።</td></tr>`; return; }
-      const canClear = state.role === 'inspector' || state.role === 'admin';
+      const canClear = state.role === 'cashier' || state.role === 'admin';
       tbody.innerHTML = state.violations.map((v) => `
         <tr>
           <td>
@@ -1517,11 +1555,11 @@
       `).join('');
     }
 
-    window.voidViolation = function (id) {
+    window.voidViolation = async function (id) {
       if (state.role !== 'admin') return;
       const i = state.violations.findIndex((x) => x.id === id);
       if (i < 0) return;
-      const r = prompt('ቅጣት ለመሻር ምክንያት (ግዴታ)፦');
+      const r = await askText('ቅጣት ለመሻር ምክንያት (ግዴታ)', { placeholder: 'ምክንያት' });
       if (!r || r.trim().length < 5) { showToast('የመሻር ምክንያት ያስፈልጋል።'); return; }
       const [v] = state.violations.splice(i, 1);
       (state.voidedViolations = state.voidedViolations || []).unshift({ ...v, voidedAt: nowIso(), reason: r.trim() });
@@ -1530,13 +1568,13 @@
       saveState(); renderAll();
     };
 
-    window.markPaid = function (id) {
-      if (state.role !== 'inspector' && state.role !== 'admin') return;
+    window.markPaid = async function (id) {
+      if (state.role !== 'cashier' && state.role !== 'admin') return;
       const v = state.violations.find((x) => x.id === id);
       if (!v) return;
       const me = getActiveStaffMember();
       if (state.role !== 'admin' && me && v.officer === me.name) { showToast('ቅጣቱን የጣለ መኮንን ክፍያ ማረጋገጥ አይችልም።'); return; }
-      const receipt = prompt(`የ "${v.plate}" የቅጣት ክፍያ ደረሰኝ ቁጥር ያስገቡ፦`, '');
+      const receipt = await askText(`የ "${v.plate}" የቅጣት ክፍያ ደረሰኝ ቁጥር`, { placeholder: 'ቢያንስ 4 ቁምፊ' });
       if (!receipt || receipt.trim().length < 4) { showToast('ትክክለኛ የደረሰኝ ቁጥር ያስፈልጋል።'); return; }
       if (state.violations.some((x) => x.paid && x.receipt === receipt.trim())) { showToast('ይህ ደረሰኝ ቁጥር ቀድሞ ጥቅም ላይ ውሏል።'); return; }
       v.paidAt = nowIso();
@@ -1595,22 +1633,22 @@
       showToast(`${r.dest} መስመር ${r.active ? 'ተከፍቷል' : 'ተዘግቷል'}።`);
     };
 
-    window.editTariff = function (id) {
+    window.editTariff = async function (id) {
       if (state.role !== 'admin') return;
       const r = state.routes.find((x) => x.id === id);
       if (!r) return;
-      const next = prompt(`ለ "${r.dest}" አዲስ ታሪፍ (ብር) ያስገቡ፦`, r.tariff);
+      const next = await askText(`ለ "${r.dest}" አዲስ ታሪፍ (ብር)`, { type: 'number', placeholder: String(r.tariff) });
       const val = Number(next);
       if (!next || Number.isNaN(val) || val <= 0) return;
-      const feeIn = prompt('የመናኸሪያ ክፍያ (ብር)፦', r.fee);
-      const ref = (prompt('የውሳኔ/ደብዳቤ ቁጥር፦') || '').trim();
-      if (feeIn === null || !(Number(feeIn) >= 0) || !ref) { showToast('ክፍያ እና የውሳኔ ቁጥር ያስፈልጋል።'); return; }
-      r.fee = Number(feeIn);
+      const auth = await askText('ያጸደቀ አካል እና የውሳኔ ቁጥር (ግዴታ)', { placeholder: 'ለምሳሌ ትራንስፖርት ቢሮ / ደ-123' });
+      if (!auth || auth.length < 5) { showToast('የአጽዳቂ አካል እና የውሳኔ ቁጥር ያስፈልጋል።'); return; }
+      const why = await askText('የለውጥ ምክንያት (ግዴታ)', { options: ['የነዳጅ ዋጋ ለውጥ', 'የመንግስት ውሳኔ', 'ሌላ'], placeholder: 'ማብራሪያ' });
+      if (!why) return;
       const oldVal = r.tariff;
       r.tariff = val;
       const now = todayEat() + ' ' + nowHM();
-      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `${r.dest} ታሪፍ ከ ${oldVal} ብር ወደ ${val} ብር ተቀይሯል (ክፍያ ${r.fee} ብር፣ ውሳኔ ${ref})።`, time: now });
-      addAudit(`${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር ተቀይሯል።`);
+      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር (ተፈጻሚ፦ ${todayEat()})። አጽዳቂ፦ ${auth}። ምክንያት፦ ${why}`, time: now });
+      addAudit(`${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር ተቀይሯል። አጽዳቂ፦ ${auth}`);
       markDirtyForSync(); saveState(); renderAll();
       showToast(`${r.dest} ታሪፍ ወደ ${val} ብር ተቀይሯል።`);
     };
@@ -1634,7 +1672,7 @@
       const dispInPeriod = state.dispatched.filter((d) => inPeriod(d, period));
 
       const dispCount = dispInPeriod.length * mult;
-      const estFareSum = dispInPeriod.reduce((acc, d) => acc + (Number(d.passengers ?? d.capacity ?? 0) * Number(d.farePerSeat || 0)), 0) * mult;
+      const estFareSum = dispInPeriod.reduce((acc, d) => acc + (Number(d.passengers ?? 0) * Number(d.farePerSeat || 0)), 0) * mult;
       const terminalFeeSum = dispInPeriod.reduce((acc, d) => acc + Number(d.terminalFee || 0), 0) * mult;
       const paidFineSum = state.violations.filter((v) => v.paid && inPeriod({ at: v.paidAt }, period)).reduce((acc, v) => acc + Number(v.amount || 0), 0);
       const unpaidFineSum = state.violations.filter((v) => !v.paid).reduce((acc, v) => acc + Number(v.amount || 0), 0);
@@ -1642,19 +1680,19 @@
       document.getElementById('dailySummaryText').innerHTML =
         `[${periodLabel}] የወጡ ተሽከርካሪዎች፦ <strong>${dispCount}</strong> • የመናኸሪያ ክፍያ ገቢ፦ <strong>${terminalFeeSum.toLocaleString()} ብር</strong> • ` +
         `የተሰበሰበ የቅጣት ገቢ፦ <strong>${paidFineSum.toLocaleString()} ብር</strong> • ያልተከፈለ ቅጣት (ጠቅላላ)፦ <strong>${unpaidFineSum.toLocaleString()} ብር</strong> • ` +
-        `የሙሉ መጫን ታሪፍ ግምት፦ <strong>${estFareSum.toLocaleString()} ብር</strong> • ክፍት ቅሬታዎች፦ <strong>${openReports}</strong>`;
+        `በተሳፋሪ ብዛት የተሰላ የታሪፍ ገቢ፦ <strong>${estFareSum.toLocaleString()} ብር</strong> • ክፍት ቅሬታዎች፦ <strong>${openReports}</strong>`;
 
       const analyticsBody = document.getElementById('routeAnalyticsBody');
       analyticsBody.innerHTML = state.routes.map((r) => {
         const inQueue = state.queue.filter((q) => q.dest === r.dest).length;
         const dispList = dispInPeriod.filter((d) => d.dest === r.dest);
-        const seatsMoved = dispList.reduce((acc, d) => acc + Number(d.passengers ?? d.capacity ?? 0), 0) * mult;
+        const seatsMoved = dispList.reduce((acc, d) => acc + Number(d.passengers ?? 0), 0) * mult;
         return `
           <tr>
             <td><strong>${esc(r.dest)}</strong></td>
             <td>${inQueue}</td>
             <td>${dispList.length * mult}</td>
-            <td>${seatsMoved}</td>
+            <td>${seatsMoved} መቀመጫ</td>
           </tr>
         `;
       }).join('');
@@ -1714,7 +1752,6 @@
       renderViolations();
       renderTariffs();
       renderReportsAndHistory();
-      renderExpiry();
     }
 
     document.getElementById('queueSearchInput').addEventListener('input', renderQueue);
@@ -1730,7 +1767,9 @@
     });
 
     document.getElementById('qrQuickCheckinBtn').addEventListener('click', async () => {
-      const code = await scanQr();
+      let code = null;
+      if ('BarcodeDetector' in window && navigator.mediaDevices) code = await scanQr();
+      if (!code) code = await askText('የተሽከርካሪ QR ኮድ ወይም ታርጋ ያስገቡ', { placeholder: 'MADA-VEH-3-A-10245' });
       if (!code || !code.trim()) return;
       const plate = normPlate(code);
       if (!isValidPlate(plate)) { showToast('የታርጋ ወይም የQR መለያ ቅርጸት ትክክል አይደለም።'); return; }
@@ -1758,7 +1797,7 @@
         at: nowIso()
       });
       if (result === 'Fail') {
-        dropFromQueue(plate, 'ፍተሻ ወድቋል');
+        state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
       }
       addAudit(`የቴክኒክ ፍተሻ (${result})፦ ${plate}${notes ? ' — ' + notes : ''}።`);
       markDirtyForSync(); saveState(); renderAll(); e.target.reset();
@@ -1772,7 +1811,6 @@
       const newCap = document.getElementById('reqNewCap').value.trim();
       const note = document.getElementById('reqNote').value.trim();
       if (!isValidPlate(plate) || !note) { showToast('ታርጋ እና የማሻሻያ ምክንያት በትክክል ያስገቡ።'); return; }
-      if ((findVehicle(plate) || {}).assoc !== state.assocScope) { showToast('የራስዎን ማህበር ተሽከርካሪ ብቻ።'); return; }
       state.assocRequests.unshift({
         id: 'ar_' + Date.now(),
         plate,
@@ -1988,7 +2026,7 @@
       compressImage(file, (d) => { pendingDocPhoto = d; preview.src = d; preview.style.display = 'block'; });
     });
 
-    document.getElementById('vehicleForm').addEventListener('submit', async (e) => {
+    document.getElementById('vehicleForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const plate = normPlate(document.getElementById('regPlate').value);
       const sideNo = document.getElementById('regSideNo').value.trim();
@@ -2016,7 +2054,6 @@
       const existingIdx = state.vehicles.findIndex((v) => normPlate(v.plate) === plate);
       if (state.role !== 'admin' && state.role !== 'dispatcher') return;
       if (existingIdx >= 0 && !confirm(`${plate} አስቀድሞ ተመዝግቧል። መረጃውን ልተካ?`)) return;
-      if (existingIdx >= 0 && !(await adminApproval())) return;
       if (state.vehicles.some((v, i) => i !== existingIdx && ((chassis && v.chassis === chassis) || (license && v.license === license)))) { showToast('የሻሲ ወይም የመንጃ ፈቃድ ቁጥር በሌላ ተሽከርካሪ ተመዝግቧል።'); return; }
       const rec = {
         id: existingIdx >= 0 ? state.vehicles[existingIdx].id : 'veh_' + Date.now(),
@@ -2026,12 +2063,6 @@
         regStatus: existingIdx >= 0 ? (state.vehicles[existingIdx].regStatus || 'Active') : 'Active',
         docPhoto: pendingDocPhoto || (existingIdx >= 0 ? state.vehicles[existingIdx].docPhoto : '')
       };
-      const old = state.vehicles[existingIdx];
-      if (old) {
-        for (const k in rec) if (rec[k] === '') rec[k] = old[k] || '';
-        if (old.driverStatus === 'Suspended' && state.role !== 'admin') rec.driverStatus = 'Suspended';
-        addAudit(`ማሻሻያ ${plate}፦ ቦሎ ${old.boloExpiry} → ${boloExpiry}፣ ኢንሹራንስ ${old.insExpiry} → ${insExpiry}`);
-      }
       if (existingIdx >= 0) state.vehicles[existingIdx] = rec;
       else state.vehicles.unshift(rec);
 
@@ -2064,7 +2095,7 @@
       }
       const st = getActiveStaffMember();
       const nowTime = nowHM();
-      dropFromQueue(plate, 'ቅጣት');
+      state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
       state.violations.unshift({
         id: 'v_' + Date.now(),
         plate,
@@ -2141,8 +2172,7 @@
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      if (state.role !== 'admin') { showToast('አድሚን ብቻ።'); return; }
-      const blob = new Blob([JSON.stringify({ ...state, staff: state.staff.map(({ pinHash, salt, ...x }) => x), syncConfig: { ...state.syncConfig, token: '' } }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ ...state, syncConfig: { ...state.syncConfig, token: '' } }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2166,7 +2196,7 @@
             showToast('የJSON ፋይል መዋቅር ትክክል አይደለም።');
             return;
           }
-          state = { ...clone(DEFAULT_DATA), ...parsed, staff: state.staff, role: state.role, activeStaffId: state.activeStaffId, verifiedSession: state.verifiedSession, sessionUntil: state.sessionUntil };
+          state = { ...clone(DEFAULT_DATA), ...parsed, role: state.role, activeStaffId: state.activeStaffId, verifiedSession: state.verifiedSession, sessionUntil: state.sessionUntil };
           addAudit('JSON Backup በስኬት ተመልሷል።');
           saveState(); applyRoleUI(); migrateStaffPins();
           showToast('መረጃዎች በስኬት ተመልሰዋል።');
@@ -2222,6 +2252,21 @@
       window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
 
+    document.getElementById('trackBtn').addEventListener('click', () => {
+      const code = document.getElementById('trackCode').value.trim().toUpperCase();
+      const last4 = document.getElementById('trackPhone').value.trim();
+      const rep = state.reports.find((x) => (x.code || '').toUpperCase() === code && last4 && String(x.phone || '').slice(-4) === last4);
+      const map = { Pending: 'በመጠባበቅ ላይ', Reviewed: 'ታይቷል', Resolved: 'ተፈትቷል' };
+      document.getElementById('trackResult').textContent = rep ? `ሁኔታ፦ ${map[rep.status || 'Pending']}` : 'ቅሬታ አልተገኘም። ቁጥሩንና የስልክ 4 አሃዝ ያረጋግጡ።';
+    });
+    setInterval(() => {
+      state.queue.forEach((q) => {
+        if (q.boarding && q.boardingAt && !q.overTime && Date.now() - Date.parse(q.boardingAt) > MAX_LOAD_MIN * 60000) {
+          q.overTime = true; addAudit(`የመጫን ጊዜ ገደብ አልፏል፦ ${q.plate}`); saveState();
+          if (state.role === 'admin' || state.role === 'dispatcher') showToast(`⚠️ ${q.plate} ከ${MAX_LOAD_MIN} ደቂቃ በላይ እየጫነ ነው።`);
+        }
+      });
+    }, 60000);
     let lastActive = Date.now();
     ['click', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
     setInterval(() => {
@@ -2232,68 +2277,6 @@
         saveState(); applyRoleUI(); switchToTab('tab-queue'); showToast('ክፍለ ጊዜው አብቅቷል ወይም መለያው ታግዷል።');
       }
     }, 30000);
-    // ===== v17 =====
-    function dropFromQueue(plate, reason) {
-      state.queue = state.queue.filter((q) => {
-        if (normPlate(q.plate) !== plate) return true;
-        (state.queueLogs = state.queueLogs || []).unshift({ ...q, queue_status: 'Cancelled', reason, at: nowIso() });
-        return false;
-      });
-    }
-    function renderExpiry() {
-      const box = document.getElementById('expiryCard');
-      const limit = eatDate(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
-      const rows = [];
-      state.vehicles.forEach((v) => {
-        if (state.role === 'association' && v.assoc !== state.assocScope) return;
-        [['ቦሎ', v.boloExpiry], ['ኢንሹራንስ', v.insExpiry], ['መንጃ ፈቃድ', v.licenseExpiry]].forEach(([n, d]) => {
-          if (d && d >= todayEat() && d <= limit) rows.push(`<div class="meta-line">${esc(v.plate)} • ${n} • ${esc(d)}</div>`);
-        });
-      });
-      box.style.display = isStaffRole() && rows.length ? '' : 'none';
-      box.innerHTML = '<strong>⚠ በ30 ቀን ውስጥ የሚያበቁ ሰነዶች</strong>' + rows.join('');
-    }
-    document.getElementById('trackBtn').addEventListener('click', () => {
-      const code = document.getElementById('trackInput').value.trim().toUpperCase();
-      const rep = state.reports.find((x) => x.code === code);
-      document.getElementById('trackOut').textContent = rep ? `ሁኔታ፦ ${rep.status}` : 'አልተገኘም';
-    });
-    async function scanQr() {
-      const manual = () => prompt('QR ኮድ ወይም ታርጋ ያስገቡ፦');
-      if (!('BarcodeDetector' in window)) return manual();
-      let stream;
-      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return manual(); }
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;justify-content:center;';
-      const video = document.createElement('video');
-      video.playsInline = true; video.muted = true; video.srcObject = stream;
-      const stop = document.createElement('button');
-      stop.className = 'btn btn-danger'; stop.textContent = 'ዝጋ';
-      let open = true;
-      stop.onclick = () => { open = false; };
-      wrap.append(video, stop); document.body.append(wrap);
-      let code = null;
-      try {
-        await video.play();
-        const det = new BarcodeDetector({ formats: ['qr_code'] });
-        while (open && !code) {
-          const found = await det.detect(video);
-          if (found[0]) code = found[0].rawValue;
-          await new Promise((ok) => setTimeout(ok, 300));
-        }
-      } catch { code = manual(); }
-      stream.getTracks().forEach((t) => t.stop()); wrap.remove();
-      return code;
-    }
-    window.addEventListener('beforeprint', () => {
-      const el = ['clearanceSlipBox', 'vehicleQrModal'].map((i) => document.getElementById(i)).find((x) => x.offsetParent);
-      if (el) { el.classList.add('only'); document.body.classList.add('slip-print'); }
-    });
-    window.addEventListener('afterprint', () => {
-      document.body.classList.remove('slip-print');
-      document.querySelectorAll('.only').forEach((x) => x.classList.remove('only'));
-    });
-    document.querySelector('.brand-sub').textContent = 'ማዳ ዲጂታል • ' + new Intl.DateTimeFormat('am-ET-u-ca-ethiopic', { dateStyle: 'long', timeZone: 'Africa/Addis_Ababa' }).format(new Date());
     applyRoleUI();
     migrateStaffPins();
   </script>
