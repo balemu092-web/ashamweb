@@ -2363,5 +2363,100 @@ async function madaLogout() {
 }
 </script>
 
+<section id="madaVehiclePortal" style="max-width:450px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የተሽከርካሪ ምዝገባ</h2>
+
+  <input id="vehiclePlate" placeholder="የታርጋ ቁጥር"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <select id="vehicleType" style="width:100%;padding:12px;margin:6px 0">
+    <option value="">የተሽከርካሪ ዓይነት ምረጥ</option>
+    <option value="Bus">Bus</option>
+    <option value="Minibus">Minibus</option>
+    <option value="Taxi">Taxi</option>
+    <option value="Truck">Truck</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input id="vehicleLicense" placeholder="የፈቃድ ማጣቀሻ ቁጥር"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <button onclick="madaAddVehicle()"
+    style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">
+    ተሽከርካሪ መዝግብ
+  </button>
+
+  <p id="vehicleMessage"></p>
+  <h3>የእኔ ተሽከርካሪዎች</h3>
+  <div id="myVehicles">መረጃ በመጫን ላይ...</div>
+</section>
+
+<script>
+async function madaAddVehicle() {
+  const msg = document.getElementById("vehicleMessage");
+  try {
+    const { data: { user }, error: authError } =
+      await window.madaSupabase.auth.getUser();
+    if (authError || !user) throw new Error("መጀመሪያ Login አድርግ።");
+
+    const plate = document.getElementById("vehiclePlate").value.trim();
+    const type = document.getElementById("vehicleType").value;
+    const license = document.getElementById("vehicleLicense").value.trim();
+
+    if (!plate || !type || !license)
+      throw new Error("ሁሉንም ቦታ ሙላ።");
+
+    const { error } = await window.madaSupabase
+      .from("mada_registered_vehicles")
+      .insert({
+        owner_id: user.id,
+        plate_number: plate,
+        vehicle_type: type,
+        license_reference: license,
+        verification_status: "pending"
+      });
+
+    if (error) throw error;
+
+    msg.textContent = "ምዝገባው ተሳክቷል። ማረጋገጫ በመጠባበቅ ላይ ነው።";
+    await madaLoadVehicles();
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLoadVehicles() {
+  const box = document.getElementById("myVehicles");
+  try {
+    const { data: { user } } = await window.madaSupabase.auth.getUser();
+    if (!user) {
+      box.textContent = "የተመዘገቡ ተሽከርካሪዎችን ለማየት Login አድርግ።";
+      return;
+    }
+
+    const { data, error } = await window.madaSupabase
+      .from("mada_registered_vehicles")
+      .select("plate_number, vehicle_type, verification_status")
+      .eq("owner_id", user.id);
+
+    if (error) throw error;
+
+    box.innerHTML = "";
+    (data || []).forEach(v => {
+      const item = document.createElement("p");
+      item.textContent = v.plate_number + " | " +
+        v.vehicle_type + " | " + v.verification_status;
+      box.appendChild(item);
+    });
+
+    if (!data || !data.length) box.textContent = "ገና ተሽከርካሪ አልተመዘገበም።";
+  } catch (e) {
+    box.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+madaLoadVehicles();
+</script>
+
 </body>
 </html>
