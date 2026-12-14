@@ -9,3 +9,14 @@ const madaSupabase = window.supabase.createClient(
 window.madaSupabase = madaSupabase;
 
 console.log("Mada Digital Supabase Connected");
+madaSupabase
+  .from("connection_test")
+  .select("*")
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      alert("Connection Failed: " + error.message);
+    } else {
+      alert("Mada Digital Connected Successfully!");
+    }
+  });
