@@ -126,3 +126,60 @@ window.madaOperator = {
 
 console.log("MADA OPERATOR CONTROL READY");
 
+// MADA DIGITAL - CONTROL OFFICER AUTH
+window.madaOfficerAuth = {
+  async login(email, password) {
+    const { data, error } =
+      await window.madaSupabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    const { data: officer, error: officerError } =
+      await window.madaSupabase
+        .from("mada_control_officers")
+        .select("officer_role, active")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
+
+    if (officerError) throw officerError;
+
+    if (!officer || !officer.active ||
+        !["recovery", "super_admin"].includes(officer.officer_role)) {
+      await window.madaSupabase.auth.signOut();
+      throw new Error("የRecovery Officer ፈቃድ የለዎትም።");
+    }
+
+    return data;
+  },
+
+  async resetDriverPassword(driverUserId, reason) {
+    const { data: { session } } =
+      await window.madaSupabase.auth.getSession();
+
+    if (!session) throw new Error("መጀመሪያ Login አድርግ።");
+
+    const { data, error } =
+      await window.madaSupabase.functions.invoke(
+        "mada-reset-driver-password",
+        {
+          body: {
+            driver_user_id: driverUserId,
+            recovery_reason: reason
+          }
+        }
+      );
+
+    if (error) throw error;
+    return data;
+  },
+
+  async logout() {
+    const { error } = await window.madaSupabase.auth.signOut();
+    if (error) throw error;
+  }
+};
+
+console.log("MADA CONTROL OFFICER AUTH READY");
