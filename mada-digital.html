@@ -2661,6 +2661,91 @@ async function madaRefreshOperatorQueue() {
 }
 </script>
 
+<section style="max-width:450px;margin:25px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የControl Officer መግቢያ</h2>
 
+  <input id="officerEmail" type="email"
+    placeholder="Officer Email"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <input id="officerPassword" type="password"
+    placeholder="Password"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <button onclick="madaOfficerLogin()"
+    style="width:100%;padding:12px;background:#123d70;color:white">
+    Login
+  </button>
+
+  <div id="officerTools" hidden>
+    <hr>
+    <h3>Password Recovery</h3>
+
+    <input id="recoveryDriverId"
+      placeholder="Driver Auth User UUID"
+      style="width:100%;padding:12px;margin:6px 0">
+
+    <input id="recoveryReason"
+      placeholder="የRecovery ምክንያት"
+      style="width:100%;padding:12px;margin:6px 0">
+
+    <button onclick="madaOfficerReset()"
+      style="width:100%;padding:12px;background:#087b45;color:white">
+      Reset Driver Password
+    </button>
+  </div>
+
+  <p id="officerMessage"></p>
+  <pre id="temporaryPassword"></pre>
+</section>
+
+<script>
+async function madaOfficerLogin() {
+  const msg = document.getElementById("officerMessage");
+  msg.textContent = "በመግባት ላይ...";
+
+  try {
+    await window.madaOfficerAuth.login(
+      document.getElementById("officerEmail").value.trim(),
+      document.getElementById("officerPassword").value
+    );
+
+    document.getElementById("officerTools").hidden = false;
+    msg.textContent = "የOfficer Login ተሳክቷል።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaOfficerReset() {
+  const msg = document.getElementById("officerMessage");
+  const output = document.getElementById("temporaryPassword");
+  output.textContent = "";
+
+  try {
+    const driverId =
+      document.getElementById("recoveryDriverId").value.trim();
+    const reason =
+      document.getElementById("recoveryReason").value.trim();
+
+    if (!driverId || reason.length < 5)
+      throw new Error("Driver UUID እና ትክክለኛ ምክንያት አስገባ።");
+
+    const result =
+      await window.madaOfficerAuth.resetDriverPassword(
+        driverId, reason
+      );
+
+    output.textContent =
+      "Temporary Password: " +
+      (result.temporary_password || "Response field not found");
+
+    msg.textContent =
+      "Password Recovery ተሳክቷል። Password አንድ ጊዜ ብቻ አስተላልፍ።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+</script>
 </body>
 </html>
