@@ -112,6 +112,7 @@ window.madaOperator = {
   },
 
   
+  
   async getPendingReservations(terminalCode) {
     const { data, error } = await window.madaSupabase
       .rpc("mada_get_pending_reservations", {
@@ -121,8 +122,7 @@ window.madaOperator = {
     if (error) throw error;
     return data;
   }
-urn data;
-  }
 };
 
 console.log("MADA OPERATOR CONTROL READY");
+
