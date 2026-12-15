@@ -1,6 +1,6 @@
 // MADA DIGITAL - SUPABASE CLOUD CONNECTION
 
-const SUPABASE_URL = "MADA-Digital Project";
+const SUPABASE_URL = "እውነተኛው-Supabase-Project-URL";
 const SUPABASE_KEY = "sb_publishable_DriMFF_fEXDPY-rjO4KQzg_EezutQPX";
 
 const madaSupabase = window.supabase.createClient(
