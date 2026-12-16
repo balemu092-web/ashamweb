@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Attendance</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px}
+main{max-width:650px;margin:auto;background:white;padding:22px;border-radius:12px}
+button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:7px;background:#123c69;color:white}
+#msg{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ መገኘት መዝገብ</h3>
+<p id="staffName">በመጫን ላይ...</p>
+<button onclick="recordAttendance('present')">ሥራ ጀምር / Check In</button>
+<button onclick="recordAttendance('completed')">ሥራ ጨርስ / Check Out</button>
+<p id="msg"></p>
+</main>
+<script>
+const db=window.madaSupabase;
+let userId,departmentId;
+async function init(){
+ const {data:s,error:se}=await db.auth.getSession();
+ if(se)throw se;
+ if(!s.session){location.href="mada-staff-login.html";return;}
+ userId=s.session.user.id;
+ const {data:p,error}=await db.from("mada_staff_profiles")
+ .select("full_name,department_id,staff_status")
+ .eq("user_id",userId).maybeSingle();
+ if(error)throw error;
+ if(!p||p.staff_status!=="active")throw new Error("Active staff only");
+ departmentId=p.department_id;
+ document.getElementById("staffName").textContent="ሰራተኛ: "+p.full_name;
+}
+async function recordAttendance(status){
+ const msg=document.getElementById("msg");
+ msg.textContent="በማስቀመጥ ላይ...";
+ try{
+  const {error}=await db.from("mada_staff_attendance").insert({
+   staff_user_id:userId,
+   department_id:departmentId,
+   attendance_date:new Date().toISOString().slice(0,10),
+   attendance_status:status,
+   recorded_at:new Date().toISOString()
+  });
+  if(error)throw error;
+  msg.textContent="የመገኘት መረጃው ተመዝግቧል።";
+ }catch(e){msg.textContent="ስህተት: "+e.message;}
+}
+init().catch(e=>document.getElementById("msg").textContent=e.message);
+</script>
+</body>
+</html>
