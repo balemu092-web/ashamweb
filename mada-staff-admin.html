@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -5,65 +6,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MADA DIGITAL - Staff Administration</title>
 <style>
-body{font-family:Arial,sans-serif;background:#edf2f7;margin:0;padding:20px}
-.card{max-width:520px;margin:25px auto;background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0002}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#edf2f7;margin:0;padding:20px;color:#263445}
+.card{max-width:540px;margin:25px auto;background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0002}
 h2{color:#123b65;text-align:center}
-input,select,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
-button{background:#123b65;color:white;border:0;font-weight:bold}
-.hidden{display:none}
-#result{background:#e8f5e9;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+input,select,button{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#123b65;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.hidden{display:none!important}
+#message{padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.success{background:#e8f5e9;color:#17632b}
+.error{background:#ffebee;color:#a31818}
+.info{background:#e3f2fd;color:#124b75}
+#result{background:#e8f5e9;color:#17632b;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+
 <div class="card">
 <h2>MADA DIGITAL</h2>
 <p style="text-align:center">የሰራተኞች አስተዳደር / Staff Administration</p>
 
 <div id="loginBox">
 <h3>Super Admin Login</h3>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="adminPassword" type="password" placeholder="Admin Password">
-<button onclick="adminLogin()">Login</button>
+<input id="email" type="email" autocomplete="username" placeholder="Admin Email" required>
+<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin Password" required>
+<button id="loginButton" type="button">Login</button>
 </div>
 
 <div id="adminBox" class="hidden">
 <h3>አዲስ ሰራተኛ መመዝገብ</h3>
 <input id="fullName" placeholder="ሙሉ ስም">
 <input id="username" placeholder="Username (4-30 characters)">
-<input id="phone" placeholder="ስልክ ቁጥር">
+<input id="phone" type="tel" placeholder="ስልክ ቁጥር">
 <input id="digitalId" placeholder="Digital ID Reference">
-
 <select id="department">
 <option value="">የሥራ ክፍል ይምረጡ</option>
 </select>
-
-<button onclick="createStaff()">ሰራተኛ ፍጠር / Create Staff</button>
-<button onclick="logout()" style="background:#777">Logout</button>
+<button id="createButton" type="button">ሰራተኛ ፍጠር / Create Staff</button>
+<button id="logoutButton" type="button" style="background:#777">Logout</button>
 </div>
 
 <div id="result" class="hidden"></div>
-<p id="message"></p>
+<p id="message" class="hidden"></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./cloud.js"></script>
 
 <script>
+"use strict";
+
 const supabase = window.madaSupabase;
 
-function msg(t){
- document.getElementById("message").textContent=t;
+const el = id => document.getElementById(id);
+
+function msg(text,type="info"){
+ const box=el("message");
+ box.textContent=text;
+ box.className=type;
+ box.classList.remove("hidden");
+}
+
+function showResult(text){
+ el("result").textContent=text;
+ el("result").classList.remove("hidden");
 }
 
 async function adminLogin(){
+ const button=el("loginButton");
+
+ if(button.disabled)return;
+
  try{
-  if(!supabase) throw new Error("Supabase connection missing.");
+  button.disabled=true;
+  button.textContent="Checking...";
+  msg("Login በማረጋገጥ ላይ...");
+
+  if(!supabase || !supabase.auth){
+   throw new Error("Supabase connection missing. cloud.js እና Supabase configuration ይፈትሹ።");
+  }
+
+  const email=el("email").value.trim();
+  const password=el("adminPassword").value;
+
+  if(!email || !password){
+   throw new Error("Email እና Password ያስገቡ።");
+  }
 
   const {data,error}=await supabase.auth.signInWithPassword({
-   email:document.getElementById("email").value.trim(),
-   password:document.getElementById("adminPassword").value
+   email:email,
+   password:password
   });
-  if(error) throw error;
+
+  if(error)throw error;
+  if(!data.user)throw new Error("User አልተገኘም።");
 
   const {data:officer,error:officerError}=await supabase
    .from("mada_control_officers")
@@ -71,18 +108,30 @@ async function adminLogin(){
    .eq("user_id",data.user.id)
    .maybeSingle();
 
-  if(officerError) throw officerError;
+  if(officerError)throw officerError;
 
-  if(!officer || !officer.active || officer.officer_role!=="super_admin"){
+  if(!officer || officer.active!==true ||
+     officer.officer_role!=="super_admin"){
    await supabase.auth.signOut();
-   throw new Error("Super Admin ፈቃድ አልተገኘም።");
+   throw new Error("ይህ Email Super Admin ፈቃድ የለውም።");
   }
 
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("adminBox").classList.remove("hidden");
-  await loadDepartments();
-  msg("Super Admin በተሳካ ሁኔታ ገብተዋል።");
- }catch(e){msg("Login Error: "+e.message);}
+  el("loginBox").classList.add("hidden");
+  el("adminBox").classList.remove("hidden");
+  msg("Super Admin Login ተሳክቷል!","success");
+
+  try{
+   await loadDepartments();
+  }catch(e){
+   msg("Login ተሳክቷል፤ Department መጫን ግን አልተሳካም: "+e.message,"error");
+  }
+
+ }catch(e){
+  msg("Login Error: "+(e.message||"Unknown error"),"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Login";
+ }
 }
 
 async function loadDepartments(){
@@ -92,9 +141,9 @@ async function loadDepartments(){
   .eq("active",true)
   .order("department_name");
 
- if(error) throw error;
+ if(error)throw error;
 
- const select=document.getElementById("department");
+ const select=el("department");
  select.innerHTML='<option value="">የሥራ ክፍል ይምረጡ</option>';
 
  (data||[]).forEach(d=>{
@@ -103,18 +152,29 @@ async function loadDepartments(){
   option.textContent=d.department_name;
   select.appendChild(option);
  });
+
+ if(!data || data.length===0){
+  msg("የሥራ ክፍሎች አልተገኙም።","error");
+ }
 }
 
 async function createStaff(){
+ const button=el("createButton");
+
+ if(button.disabled)return;
+
  try{
+  button.disabled=true;
+  button.textContent="በመመዝገብ ላይ...";
+  el("result").classList.add("hidden");
   msg("ሰራተኛው በመመዝገብ ላይ...");
 
   const payload={
-   username:document.getElementById("username").value.trim().toLowerCase(),
-   full_name:document.getElementById("fullName").value.trim(),
-   phone:document.getElementById("phone").value.trim(),
-   digital_id_reference:document.getElementById("digitalId").value.trim(),
-   department_id:document.getElementById("department").value
+   username:el("username").value.trim().toLowerCase(),
+   full_name:el("fullName").value.trim(),
+   phone:el("phone").value.trim(),
+   digital_id_reference:el("digitalId").value.trim(),
+   department_id:el("department").value
   };
 
   if(!payload.username || !payload.full_name ||
@@ -123,36 +183,59 @@ async function createStaff(){
    throw new Error("ሁሉንም መረጃ ይሙሉ።");
   }
 
+  if(!/^[a-z0-9._-]{4,30}$/.test(payload.username)){
+   throw new Error("Username ከ4-30 ቁምፊ እና English small letters/numbers መሆን አለበት።");
+  }
+
   const {data,error}=await supabase.functions.invoke(
    "mada-create-staff-account",
    {body:payload}
   );
 
-  if(error) throw error;
-  if(data?.error) throw new Error(data.error);
-  if(!data?.temporary_password) {
-   throw new Error("Temporary password ከServer አልተመለሰም።");
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+
+  if(!data?.temporary_password || !data?.username || !data?.user_id){
+   throw new Error("የሰራተኛ መረጃ ከServer ሙሉ በሙሉ አልተመለሰም።");
   }
 
-  const result=document.getElementById("result");
-  result.classList.remove("hidden");
-  result.textContent=
+  showResult(
    "ሰራተኛው በተሳካ ሁኔታ ተመዝግቧል!\n\n"+
    "Username: "+data.username+"\n"+
    "Temporary Password: "+data.temporary_password+"\n"+
    "User ID: "+data.user_id+
-   "\n\nይህን Password ለሰራተኛው በደህና ያስረክቡ።";
+   "\n\nይህን Password ለሰራተኛው በደህና ያስረክቡ።"
+  );
 
-  msg("Registration successful.");
+  msg("Registration successful.","success");
+
+  el("fullName").value="";
+  el("username").value="";
+  el("phone").value="";
+  el("digitalId").value="";
+  el("department").value="";
+
  }catch(e){
-  msg("Registration Error: "+e.message);
+  msg("Registration Error: "+(e.message||"Unknown error"),"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="ሰራተኛ ፍጠር / Create Staff";
  }
 }
 
 async function logout(){
- await supabase.auth.signOut();
- location.reload();
+ try{
+  await supabase.auth.signOut();
+  location.reload();
+ }catch(e){
+  msg("Logout Error: "+e.message,"error");
+ }
 }
+
+el("loginButton").addEventListener("click",adminLogin);
+el("createButton").addEventListener("click",createStaff);
+el("logoutButton").addEventListener("click",logout);
 </script>
+
 </body>
 </html>
