@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Staff Home</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px;color:#172033}
+main{max-width:750px;margin:auto}
+header,.item{background:white;padding:20px;border-radius:12px;margin-bottom:14px}
+a,button{display:block;padding:14px;margin:10px 0;background:#123c69;color:white;text-decoration:none;border:0;border-radius:7px;text-align:center}
+button{background:#a11;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ ዳሽቦርድ</h3>
+<p id="welcome">በመጫን ላይ...</p>
+</header>
+<section class="item">
+<a href="mada-staff-profile.html">የግል መረጃ / My Profile</a>
+<a href="mada-staff-my-tasks.html">የተመደቡ ሥራዎች / My Tasks</a>
+<a href="mada-staff-work-report.html">የሥራ ሪፖርት / Work Report</a>
+<a href="mada-staff-password-change.html">የይለፍ ቃል ቀይር</a>
+</section>
+<button id="logout">Logout / ውጣ</button>
+<p id="msg"></p>
+</main>
+<script>
+const db=window.madaSupabase;
+async function start(){
+ const {data:s,error}=await db.auth.getSession();
+ if(error||!s.session){location.href="mada-staff-login.html";return;}
+ const {data:p,error:e}=await db.from("mada_staff_profiles")
+  .select("full_name,staff_status,must_change_password")
+  .eq("user_id",s.session.user.id).maybeSingle();
+ if(e||!p||p.staff_status!=="active"){
+  await db.auth.signOut();location.href="mada-staff-login.html";return;
+ }
+ if(p.must_change_password){location.href="mada-staff-password-change.html";return;}
+ document.getElementById("welcome").textContent="እንኳን ደህና መጡ፣ "+p.full_name;
+}
+document.getElementById("logout").onclick=async()=>{
+ await db.auth.signOut();location.href="mada-staff-login.html";
+};
+start();
+</script>
+</body>
+</html>
