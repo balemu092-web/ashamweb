@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Notifications</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#172033}
+main{max-width:850px;margin:auto}h2{color:#123b68}
+.card{background:white;padding:16px;margin:12px 0;border-radius:10px;box-shadow:0 2px 8px #0001}
+.unread{border-left:5px solid #1675d1}
+button{padding:10px 15px;border:0;border-radius:6px;background:#145da0;color:white}
+small{color:#667085}#status{padding:10px}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ ማሳወቂያዎች / My Notifications</h2>
+<div id="status">በመጫን ላይ...</div>
+<section id="items"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+const statusBox=document.getElementById("status");
+const items=document.getElementById("items");
+
+async function loadNotifications(){
+  const {data:{user},error:authError}=await db.auth.getUser();
+  if(authError||!user){statusBox.textContent="እባክዎ Login ያድርጉ።";return;}
+
+  const {data,error}=await db.from("mada_staff_notifications")
+    .select("*")
+    .eq("recipient_user_id",user.id)
+    .order("created_at",{ascending:false});
+
+  if(error){statusBox.textContent="ማሳወቂያዎችን ማምጣት አልተቻለም: "+error.message;return;}
+  statusBox.textContent=data.length+" ማሳወቂያዎች";
+  items.innerHTML="";
+
+  data.forEach(n=>{
+    const card=document.createElement("article");
+    card.className="card"+(!n.is_read?" unread":"");
+    const title=document.createElement("h3");
+    title.textContent=n.title;
+    const message=document.createElement("p");
+    message.textContent=n.message;
+    const date=document.createElement("small");
+    date.textContent=new Date(n.created_at).toLocaleString();
+    card.append(title,message,date);
+
+    if(!n.is_read){
+      const btn=document.createElement("button");
+      btn.textContent="እንደተነበበ ምልክት አድርግ";
+      btn.onclick=async()=>{
+        const {error}=await db.from("mada_staff_notifications")
+          .update({is_read:true}).eq("id",n.id);
+        if(error) alert(error.message);
+        else loadNotifications();
+      };
+      card.append(document.createElement("br"),btn);
+    }
+    items.append(card);
+  });
+}
+loadNotifications();
+</script>
+</body>
+</html>
