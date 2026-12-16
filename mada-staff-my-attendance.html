@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - My Attendance History</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:850px;margin:auto}.card{background:white;padding:16px;margin:12px 0;border-radius:9px}
+input,button{padding:10px;margin:5px;border:1px solid #ccd3dd;border-radius:6px}
+button{background:#145da0;color:white;border:0}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ የመገኘት ታሪክ</h2>
+<section class="card">
+<label>ከቀን</label><input type="date" id="from">
+<label>እስከ ቀን</label><input type="date" id="to">
+<button onclick="loadHistory()">ፈልግ</button>
+</section>
+<div id="status">በመጫን ላይ...</div>
+<div class="wrap">
+<table>
+<thead><tr><th>ቀን</th><th>ሁኔታ</th><th>ሰዓት</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+<script>
+const db=window.madaSupabase;
+async function loadHistory(){
+ const status=document.getElementById("status");
+ const rows=document.getElementById("rows");
+ rows.innerHTML="";
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){status.textContent="Login ያድርጉ።";return;}
+
+ let q=db.from("mada_staff_attendance")
+  .select("attendance_date,attendance_status,recorded_at")
+  .eq("staff_user_id",user.id)
+  .order("recorded_at",{ascending:false}).limit(500);
+
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+ if(from)q=q.gte("attendance_date",from);
+ if(to)q=q.lte("attendance_date",to);
+
+ const {data,error}=await q;
+ if(error){status.textContent=error.message;return;}
+ (data||[]).forEach(r=>{
+  const tr=document.createElement("tr");
+  [r.attendance_date,r.attendance_status,
+   new Date(r.recorded_at).toLocaleTimeString()].forEach(v=>{
+    const td=document.createElement("td");td.textContent=v;tr.append(td);
+  });
+  rows.append(tr);
+ });
+ status.textContent=(data||[]).length+" የመገኘት መዝገቦች";
+}
+loadHistory();
+</script>
+</body>
+</html>
