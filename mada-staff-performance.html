@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Staff Performance</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:18px}
+main{max-width:700px;margin:auto;background:white;padding:22px;border-radius:12px}
+select,input,textarea,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
+button{background:#123c69;color:white;border:0;border-radius:7px}
+#msg{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ የሥራ አፈጻጸም ግምገማ</h3>
+<form id="reviewForm">
+<label>የሰራተኛ ምረጥ</label>
+<select id="staff" required><option value="">Loading...</option></select>
+<label>የአፈጻጸም ውጤት (1-5)</label>
+<select id="score" required>
+<option value="">ውጤት ምረጥ</option>
+<option value="1">1 - Poor</option>
+<option value="2">2 - Fair</option>
+<option value="3">3 - Good</option>
+<option value="4">4 - Very Good</option>
+<option value="5">5 - Excellent</option>
+</select>
+<label>የግምገማ ማብራሪያ</label>
+<textarea id="comments" rows="5" required></textarea>
+<button id="save">ግምገማ አስቀምጥ</button>
+</form>
+<p id="msg"></p>
+</main>
+<script>
+const db=window.madaSupabase;
+let supervisorId,departmentId;
+async function initialize(){
+ const {data:s,error:se}=await db.auth.getSession();
+ if(se)throw se;
+ if(!s.session){location.href="mada-staff-login.html";return;}
+ supervisorId=s.session.user.id;
+ const {data:p,error}=await db.from("mada_staff_profiles")
+  .select("department_id,staff_status")
+  .eq("user_id",supervisorId).maybeSingle();
+ if(error)throw error;
+ if(!p||p.staff_status!=="active")throw new Error("Active staff only");
+ departmentId=p.department_id;
+ const {data:allowed,error:ae}=await db.rpc(
+  "mada_is_department_supervisor",
+  {target_department_id:departmentId}
+ );
+ if(ae)throw ae;
+ if(!allowed)throw new Error("Supervisor access required");
+ const {data:people,error:pe}=await db.from("mada_staff_profiles")
+  .select("user_id,full_name,username")
+  .eq("department_id",departmentId)
+  .eq("staff_status","active").neq("user_id",supervisorId);
+ if(pe)throw pe;
+ const select=document.getElementById("staff");
+ select.innerHTML='<option value="">ሰራተኛ ይምረጡ</option>';
+ (people||[]).forEach(person=>{
+  const option=document.createElement("option");
+  option.value=person.user_id;
+  option.textContent=person.full_name+" ("+person.username+")";
+  select.appendChild(option);
+ });
+}
+document.getElementById("reviewForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=document.getElementById("save");
+ const msg=document.getElementById("msg");
+ btn.disabled=true;
+ try{
+  const {error}=await db.from("mada_staff_performance_reviews").insert({
+   staff_user_id:document.getElementById("staff").value,
+   department_id:departmentId,
+   reviewed_by:supervisorId,
+   performance_score:Number(document.getElementById("score").value),
+   review_comments:document.getElementById("comments").value.trim(),
+   reviewed_at:new Date().toISOString()
+  });
+  if(error)throw error;
+  msg.textContent="የሥራ አፈጻጸም ግምገማው ተመዝግቧል።";
+  e.target.reset();
+ }catch(err){msg.textContent="ስህተት: "+err.message;}
+ finally{btn.disabled=false;}
+});
+initialize().catch(e=>document.getElementById("msg").textContent=e.message);
+</script>
+</body>
+</html>
