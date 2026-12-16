@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Administration</title>
+<style>
+body{font-family:Arial,sans-serif;background:#edf2f7;margin:0;padding:20px}
+.card{max-width:520px;margin:25px auto;background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0002}
+h2{color:#123b65;text-align:center}
+input,select,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#123b65;color:white;border:0;font-weight:bold}
+.hidden{display:none}
+#result{background:#e8f5e9;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>MADA DIGITAL</h2>
+<p style="text-align:center">የሰራተኞች አስተዳደር / Staff Administration</p>
+
+<div id="loginBox">
+<h3>Super Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="adminPassword" type="password" placeholder="Admin Password">
+<button onclick="adminLogin()">Login</button>
+</div>
+
+<div id="adminBox" class="hidden">
+<h3>አዲስ ሰራተኛ መመዝገብ</h3>
+<input id="fullName" placeholder="ሙሉ ስም">
+<input id="username" placeholder="Username (4-30 characters)">
+<input id="phone" placeholder="ስልክ ቁጥር">
+<input id="digitalId" placeholder="Digital ID Reference">
+
+<select id="department">
+<option value="">የሥራ ክፍል ይምረጡ</option>
+</select>
+
+<button onclick="createStaff()">ሰራተኛ ፍጠር / Create Staff</button>
+<button onclick="logout()" style="background:#777">Logout</button>
+</div>
+
+<div id="result" class="hidden"></div>
+<p id="message"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+
+<script>
+const supabase = window.madaSupabase;
+
+function msg(t){
+ document.getElementById("message").textContent=t;
+}
+
+async function adminLogin(){
+ try{
+  if(!supabase) throw new Error("Supabase connection missing.");
+
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email:document.getElementById("email").value.trim(),
+   password:document.getElementById("adminPassword").value
+  });
+  if(error) throw error;
+
+  const {data:officer,error:officerError}=await supabase
+   .from("mada_control_officers")
+   .select("officer_role,active")
+   .eq("user_id",data.user.id)
+   .maybeSingle();
+
+  if(officerError) throw officerError;
+
+  if(!officer || !officer.active || officer.officer_role!=="super_admin"){
+   await supabase.auth.signOut();
+   throw new Error("Super Admin ፈቃድ አልተገኘም።");
+  }
+
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("adminBox").classList.remove("hidden");
+  await loadDepartments();
+  msg("Super Admin በተሳካ ሁኔታ ገብተዋል።");
+ }catch(e){msg("Login Error: "+e.message);}
+}
+
+async function loadDepartments(){
+ const {data,error}=await supabase
+  .from("mada_staff_departments")
+  .select("id,department_name")
+  .eq("active",true)
+  .order("department_name");
+
+ if(error) throw error;
+
+ const select=document.getElementById("department");
+ select.innerHTML='<option value="">የሥራ ክፍል ይምረጡ</option>';
+
+ (data||[]).forEach(d=>{
+  const option=document.createElement("option");
+  option.value=d.id;
+  option.textContent=d.department_name;
+  select.appendChild(option);
+ });
+}
+
+async function createStaff(){
+ try{
+  msg("ሰራተኛው በመመዝገብ ላይ...");
+
+  const payload={
+   username:document.getElementById("username").value.trim().toLowerCase(),
+   full_name:document.getElementById("fullName").value.trim(),
+   phone:document.getElementById("phone").value.trim(),
+   digital_id_reference:document.getElementById("digitalId").value.trim(),
+   department_id:document.getElementById("department").value
+  };
+
+  if(!payload.username || !payload.full_name ||
+     !payload.phone || !payload.digital_id_reference ||
+     !payload.department_id){
+   throw new Error("ሁሉንም መረጃ ይሙሉ።");
+  }
+
+  const {data,error}=await supabase.functions.invoke(
+   "mada-create-staff-account",
+   {body:payload}
+  );
+
+  if(error) throw error;
+  if(data?.error) throw new Error(data.error);
+  if(!data?.temporary_password) {
+   throw new Error("Temporary password ከServer አልተመለሰም።");
+  }
+
+  const result=document.getElementById("result");
+  result.classList.remove("hidden");
+  result.textContent=
+   "ሰራተኛው በተሳካ ሁኔታ ተመዝግቧል!\n\n"+
+   "Username: "+data.username+"\n"+
+   "Temporary Password: "+data.temporary_password+"\n"+
+   "User ID: "+data.user_id+
+   "\n\nይህን Password ለሰራተኛው በደህና ያስረክቡ።";
+
+  msg("Registration successful.");
+ }catch(e){
+  msg("Registration Error: "+e.message);
+ }
+}
+
+async function logout(){
+ await supabase.auth.signOut();
+ location.reload();
+}
+</script>
+</body>
+</html>
