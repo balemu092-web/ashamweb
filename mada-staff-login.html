@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Portal</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:25px}
+.card{max-width:430px;margin:45px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 18px #0001}
+h2{text-align:center;color:#12345a}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:9px 0;border-radius:7px;border:1px solid #ccc;font-size:16px}
+button{background:#123f70;color:white;border:0;font-weight:bold}
+#message{padding:10px;white-space:pre-wrap}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>MADA DIGITAL</h2>
+<p style="text-align:center">የሰራተኞች መግቢያ / Staff Login</p>
+
+<div id="loginBox">
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="staffLogin()">Login / ግባ</button>
+</div>
+
+<div id="changeBox" class="hidden">
+<h3>አዲስ Password ያስገቡ</h3>
+<input id="newPassword" type="password" placeholder="New Password (8+ characters)">
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+<button onclick="changeStaffPassword()">Password ቀይር</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<h3>እንኳን ወደ MADA DIGITAL በደህና መጡ!</h3>
+<p id="staffName"></p>
+<p>የሰራተኛ Dashboard በቀጣይ ደረጃ ይገነባል።</p>
+<button onclick="staffLogout()">Logout</button>
+</div>
+
+<div id="message"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+
+<script>
+let currentStaff = null;
+
+function showMessage(message) {
+  document.getElementById("message").textContent = message;
+}
+
+async function staffLogin() {
+  try {
+    showMessage("በመግባት ላይ...");
+    const result = await window.madaStaffAuth.login(
+      document.getElementById("username").value,
+      document.getElementById("password").value
+    );
+
+    currentStaff = result.staff;
+    document.getElementById("loginBox").classList.add("hidden");
+
+    if (result.mustChangePassword) {
+      document.getElementById("changeBox").classList.remove("hidden");
+      showMessage("የመጀመሪያ Password መቀየር አለብዎት።");
+    } else {
+      showDashboard();
+    }
+  } catch (error) {
+    showMessage("Login Error: " + error.message);
+  }
+}
+
+async function changeStaffPassword() {
+  try {
+    const p1 = document.getElementById("newPassword").value;
+    const p2 = document.getElementById("confirmPassword").value;
+
+    if (p1 !== p2) {
+      showMessage("Passwords አይመሳሰሉም።");
+      return;
+    }
+
+    await window.madaStaffAuth.changePassword(p1);
+    document.getElementById("changeBox").classList.add("hidden");
+    showDashboard();
+  } catch (error) {
+    showMessage("Password Error: " + error.message);
+  }
+}
+
+function showDashboard() {
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("staffName").textContent =
+    "ሰራተኛ: " + (currentStaff?.full_name || "");
+  showMessage("በተሳካ ሁኔታ ገብተዋል።");
+}
+
+async function staffLogout() {
+  await window.madaStaffAuth.logout();
+  location.reload();
+}
+</script>
+</body>
+</html>
