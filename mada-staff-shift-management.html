@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Shift Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#172033}
+main{max-width:850px;margin:auto}.card{background:white;padding:18px;margin:12px 0;border-radius:10px}
+input,select{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3dd;border-radius:6px}
+button{padding:11px 16px;background:#145da0;color:white;border:0;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+<h2>የሠራተኞች የሥራ ፈረቃ መመደቢያ</h2>
+<div id="status">በመጫን ላይ...</div>
+<section class="card">
+<label>ሠራተኛ ይምረጡ</label>
+<select id="staff"><option value="">ሠራተኛ ይምረጡ</option></select>
+<label>የፈረቃ ስም</label>
+<input id="shiftTitle" placeholder="ለምሳሌ: Morning Shift">
+<label>መጀመሪያ ሰዓት</label>
+<input id="start" type="datetime-local">
+<label>መጨረሻ ሰዓት</label>
+<input id="end" type="datetime-local">
+<button onclick="assignShift()">ፈረቃ መድብ</button>
+</section>
+</main>
+<script>
+const db=window.madaSupabase;
+let user=null;
+
+async function init(){
+ const {data:{user:u}}=await db.auth.getUser();
+ if(!u){document.getElementById("status").textContent="Login ያድርጉ።";return;}
+ user=u;
+
+ const {data:admin,error:adminError}=await db.rpc("mada_is_super_admin");
+ const {data:profile}=await db.from("mada_staff_profiles")
+  .select("department_id").eq("user_id",user.id).maybeSingle();
+
+ if(adminError){document.getElementById("status").textContent=adminError.message;return;}
+ if(admin!==true&&!profile?.department_id){
+  document.getElementById("status").textContent="የክፍል መረጃ አልተገኘም።";return;
+ }
+
+ let query=db.from("mada_staff_profiles")
+  .select("user_id,full_name,department_id")
+  .eq("staff_status","active");
+ if(admin!==true) query=query.eq("department_id",profile.department_id);
+
+ const {data,error}=await query.order("full_name");
+ if(error){document.getElementById("status").textContent=error.message;return;}
+
+ const select=document.getElementById("staff");
+ (data||[]).forEach(s=>{
+  const option=document.createElement("option");
+  option.value=JSON.stringify({id:s.user_id,department:s.department_id});
+  option.textContent=s.full_name;
+  select.append(option);
+ });
+ document.getElementById("status").textContent="የሠራተኞች ዝርዝር ተጭኗል።";
+}
+
+async function assignShift(){
+ const selected=document.getElementById("staff").value;
+ const title=document.getElementById("shiftTitle").value.trim();
+ const start=document.getElementById("start").value;
+ const end=document.getElementById("end").value;
+ if(!selected||!title||!start||!end){alert("ሁሉንም መረጃ ያስገቡ።");return;}
+
+ const staff=JSON.parse(selected);
+ if(new Date(end)<=new Date(start)){alert("የመጨረሻ ሰዓት ከመጀመሪያው በኋላ መሆን አለበት።");return;}
+
+ const {error}=await db.from("mada_staff_shifts").insert({
+  staff_user_id:staff.id,
+  department_id:staff.department,
+  shift_title:title,
+  shift_start:new Date(start).toISOString(),
+  shift_end:new Date(end).toISOString(),
+  assigned_by:user.id
+ });
+ if(error){alert("ስህተት: "+error.message);return;}
+ alert("የሥራ ፈረቃው ተመድቧል።");
+ document.getElementById("shiftTitle").value="";
+}
+init();
+</script>
+</body>
+</html>
