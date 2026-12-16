@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Leave Request</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px}
+main{max-width:600px;margin:auto;background:white;padding:22px;border-radius:12px}
+input,select,textarea,button{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
+button{background:#123c69;color:white;border:0;border-radius:7px}
+</style>
+</head>
+<body>
+<main>
+<h2>MADA DIGITAL</h2>
+<h3>የፈቃድ ጥያቄ</h3>
+<form id="leaveForm">
+<label>የፈቃድ አይነት</label>
+<select id="leaveType" required>
+<option value="">ይምረጡ</option>
+<option value="annual">Annual Leave</option>
+<option value="sick">Sick Leave</option>
+<option value="personal">Personal Leave</option>
+<option value="other">Other</option>
+</select>
+<label>የመጀመሪያ ቀን</label>
+<input type="date" id="startDate" required>
+<label>የመጨረሻ ቀን</label>
+<input type="date" id="endDate" required>
+<label>ምክንያት</label>
+<textarea id="reason" rows="4" required></textarea>
+<button id="send">ጥያቄ ላክ</button>
+</form>
+<p id="msg"></p>
+</main>
+<script>
+const db=window.madaSupabase;
+document.getElementById("leaveForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("msg");
+ const btn=document.getElementById("send");
+ const start=document.getElementById("startDate").value;
+ const end=document.getElementById("endDate").value;
+ if(end<start){msg.textContent="የመጨረሻ ቀን ከመጀመሪያው ቀን በፊት መሆን አይችልም።";return;}
+ btn.disabled=true;
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se)throw se;
+  if(!s.session)throw new Error("Login required");
+  const {data:p,error:pe}=await db.from("mada_staff_profiles")
+   .select("department_id,staff_status")
+   .eq("user_id",s.session.user.id).maybeSingle();
+  if(pe)throw pe;
+  if(!p||p.staff_status!=="active")throw new Error("Active staff only");
+  const {error}=await db.from("mada_staff_leave_requests").insert({
+   staff_user_id:s.session.user.id,
+   department_id:p.department_id,
+   leave_type:document.getElementById("leaveType").value,
+   start_date:start,
+   end_date:end,
+   reason:document.getElementById("reason").value.trim(),
+   request_status:"pending"
+  });
+  if(error)throw error;
+  msg.textContent="የፈቃድ ጥያቄው ተልኳል።";
+  e.target.reset();
+ }catch(err){msg.textContent="ስህተት: "+err.message;}
+ finally{btn.disabled=false;}
+});
+</script>
+</body>
+</html>
