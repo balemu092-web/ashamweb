@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Leave Approval</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:18px}
+main{max-width:900px;margin:auto}
+header,.card{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+button{padding:12px;margin:5px;border:0;border-radius:7px;color:white}
+.approve{background:#15803d}.reject{background:#b91c1c}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የፈቃድ ጥያቄ ማጽደቂያ</h3>
+<button onclick="loadRequests()">Refresh</button>
+</header>
+<div id="requests">Loading...</div>
+</main>
+<script>
+const db=window.madaSupabase;
+let departmentId;
+async function loadRequests(){
+ const box=document.getElementById("requests");
+ box.textContent="በመጫን ላይ...";
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se)throw se;
+  if(!s.session){location.href="mada-staff-login.html";return;}
+  const {data:p,error}=await db.from("mada_staff_profiles")
+   .select("department_id,staff_status")
+   .eq("user_id",s.session.user.id).maybeSingle();
+  if(error)throw error;
+  if(!p||p.staff_status!=="active")throw new Error("Active staff only");
+  departmentId=p.department_id;
+  const {data:allowed,error:ae}=await db.rpc(
+   "mada_is_department_supervisor",
+   {target_department_id:departmentId}
+  );
+  if(ae)throw ae;
+  if(!allowed)throw new Error("Supervisor access required");
+  const {data,error:qe}=await db.from("mada_staff_leave_requests")
+   .select("*").eq("department_id",departmentId)
+   .eq("request_status","pending")
+   .order("created_at",{ascending:false});
+  if(qe)throw qe;
+  box.innerHTML="";
+  if(!data.length){box.textContent="የሚጠብቅ ጥያቄ የለም።";return;}
+  data.forEach(r=>{
+   const card=document.createElement("section");
+   card.className="card";
+   const details=document.createElement("p");
+   details.textContent="Staff: "+r.staff_user_id+
+    " | Type: "+r.leave_type+
+    " | From: "+r.start_date+
+    " | To: "+r.end_date+
+    " | Reason: "+r.reason;
+   card.appendChild(details);
+   ["approved","rejected"].forEach(decision=>{
+    const b=document.createElement("button");
+    b.className=decision==="approved"?"approve":"reject";
+    b.textContent=decision==="approved"?"Approve":"Reject";
+    b.onclick=()=>decide(r.id,decision,b);
+    card.appendChild(b);
+   });
+   box.appendChild(card);
+  });
+ }catch(e){box.textContent="ስህተት: "+e.message;}
+}
+async function decide(id,status,button){
+ if(!confirm("ይህን ውሳኔ ማስቀመጥ ይፈልጋሉ?"))return;
+ button.disabled=true;
+ try{
+  const {data:s}=await db.auth.getSession();
+  const {error}=await db.from("mada_staff_leave_requests")
+   .update({
+    request_status:status,
+    reviewed_by:s.session.user.id,
+    reviewed_at:new Date().toISOString()
+   }).eq("id",id).eq("department_id",departmentId)
+   .eq("request_status","pending");
+  if(error)throw error;
+  await loadRequests();
+ }catch(e){alert("ስህተት: "+e.message);button.disabled=false;}
+}
+loadRequests();
+</script>
+</body>
+</html>
