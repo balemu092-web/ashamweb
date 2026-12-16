@@ -1,7 +1,14 @@
-// MADA DIGITAL - SUPABASE CLOUD CONNECTION
+
+// =====================================================
+// MADA DIGITAL - CENTRAL SUPABASE CLOUD CONNECTION
+// =====================================================
 
 const SUPABASE_URL = "https://bcwclxkufutprxbquidf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_DriMFF_fEXDPY-rjO4KQzg_EezutQPX";
+
+if (!window.supabase) {
+  throw new Error("Supabase library is not loaded. Check the Supabase CDN script.");
+}
 
 const madaSupabase = window.supabase.createClient(
   SUPABASE_URL,
@@ -10,31 +17,42 @@ const madaSupabase = window.supabase.createClient(
 
 window.madaSupabase = madaSupabase;
 
-console.log("Mada Digital Cloud Connected");
+console.log("MADA DIGITAL CLOUD INITIALIZED");
 
-// Connection Test
-async function testMadaCloud() {
-  const { data, error } = await madaSupabase
-    .from("connection_test")
-    .select("*")
-    .limit(1);
+// =====================================================
+// 1. CLOUD CONNECTION TEST
+// =====================================================
 
-  if (error) {
-    console.error("Cloud Error:", error.message);
+window.testMadaCloud = async function () {
+  try {
+    const { data, error } = await madaSupabase
+      .from("connection_test")
+      .select("*")
+      .limit(1);
+
+    if (error) {
+      console.warn("Connection test table unavailable:", error.message);
+      return false;
+    }
+
+    console.log("MADA CLOUD CONNECTION SUCCESSFUL", data);
+    return true;
+  } catch (error) {
+    console.error("Cloud test error:", error.message);
     return false;
   }
+};
 
-  console.log("Mada Digital Cloud Connected Successfully!", data);
-  return true;
-}
+window.testMadaCloud();
 
-testMadaCloud();
-
-// MADA DIGITAL - DRIVER AUTHENTICATION
+// =====================================================
+// 2. DRIVER AUTHENTICATION
+// =====================================================
 
 window.madaDriverAuth = {
+
   async register(fullName, phone, email, password) {
-    const { data, error } = await window.madaSupabase.auth.signUp({
+    const { data, error } = await madaSupabase.auth.signUp({
       email,
       password,
       options: {
@@ -51,7 +69,7 @@ window.madaDriverAuth = {
 
   async login(email, password) {
     const { data, error } =
-      await window.madaSupabase.auth.signInWithPassword({
+      await madaSupabase.auth.signInWithPassword({
         email,
         password
       });
@@ -60,19 +78,22 @@ window.madaDriverAuth = {
 
     const user = data.user;
 
-    const { data: profile } = await window.madaSupabase
-      .from("mada_driver_profiles")
-      .select("user_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
+    const { data: profile, error: profileReadError } =
+      await madaSupabase
+        .from("mada_driver_profiles")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (profileReadError) throw profileReadError;
 
     if (!profile) {
-      const { error: profileError } = await window.madaSupabase
+      const { error: profileError } = await madaSupabase
         .from("mada_driver_profiles")
         .insert({
           user_id: user.id,
-          full_name: user.user_metadata.full_name || "",
-          phone: user.user_metadata.phone || "",
+          full_name: user.user_metadata?.full_name || "",
+          phone: user.user_metadata?.phone || "",
           digital_id_status: "pending"
         });
 
@@ -83,22 +104,25 @@ window.madaDriverAuth = {
   },
 
   async logout() {
-    const { error } = await window.madaSupabase.auth.signOut();
+    const { error } = await madaSupabase.auth.signOut();
     if (error) throw error;
   },
 
   async getSession() {
-    return await window.madaSupabase.auth.getSession();
+    return await madaSupabase.auth.getSession();
   }
 };
 
 console.log("MADA DRIVER AUTH READY");
 
-// MADA DIGITAL - OPERATOR QUEUE CONTROL
+// =====================================================
+// 3. OPERATOR QUEUE CONTROL
+// =====================================================
 
 window.madaOperator = {
+
   async assignQueue(reservationId) {
-    const { data, error } = await window.madaSupabase
+    const { data, error } = await madaSupabase
       .rpc("mada_assign_queue", {
         p_reservation_id: reservationId
       });
@@ -111,10 +135,8 @@ window.madaOperator = {
     };
   },
 
-  
-  
   async getPendingReservations(terminalCode) {
-    const { data, error } = await window.madaSupabase
+    const { data, error } = await madaSupabase
       .rpc("mada_get_pending_reservations", {
         p_terminal_code: terminalCode
       });
@@ -126,11 +148,15 @@ window.madaOperator = {
 
 console.log("MADA OPERATOR CONTROL READY");
 
-// MADA DIGITAL - CONTROL OFFICER AUTH
+// =====================================================
+// 4. CONTROL OFFICER AUTHENTICATION
+// =====================================================
+
 window.madaOfficerAuth = {
+
   async login(email, password) {
     const { data, error } =
-      await window.madaSupabase.auth.signInWithPassword({
+      await madaSupabase.auth.signInWithPassword({
         email,
         password
       });
@@ -138,7 +164,7 @@ window.madaOfficerAuth = {
     if (error) throw error;
 
     const { data: officer, error: officerError } =
-      await window.madaSupabase
+      await madaSupabase
         .from("mada_control_officers")
         .select("officer_role, active")
         .eq("user_id", data.user.id)
@@ -146,23 +172,28 @@ window.madaOfficerAuth = {
 
     if (officerError) throw officerError;
 
-    if (!officer || !officer.active ||
-        !["recovery", "super_admin"].includes(officer.officer_role)) {
-      await window.madaSupabase.auth.signOut();
-      throw new Error("የRecovery Officer ፈቃድ የለዎትም።");
+    if (
+      !officer ||
+      !officer.active ||
+      !["recovery", "super_admin"].includes(officer.officer_role)
+    ) {
+      await madaSupabase.auth.signOut();
+      throw new Error("የControl Officer ፈቃድ የለዎትም።");
     }
 
     return data;
   },
 
   async resetDriverPassword(driverUserId, reason) {
-    const { data: { session } } =
-      await window.madaSupabase.auth.getSession();
+    const { data: sessionData } =
+      await madaSupabase.auth.getSession();
 
-    if (!session) throw new Error("መጀመሪያ Login አድርግ።");
+    if (!sessionData.session) {
+      throw new Error("መጀመሪያ Login ያድርጉ።");
+    }
 
     const { data, error } =
-      await window.madaSupabase.functions.invoke(
+      await madaSupabase.functions.invoke(
         "mada-reset-driver-password",
         {
           body: {
@@ -177,42 +208,58 @@ window.madaOfficerAuth = {
   },
 
   async logout() {
-    const { error } = await window.madaSupabase.auth.signOut();
+    const { error } = await madaSupabase.auth.signOut();
     if (error) throw error;
   }
 };
 
 console.log("MADA CONTROL OFFICER AUTH READY");
-// MADA DIGITAL - STAFF AUTHENTICATION
+
+// =====================================================
+// 5. STAFF AUTHENTICATION
+// =====================================================
+
 window.madaStaffAuth = {
+
   async login(username, password) {
-    const supabase = window.madaSupabase;
-    if (!supabase) throw new Error("Supabase connection missing.");
+    if (!madaSupabase) {
+      throw new Error("Supabase connection missing.");
+    }
 
     const cleanUsername = username.trim().toLowerCase();
-    const internalEmail = `${cleanUsername}@staff.mada.internal`;
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: internalEmail,
-      password
-    });
+    if (!cleanUsername || !password) {
+      throw new Error("Username እና Password ያስገቡ።");
+    }
+
+    const internalEmail =
+      `${cleanUsername}@staff.mada.internal`;
+
+    const { data, error } =
+      await madaSupabase.auth.signInWithPassword({
+        email: internalEmail,
+        password
+      });
 
     if (error) throw error;
 
-    const { data: staff, error: staffError } = await supabase
-      .from("mada_staff_profiles")
-      .select("username, full_name, department_id, staff_status, must_change_password")
-      .eq("user_id", data.user.id)
-      .maybeSingle();
+    const { data: staff, error: staffError } =
+      await madaSupabase
+        .from("mada_staff_profiles")
+        .select(
+          "username, full_name, department_id, staff_status, must_change_password"
+        )
+        .eq("user_id", data.user.id)
+        .maybeSingle();
 
     if (staffError || !staff || staff.staff_status !== "active") {
-      await supabase.auth.signOut();
+      await madaSupabase.auth.signOut();
       throw new Error("የሰራተኛ መለያ አልተፈቀደም።");
     }
 
     return {
       user: data.user,
-      staff,
+      staff: staff,
       mustChangePassword:
         staff.must_change_password === true ||
         data.user.user_metadata?.must_change_password === true
@@ -220,35 +267,76 @@ window.madaStaffAuth = {
   },
 
   async changePassword(newPassword) {
-    if (newPassword.length < 8) {
-      throw new Error("Password ቢያንስ 8 ፊደላት መሆን አለበት።");
+    if (!newPassword || newPassword.length < 8) {
+      throw new Error("Password ቢያንስ 8 ቁምፊዎች መሆን አለበት።");
     }
 
-    const supabase = window.madaSupabase;
+    const { data: sessionData } =
+      await madaSupabase.auth.getSession();
 
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData.session) throw new Error("እባክዎ Login ያድርጉ።");
+    if (!sessionData.session) {
+      throw new Error("እባክዎ Login ያድርጉ።");
+    }
 
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await madaSupabase.auth.updateUser({
       password: newPassword
     });
+
     if (error) throw error;
 
     const { data, error: functionError } =
-      await supabase.functions.invoke(
+      await madaSupabase.functions.invoke(
         "mada-complete-staff-password-change"
       );
 
     if (functionError) throw functionError;
+
     if (!data?.success) {
-      throw new Error(data?.error || "Password change confirmation failed.");
+      throw new Error(
+        data?.error || "Password change confirmation failed."
+      );
     }
 
     return true;
   },
 
   async logout() {
-    const { error } = await window.madaSupabase.auth.signOut();
+    const { error } = await madaSupabase.auth.signOut();
     if (error) throw error;
   }
 };
+
+console.log("MADA STAFF AUTH READY");
+
+// =====================================================
+// 6. AUTH SESSION HELPER
+// =====================================================
+
+window.madaAuthSession = {
+
+  async getCurrentSession() {
+    const { data, error } =
+      await madaSupabase.auth.getSession();
+
+    if (error) throw error;
+    return data.session;
+  },
+
+  async getCurrentUser() {
+    const { data, error } =
+      await madaSupabase.auth.getUser();
+
+    if (error) throw error;
+    return data.user;
+  },
+
+  async logoutAll() {
+    const { error } =
+      await madaSupabase.auth.signOut();
+
+    if (error) throw error;
+    return true;
+  }
+};
+
+console.log("MADA DIGITAL ALL AUTH MODULES READY");
