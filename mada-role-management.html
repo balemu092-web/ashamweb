@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Role Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5f8;margin:0;padding:18px;color:#172033}
+main{max-width:900px;margin:auto;background:white;padding:22px;border-radius:12px}
+h2,h3{color:#123b66}
+label{display:block;font-weight:bold;margin-top:14px}
+input,select,textarea,button{width:100%;padding:12px;margin-top:7px;box-sizing:border-box;border:1px solid #ccd3dc;border-radius:7px}
+button{background:#123b66;color:white;font-weight:bold;cursor:pointer;margin-top:15px}
+button.secondary{background:#526174}
+button.danger{background:#a32929}
+.card{background:#f2f5f8;padding:13px;border-radius:8px;margin-top:12px}
+#status{white-space:pre-wrap;margin-top:14px}
+small{color:#526174}
+</style>
+</head>
+<body>
+<main>
+<h2>የሥልጣንና የኃላፊነት አስተዳደር</h2>
+<p>ዋና አስተዳዳሪው ለሰራተኞች ተጨማሪ የሥራ ኃላፊነት ይሰጣል።</p>
+
+<h3>1. አዲስ ኃላፊነት መፍጠር</h3>
+<label>የኃላፊነት ኮድ (English)</label>
+<input id="roleCode" placeholder="e.g. FINANCE_OFFICER">
+
+<label>የኃላፊነት ስም</label>
+<input id="roleName" placeholder="ለምሳሌ የፋይናንስ ኃላፊ">
+
+<label>መግለጫ</label>
+<textarea id="roleDescription" rows="2" placeholder="የሥራ ኃላፊነቱን ይግለጹ"></textarea>
+
+<button id="createRole">ኃላፊነት ፍጠር</button>
+
+<hr>
+
+<h3>2. ኃላፊነት ለሰራተኛ መስጠት</h3>
+<label>ሰራተኛ ይምረጡ</label>
+<select id="person"><option value="">ሰራተኛ ይምረጡ</option></select>
+
+<label>ኃላፊነት ይምረጡ</label>
+<select id="role"><option value="">ኃላፊነት ይምረጡ</option></select>
+
+<button id="assignRole">ኃላፊነት ስጥ</button>
+
+<hr>
+
+<h3>3. የተሰጡ ኃላፊነቶች</h3>
+<button class="secondary" id="refresh">ዝርዝሩን አድስ</button>
+<div id="assignments"></div>
+
+<div id="status"></div>
+</main>
+
+<script>
+const db=window.madaSupabase;
+const statusBox=document.getElementById("status");
+const person=document.getElementById("person");
+const role=document.getElementById("role");
+const assignments=document.getElementById("assignments");
+let admin=false;
+
+function msg(t){statusBox.textContent=t;}
+
+async function start(){
+  if(!db){msg("cloud.js የSupabase ግንኙነት አልተገኘም።");return;}
+
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user){msg("መጀመሪያ Super Admin Login ያድርጉ።");return;}
+
+  const {data:officer,error:oe}=await db
+    .from("mada_control_officers")
+    .select("officer_role,active")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(oe||!officer||!officer.active||officer.officer_role!=="super_admin"){
+    msg("ይህን ገጽ Super Admin ብቻ ሊጠቀም ይችላል።");
+    return;
+  }
+
+  admin=true;
+  await loadPeople();
+  await loadRoles();
+  await loadAssignments();
+}
+
+async function loadPeople(){
+  const {data,error}=await db.from("mada_staff_profiles")
+    .select("user_id,username,full_name")
+    .eq("staff_status","active")
+    .order("full_name");
+
+  if(error){msg("ሰራተኞችን ማንበብ አልተቻለም፦ "+error.message);return;}
+
+  person.innerHTML='<option value="">ሰራተኛ ይምረጡ</option>';
+  (data||[]).forEach(p=>{
+    person.add(new Option(p.full_name+" ("+p.username+")",p.user_id));
+  });
+}
+
+async function loadRoles(){
+  const {data,error}=await db.from("mada_role_definitions")
+    .select("id,role_code,role_name,active")
+    .order("role_name");
+
+  if(error){msg("ኃላፊነቶችን ማንበብ አልተቻለም፦ "+error.message);return;}
+
+  role.innerHTML='<option value="">ኃላፊነት ይምረጡ</option>';
+  (data||[]).filter(r=>r.active).forEach(r=>{
+    role.add(new Option(r.role_name+" ("+r.role_code+")",r.id));
+  });
+}
+
+async function createRole(){
+  if(!admin)return;
+
+  const code=document.getElementById("roleCode").value.trim().toUpperCase();
+  const name=document.getElementById("roleName").value.trim();
+  const description=document.getElementById("roleDescription").value.trim();
+
+  if(!/^[A-Z0-9_]{3,60}$/.test(code)||!name){
+    msg("ትክክለኛ የኃላፊነት ኮድና ስም ያስገቡ።");
+    return;
+  }
+
+  const {data:{user}}=await db.auth.getUser();
+
+  const {error}=await db.from("mada_role_definitions").insert({
+    role_code:code,
+    role_name:name,
+    description:description,
+    created_by:user.id
+  });
+
+  if(error){msg("አልተፈጠረም፦ "+error.message);return;}
+
+  msg("አዲሱ ኃላፊነት ተፈጥሯል።");
+  document.getElementById("roleCode").value="";
+  document.getElementById("roleName").value="";
+  document.getElementById("roleDescription").value="";
+  await loadRoles();
+}
+
+async function assignRole(){
+  if(!admin)return;
+
+  const userId=person.value;
+  const roleId=role.value;
+
+  if(!userId||!roleId){
+    msg("ሰራተኛና ኃላፊነት ይምረጡ።");
+    return;
+  }
+
+  const {data:{user}}=await db.auth.getUser();
+
+  const {data:existing,error:checkError}=await db
+    .from("mada_user_role_assignments")
+    .select("id,active")
+    .eq("user_id",userId)
+    .eq("role_id",roleId)
+    .maybeSingle();
+
+  if(checkError){msg("ምደባውን ማረጋገጥ አልተቻለም፦ "+checkError.message);return;}
+
+  let result;
+
+  if(existing){
+    result=await db.from("mada_user_role_assignments")
+      .update({active:true,assigned_by:user.id,assigned_at:new Date().toISOString()})
+      .eq("id",existing.id);
+  }else{
+    result=await db.from("mada_user_role_assignments")
+      .insert({
+        user_id:userId,
+        role_id:roleId,
+        assigned_by:user.id,
+        active:true
+      });
+  }
+
+  if(result.error){msg("ምደባ አልተሳካም፦ "+result.error.message);return;}
+
+  msg("ኃላፊነቱ ተሰጥቷል።");
+  await loadAssignments();
+}
+
+async function loadAssignments(){
+  if(!admin)return;
+
+  const {data,error}=await db.from("mada_user_role_assignments")
+    .select("id,user_id,role_id,active,assigned_at")
+    .order("assigned_at",{ascending:false});
+
+  if(error){assignments.textContent="ስህተት፦ "+error.message;return;}
+
+  const userIds=[...new Set((data||[]).map(x=>x.user_id))];
+  const roleIds=[...new Set((data||[]).map(x=>x.role_id))];
+
+  let people={},roles={};
+
+  if(userIds.length){
+    const {data:ps}=await db.from("mada_staff_profiles")
+      .select("user_id,full_name,username").in("user_id",userIds);
+    (ps||[]).forEach(p=>people[p.user_id]=p);
+  }
+
+  if(roleIds.length){
+    const {data:rs}=await db.from("mada_role_definitions")
+      .select("id,role_name,role_code").in("id",roleIds);
+    (rs||[]).forEach(r=>roles[r.id]=r);
+  }
+
+  assignments.innerHTML="";
+
+  if(!data||!data.length){
+    assignments.textContent="እስካሁን ኃላፊነት አልተሰጠም።";
+    return;
+  }
+
+  data.forEach(a=>{
+    const p=people[a.user_id],r=roles[a.role_id];
+    const div=document.createElement("div");
+    div.className="card";
+
+    const title=document.createElement("strong");
+    title.textContent=(p?p.full_name+" ("+p.username+")":a.user_id)+
+      " — "+(r?r.role_name:"የተሰረዘ ኃላፊነት");
+
+    const state=document.createElement("p");
+    state.textContent=a.active?"ሁኔታ፦ ንቁ":"ሁኔታ፦ ቦዝኗል";
+
+    div.append(title,state);
+
+    if(a.active){
+      const btn=document.createElement("button");
+      btn.className="danger";
+      btn.textContent="ኃላፊነቱን ንጠቅ";
+      btn.onclick=()=>deactivate(a.id);
+      div.appendChild(btn);
+    }
+
+    assignments.appendChild(div);
+  });
+}
+
+async function deactivate(id){
+  if(!admin)return;
+  if(!confirm("ይህን ኃላፊነት መንጠቅ ይፈልጋሉ?"))return;
+
+  const {error}=await db.from("mada_user_role_assignments")
+    .update({active:false}).eq("id",id);
+
+  msg(error?"ስህተት፦ "+error.message:"ኃላፊነቱ ተነጥቋል።");
+  await loadAssignments();
+}
+
+document.getElementById("createRole").onclick=createRole;
+document.getElementById("assignRole").onclick=assignRole;
+document.getElementById("refresh").onclick=loadAssignments;
+
+start();
+</script>
+</body>
+</html>
