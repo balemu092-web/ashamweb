@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#18283b}
+.wrap{max-width:900px;margin:auto}
+header{background:#102b50;color:white;padding:22px;border-radius:12px;margin-bottom:18px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:16px}
+h2{color:#164c7d;margin-top:0}
+input,select,button{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
+button{background:#145b9d;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#message{display:none;padding:12px;border-radius:8px;margin-bottom:14px;white-space:pre-wrap}
+.ok{background:#e0f5e7;color:#176438}
+.err{background:#ffe6e6;color:#9b2020}
+.small{font-size:13px;color:#66758a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>MADA DIGITAL</h1>
+<h3>ዋና አስተዳዳሪ - የሰራተኛ ምዝገባ</h3>
+<div>Super Admin Staff Registration</div>
+</header>
+
+<div id="message"></div>
+
+<section class="card">
+<h2>የሰራተኛ የግል መረጃ</h2>
+
+<label>ሙሉ ስም</label>
+<input id="fullName" placeholder="የሰራተኛው ሙሉ ስም">
+
+<label>የስራ መለያ / Username</label>
+<input id="username" placeholder="ለምሳሌ mada_staff_001">
+
+<label>ስልክ ቁጥር</label>
+<input id="phone" type="tel" placeholder="+251...">
+
+<label>Digital ID ማጣቀሻ ቁጥር</label>
+<input id="digitalId" placeholder="Digital ID Reference">
+
+<label>የስራ ክፍል</label>
+<select id="department">
+<option value="">ክፍል ምረጥ</option>
+</select>
+
+<p class="small">
+ማሳሰቢያ፦ ይህ ቅጽ የሰራተኛ መረጃን ያስገባል።
+የመግቢያ መለያና የመጀመሪያ የይለፍ ቃል በተለየ ደህንነቱ በተጠበቀ ሂደት ይሰጣሉ።
+</p>
+
+<button id="registerBtn" onclick="registerStaff()">የምዝገባ መረጃ አስቀምጥ</button>
+</section>
+</div>
+
+<script>
+const db=window.madaSupabase;
+let currentUser=null;
+
+function showMessage(text,error=false){
+ const el=document.getElementById("message");
+ el.textContent=text;
+ el.className=error?"err":"ok";
+ el.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function start(){
+ try{
+  if(!db)throw new Error("cloud.js አልተገናኘም።");
+
+  const {data,error}=await db.auth.getUser();
+  if(error||!data.user)throw new Error("መጀመሪያ Login ያድርጉ።");
+  currentUser=data.user;
+
+  const {data:admin,error:adminError}=await db
+   .from("mada_control_officers")
+   .select("officer_role,active")
+   .eq("user_id",currentUser.id)
+   .eq("active",true)
+   .maybeSingle();
+
+  if(adminError)throw adminError;
+  if(!admin||admin.officer_role!=="super_admin")
+   throw new Error("ይህን ገጽ Super Admin ብቻ መጠቀም ይችላል።");
+
+  const {data:departments,error:deptError}=await db
+   .from("mada_staff_departments")
+   .select("id,department_name,active")
+   .eq("active",true)
+   .order("department_name");
+
+  if(deptError)throw deptError;
+
+  const select=document.getElementById("department");
+  (departments||[]).forEach(d=>{
+   const option=document.createElement("option");
+   option.value=d.id;
+   option.textContent=d.department_name;
+   select.appendChild(option);
+  });
+ }catch(e){
+  showMessage(e.message,true);
+ }
+}
+
+async function registerStaff(){
+ const full_name=document.getElementById("fullName").value.trim();
+ const username=document.getElementById("username").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const digital_id_reference=document.getElementById("digitalId").value.trim();
+ const department_id=document.getElementById("department").value;
+
+ if(!full_name||!username||!phone||!digital_id_reference||!department_id){
+  showMessage("ሁሉንም መረጃ ይሙሉ።",true);
+  return;
+ }
+
+ if(!/^[a-zA-Z0-9._-]{3,40}$/.test(username)){
+  showMessage("Username ቢያንስ 3 ፊደል ይኑረው።",true);
+  return;
+ }
+
+ const btn=document.getElementById("registerBtn");
+ btn.disabled=true;
+
+ try{
+  const {error}=await db.from("mada_staff_profiles").insert({
+   user_id:currentUser.id,
+   username,
+   full_name,
+   phone,
+   digital_id_reference,
+   digital_id_status:"pending",
+   department_id,
+   staff_status:"pending",
+   must_change_password:true,
+   created_by:currentUser.id
+  });
+
+  if(error)throw error;
+
+  showMessage("የሰራተኛ መረጃ ተመዝግቧል። Digital ID ማረጋገጫ ይጠብቃል።");
+
+  document.getElementById("fullName").value="";
+  document.getElementById("username").value="";
+  document.getElementById("phone").value="";
+  document.getElementById("digitalId").value="";
+  document.getElementById("department").value="";
+ }catch(e){
+  showMessage("ምዝገባው አልተሳካም፦ "+e.message,true);
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+start();
+</script>
+</body>
+</html>
