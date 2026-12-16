@@ -10,10 +10,12 @@
 <style>
 body{font-family:Arial,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#172033}
 main{max-width:850px;margin:auto;background:white;padding:22px;border-radius:12px}
-h2{color:#123b66}label{display:block;margin-top:14px;font-weight:bold}
+h2{color:#123b66}
+label{display:block;margin-top:14px;font-weight:bold}
 input,select,button{width:100%;padding:12px;margin-top:7px;box-sizing:border-box;border:1px solid #ccd3dc;border-radius:7px}
 button{background:#123b66;color:white;font-weight:bold;cursor:pointer;margin-top:18px}
 button.secondary{background:#526174}
+button:disabled{opacity:.5;cursor:not-allowed}
 .item{padding:12px;background:#f2f5f8;margin-top:10px;border-radius:8px}
 #status{margin-top:15px;white-space:pre-wrap}
 </style>
@@ -21,13 +23,17 @@ button.secondary{background:#526174}
 <body>
 <main>
 <h2>የክፍል ኃላፊ መመደቢያ</h2>
-<p>የክፍል ኃላፊዎችን ከሚመሩት የሰራተኛ ክፍል ጋር ያገናኙ።</p>
+<p>ንቁ ሰራተኛን ከሚመራው ክፍል ጋር ያገናኙ።</p>
 
 <label>የክፍል ምርጫ</label>
-<select id="department"><option value="">ክፍል ይምረጡ</option></select>
+<select id="department">
+<option value="">ክፍል ይምረጡ</option>
+</select>
 
 <label>የሰራተኛ ስም / Username</label>
-<select id="staff"><option value="">ሰራተኛ ይምረጡ</option></select>
+<select id="staff">
+<option value="">ሰራተኛ ይምረጡ</option>
+</select>
 
 <button id="assign">ኃላፊ መድብ</button>
 <button class="secondary" id="refresh">የተመደቡ ኃላፊዎችን አሳይ</button>
@@ -37,74 +43,145 @@ button.secondary{background:#526174}
 </main>
 
 <script>
-const db = window.madaSupabase;
-const statusBox = document.getElementById("status");
-const department = document.getElementById("department");
-const staff = document.getElementById("staff");
-const assignments = document.getElementById("assignments");
+const db=window.madaSupabase;
+const statusBox=document.getElementById("status");
+const department=document.getElementById("department");
+const staff=document.getElementById("staff");
+const assignments=document.getElementById("assignments");
+
+let authorized=false;
+
+function message(text){
+  statusBox.textContent=text;
+}
 
 async function start(){
-  if(!db){statusBox.textContent="Supabase connection missing. cloud.js ይፈትሹ።";return;}
-  const {data:{user},error}=await db.auth.getUser();
-  if(error || !user){statusBox.textContent="እባክዎ Super Admin Login ያድርጉ።";return;}
-
-  const {data:officer,error:oe}=await db.from("mada_control_officers")
-    .select("officer_role,active").eq("user_id",user.id).maybeSingle();
-
-  if(oe || !officer || !officer.active || officer.officer_role!=="super_admin"){
-    statusBox.textContent="ይህን ገጽ Super Admin ብቻ ሊጠቀም ይችላል።";
+  if(!db){
+    message("Supabase connection missing። cloud.js ይፈትሹ።");
     return;
   }
 
+  const {data:{user},error}=await db.auth.getUser();
+
+  if(error||!user){
+    message("እባክዎ Super Admin Login ያድርጉ።");
+    return;
+  }
+
+  const {data:officer,error:oe}=await db
+    .from("mada_control_officers")
+    .select("officer_role,active")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(oe||!officer||!officer.active||
+     officer.officer_role!=="super_admin"){
+    message("ይህን ገጽ Super Admin ብቻ ሊጠቀም ይችላል።");
+    return;
+  }
+
+  authorized=true;
   await loadDepartments();
   await loadStaff();
   await loadAssignments();
 }
 
 async function loadDepartments(){
-  const {data,error}=await db.from("mada_staff_departments")
-    .select("id,department_name").eq("active",true).order("department_name");
-  if(error){statusBox.textContent=error.message;return;}
+  const {data,error}=await db
+    .from("mada_staff_departments")
+    .select("id,department_name")
+    .order("department_name");
+
+  if(error){
+    message("የክፍል ዝርዝር ስህተት፦ "+error.message);
+    return;
+  }
+
   department.innerHTML='<option value="">ክፍል ይምረጡ</option>';
-  (data||[]).forEach(d=>department.add(new Option(d.department_name,d.id)));
+
+  (data||[]).filter(d=>d.active).forEach(d=>{
+    department.add(new Option(d.department_name,d.id));
+  });
 }
 
 async function loadStaff(){
-  const {data,error}=await db.from("mada_staff_profiles")
+  const {data,error}=await db
+    .from("mada_staff_profiles")
     .select("user_id,username,full_name,department_id")
-    .eq("staff_status","active").order("full_name");
-  if(error){statusBox.textContent=error.message;return;}
+    .eq("staff_status","active")
+    .order("full_name");
+
+  if(error){
+    message("የሰራተኛ ዝርዝር ስህተት፦ "+error.message);
+    return;
+  }
+
   staff.innerHTML='<option value="">ሰራተኛ ይምረጡ</option>';
+
   (data||[]).forEach(s=>{
-    const option=new Option(`${s.full_name} (${s.username})`,s.user_id);
+    const option=new Option(
+      `${s.full_name} (${s.username})`,
+      s.user_id
+    );
     option.dataset.department=s.department_id||"";
     staff.add(option);
   });
 }
 
 async function loadAssignments(){
-  const {data,error}=await db.from("mada_staff_department_supervisors")
-    .select("id,department_id,supervisor_user_id,active");
-  if(error){assignments.textContent="መዝገቡን ማንበብ አልተቻለም፦ "+error.message;return;}
+  const {data,error}=await db
+    .from("mada_staff_department_supervisors")
+    .select("id,department_id,supervisor_user_id,active")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    assignments.textContent="ምደባዎችን ማንበብ አልተቻለም፦ "+error.message;
+    return;
+  }
+
+  const {data:depts}=await db
+    .from("mada_staff_departments")
+    .select("id,department_name");
 
   const ids=[...new Set((data||[]).map(x=>x.supervisor_user_id))];
   let people={};
+
   if(ids.length){
-    const {data:profiles}=await db.from("mada_staff_profiles")
-      .select("user_id,full_name,username").in("user_id",ids);
+    const {data:profiles,error:pe}=await db
+      .from("mada_staff_profiles")
+      .select("user_id,full_name,username")
+      .in("user_id",ids);
+
+    if(pe){
+      message("የኃላፊ ስም ማንበብ አልተቻለም፦ "+pe.message);
+    }
+
     (profiles||[]).forEach(p=>people[p.user_id]=p);
   }
-  const depts={};
-  [...department.options].forEach(o=>{if(o.value)depts[o.value]=o.text;});
+
+  const deptNames={};
+  (depts||[]).forEach(d=>deptNames[d.id]=d.department_name);
 
   assignments.innerHTML="<h3>የአሁኑ የኃላፊ ምደባዎች</h3>";
-  (data||[]).forEach(a=>{
+
+  if(!data||!data.length){
+    assignments.innerHTML+="<p>እስካሁን የተመደበ ኃላፊ የለም።</p>";
+    return;
+  }
+
+  data.forEach(a=>{
     const p=people[a.supervisor_user_id];
     const div=document.createElement("div");
     div.className="item";
-    div.textContent=(depts[a.department_id]||"ክፍል")+" — "+
-      (p ? `${p.full_name} (${p.username})` : a.supervisor_user_id)+
-      (a.active?" — ንቁ":" — ቦዝኗል");
+
+    div.append(
+      document.createTextNode(
+        (deptNames[a.department_id]||"ያልታወቀ ክፍል")+" — "+
+        (p?`${p.full_name} (${p.username})`:a.supervisor_user_id)+
+        (a.active?" — ንቁ":" — ቦዝኗል")
+      )
+    );
+
     if(a.active){
       const btn=document.createElement("button");
       btn.className="secondary";
@@ -112,39 +189,106 @@ async function loadAssignments(){
       btn.onclick=()=>deactivate(a.id);
       div.appendChild(btn);
     }
+
     assignments.appendChild(div);
   });
 }
 
-document.getElementById("assign").onclick=async()=>{
-  const dept=department.value, person=staff.value;
-  if(!dept||!person){statusBox.textContent="ክፍልና ሰራተኛ ይምረጡ።";return;}
+async function assignSupervisor(){
+  if(!authorized)return;
 
-  const {data:profile,error:pe}=await db.from("mada_staff_profiles")
-    .select("department_id").eq("user_id",person).single();
-  if(pe){statusBox.textContent=pe.message;return;}
-  if(profile.department_id!==dept){
-    statusBox.textContent="የተመረጠው ሰራተኛ በዚህ ክፍል አልተመዘገበም።";
+  const dept=department.value;
+  const person=staff.value;
+
+  if(!dept||!person){
+    message("ክፍልና ሰራተኛ ይምረጡ።");
     return;
   }
 
-  const {error}=await db.from("mada_staff_department_supervisors")
-    .upsert({department_id:dept,supervisor_user_id:person,active:true},
-    {onConflict:"department_id,supervisor_user_id"});
-  if(error){statusBox.textContent="ስህተት፦ "+error.message;return;}
-  statusBox.textContent="የክፍል ኃላፊው ተመድቧል።";
-  await loadAssignments();
-};
+  const selected=staff.options[staff.selectedIndex];
 
-async function deactivate(id){
-  if(!confirm("ይህን የኃላፊ ምደባ ማቦዘን ይፈልጋሉ?"))return;
-  const {error}=await db.from("mada_staff_department_supervisors")
-    .update({active:false}).eq("id",id);
-  statusBox.textContent=error?"ስህተት፦ "+error.message:"ምደባው ቦዝኗል።";
+  if(selected.dataset.department!==dept){
+    message("የተመረጠው ሰራተኛ በዚህ ክፍል አልተመዘገበም።");
+    return;
+  }
+
+  // ይህ ክፍል ሌላ ንቁ ኃላፊ እንዳለው ይፈትሻል።
+  const {data:existing,error:ee}=await db
+    .from("mada_staff_department_supervisors")
+    .select("id,supervisor_user_id")
+    .eq("department_id",dept)
+    .eq("active",true);
+
+  if(ee){
+    message("የኃላፊ ምደባ ምርመራ ስህተት፦ "+ee.message);
+    return;
+  }
+
+  if((existing||[]).some(x=>x.supervisor_user_id!==person)){
+    message("ይህ ክፍል ቀድሞውኑ ንቁ ኃላፊ አለው። መጀመሪያ ያንን ምደባ አቦዝን።");
+    return;
+  }
+
+  const {data:old,error:oe}=await db
+    .from("mada_staff_department_supervisors")
+    .select("id,active")
+    .eq("department_id",dept)
+    .eq("supervisor_user_id",person)
+    .maybeSingle();
+
+  if(oe){
+    message("የቀድሞ ምደባ ምርመራ ስህተት፦ "+oe.message);
+    return;
+  }
+
+  let result;
+
+  if(old){
+    result=await db
+      .from("mada_staff_department_supervisors")
+      .update({active:true})
+      .eq("id",old.id);
+  }else{
+    result=await db
+      .from("mada_staff_department_supervisors")
+      .insert({
+        department_id:dept,
+        supervisor_user_id:person,
+        active:true
+      });
+  }
+
+  if(result.error){
+    message("ስህተት፦ "+result.error.message);
+    return;
+  }
+
+  message("የክፍል ኃላፊው በተሳካ ሁኔታ ተመድቧል።");
   await loadAssignments();
 }
 
+async function deactivate(id){
+  if(!authorized)return;
+
+  if(!confirm("ይህን የኃላፊ ምደባ ማቦዘን ይፈልጋሉ?"))return;
+
+  const {error}=await db
+    .from("mada_staff_department_supervisors")
+    .update({active:false})
+    .eq("id",id);
+
+  if(error){
+    message("ስህተት፦ "+error.message);
+  }else{
+    message("ምደባው ቦዝኗል።");
+  }
+
+  await loadAssignments();
+}
+
+document.getElementById("assign").onclick=assignSupervisor;
 document.getElementById("refresh").onclick=loadAssignments;
+
 start();
 </script>
 </body>
