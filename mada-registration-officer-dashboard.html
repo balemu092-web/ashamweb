@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA - Registration Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;margin:0;padding:18px;color:#172033}
+main{max-width:1100px;margin:auto}
+header,.staff{background:white;padding:18px;border-radius:12px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
+h2{color:#123c69}
+button{border:0;border-radius:7px;padding:11px 15px;color:white;font-weight:bold;cursor:pointer;margin:5px}
+.verify{background:#15803d}.reject{background:#b91c1c}.refresh{background:#123c69}
+.staff p{margin:8px 0;overflow-wrap:anywhere}
+.status{font-weight:bold;color:#b45309}
+#message{white-space:pre-wrap;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኞች Digital ID ማረጋገጫ</h3>
+<p>Registration Officer Dashboard</p>
+<button class="refresh" onclick="loadStaff()">Refresh / አድስ</button>
+</header>
+<div id="message"></div>
+<div id="staffList">በመጫን ላይ...</div>
+</main>
+
+<script>
+const db = window.madaSupabase;
+const list = document.getElementById("staffList");
+const message = document.getElementById("message");
+
+async function loadStaff(){
+  list.textContent = "በመጫን ላይ...";
+  message.textContent = "";
+
+  try{
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!sessionData.session) throw new Error("በመጀመሪያ Login ያድርጉ።");
+
+    const {data:officer,error:officerError}=await db
+      .from("mada_control_officers")
+      .select("officer_role,active")
+      .eq("user_id",sessionData.session.user.id)
+      .eq("active",true)
+      .maybeSingle();
+
+    if(officerError) throw officerError;
+    if(!officer || !["registration","super_admin"].includes(officer.officer_role)){
+      throw new Error("Registration Officer ፈቃድ ያስፈልጋል።");
+    }
+
+    const {data:staff,error}=await db
+      .from("mada_staff_profiles")
+      .select("user_id,username,full_name,phone,digital_id_reference,digital_id_status,staff_status,department_id,created_at")
+      .neq("staff_status","active")
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    if(!staff || staff.length===0){
+      list.textContent="ማረጋገጫ የሚጠብቅ ሰራተኛ የለም።";
+      return;
+    }
+
+    list.innerHTML="";
+    staff.forEach(person=>{
+      const card=document.createElement("section");
+      card.className="staff";
+
+      const fields=[
+        ["ሙሉ ስም",person.full_name],
+        ["Username",person.username],
+        ["ስልክ",person.phone],
+        ["Digital ID",person.digital_id_reference],
+        ["Digital ID Status",person.digital_id_status],
+        ["Staff Status",person.staff_status],
+        ["Department ID",person.department_id]
+      ];
+
+      fields.forEach(([label,value])=>{
+        const p=document.createElement("p");
+        p.textContent=label+": "+(value||"-");
+        card.appendChild(p);
+      });
+
+      const status=document.createElement("p");
+      status.className="status";
+      status.textContent="ማረጋገጫ ይጠብቃል";
+      card.appendChild(status);
+
+      const verify=document.createElement("button");
+      verify.className="verify";
+      verify.textContent="VERIFY / አረጋግጥ";
+      verify.onclick=()=>decide(person.user_id,"verify",verify);
+
+      const reject=document.createElement("button");
+      reject.className="reject";
+      reject.textContent="REJECT / ውድቅ አድርግ";
+      reject.onclick=()=>decide(person.user_id,"reject",reject);
+
+      card.appendChild(verify);
+      card.appendChild(reject);
+      list.appendChild(card);
+    });
+
+  }catch(e){
+    list.textContent="ስህተት: "+e.message;
+  }
+}
+
+async function decide(staffId,decision,button){
+  const promptText=decision==="verify"
+    ?"Digital ID በአካል አረጋግጠሃል? ሰራተኛው Active ይሆናል።"
+    :"ይህን የDigital ID ማመልከቻ ውድቅ ማድረግ ትፈልጋለህ?";
+
+  if(!confirm(promptText)) return;
+
+  button.disabled=true;
+  message.textContent="በማስኬድ ላይ...";
+
+  try{
+    const {data,error}=await db.functions.invoke("mada-verify-staff",{
+      body:{staff_user_id:staffId,decision}
+    });
+
+    if(error) throw error;
+    if(!data || !data.success) throw new Error(data?.error||"Operation failed");
+
+    message.textContent=data.message;
+    await loadStaff();
+  }catch(e){
+    message.textContent="ስህተት: "+e.message;
+    button.disabled=false;
+  }
+}
+
+loadStaff();
+</script>
+</body>
+</html>
