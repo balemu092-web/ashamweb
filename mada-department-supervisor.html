@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Department Supervisor</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:18px;color:#172033}
+main{max-width:950px;margin:auto}
+header,.panel{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+button{background:#123c69;color:white;padding:12px;border:0;border-radius:7px}
+.item{padding:12px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የክፍል ኃላፊ ዳሽቦርድ</h3>
+<button onclick="loadData()">Refresh</button>
+</header>
+<section class="panel">
+<h3>የክፍሉ ሰራተኞች</h3>
+<div id="staff">Loading...</div>
+</section>
+<section class="panel">
+<h3>የተመደቡ ሥራዎች</h3>
+<div id="tasks">Loading...</div>
+</section>
+<section class="panel">
+<h3>የሥራ ሪፖርቶች</h3>
+<div id="reports">Loading...</div>
+</section>
+</main>
+<script>
+const db=window.madaSupabase;
+function showRows(id,rows){
+ const box=document.getElementById(id);
+ box.innerHTML="";
+ if(!rows||!rows.length){box.textContent="መረጃ የለም።";return;}
+ rows.forEach(row=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=Object.entries(row)
+   .map(([k,v])=>k+": "+(v??"-")).join(" | ");
+  box.appendChild(div);
+ });
+}
+async function loadData(){
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se)throw se;
+  if(!s.session){location.href="mada-staff-login.html";return;}
+  const uid=s.session.user.id;
+
+  const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+   .select("department_id,staff_status")
+   .eq("user_id",uid).maybeSingle();
+  if(pe)throw pe;
+  if(!profile||profile.staff_status!=="active")throw new Error("Active staff only");
+
+  const {data:allowed,error:ae}=await db.rpc(
+   "mada_is_department_supervisor",
+   {target_department_id:profile.department_id}
+  );
+  if(ae)throw ae;
+  if(!allowed)throw new Error("Department Supervisor permission required");
+
+  const [staff,tasks,reports]=await Promise.all([
+   db.from("mada_staff_profiles").select("*")
+    .eq("department_id",profile.department_id),
+   db.from("mada_staff_tasks").select("*")
+    .eq("department_id",profile.department_id),
+   db.from("mada_staff_work_reports").select("*")
+    .eq("department_id",profile.department_id)
+  ]);
+  if(staff.error)throw staff.error;
+  if(tasks.error)throw tasks.error;
+  if(reports.error)throw reports.error;
+
+  showRows("staff",staff.data);
+  showRows("tasks",tasks.data);
+  showRows("reports",reports.data);
+ }catch(e){
+  ["staff","tasks","reports"].forEach(id=>{
+   document.getElementById(id).textContent="ስህተት: "+e.message;
+  });
+ }
+}
+loadData();
+</script>
+</body>
+</html>
