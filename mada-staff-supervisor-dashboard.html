@@ -10,165 +10,141 @@
 <style>
 body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#172033}
 main{max-width:1000px;margin:auto}
-header,.report{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+section,.card{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
 h2{color:#123b66}
-select,button{padding:11px;border-radius:7px;border:1px solid #ccd3dc}
-button{background:#123b66;color:white;cursor:pointer;margin:5px}
-.report p{white-space:pre-wrap}
-.meta{color:#637083;font-size:13px}
-#message{white-space:pre-wrap;margin:12px 0}
+button{padding:11px;background:#123b66;color:white;border:0;border-radius:7px;cursor:pointer}
+#message{white-space:pre-wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 </style>
 </head>
 <body>
 <main>
-<header>
-<h2>የክፍል ኃላፊ Dashboard</h2>
+<section>
+<h2>MADA DIGITAL</h2>
+<h3>የዲፓርትመንት ኃላፊ ዳሽቦርድ</h3>
 <p id="welcome">በመጫን ላይ...</p>
-<button onclick="loadReports()">እንደገና አድስ</button>
-</header>
 <div id="message"></div>
-<section id="reports"></section>
+<button onclick="loadDashboard()">መረጃ አድስ</button>
+</section>
+<div class="grid">
+<section><h3>ሰራተኞች</h3><h2 id="staffCount">0</h2></section>
+<section><h3>የተመደቡ ስራዎች</h3><h2 id="taskCount">0</h2></section>
+<section><h3>የስራ ማሻሻያዎች</h3><h2 id="updateCount">0</h2></section>
+</div>
+<section>
+<h3>የዲፓርትመንት ሰራተኞች</h3>
+<div id="staffList">በመጫን ላይ...</div>
+</section>
+<section>
+<h3>የተመደቡ ስራዎች</h3>
+<div id="taskList">በመጫን ላይ...</div>
+</section>
+<section>
+<h3>የሰራተኞች የስራ ሪፖርቶች</h3>
+<div id="reportList">በመጫን ላይ...</div>
+</section>
 </main>
-
 <script>
 const db=window.madaSupabase;
-const message=document.getElementById("message");
-const reportsBox=document.getElementById("reports");
+let user=null,departmentIds=[];
 
-async function loadReports(){
-  reportsBox.innerHTML="ሪፖርቶች በመጫን ላይ...";
-  const {data,error}=await db.from("mada_staff_work_reports")
-    .select("id,staff_user_id,department_id,report_title,report_details,report_status,submitted_at,supervisor_note")
-    .order("submitted_at",{ascending:false});
-
-  if(error){
-    reportsBox.textContent="ሪፖርቶችን ማምጣት አልተቻለም፦ "+error.message;
-    return;
-  }
-
-  const userIds=[...new Set((data||[]).map(r=>r.staff_user_id))];
-  let staffMap={};
-
-  if(userIds.length){
-    const {data:staff,error:staffError}=await db.from("mada_staff_profiles")
-      .select("user_id,full_name,username")
-      .in("user_id",userIds);
-    if(staffError){
-      reportsBox.textContent="የሰራተኞች መረጃ ስህተት፦ "+staffError.message;
-      return;
-    }
-    (staff||[]).forEach(s=>staffMap[s.user_id]=s);
-  }
-
-  reportsBox.innerHTML="";
-  if(!data || data.length===0){
-    reportsBox.textContent="ለክፍልዎ የቀረበ ሪፖርት የለም።";
-    return;
-  }
-
-  data.forEach(r=>{
-    const person=staffMap[r.staff_user_id];
-    const card=document.createElement("article");
-    card.className="report";
-
-    const title=document.createElement("h3");
-    title.textContent=r.report_title;
-
-    const details=document.createElement("p");
-    details.textContent=r.report_details;
-
-    const meta=document.createElement("div");
-    meta.className="meta";
-    meta.textContent="ሰራተኛ፦ "+
-      (person?person.full_name+" ("+person.username+")":"ያልታወቀ")+
-      " | ቀን፦ "+new Date(r.submitted_at).toLocaleString();
-
-    const status=document.createElement("select");
-    ["pending","in_progress","completed","rejected"].forEach(v=>{
-      const op=new Option({
-        pending:"በመጠባበቅ ላይ",
-        in_progress:"በሥራ ላይ",
-        completed:"ተጠናቋል",
-        rejected:"ተመልሷል"
-      }[v],v);
-      status.add(op);
-    });
-    status.value=r.report_status;
-
-    const note=document.createElement("textarea");
-    note.placeholder="የኃላፊ አስተያየት";
-    note.value=r.supervisor_note||"";
-    note.style="width:100%;min-height:65px;display:block;margin-top:10px;box-sizing:border-box;padding:10px";
-
-    const save=document.createElement("button");
-    save.textContent="ሁኔታውን አስቀምጥ";
-    save.onclick=()=>updateReport(r.id,status.value,note.value,save);
-
-    card.append(title,meta,details,status,note,save);
-    reportsBox.appendChild(card);
-  });
+function show(id,value){
+ document.getElementById(id).textContent=value;
 }
 
-async function updateReport(id,newStatus,note,button){
-  button.disabled=true;
-  const {data:{user}}=await db.auth.getUser();
-  if(!user){
-    message.textContent="Login ጊዜዎ አልቋል።";
-    button.disabled=false;
-    return;
-  }
-
-  const {error}=await db.from("mada_staff_work_reports")
-    .update({
-      report_status:newStatus,
-      supervisor_note:note.trim(),
-      reviewed_by:user.id,
-      reviewed_at:new Date().toISOString()
-    }).eq("id",id);
-
-  button.disabled=false;
-  if(error){
-    message.textContent="ማዘመን አልተቻለም፦ "+error.message;
-    return;
-  }
-  message.textContent="ሪፖርቱ ተዘምኗል።";
-  await loadReports();
+function renderList(id,rows,fields){
+ const box=document.getElementById(id);
+ box.innerHTML="";
+ if(!rows||!rows.length){box.textContent="መረጃ የለም።";return;}
+ rows.forEach(row=>{
+  const card=document.createElement("div");
+  card.className="card";
+  fields.forEach(field=>{
+   const p=document.createElement("p");
+   p.textContent=field+": "+(row[field]??"—");
+   card.appendChild(p);
+  });
+  box.appendChild(card);
+ });
 }
 
 async function initialize(){
-  if(!db){message.textContent="cloud.js ግንኙነት የለም።";return;}
-  const {data:{user},error}=await db.auth.getUser();
-  if(error||!user){message.textContent="በሰራተኛ Login ይግቡ።";return;}
+ if(!db){show("message","cloud.js አልተገናኘም");return;}
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user){show("message","Login ያድርጉ");return;}
+ user=data.user;
 
-  const {data:officer}=await db.from("mada_control_officers")
-    .select("officer_role,active").eq("user_id",user.id).maybeSingle();
+ const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+ .select("full_name,staff_status,must_change_password")
+ .eq("user_id",user.id).maybeSingle();
 
-  const {data:profile}=await db.from("mada_staff_profiles")
-    .select("full_name,staff_status,must_change_password")
-    .eq("user_id",user.id).maybeSingle();
+ if(pe||!profile||profile.staff_status!=="active"||profile.must_change_password){
+ show("message","ንቁ የሰራተኛ መለያ ያስፈልጋል");return;
+ }
 
-  if(!profile || profile.staff_status!=="active" ||
-     profile.must_change_password ||
-     !officer || !officer.active || officer.officer_role!=="super_admin"){
-    // Department supervisors must be staff accounts assigned by Super Admin.
-    const {data:assignments,error:assignmentError}=await db
-      .from("mada_staff_department_supervisors")
-      .select("department_id")
-      .eq("supervisor_user_id",user.id)
-      .eq("active",true);
+ const {data:admin}=await db.from("mada_control_officers")
+ .select("officer_role,active").eq("user_id",user.id).maybeSingle();
 
-    if(assignmentError || !profile || profile.staff_status!=="active" ||
-       profile.must_change_password || !assignments || !assignments.length){
-      message.textContent="ንቁ የክፍል ኃላፊ ፈቃድ አልተገኘም።";
-      return;
-    }
-  }
+ if(admin?.active&&admin.officer_role==="super_admin"){
+ const {data:deps,error:de}=await db.from("mada_staff_departments")
+ .select("id").eq("active",true);
+ if(de){show("message",de.message);return;}
+ departmentIds=(deps||[]).map(d=>d.id);
+ }else{
+ const {data:assignments,error:ae}=await db.from("mada_staff_department_supervisors")
+ .select("department_id").eq("supervisor_user_id",user.id).eq("active",true);
+ if(ae||!assignments?.length){
+ show("message","የዲፓርትመንት ኃላፊ ፈቃድ አልተገኘም");return;
+ }
+ departmentIds=assignments.map(a=>a.department_id);
+ }
 
-  document.getElementById("welcome").textContent=
-    "እንኳን ወደ Dashboard በደህና መጡ፣ "+profile.full_name;
-  await loadReports();
+ show("welcome","እንኳን ደህና መጡ፣ "+profile.full_name);
+ await loadDashboard();
 }
 
+async function loadDashboard(){
+ if(!departmentIds.length)return;
+ show("message","መረጃ በመጫን ላይ...");
+ const {data:staff,error:se}=await db.from("mada_staff_profiles")
+ .select("full_name,username,phone,staff_status")
+ .in("department_id",departmentIds);
+ if(se){show("message",se.message);return;}
+
+ const {data:tasks,error:te}=await db.from("mada_staff_tasks")
+ .select("task_title,task_status,due_date,assigned_to,created_at")
+ .in("department_id",departmentIds)
+ .order("created_at",{ascending:false});
+ if(te){show("message",te.message);return;}
+
+ const {data:reports,error:re}=await db.from("mada_staff_work_reports")
+ .select("*").in("department_id",departmentIds)
+ .order("created_at",{ascending:false});
+ if(re){show("message",re.message);return;}
+
+ const ids=(tasks||[]).map(t=>t.id).filter(Boolean);
+ let updates=[];
+ if(ids.length){
+ const {data,error:ue}=await db.from("mada_staff_task_updates")
+ .select("task_id,staff_user_id,update_details,created_at")
+ .in("task_id",ids);
+ if(ue){show("message",ue.message);return;}
+ updates=data||[];
+ }
+
+ show("staffCount",(staff||[]).length);
+ show("taskCount",(tasks||[]).length);
+ show("updateCount",updates.length);
+
+ renderList("staffList",staff||[],
+ ["full_name","username","phone","staff_status"]);
+ renderList("taskList",tasks||[],
+ ["task_title","task_status","due_date","assigned_to"]);
+ renderList("reportList",reports||[],
+ ["report_title","report_details","staff_user_id","created_at"]);
+
+ show("message","መረጃው ተጭኗል።");
+}
 initialize();
 </script>
 </body>
