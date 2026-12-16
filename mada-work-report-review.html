@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Work Report Review</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:18px}
+main{max-width:900px;margin:auto}
+header,.report{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+button{padding:12px;background:#123c69;color:white;border:0;border-radius:7px}
+.report{overflow-wrap:anywhere;border-left:4px solid #123c69}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የሥራ ሪፖርት ግምገማ</h3>
+<button onclick="loadReports()">Refresh</button>
+</header>
+<div id="reports">Loading...</div>
+</main>
+<script>
+const db=window.madaSupabase;
+
+async function loadReports(){
+ const box=document.getElementById("reports");
+ box.textContent="በመጫን ላይ...";
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se)throw se;
+  if(!s.session){location.href="mada-staff-login.html";return;}
+
+  const {data:p,error:pe}=await db.from("mada_staff_profiles")
+   .select("department_id,staff_status")
+   .eq("user_id",s.session.user.id).maybeSingle();
+  if(pe)throw pe;
+  if(!p||p.staff_status!=="active")throw new Error("Active staff only");
+
+  const {data:allowed,error:ae}=await db.rpc(
+   "mada_is_department_supervisor",
+   {target_department_id:p.department_id}
+  );
+  if(ae)throw ae;
+  if(!allowed)throw new Error("Supervisor permission required");
+
+  const {data,error}=await db.from("mada_staff_work_reports")
+   .select("*")
+   .eq("department_id",p.department_id)
+   .order("created_at",{ascending:false});
+  if(error)throw error;
+
+  box.innerHTML="";
+  if(!data||!data.length){box.textContent="ሪፖርት የለም።";return;}
+  data.forEach(r=>{
+   const card=document.createElement("article");
+   card.className="report";
+   const heading=document.createElement("h3");
+   heading.textContent=r.report_title||"የሥራ ሪፖርት";
+   card.appendChild(heading);
+   const details=document.createElement("p");
+   details.textContent=r.report_details||"";
+   card.appendChild(details);
+   const meta=document.createElement("p");
+   meta.textContent="Staff: "+(r.staff_user_id||"-")+
+    " | Date: "+(r.created_at||"-");
+   card.appendChild(meta);
+   box.appendChild(card);
+  });
+ }catch(e){box.textContent="ስህተት: "+e.message;}
+}
+loadReports();
+</script>
+</body>
+</html>
