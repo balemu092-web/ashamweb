@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Department Shift Overview</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:950px;margin:auto}.card{background:white;padding:15px;margin:12px 0;border-radius:9px}
+input,button{padding:10px;margin:5px;border:1px solid #ccd3dd;border-radius:6px}
+button{background:#145da0;color:white;border:0}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h2>የክፍል የሥራ ፈረቃ ክትትል</h2>
+<section class="card">
+<label>ከቀን</label><input type="date" id="from">
+<label>እስከ ቀን</label><input type="date" id="to">
+<button onclick="loadShifts()">አሳይ</button>
+</section>
+<div id="status">በመጫን ላይ...</div>
+<div class="wrap">
+<table>
+<thead><tr><th>ሠራተኛ</th><th>የፈረቃ ስም</th><th>መጀመሪያ</th><th>መጨረሻ</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+<script>
+const db=window.madaSupabase;
+let permitted=false;
+
+async function init(){
+ const statusBox=document.getElementById("status");
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){statusBox.textContent="Login ያድርጉ።";return;}
+
+ const {data:admin,error:aError}=await db.rpc("mada_is_super_admin");
+ if(aError){statusBox.textContent=aError.message;return;}
+
+ if(admin!==true){
+  const {data:p,error:pError}=await db.from("mada_staff_profiles")
+   .select("department_id").eq("user_id",user.id).maybeSingle();
+  if(pError||!p?.department_id){statusBox.textContent="የክፍል መረጃ አልተገኘም።";return;}
+
+  const {data:isSupervisor,error:sError}=await db.rpc(
+   "mada_is_department_supervisor",
+   {target_department_id:p.department_id}
+  );
+  if(sError||isSupervisor!==true){
+   statusBox.textContent="የክፍል ኃላፊ ወይም Super Admin መሆን ያስፈልጋል።";
+   return;
+  }
+ }
+ permitted=true;
+ await loadShifts();
+}
+
+async function loadShifts(){
+ if(!permitted)return;
+ const statusBox=document.getElementById("status");
+ const rows=document.getElementById("rows");
+ rows.innerHTML="";
+ statusBox.textContent="በመጫን ላይ...";
+
+ let q=db.from("mada_staff_shifts")
+  .select("staff_user_id,shift_title,shift_start,shift_end")
+  .order("shift_start",{ascending:true}).limit(500);
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+ if(from)q=q.gte("shift_start",new Date(from).toISOString());
+ if(to)q=q.lte("shift_start",new Date(to+"T23:59:59").toISOString());
+
+ const {data,error}=await q;
+ if(error){statusBox.textContent=error.message;return;}
+
+ const ids=[...new Set((data||[]).map(x=>x.staff_user_id))];
+ let names={};
+ if(ids.length){
+  const {data:profiles,error:pError}=await db.from("mada_staff_profiles")
+   .select("user_id,full_name").in("user_id",ids);
+  if(pError){statusBox.textContent=pError.message;return;}
+  (profiles||[]).forEach(p=>names[p.user_id]=p.full_name);
+ }
+
+ (data||[]).forEach(s=>{
+  const tr=document.createElement("tr");
+  [
+   names[s.staff_user_id]||"ሠራተኛ",
+   s.shift_title,
+   new Date(s.shift_start).toLocaleString(),
+   new Date(s.shift_end).toLocaleString()
+  ].forEach(v=>{
+   const td=document.createElement("td");td.textContent=v;tr.append(td);
+  });
+  rows.append(tr);
+ });
+ statusBox.textContent=(data||[]).length+" የፈረቃ መዝገቦች";
+}
+init();
+</script>
+</body>
+</html>
