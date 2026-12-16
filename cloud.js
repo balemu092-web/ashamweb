@@ -183,3 +183,72 @@ window.madaOfficerAuth = {
 };
 
 console.log("MADA CONTROL OFFICER AUTH READY");
+// MADA DIGITAL - STAFF AUTHENTICATION
+window.madaStaffAuth = {
+  async login(username, password) {
+    const supabase = window.madaSupabase;
+    if (!supabase) throw new Error("Supabase connection missing.");
+
+    const cleanUsername = username.trim().toLowerCase();
+    const internalEmail = `${cleanUsername}@staff.mada.internal`;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: internalEmail,
+      password
+    });
+
+    if (error) throw error;
+
+    const { data: staff, error: staffError } = await supabase
+      .from("mada_staff_profiles")
+      .select("username, full_name, department_id, staff_status, must_change_password")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+    if (staffError || !staff || staff.staff_status !== "active") {
+      await supabase.auth.signOut();
+      throw new Error("የሰራተኛ መለያ አልተፈቀደም።");
+    }
+
+    return {
+      user: data.user,
+      staff,
+      mustChangePassword:
+        staff.must_change_password === true ||
+        data.user.user_metadata?.must_change_password === true
+    };
+  },
+
+  async changePassword(newPassword) {
+    if (newPassword.length < 8) {
+      throw new Error("Password ቢያንስ 8 ፊደላት መሆን አለበት።");
+    }
+
+    const supabase = window.madaSupabase;
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) throw new Error("እባክዎ Login ያድርጉ።");
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword
+    });
+    if (error) throw error;
+
+    const { data, error: functionError } =
+      await supabase.functions.invoke(
+        "mada-complete-staff-password-change"
+      );
+
+    if (functionError) throw functionError;
+    if (!data?.success) {
+      throw new Error(data?.error || "Password change confirmation failed.");
+    }
+
+    return true;
+  },
+
+  async logout() {
+    const { error } = await window.madaSupabase.auth.signOut();
+    if (error) throw error;
+  }
+};
