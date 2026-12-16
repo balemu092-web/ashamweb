@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Leave History</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:850px;margin:auto}.card{background:white;padding:16px;margin:12px 0;border-radius:9px}
+.state{font-weight:bold;color:#145da0}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ የፈቃድ ታሪክ</h2>
+<div id="status">በመጫን ላይ...</div>
+<section id="history"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+
+async function loadLeaveHistory(){
+ const statusBox=document.getElementById("status");
+ const root=document.getElementById("history");
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){statusBox.textContent="Login ያድርጉ።";return;}
+
+ const {data,error}=await db.from("mada_staff_leave_requests")
+  .select("leave_type,start_date,end_date,reason,request_status,created_at,reviewed_at")
+  .eq("staff_user_id",user.id)
+  .order("created_at",{ascending:false});
+
+ if(error){statusBox.textContent=error.message;return;}
+ root.innerHTML="";
+ statusBox.textContent=(data||[]).length+" የፈቃድ መዝገቦች";
+
+ if(!data||data.length===0){
+  root.textContent="የፈቃድ ታሪክ አልተገኘም።";return;
+ }
+
+ data.forEach(r=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const title=document.createElement("h3");
+  title.textContent=r.leave_type;
+  const dates=document.createElement("p");
+  dates.textContent="ከ "+r.start_date+" እስከ "+r.end_date;
+  const reason=document.createElement("p");
+  reason.textContent="ምክንያት: "+(r.reason||"አልተገለጸም");
+  const state=document.createElement("p");
+  state.className="state";
+  const labels={
+   pending:"በመጠባበቅ ላይ",
+   approved:"ተፈቅዷል",
+   rejected:"ተከልክሏል"
+  };
+  state.textContent="ውሳኔ: "+(labels[r.request_status]||r.request_status);
+  const date=document.createElement("small");
+  date.textContent="የጥያቄ ቀን: "+new Date(r.created_at).toLocaleString();
+  card.append(title,dates,reason,state,date);
+  root.append(card);
+ });
+}
+loadLeaveHistory();
+</script>
+</body>
+</html>
