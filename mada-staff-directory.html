@@ -1,216 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MADA DIGITAL - Staff Directory</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
 <style>
-body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:16px}
-main{max-width:1000px;margin:auto;background:white;padding:20px;border-radius:12px}
-h2{color:#123b65}
-input,select,button{padding:11px;border:1px solid #ccc;border-radius:6px;margin:5px;box-sizing:border-box}
-input{width:65%;max-width:350px}
-button{background:#123b65;color:white;border:0}
-table{width:100%;border-collapse:collapse;margin-top:18px}
-th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;font-size:14px}
-th{background:#123b65;color:white}
-.suspended{color:#b00020;font-weight:bold}
-.active{color:green;font-weight:bold}
-#message{white-space:pre-wrap;margin-top:12px}
-.tablewrap{overflow-x:auto}
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#172033}
+main{max-width:1000px;margin:auto}
+section,.staff{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+h2{color:#123b66}
+input,select,button{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1px solid #ccd3dc;border-radius:7px}
+button{background:#123b66;color:white;font-weight:bold;cursor:pointer}
+.staff{border-left:5px solid #123b66}
+#message{white-space:pre-wrap}
 </style>
 </head>
 <body>
 <main>
+<section>
 <h2>MADA DIGITAL</h2>
-<h3>የሰራተኞች ዝርዝር / Staff Directory</h3>
-
-<div>
-<input id="search" placeholder="በስም፣ Username ወይም ስልክ ፈልግ..." oninput="renderStaff()">
-<select id="statusFilter" onchange="renderStaff()">
-<option value="all">ሁሉም</option>
-<option value="active">Active</option>
-<option value="suspended">Suspended</option>
-<option value="pending">Pending</option>
+<h3>የሰራተኞች ዝርዝር</h3>
+<p id="welcome">በመጫን ላይ...</p>
+<div id="message"></div>
+<input id="search" placeholder="በስም ወይም Username ፈልግ..." oninput="filterStaff()">
+<select id="department" onchange="loadStaff()">
+<option value="">ሁሉም ዲፓርትመንቶች</option>
 </select>
-<button onclick="loadStaff()">Refresh</button>
-</div>
-
-<p id="message">በመጫን ላይ...</p>
-
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>ሙሉ ስም</th>
-<th>Username</th>
-<th>ስልክ</th>
-<th>የሥራ ክፍል</th>
-<th>ሁኔታ</th>
-<th>ድርጊት</th>
-</tr>
-</thead>
-<tbody id="staffRows"></tbody>
-</table>
-</div>
-
-<p><a href="./mada-staff-admin.html">+ አዲስ ሰራተኛ መመዝገብ</a></p>
+<select id="status" onchange="loadStaff()">
+<option value="">ሁሉም ሁኔታዎች</option>
+<option value="active">Active</option>
+<option value="pending">Pending</option>
+<option value="suspended">Suspended</option>
+<option value="rejected">Rejected</option>
+</select>
+<button onclick="loadStaff()">ዝርዝር አድስ</button>
+</section>
+<div id="staffList">በመጫን ላይ...</div>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./cloud.js"></script>
-
 <script>
-const db = window.madaSupabase;
-let staffList = [];
+const db=window.madaSupabase;
+let allStaff=[],departmentIds=[],isAdmin=false;
 
-async function start(){
- try{
-  if(!db) throw new Error("Supabase connection missing.");
+function message(v){document.getElementById("message").textContent=v;}
 
-  const {data,error}=await db.auth.getSession();
-  if(error) throw error;
-  if(!data.session){
-   location.href="./mada-staff-admin.html";
-   return;
-  }
+async function initialize(){
+ if(!db){message("cloud.js አልተገናኘም");return;}
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){message("Login ያድርጉ");return;}
 
-  const {data:officer,error:oe}=await db
-   .from("mada_control_officers")
-   .select("officer_role,active")
-   .eq("user_id",data.session.user.id)
-   .maybeSingle();
+ const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+ .select("full_name,staff_status,must_change_password")
+ .eq("user_id",user.id).maybeSingle();
 
-  if(oe) throw oe;
-  if(!officer || !officer.active ||
-     officer.officer_role!=="super_admin"){
-   throw new Error("Super Admin ፈቃድ አልተገኘም።");
-  }
-
-  await loadStaff();
- }catch(e){
-  document.getElementById("message").textContent=e.message;
+ if(pe||!profile||profile.staff_status!=="active"||profile.must_change_password){
+ message("ንቁ የሰራተኛ መለያ ያስፈልጋል");return;
  }
+
+ const {data:admin}=await db.from("mada_control_officers")
+ .select("officer_role,active").eq("user_id",user.id).maybeSingle();
+
+ isAdmin=!!(admin?.active&&admin.officer_role==="super_admin");
+
+ if(isAdmin){
+ const {data:deps,error:de}=await db.from("mada_staff_departments")
+ .select("id,department_name").eq("active",true);
+ if(de){message(de.message);return;}
+ departmentIds=(deps||[]).map(d=>d.id);
+ (deps||[]).forEach(d=>document.getElementById("department").add(new Option(d.department_name,d.id)));
+ }else{
+ const {data:assignments,error:ae}=await db.from("mada_staff_department_supervisors")
+ .select("department_id").eq("supervisor_user_id",user.id).eq("active",true);
+ if(ae||!assignments?.length){message("የማየት ፈቃድ የለዎትም");return;}
+ departmentIds=assignments.map(a=>a.department_id);
+ }
+ document.getElementById("welcome").textContent="እንኳን ደህና መጡ፣ "+profile.full_name;
+ await loadStaff();
 }
 
 async function loadStaff(){
- try{
-  document.getElementById("message").textContent="መረጃ በመጫን ላይ...";
-  const {data,error}=await db
-   .from("mada_staff_profiles")
-   .select("user_id,username,full_name,phone,department_id,staff_status,digital_id_status,created_at")
-   .order("created_at",{ascending:false});
+ const box=document.getElementById("staffList");
+ box.textContent="በመጫን ላይ...";
+ if(!departmentIds.length)return;
+ let query=db.from("mada_staff_profiles")
+ .select("user_id,full_name,username,phone,digital_id_reference,digital_id_status,staff_status,department_id")
+ .in("department_id",departmentIds).order("full_name");
 
-  if(error) throw error;
+ const dep=document.getElementById("department").value;
+ const status=document.getElementById("status").value;
+ if(dep)query=query.eq("department_id",dep);
+ if(status)query=query.eq("staff_status",status);
 
-  const {data:departments,error:de}=await db
-   .from("mada_staff_departments")
-   .select("id,department_name");
-
-  if(de) throw de;
-
-  const deptMap={};
-  (departments||[]).forEach(d=>deptMap[d.id]=d.department_name);
-
-  staffList=(data||[]).map(s=>({
-   ...s,
-   department_name:deptMap[s.department_id]||"ያልተመደበ"
-  }));
-
-  renderStaff();
-  document.getElementById("message").textContent=
-   "የተገኙ ሰራተኞች: "+staffList.length;
- }catch(e){
-  document.getElementById("message").textContent=
-   "Load Error: "+e.message;
- }
+ const {data,error}=await query;
+ if(error){box.textContent=error.message;return;}
+ allStaff=data||[];
+ filterStaff();
 }
 
-function renderStaff(){
- const q=document.getElementById("search").value.toLowerCase();
- const filter=document.getElementById("statusFilter").value;
- const tbody=document.getElementById("staffRows");
- tbody.replaceChildren();
-
- const filtered=staffList.filter(s=>{
-  const match=[s.full_name,s.username,s.phone]
-   .some(v=>(v||"").toLowerCase().includes(q));
-  return match && (filter==="all" || s.staff_status===filter);
+function filterStaff(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const box=document.getElementById("staffList");
+ box.innerHTML="";
+ const rows=allStaff.filter(p=>
+ (p.full_name||"").toLowerCase().includes(term)||
+ (p.username||"").toLowerCase().includes(term)
+ );
+ if(!rows.length){box.textContent="ሰራተኛ አልተገኘም";return;}
+ rows.forEach(p=>{
+ const card=document.createElement("section");
+ card.className="staff";
+ [
+ "full_name","username","phone","digital_id_reference",
+ "digital_id_status","staff_status"
+ ].forEach(k=>{
+ const line=document.createElement("p");
+ line.textContent=k+": "+(p[k]||"—");
+ card.appendChild(line);
  });
-
- filtered.forEach(s=>{
-  const tr=document.createElement("tr");
-
-  function cell(value){
-   const td=document.createElement("td");
-   td.textContent=value||"-";
-   tr.appendChild(td);
-  }
-
-  cell(s.full_name);
-  cell(s.username);
-  cell(s.phone);
-  cell(s.department_name);
-
-  const status=document.createElement("td");
-  status.textContent=s.staff_status;
-  status.className=s.staff_status;
-  tr.appendChild(status);
-
-  const action=document.createElement("td");
-  const btn=document.createElement("button");
-
-  if(s.staff_status==="active"){
-   btn.textContent="አግድ";
-   btn.onclick=()=>changeStatus(s.user_id,"suspended");
-  }else if(s.staff_status==="suspended"){
-   btn.textContent="መልስ";
-   btn.onclick=()=>changeStatus(s.user_id,"active");
-  }else{
-   btn.textContent="Pending";
-   btn.disabled=true;
-  }
-
-  action.appendChild(btn);
-  tr.appendChild(action);
-  tbody.appendChild(tr);
+ box.appendChild(card);
  });
-
- if(!filtered.length){
-  const tr=document.createElement("tr");
-  const td=document.createElement("td");
-  td.colSpan=6;
-  td.textContent="ምንም ሰራተኛ አልተገኘም።";
-  tr.appendChild(td);
-  tbody.appendChild(tr);
- }
 }
-
-async function changeStatus(userId,newStatus){
- const action=newStatus==="suspended"?"ማገድ":"መመለስ";
- if(!confirm("ይህን ሰራተኛ "+action+" ይፈልጋሉ?"))return;
-
- try{
-  const {error}=await db
-   .from("mada_staff_profiles")
-   .update({
-    staff_status:newStatus,
-    updated_at:new Date().toISOString()
-   })
-   .eq("user_id",userId);
-
-  if(error) throw error;
-
-  document.getElementById("message").textContent=
-   "ሁኔታው ተቀይሯል።";
-  await loadStaff();
- }catch(e){
-  document.getElementById("message").textContent=
-   "Update Error: "+e.message;
- }
-}
-
-start();
+initialize();
 </script>
 </body>
 </html>
