@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Staff Audit Logs</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:18px}
+main{max-width:1000px;margin:auto}
+header,.log{background:white;padding:18px;border-radius:12px;margin-bottom:12px}
+button{background:#123c69;color:white;padding:12px;border:0;border-radius:7px}
+.log{overflow-wrap:anywhere;border-left:4px solid #64748b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኞች የእንቅስቃሴ መዝገብ</h3>
+<button onclick="loadLogs()">Refresh Logs</button>
+</header>
+<div id="logs">Loading...</div>
+</main>
+<script>
+const db=window.madaSupabase;
+async function loadLogs(){
+ const box=document.getElementById("logs");
+ box.textContent="በመጫን ላይ...";
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se)throw se;
+  if(!s.session){location.href="mada-staff-login.html";return;}
+
+  const {data:admin,error:ae}=await db
+   .from("mada_control_officers")
+   .select("officer_role,active")
+   .eq("user_id",s.session.user.id)
+   .eq("active",true)
+   .maybeSingle();
+  if(ae)throw ae;
+  if(!admin||admin.officer_role!=="super_admin")
+   throw new Error("Super Admin access required");
+
+  const {data,error}=await db.from("mada_staff_audit_logs")
+   .select("*")
+   .order("created_at",{ascending:false})
+   .limit(200);
+  if(error)throw error;
+
+  box.innerHTML="";
+  if(!data||!data.length){box.textContent="የAudit Log መረጃ የለም።";return;}
+  data.forEach(item=>{
+   const article=document.createElement("article");
+   article.className="log";
+   const pre=document.createElement("pre");
+   pre.textContent=JSON.stringify(item,null,2);
+   article.appendChild(pre);
+   box.appendChild(article);
+  });
+ }catch(e){box.textContent="ስህተት: "+e.message;}
+}
+loadLogs();
+</script>
+</body>
+</html>
