@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Attendance Check</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:20px;color:#172033}
+main{max-width:650px;margin:auto}.card{background:white;padding:20px;border-radius:12px}
+button{padding:14px;width:100%;margin:8px 0;border:0;border-radius:7px;background:#145da0;color:white;font-size:16px}
+#out{background:#475569}#status{padding:12px}
+</style>
+</head>
+<body>
+<main>
+<h2>የሥራ መገኘት መመዝገቢያ</h2>
+<section class="card">
+<div id="status">በመጫን ላይ...</div>
+<button onclick="record('check_in')">ወደ ሥራ ገባሁ / Check In</button>
+<button id="out" onclick="record('check_out')">ከሥራ ወጣሁ / Check Out</button>
+</section>
+</main>
+<script>
+const db=window.madaSupabase;
+let currentUser=null;
+let departmentId=null;
+
+async function init(){
+ const status=document.getElementById("status");
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){status.textContent="እባክዎ Login ያድርጉ።";return;}
+ currentUser=user;
+
+ const {data:profile,error:pError}=await db.from("mada_staff_profiles")
+  .select("department_id,staff_status")
+  .eq("user_id",user.id).maybeSingle();
+
+ if(pError||!profile||profile.staff_status!=="active"){
+  status.textContent="ንቁ የሠራተኛ መለያ አልተገኘም።";return;
+ }
+ departmentId=profile.department_id;
+ status.textContent="ዛሬ: "+new Date().toLocaleDateString()+" | መገኘትዎን ይመዝግቡ።";
+}
+
+async function record(action){
+ if(!currentUser||!departmentId){alert("የመለያ መረጃ አልተገኘም።");return;}
+ const today=new Date().toLocaleDateString("en-CA");
+ const {data,error}=await db.from("mada_staff_attendance").insert({
+  staff_user_id:currentUser.id,
+  department_id:departmentId,
+  attendance_date:today,
+  attendance_status:action,
+  recorded_at:new Date().toISOString()
+ });
+ if(error){alert("መመዝገብ አልተቻለም: "+error.message);return;}
+ document.getElementById("status").textContent=
+  action==="check_in"?"የመግቢያ ሰዓትዎ ተመዝግቧል።":"የመውጫ ሰዓትዎ ተመዝግቧል።";
+}
+init();
+</script>
+</body>
+</html>
