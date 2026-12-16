@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Workforce Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #0001}
+.number{font-size:30px;font-weight:bold;color:#145da0;margin-top:10px}
+button{padding:11px 16px;background:#145da0;color:white;border:0;border-radius:6px}
+a{color:#145da0;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h2>ዋና የሠራተኞች አስተዳደር / Workforce Dashboard</h2>
+<div id="status">በመጫን ላይ...</div>
+<div class="grid">
+ <div class="card">ጠቅላላ ሠራተኞች<div class="number" id="total">—</div></div>
+ <div class="card">ንቁ ሠራተኞች<div class="number" id="active">—</div></div>
+ <div class="card">የፈቃድ ጥያቄዎች<div class="number" id="leaves">—</div></div>
+ <div class="card">የሥራ መዝገቦች<div class="number" id="reports">—</div></div>
+ <div class="card">የመገኘት መዝገቦች<div class="number" id="attendance">—</div></div>
+ <div class="card">የሥራ ፈረቃዎች<div class="number" id="shifts">—</div></div>
+</div>
+<section class="card" style="margin-top:18px">
+<h3>የአስተዳደር ገጾች</h3>
+<p><a href="mada-staff-directory.html">የሠራተኞች ዝርዝር</a></p>
+<p><a href="mada-staff-task-management.html">የሥራ ተግባር አስተዳደር</a></p>
+<p><a href="mada-staff-reports-admin.html">የሪፖርት አስተዳደር</a></p>
+<p><a href="mada-staff-attendance-report.html">የመገኘት ሪፖርት</a></p>
+<p><a href="mada-super-admin-roles.html">የሚና አስተዳደር</a></p>
+<p><a href="mada-super-admin-announcement-management.html">የማስታወቂያ አስተዳደር</a></p>
+<button onclick="loadDashboard()">እንደገና አድስ</button>
+</section>
+</main>
+<script>
+const db=window.madaSupabase;
+const statusBox=document.getElementById("status");
+
+async function countRows(table,filters=[]){
+ let q=db.from(table).select("*",{count:"exact",head:true});
+ filters.forEach(([column,value])=>q=q.eq(column,value));
+ const {count,error}=await q;
+ if(error) throw new Error(table+": "+error.message);
+ return count||0;
+}
+
+async function loadDashboard(){
+ statusBox.textContent="መረጃ በመጫን ላይ...";
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){statusBox.textContent="Login ያድርጉ።";return;}
+
+ const {data:admin,error:adminError}=await db.rpc("mada_is_super_admin");
+ if(adminError||admin!==true){
+  statusBox.textContent="ይህን ገጽ Super Admin ብቻ ሊጠቀምበት ይችላል።";
+  return;
+ }
+
+ try{
+  const [total,active,leaves,reports,attendance,shifts]=await Promise.all([
+   countRows("mada_staff_profiles"),
+   countRows("mada_staff_profiles",[["staff_status","active"]]),
+   countRows("mada_staff_leave_requests"),
+   countRows("mada_staff_work_reports"),
+   countRows("mada_staff_attendance"),
+   countRows("mada_staff_shifts")
+  ]);
+
+  document.getElementById("total").textContent=total;
+  document.getElementById("active").textContent=active;
+  document.getElementById("leaves").textContent=leaves;
+  document.getElementById("reports").textContent=reports;
+  document.getElementById("attendance").textContent=attendance;
+  document.getElementById("shifts").textContent=shifts;
+  statusBox.textContent="የሠራተኞች መረጃ ተጭኗል።";
+ }catch(e){
+  statusBox.textContent="የመረጃ ስህተት: "+e.message;
+ }
+}
+loadDashboard();
+</script>
+</body>
+</html>
