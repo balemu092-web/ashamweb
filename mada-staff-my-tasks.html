@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - My Tasks</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#172033}
+main{max-width:800px;margin:auto}
+header,.task{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+h2{color:#123b66}
+button,select,textarea,input{box-sizing:border-box;width:100%;padding:11px;margin-top:9px;border:1px solid #ccd3dc;border-radius:7px}
+button{background:#123b66;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+textarea{min-height:85px}
+.meta{color:#637083;font-size:13px}
+#message{white-space:pre-wrap;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>የእኔ ተግባራት</h2>
+<p id="welcome">በመጫን ላይ...</p>
+<button id="refresh">እንደገና አድስ</button>
+</header>
+<div id="message"></div>
+<div id="tasks"></div>
+</main>
+
+<script>
+const db=window.madaSupabase;
+const message=document.getElementById("message");
+const tasksBox=document.getElementById("tasks");
+let currentUser=null;
+
+async function initialize(){
+  if(!db){message.textContent="cloud.js ግንኙነት የለም።";return;}
+
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user){message.textContent="በሰራተኛ Login ይግቡ።";return;}
+  currentUser=user;
+
+  const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+    .select("full_name,staff_status,must_change_password")
+    .eq("user_id",user.id).maybeSingle();
+
+  if(pe||!profile||profile.staff_status!=="active"||profile.must_change_password){
+    message.textContent="ንቁ የሰራተኛ መለያ አስፈላጊ ነው።";
+    return;
+  }
+
+  document.getElementById("welcome").textContent=
+    "ሰላም "+profile.full_name;
+  await loadTasks();
+}
+
+async function loadTasks(){
+  tasksBox.textContent="ተግባራትን በማምጣት ላይ...";
+  const {data,error}=await db.from("mada_staff_tasks")
+    .select("id,task_title,task_details,task_status,due_date,created_at")
+    .eq("assigned_to",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){tasksBox.textContent=error.message;return;}
+  tasksBox.innerHTML="";
+
+  if(!data||!data.length){
+    tasksBox.textContent="ለእርስዎ የተመደበ ተግባር የለም።";
+    return;
+  }
+
+  data.forEach(task=>{
+    const card=document.createElement("section");
+    card.className="task";
+
+    const title=document.createElement("h3");
+    title.textContent=task.task_title;
+
+    const details=document.createElement("p");
+    details.textContent=task.task_details;
+
+    const meta=document.createElement("p");
+    meta.className="meta";
+    meta.textContent="ሁኔታ፦ "+task.task_status+
+      " | የመጨረሻ ቀን፦ "+(task.due_date||"አልተወሰነም");
+
+    card.append(title,details,meta);
+
+    if(["assigned","in_progress"].includes(task.task_status)){
+      const status=document.createElement("select");
+      status.add(new Option("ሥራ ጀምር","in_progress"));
+      status.add(new Option("ተግባሩን አጠናቅቅ","completed"));
+      status.value=task.task_status==="assigned"?"in_progress": "completed";
+
+      const note=document.createElement("textarea");
+      note.placeholder="የሥራ አፈጻጸም ማብራሪያ (ግዴታ)";
+
+      const evidence=document.createElement("input");
+      evidence.placeholder="የማስረጃ ማጣቀሻ (አማራጭ፤ URL ወይም የሰነድ ቁጥር)";
+
+      const save=document.createElement("button");
+      save.textContent="ሁኔታና ሪፖርት ላክ";
+
+      save.onclick=async()=>{
+        if(!note.value.trim()){
+          message.textContent="የሥራ ማብራሪያ ያስገቡ።";
+          return;
+        }
+        save.disabled=true;
+        const {data,error}=await db.functions.invoke(
+          "mada-staff-task-update",
+          {body:{
+            task_id:task.id,
+            new_status:status.value,
+            update_details:note.value.trim(),
+            evidence_reference:evidence.value.trim()||null
+          }}
+        );
+        save.disabled=false;
+
+        if(error||!data?.success){
+          message.textContent="ማዘመን አልተሳካም፦ "+
+            (data?.error||error?.message||"Unknown error");
+          return;
+        }
+        message.textContent="ሪፖርቱ ተልኳል።";
+        await loadTasks();
+      };
+
+      card.append(status,note,evidence,save);
+    }
+
+    tasksBox.appendChild(card);
+  });
+}
+
+document.getElementById("refresh").onclick=loadTasks;
+initialize();
+</script>
+</body>
+</html>
