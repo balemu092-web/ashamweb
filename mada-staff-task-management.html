@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Task Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#172033}
+main{max-width:850px;margin:auto}
+section,.task{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+h2{color:#123b66}
+label{display:block;margin-top:13px;font-weight:bold}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:11px;margin-top:7px;border:1px solid #ccd3dc;border-radius:7px}
+textarea{min-height:90px}
+button{background:#123b66;color:white;font-weight:bold;cursor:pointer;margin-top:16px}
+#message{white-space:pre-wrap;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h2>የሰራተኛ ተግባር መመደቢያ</h2>
+<p id="welcome">በመጫን ላይ...</p>
+
+<form id="taskForm" style="display:none">
+<label>የሰራተኛ ምርጫ</label>
+<select id="staff" required>
+<option value="">ሰራተኛ ይምረጡ</option>
+</select>
+
+<label>የተግባር ርዕስ</label>
+<input id="title" required maxlength="150">
+
+<label>የተግባር ዝርዝር</label>
+<textarea id="details" required maxlength="10000"></textarea>
+
+<label>የመጨረሻ ቀን</label>
+<input type="date" id="dueDate">
+
+<button type="submit">ተግባር መድብ</button>
+</form>
+</section>
+
+<div id="message"></div>
+<section>
+<h2>የተመደቡ ተግባራት</h2>
+<div id="tasks">በመጫን ላይ...</div>
+</section>
+</main>
+
+<script>
+const db=window.madaSupabase;
+const msg=document.getElementById("message");
+const staffSelect=document.getElementById("staff");
+const tasksBox=document.getElementById("tasks");
+let currentUser=null;
+let departmentIds=[];
+
+async function initialize(){
+  if(!db){msg.textContent="cloud.js ግንኙነት አልተገኘም።";return;}
+
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user){msg.textContent="Login ያድርጉ።";return;}
+  currentUser=user;
+
+  const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+    .select("full_name,staff_status,must_change_password")
+    .eq("user_id",user.id).maybeSingle();
+
+  if(!profile || profile.staff_status!=="active" || profile.must_change_password){
+    msg.textContent="ንቁ የሰራተኛ መለያ ያስፈልጋል።";
+    return;
+  }
+
+  const {data:admin}=await db.from("mada_control_officers")
+    .select("officer_role,active").eq("user_id",user.id).maybeSingle();
+
+  const isAdmin=admin && admin.active && admin.officer_role==="super_admin";
+
+  if(isAdmin){
+    const {data:departments,error:de}=await db.from("mada_staff_departments")
+      .select("id").eq("active",true);
+    if(de){msg.textContent=de.message;return;}
+    departmentIds=(departments||[]).map(d=>d.id);
+  }else{
+    const {data:assignments,error:ae}=await db.from("mada_staff_department_supervisors")
+      .select("department_id").eq("supervisor_user_id",user.id).eq("active",true);
+    if(ae || !assignments || !assignments.length){
+      msg.textContent="የክፍል ኃላፊ ፈቃድ አልተገኘም።";
+      return;
+    }
+    departmentIds=assignments.map(a=>a.department_id);
+  }
+
+  document.getElementById("welcome").textContent=
+    "እንኳን ደህና መጡ፣ "+profile.full_name;
+
+  await loadStaff();
+  document.getElementById("taskForm").style.display="block";
+  await loadTasks();
+}
+
+async function loadStaff(){
+  const {data,error}=await db.from("mada_staff_profiles")
+    .select("user_id,full_name,username,department_id")
+    .eq("staff_status","active").in("department_id",departmentIds)
+    .order("full_name");
+
+  if(error){msg.textContent=error.message;return;}
+
+  staffSelect.innerHTML='<option value="">ሰራተኛ ይምረጡ</option>';
+  (data||[]).forEach(p=>{
+    staffSelect.add(new Option(p.full_name+" ("+p.username+")",p.user_id));
+  });
+}
+
+document.getElementById("taskForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const selected=staffSelect.value;
+  const title=document.getElementById("title").value.trim();
+  const details=document.getElementById("details").value.trim();
+  const due=document.getElementById("dueDate").value;
+
+  if(!selected || !title || !details)return;
+
+  const {data:person,error:pe}=await db.from("mada_staff_profiles")
+    .select("department_id").eq("user_id",selected).maybeSingle();
+
+  if(pe || !person || !departmentIds.includes(person.department_id)){
+    msg.textContent="የሰራተኛው ክፍል ማረጋገጥ አልተቻለም።";
+    return;
+  }
+
+  const button=e.target.querySelector("button");
+  button.disabled=true;
+
+  const {error}=await db.from("mada_staff_tasks").insert({
+    department_id:person.department_id,
+    assigned_to:selected,
+    assigned_by:currentUser.id,
+    task_title:title,
+    task_details:details,
+    due_date:due||null
+  });
+
+  button.disabled=false;
+
+  if(error){msg.textContent="ስህተት፦ "+error.message;return;}
+
+  msg.textContent="ተግባሩ በተሳካ ሁኔታ ተመድቧል።";
+  e.target.reset();
+  await loadTasks();
+});
+
+async function loadTasks(){
+  const {data,error}=await db.from("mada_staff_tasks")
+    .select("id,task_title,task_details,task_status,due_date,created_at,assigned_to")
+    .order("created_at",{ascending:false});
+
+  if(error){tasksBox.textContent=error.message;return;}
+  tasksBox.innerHTML="";
+
+  if(!data || !data.length){
+    tasksBox.textContent="የተመደበ ተግባር የለም።";return;
+  }
+
+  const ids=[...new Set(data.map(t=>t.assigned_to))];
+  const {data:people}=await db.from("mada_staff_profiles")
+    .select("user_id,full_name,username").in("user_id",ids);
+  const map={};
+  (people||[]).forEach(p=>map[p.user_id]=p);
+
+  data.forEach(t=>{
+    const div=document.createElement("article");
+    div.className="task";
+    const h=document.createElement("h3");
+    h.textContent=t.task_title;
+    const detail=document.createElement("p");
+    detail.textContent=t.task_details;
+    const info=document.createElement("p");
+    const p=map[t.assigned_to];
+    info.textContent="ሰራተኛ፦ "+(p?p.full_name+" ("+p.username+")":"—")+
+      " | ሁኔታ፦ "+t.task_status+
+      " | የመጨረሻ ቀን፦ "+(t.due_date||"አልተወሰነም");
+    div.append(h,detail,info);
+    tasksBox.appendChild(div);
+  });
+}
+
+initialize();
+</script>
+</body>
+</html>
