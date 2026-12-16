@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Reports Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#172033}
+main{max-width:1100px;margin:auto}
+section,.report{background:white;padding:18px;border-radius:12px;margin-bottom:14px}
+h2{color:#123b66}
+input,select,button{width:100%;box-sizing:border-box;padding:11px;margin:7px 0;border:1px solid #ccd3dc;border-radius:7px}
+button{background:#123b66;color:white;font-weight:bold;cursor:pointer}
+.report{border-left:5px solid #123b66}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#message{white-space:pre-wrap}
+@media(max-width:500px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኞች ሪፖርት አስተዳደር</h3>
+<p id="welcome">በመጫን ላይ...</p>
+<div id="message"></div>
+<input id="search" placeholder="ሪፖርት ፈልግ..." oninput="renderReports()">
+<select id="department" onchange="loadReports()">
+<option value="">ሁሉም ዲፓርትመንቶች</option>
+</select>
+<div class="actions">
+<button onclick="loadReports()">መረጃ አድስ</button>
+<button onclick="exportExcel()">Excel አውጣ</button>
+</div>
+</section>
+<div id="reports">በመጫን ላይ...</div>
+</main>
+<script>
+const db=window.madaSupabase;
+let departments=[],reports=[];
+
+function msg(v){document.getElementById("message").textContent=v;}
+
+async function initialize(){
+ if(!db){msg("Cloud connection አልተገናኘም");return;}
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){msg("Login ያድርጉ");return;}
+
+ const {data:admin,error:ae}=await db.from("mada_control_officers")
+ .select("officer_role,active").eq("user_id",user.id).maybeSingle();
+
+ if(ae||!admin?.active||admin.officer_role!=="super_admin"){
+ msg("ይህን ገጽ Super Admin ብቻ ማየት ይችላል።");return;
+ }
+
+ const {data:deps,error:de}=await db.from("mada_staff_departments")
+ .select("id,department_name").eq("active",true);
+ if(de){msg(de.message);return;}
+ departments=deps||[];
+ departments.forEach(d=>document.getElementById("department")
+ .add(new Option(d.department_name,d.id)));
+
+ document.getElementById("welcome").textContent="Super Admin ዳሽቦርድ";
+ await loadReports();
+}
+
+async function loadReports(){
+ const box=document.getElementById("reports");
+ box.textContent="በመጫን ላይ...";
+ let query=db.from("mada_staff_work_reports").select("*")
+ .order("created_at",{ascending:false}).limit(1000);
+
+ const dep=document.getElementById("department").value;
+ if(dep)query=query.eq("department_id",dep);
+
+ const {data,error}=await query;
+ if(error){box.textContent=error.message;msg(error.message);return;}
+ reports=data||[];
+ renderReports();
+ msg(reports.length+" ሪፖርቶች ተገኝተዋል።");
+}
+
+function renderReports(){
+ const box=document.getElementById("reports");
+ box.innerHTML="";
+ const term=document.getElementById("search").value.toLowerCase();
+ const rows=reports.filter(r=>
+ (r.report_title||"").toLowerCase().includes(term)||
+ (r.report_details||"").toLowerCase().includes(term)
+ );
+ if(!rows.length){box.textContent="ሪፖርት አልተገኘም";return;}
+ rows.forEach(r=>{
+ const card=document.createElement("section");
+ card.className="report";
+ ["report_title","report_details","staff_user_id","created_at"].forEach(k=>{
+ const p=document.createElement("p");
+ p.textContent=k+": "+(r[k]||"—");
+ card.appendChild(p);
+ });
+ box.appendChild(card);
+ });
+}
+
+function exportExcel(){
+ if(!reports.length){msg("የሚወጣ ሪፖርት የለም");return;}
+ const ws=XLSX.utils.json_to_sheet(reports);
+ const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,ws,"Staff Reports");
+ XLSX.writeFile(wb,"MADA-Staff-Reports.xlsx");
+ msg("Excel ፋይል ተዘጋጅቷል።");
+}
+initialize();
+</script>
+</body>
+</html>
