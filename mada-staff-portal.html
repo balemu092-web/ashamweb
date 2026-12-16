@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:18px;color:#172033}
+main{max-width:850px;margin:auto}
+header,section{background:white;padding:20px;border-radius:12px;margin-bottom:15px}
+h2{color:#123b66}
+a{display:block;text-decoration:none;background:#123b66;color:white;padding:15px;margin:12px 0;border-radius:8px;font-weight:bold}
+button{padding:12px;background:#a32626;color:white;border:0;border-radius:7px;width:100%}
+#message{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ ዋና ዳሽቦርድ</h3>
+<p id="welcome">በመጫን ላይ...</p>
+<p id="message"></p>
+</header>
+
+<section>
+<h3>የስራ አገልግሎቶች</h3>
+<a href="mada-staff-my-tasks.html">የእኔ የስራ ተግባራት</a>
+<a href="mada-staff-work-report.html">የስራ ሪፖርት ማቅረቢያ</a>
+<a href="mada-staff-login.html">የሰራተኛ Login</a>
+</section>
+
+<section>
+<h3>መለያ አስተዳደር</h3>
+<button onclick="logout()">Logout</button>
+</section>
+</main>
+
+<script>
+const db=window.madaSupabase;
+
+async function initialize(){
+ const message=document.getElementById("message");
+ if(!db){message.textContent="Cloud connection አልተገኘም";return;}
+
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){
+ message.textContent="እባክዎ Login ያድርጉ።";
+ return;
+ }
+
+ const {data:profile,error:pe}=await db.from("mada_staff_profiles")
+ .select("full_name,username,staff_status,must_change_password")
+ .eq("user_id",user.id).maybeSingle();
+
+ if(pe||!profile){
+ message.textContent="የሰራተኛ መለያ አልተገኘም።";
+ return;
+ }
+
+ if(profile.staff_status!=="active"){
+ message.textContent="መለያዎ ንቁ አይደለም።";
+ return;
+ }
+
+ if(profile.must_change_password){
+ message.textContent="በመጀመሪያ የይለፍ ቃልዎን ይቀይሩ።";
+ return;
+ }
+
+ document.getElementById("welcome").textContent=
+ "እንኳን ደህና መጡ፣ "+profile.full_name+
+ " ("+profile.username+")";
+}
+
+async function logout(){
+ const {error}=await db.auth.signOut();
+ if(error){alert(error.message);return;}
+ location.href="mada-staff-login.html";
+}
+initialize();
+</script>
+</body>
+</html>
