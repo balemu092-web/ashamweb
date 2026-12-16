@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Announcement Administration</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:900px;margin:auto}.card{background:white;padding:16px;margin:12px 0;border-radius:9px}
+input,textarea{box-sizing:border-box;width:100%;padding:11px;margin:8px 0;border:1px solid #ccd3dd;border-radius:6px}
+button{padding:10px 15px;border:0;border-radius:6px;background:#145da0;color:white;margin:4px}
+.off{background:#777}
+</style>
+</head>
+<body>
+<main>
+<h2>የማስታወቂያ አስተዳደር</h2>
+<div id="status">በመጫን ላይ...</div>
+<section class="card" id="form" hidden>
+<h3>አዲስ ማስታወቂያ</h3>
+<input id="title" placeholder="የማስታወቂያ ርዕስ">
+<textarea id="body" rows="5" placeholder="የማስታወቂያ ይዘት"></textarea>
+<button onclick="createAnnouncement()">አሳትም</button>
+</section>
+<section id="list"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+let user=null;
+
+async function init(){
+ const status=document.getElementById("status");
+ const {data:{user:u}}=await db.auth.getUser();
+ if(!u){status.textContent="Login ያድርጉ።";return;}
+ user=u;
+
+ const {data:admin,error}=await db.rpc("mada_is_super_admin");
+ if(error||admin!==true){
+  status.textContent="ይህን ገጽ መጠቀም የሚችለው Super Admin ብቻ ነው።";
+  return;
+ }
+ document.getElementById("form").hidden=false;
+ status.textContent="Super Admin በማስታወቂያ አስተዳደር ገጽ ላይ ነው።";
+ await loadAnnouncements();
+}
+
+async function createAnnouncement(){
+ const title=document.getElementById("title").value.trim();
+ const body=document.getElementById("body").value.trim();
+ if(!title||!body){alert("ርዕስና ይዘት ያስገቡ።");return;}
+
+ const {error}=await db.from("mada_staff_announcements").insert({
+  title:title,
+  announcement_body:body,
+  department_id:null,
+  created_by:user.id,
+  active:true
+ });
+ if(error){alert(error.message);return;}
+ document.getElementById("title").value="";
+ document.getElementById("body").value="";
+ alert("ማስታወቂያው ታትሟል።");
+ loadAnnouncements();
+}
+
+async function loadAnnouncements(){
+ const root=document.getElementById("list");
+ root.innerHTML="";
+ const {data,error}=await db.from("mada_staff_announcements")
+  .select("id,title,announcement_body,active,created_at")
+  .order("created_at",{ascending:false});
+ if(error){document.getElementById("status").textContent=error.message;return;}
+
+ (data||[]).forEach(a=>{
+  const card=document.createElement("article");card.className="card";
+  const h=document.createElement("h3");h.textContent=a.title;
+  const p=document.createElement("p");p.textContent=a.announcement_body;
+  const state=document.createElement("p");
+  state.textContent=a.active?"ንቁ / Published":"ተዘግቷል / Hidden";
+
+  const btn=document.createElement("button");
+  btn.className=a.active?"off":"";
+  btn.textContent=a.active?"ማስታወቂያውን ዝጋ":"እንደገና አሳይ";
+  btn.onclick=()=>toggleAnnouncement(a.id,!a.active);
+
+  card.append(h,p,state,btn);root.append(card);
+ });
+}
+
+async function toggleAnnouncement(id,active){
+ const {error}=await db.from("mada_staff_announcements")
+  .update({active:active}).eq("id",id);
+ if(error){alert(error.message);return;}
+ loadAnnouncements();
+}
+init();
+</script>
+</body>
+</html>
