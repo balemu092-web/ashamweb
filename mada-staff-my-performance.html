@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - My Performance</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:850px;margin:auto}.card{background:white;padding:17px;margin:12px 0;border-radius:9px}
+.score{font-size:24px;font-weight:bold;color:#145da0}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ የአፈጻጸም ግምገማ ታሪክ</h2>
+<div id="status">በመጫን ላይ...</div>
+<section id="reviews"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+const statusBox=document.getElementById("status");
+const root=document.getElementById("reviews");
+
+async function loadReviews(){
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){statusBox.textContent="Login ያድርጉ።";return;}
+
+ const {data,error}=await db.from("mada_staff_performance_reviews")
+  .select("performance_score,review_comments,reviewed_at")
+  .eq("staff_user_id",user.id)
+  .order("reviewed_at",{ascending:false});
+
+ if(error){statusBox.textContent=error.message;return;}
+ root.innerHTML="";
+ statusBox.textContent=(data||[]).length+" ግምገማዎች ተገኝተዋል።";
+
+ if(!data||data.length===0){
+  root.textContent="እስካሁን የአፈጻጸም ግምገማ አልተመዘገበም።";
+  return;
+ }
+
+ data.forEach(r=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const score=document.createElement("div");
+  score.className="score";
+  score.textContent=Number(r.performance_score).toFixed(1)+" / 100";
+  const comment=document.createElement("p");
+  comment.textContent=r.review_comments||"አስተያየት አልተጻፈም።";
+  const date=document.createElement("small");
+  date.textContent="የግምገማ ቀን: "+new Date(r.reviewed_at).toLocaleString();
+  card.append(score,comment,date);
+  root.append(card);
+ });
+}
+loadReviews();
+</script>
+</body>
+</html>
