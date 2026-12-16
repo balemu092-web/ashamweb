@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Department Attendance Monitor</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:950px;margin:auto}.card{background:white;padding:15px;border-radius:9px;margin:12px 0}
+input,button{padding:10px;margin:5px;border-radius:6px;border:1px solid #ccd3dd}
+button{background:#145da0;color:white;border:0}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h2>የክፍል የመገኘት ክትትል</h2>
+<div class="card">
+<label>ቀን</label>
+<input type="date" id="day">
+<button onclick="loadData()">መረጃ አምጣ</button>
+</div>
+<div id="status">በመጫን ላይ...</div>
+<div class="wrap">
+<table>
+<thead><tr><th>የሠራተኛ ስም</th><th>የመገኘት ሁኔታ</th><th>ሰዓት</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+<script>
+const db=window.madaSupabase;
+let allowed=false;
+
+async function init(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){status.textContent="Login ያድርጉ።";return;}
+
+ const {data:admin,error:aError}=await db.rpc("mada_is_super_admin");
+ if(aError){status.textContent=aError.message;return;}
+
+ const {data:profile,error:pError}=await db.from("mada_staff_profiles")
+  .select("department_id").eq("user_id",user.id).maybeSingle();
+ if(pError){status.textContent=pError.message;return;}
+
+ if(admin!==true){
+  if(!profile?.department_id){status.textContent="የክፍል መረጃ የለም።";return;}
+  const {data:supervisor,error:sError}=await db.rpc(
+   "mada_is_department_supervisor",{target_department_id:profile.department_id}
+  );
+  if(sError||supervisor!==true){
+   status.textContent="ይህን ገጽ የክፍል ኃላፊ ወይም Super Admin ብቻ ሊጠቀምበት ይችላል።";
+   return;
+  }
+ }
+ allowed=true;
+ document.getElementById("day").value=new Date().toISOString().slice(0,10);
+ await loadData();
+}
+
+async function loadData(){
+ if(!allowed)return;
+ const day=document.getElementById("day").value;
+ if(!day){alert("ቀን ይምረጡ።");return;}
+ status.textContent="በመጫን ላይ...";
+ rows.innerHTML="";
+
+ const {data,error}=await db.from("mada_staff_attendance")
+  .select("staff_user_id,attendance_status,recorded_at")
+  .eq("attendance_date",day)
+  .order("recorded_at",{ascending:true});
+
+ if(error){status.textContent=error.message;return;}
+ const ids=[...new Set((data||[]).map(r=>r.staff_user_id))];
+ let names={};
+
+ if(ids.length){
+  const {data:profiles,error:pError}=await db.from("mada_staff_profiles")
+   .select("user_id,full_name").in("user_id",ids);
+  if(pError){status.textContent=pError.message;return;}
+  (profiles||[]).forEach(p=>names[p.user_id]=p.full_name);
+ }
+
+ (data||[]).forEach(r=>{
+  const tr=document.createElement("tr");
+  const values=[
+   names[r.staff_user_id]||"የሠራተኛ መለያ",
+   r.attendance_status,
+   new Date(r.recorded_at).toLocaleTimeString()
+  ];
+  values.forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;tr.append(td);
+  });
+  rows.append(tr);
+ });
+ status.textContent=(data||[]).length+" የመገኘት መዝገቦች";
+}
+init();
+</script>
+</body>
+</html>
