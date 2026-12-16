@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA Staff Profile</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px}
+main{max-width:650px;margin:auto;background:white;padding:22px;border-radius:12px}
+.row{padding:12px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+a{display:block;background:#123c69;color:white;padding:13px;text-align:center;text-decoration:none;border-radius:7px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ የግል መረጃ</h3>
+<div id="profile">በመጫን ላይ...</div>
+<a href="mada-staff-home.html">ወደ Dashboard ተመለስ</a>
+</main>
+<script>
+const db=window.madaSupabase;
+async function loadProfile(){
+ const box=document.getElementById("profile");
+ try{
+  const {data:s,error:se}=await db.auth.getSession();
+  if(se) throw se;
+  if(!s.session){location.href="mada-staff-login.html";return;}
+
+  const {data:p,error}=await db.from("mada_staff_profiles")
+   .select("username,full_name,phone,digital_id_reference,digital_id_status,staff_status,department_id,created_at")
+   .eq("user_id",s.session.user.id).maybeSingle();
+
+  if(error) throw error;
+  if(!p) throw new Error("Profile not found");
+
+  const items=[
+   ["ሙሉ ስም",p.full_name],
+   ["Username",p.username],
+   ["ስልክ",p.phone],
+   ["Digital ID Reference",p.digital_id_reference],
+   ["Digital ID Status",p.digital_id_status],
+   ["የሥራ ሁኔታ",p.staff_status],
+   ["Department ID",p.department_id],
+   ["የተመዘገበበት ቀን",p.created_at?new Date(p.created_at).toLocaleDateString():"-"]
+  ];
+  box.innerHTML="";
+  items.forEach(([label,value])=>{
+   const div=document.createElement("div");
+   div.className="row";
+   const strong=document.createElement("strong");
+   strong.textContent=label+": ";
+   div.appendChild(strong);
+   div.appendChild(document.createTextNode(value||"-"));
+   box.appendChild(div);
+  });
+ }catch(e){box.textContent="ስህተት: "+e.message;}
+}
+loadProfile();
+</script>
+</body>
+</html>
