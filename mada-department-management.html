@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Department Management</title>
+<style>
+body{font-family:Arial,sans-serif;background:#edf2f7;margin:0;padding:18px}
+.card{max-width:700px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 3px 15px #0002}
+h2{color:#123b65;text-align:center}
+input,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#123b65;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.item{border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0}
+.item button{width:auto;padding:9px 14px}
+.status{font-size:13px;color:#555}
+#message{padding:10px;border-radius:7px;white-space:pre-wrap}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>MADA DIGITAL</h2>
+<h3>የስራ ዘርፍ አስተዳደር</h3>
+
+<div id="loading">በማረጋገጥ ላይ...</div>
+
+<div id="management" class="hidden">
+<h3>አዲስ የስራ ዘርፍ ጨምር</h3>
+
+<input id="code" placeholder="Department Code (ለምሳሌ FINANCE)">
+<input id="name" placeholder="የስራ ዘርፍ ስም">
+<textarea id="description" placeholder="የስራ ዘርፉ መግለጫ"></textarea>
+
+<button id="addButton">የስራ ዘርፍ ጨምር</button>
+
+<hr>
+
+<h3>የስራ ዘርፎች ዝርዝር</h3>
+<button id="refreshButton">ዝርዝሩን አድስ</button>
+<div id="departmentList"></div>
+
+<button id="logoutButton" style="background:#777">Logout</button>
+</div>
+
+<p id="message">ገጹ ተዘጋጅቷል።</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+
+<script>
+const db = window.madaSupabase;
+const message = document.getElementById("message");
+
+function showMessage(text,success=false){
+  message.textContent=text;
+  message.style.background=success?"#e8f5e9":"#ffebee";
+  message.style.color=success?"#14532d":"#991b1b";
+}
+
+async function initialize(){
+  try{
+    if(!db) throw new Error("Supabase አልተገናኘም።");
+
+    const {data,error}=await db.auth.getUser();
+    if(error) throw error;
+    if(!data.user) throw new Error("መጀመሪያ Super Admin Login ያድርጉ።");
+
+    const {data:officer,error:officerError}=await db
+      .from("mada_control_officers")
+      .select("officer_role,active")
+      .eq("user_id",data.user.id)
+      .maybeSingle();
+
+    if(officerError) throw officerError;
+
+    if(!officer || !officer.active || officer.officer_role!=="super_admin"){
+      throw new Error("Super Admin ፈቃድ ያስፈልጋል።");
+    }
+
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("management").classList.remove("hidden");
+
+    await loadDepartments();
+    showMessage("Super Admin በትክክል ገብቷል።",true);
+
+  }catch(e){
+    document.getElementById("loading").textContent="የመግቢያ ስህተት";
+    showMessage(e.message);
+  }
+}
+
+async function loadDepartments(){
+  const list=document.getElementById("departmentList");
+  list.textContent="በመጫን ላይ...";
+
+  const {data,error}=await db
+    .from("mada_staff_departments")
+    .select("id,department_code,department_name,description,active")
+    .order("department_name");
+
+  if(error) throw error;
+
+  list.innerHTML="";
+
+  if(!data || data.length===0){
+    list.textContent="የስራ ዘርፍ አልተገኘም።";
+    return;
+  }
+
+  data.forEach(dept=>{
+    const item=document.createElement("div");
+    item.className="item";
+
+    const title=document.createElement("strong");
+    title.textContent=dept.department_name;
+
+    const code=document.createElement("p");
+    code.textContent="Code: "+dept.department_code;
+
+    const description=document.createElement("p");
+    description.textContent=dept.description || "";
+
+    const status=document.createElement("p");
+    status.className="status";
+    status.textContent=dept.active?"የሚሰራ":"የተሰናከለ";
+
+    const button=document.createElement("button");
+    button.textContent=dept.active?"አሰናክል":"እንደገና አንቃ";
+    button.style.background=dept.active?"#a33":"#187344";
+    button.addEventListener("click",()=>toggleDepartment(dept));
+
+    item.append(title,code,description,status,button);
+    list.appendChild(item);
+  });
+}
+
+async function addDepartment(){
+  const button=document.getElementById("addButton");
+  button.disabled=true;
+
+  try{
+    const code=document.getElementById("code").value.trim().toUpperCase();
+    const name=document.getElementById("name").value.trim();
+    const description=document.getElementById("description").value.trim();
+
+    if(!/^[A-Z0-9_-]{2,40}$/.test(code)){
+      throw new Error("Department Code 2-40 የEnglish ፊደል/ቁጥር ይሁን።");
+    }
+
+    if(!name) throw new Error("የስራ ዘርፉን ስም ያስገቡ።");
+
+    const {error}=await db
+      .from("mada_staff_departments")
+      .insert({
+        department_code:code,
+        department_name:name,
+        description:description,
+        active:true
+      });
+
+    if(error) throw error;
+
+    document.getElementById("code").value="";
+    document.getElementById("name").value="";
+    document.getElementById("description").value="";
+
+    await loadDepartments();
+    showMessage("አዲሱ የስራ ዘርፍ ተጨምሯል።",true);
+
+  }catch(e){
+    showMessage("Add Error: "+e.message);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+async function toggleDepartment(dept){
+  try{
+    const {error}=await db
+      .from("mada_staff_departments")
+      .update({active:!dept.active})
+      .eq("id",dept.id);
+
+    if(error) throw error;
+
+    await loadDepartments();
+    showMessage(
+      dept.active?"የስራ ዘርፉ ተሰናክሏል።":"የስራ ዘርፉ እንደገና ነቅቷል።",
+      true
+    );
+
+  }catch(e){
+    showMessage("Update Error: "+e.message);
+  }
+}
+
+document.getElementById("addButton")
+.addEventListener("click",addDepartment);
+
+document.getElementById("refreshButton")
+.addEventListener("click",async()=>{
+  try{
+    await loadDepartments();
+    showMessage("ዝርዝሩ ታድሷል።",true);
+  }catch(e){
+    showMessage(e.message);
+  }
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.href="./mada-staff-admin.html";
+});
+
+initialize();
+</script>
+</body>
+</html>
