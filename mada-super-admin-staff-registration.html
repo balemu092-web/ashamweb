@@ -9,161 +9,153 @@
 <script src="cloud.js"></script>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:16px;color:#18283b}
-.wrap{max-width:900px;margin:auto}
-header{background:#102b50;color:white;padding:22px;border-radius:12px;margin-bottom:18px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:16px}
-h2{color:#164c7d;margin-top:0}
-input,select,button{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd5df;border-radius:7px;font-size:15px}
-button{background:#145b9d;color:white;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-#message{display:none;padding:12px;border-radius:8px;margin-bottom:14px;white-space:pre-wrap}
-.ok{background:#e0f5e7;color:#176438}
-.err{background:#ffe6e6;color:#9b2020}
-.small{font-size:13px;color:#66758a}
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:20px;color:#1e293b}
+.container{max-width:650px;margin:25px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 18px #0001}
+h2{text-align:center;color:#123c69}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:8px;background:#123c69;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+#result{display:none;margin-top:20px;padding:18px;background:#ecfdf5;border:1px solid #86efac;border-radius:10px;overflow-wrap:anywhere}
+#error{color:#b91c1c;margin-top:15px;white-space:pre-wrap}
+.copy{background:#15803d}
+.note{font-size:13px;color:#64748b;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>MADA DIGITAL</h1>
-<h3>ዋና አስተዳዳሪ - የሰራተኛ ምዝገባ</h3>
-<div>Super Admin Staff Registration</div>
-</header>
+<div class="container">
+<h2>MADA DIGITAL</h2>
+<h3>የሰራተኛ ምዝገባ / Staff Registration</h3>
+<p class="note">ይህ ገጽ ለዋና አስተዳዳሪ ወይም ለተፈቀደለት የምዝገባ ኃላፊ ብቻ ነው።</p>
 
-<div id="message"></div>
+<form id="staffForm">
+<label>ሙሉ ስም / Full Name</label>
+<input id="full_name" required maxlength="120">
 
-<section class="card">
-<h2>የሰራተኛ የግል መረጃ</h2>
+<label>የተጠቃሚ ስም / Username</label>
+<input id="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._-]+" placeholder="ለምሳሌ: abebe01">
 
-<label>ሙሉ ስም</label>
-<input id="fullName" placeholder="የሰራተኛው ሙሉ ስም">
+<label>ስልክ ቁጥር / Phone</label>
+<input id="phone" type="tel" required placeholder="+2519XXXXXXXX">
 
-<label>የስራ መለያ / Username</label>
-<input id="username" placeholder="ለምሳሌ mada_staff_001">
+<label>Digital ID Reference</label>
+<input id="digital_id_reference" required maxlength="150">
 
-<label>ስልክ ቁጥር</label>
-<input id="phone" type="tel" placeholder="+251...">
-
-<label>Digital ID ማጣቀሻ ቁጥር</label>
-<input id="digitalId" placeholder="Digital ID Reference">
-
-<label>የስራ ክፍል</label>
-<select id="department">
-<option value="">ክፍል ምረጥ</option>
+<label>የሥራ ክፍል / Department</label>
+<select id="department_id" required>
+<option value="">Loading departments...</option>
 </select>
 
-<p class="small">
-ማሳሰቢያ፦ ይህ ቅጽ የሰራተኛ መረጃን ያስገባል።
-የመግቢያ መለያና የመጀመሪያ የይለፍ ቃል በተለየ ደህንነቱ በተጠበቀ ሂደት ይሰጣሉ።
-</p>
+<button id="submitBtn" type="submit">ሰራተኛን መዝግብ / Register Staff</button>
+</form>
 
-<button id="registerBtn" onclick="registerStaff()">የምዝገባ መረጃ አስቀምጥ</button>
-</section>
+<div id="error"></div>
+
+<div id="result">
+<h3>ምዝገባው ተሳክቷል!</h3>
+<p>Username: <strong id="outUsername"></strong></p>
+<p>Phone: <strong id="outPhone"></strong></p>
+<p>Initial Password: <strong id="outPassword"></strong></p>
+<p class="note">ይህን የመጀመሪያ የይለፍ ቃል ለሰራተኛው በደህና አስረክብ። ከመጀመሪያ መግቢያ በኋላ እንዲቀይረው ይጠየቃል።</p>
+<button type="button" class="copy" id="copyCredentials">መረጃውን ቅዳ / Copy Credentials</button>
+</div>
 </div>
 
 <script>
-const db=window.madaSupabase;
-let currentUser=null;
+const db = window.madaSupabase;
 
-function showMessage(text,error=false){
- const el=document.getElementById("message");
- el.textContent=text;
- el.className=error?"err":"ok";
- el.style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
+const form = document.getElementById("staffForm");
+const submitBtn = document.getElementById("submitBtn");
+const errorBox = document.getElementById("error");
+const resultBox = document.getElementById("result");
+
+let credentialText = "";
+
+async function loadDepartments(){
+  try{
+    const {data:sessionData,error:sessionError} = await db.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!sessionData.session) throw new Error("በመጀመሪያ Super Admin ይግቡ።");
+
+    const {data,error} = await db
+      .from("mada_staff_departments")
+      .select("id,department_name,department_code")
+      .eq("active",true)
+      .order("department_name");
+
+    if(error) throw error;
+
+    const select = document.getElementById("department_id");
+    select.innerHTML = '<option value="">የሥራ ክፍል ይምረጡ</option>';
+
+    (data || []).forEach(dept=>{
+      const option = document.createElement("option");
+      option.value = dept.id;
+      option.textContent = dept.department_name || dept.department_code;
+      select.appendChild(option);
+    });
+  }catch(error){
+    errorBox.textContent = error.message;
+  }
 }
 
-async function start(){
- try{
-  if(!db)throw new Error("cloud.js አልተገናኘም።");
+form.addEventListener("submit",async function(e){
+  e.preventDefault();
+  errorBox.textContent = "";
+  resultBox.style.display = "none";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "በመመዝገብ ላይ...";
 
-  const {data,error}=await db.auth.getUser();
-  if(error||!data.user)throw new Error("መጀመሪያ Login ያድርጉ።");
-  currentUser=data.user;
+  try{
+    const {data:sessionData,error:sessionError} = await db.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!sessionData.session) throw new Error("Login session የለም። Super Admin ይግቡ።");
 
-  const {data:admin,error:adminError}=await db
-   .from("mada_control_officers")
-   .select("officer_role,active")
-   .eq("user_id",currentUser.id)
-   .eq("active",true)
-   .maybeSingle();
+    const payload = {
+      full_name:document.getElementById("full_name").value.trim(),
+      username:document.getElementById("username").value.trim(),
+      phone:document.getElementById("phone").value.trim(),
+      digital_id_reference:document.getElementById("digital_id_reference").value.trim(),
+      department_id:document.getElementById("department_id").value
+    };
 
-  if(adminError)throw adminError;
-  if(!admin||admin.officer_role!=="super_admin")
-   throw new Error("ይህን ገጽ Super Admin ብቻ መጠቀም ይችላል።");
+    const {data,error} = await db.functions.invoke("mada-register-staff",{
+      body:payload
+    });
 
-  const {data:departments,error:deptError}=await db
-   .from("mada_staff_departments")
-   .select("id,department_name,active")
-   .eq("active",true)
-   .order("department_name");
+    if(error) throw new Error(error.message || "Registration function failed");
+    if(!data || !data.success) throw new Error(data?.error || "ምዝገባው አልተሳካም።");
 
-  if(deptError)throw deptError;
+    document.getElementById("outUsername").textContent = data.username;
+    document.getElementById("outPhone").textContent = data.phone;
+    document.getElementById("outPassword").textContent = data.initial_password;
 
-  const select=document.getElementById("department");
-  (departments||[]).forEach(d=>{
-   const option=document.createElement("option");
-   option.value=d.id;
-   option.textContent=d.department_name;
-   select.appendChild(option);
-  });
- }catch(e){
-  showMessage(e.message,true);
- }
-}
+    credentialText =
+      "MADA DIGITAL STAFF LOGIN\n"+
+      "Username: "+data.username+"\n"+
+      "Phone: "+data.phone+"\n"+
+      "Initial Password: "+data.initial_password;
 
-async function registerStaff(){
- const full_name=document.getElementById("fullName").value.trim();
- const username=document.getElementById("username").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const digital_id_reference=document.getElementById("digitalId").value.trim();
- const department_id=document.getElementById("department").value;
+    resultBox.style.display = "block";
+    form.reset();
+  }catch(error){
+    errorBox.textContent = "ስህተት: " + error.message;
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = "ሰራተኛን መዝግብ / Register Staff";
+  }
+});
 
- if(!full_name||!username||!phone||!digital_id_reference||!department_id){
-  showMessage("ሁሉንም መረጃ ይሙሉ።",true);
-  return;
- }
+document.getElementById("copyCredentials").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(credentialText);
+    alert("መረጃው ተቀድቷል።");
+  }catch(error){
+    alert("መቅዳት አልተቻለም። መረጃውን በእጅ ቅዳ።");
+  }
+});
 
- if(!/^[a-zA-Z0-9._-]{3,40}$/.test(username)){
-  showMessage("Username ቢያንስ 3 ፊደል ይኑረው።",true);
-  return;
- }
-
- const btn=document.getElementById("registerBtn");
- btn.disabled=true;
-
- try{
-  const {error}=await db.from("mada_staff_profiles").insert({
-   user_id:currentUser.id,
-   username,
-   full_name,
-   phone,
-   digital_id_reference,
-   digital_id_status:"pending",
-   department_id,
-   staff_status:"pending",
-   must_change_password:true,
-   created_by:currentUser.id
-  });
-
-  if(error)throw error;
-
-  showMessage("የሰራተኛ መረጃ ተመዝግቧል። Digital ID ማረጋገጫ ይጠብቃል።");
-
-  document.getElementById("fullName").value="";
-  document.getElementById("username").value="";
-  document.getElementById("phone").value="";
-  document.getElementById("digitalId").value="";
-  document.getElementById("department").value="";
- }catch(e){
-  showMessage("ምዝገባው አልተሳካም፦ "+e.message,true);
- }finally{
-  btn.disabled=false;
- }
-}
-
-start();
+loadDepartments();
 </script>
 </body>
 </html>
