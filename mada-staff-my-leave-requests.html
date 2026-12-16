@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - My Leave Requests</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:850px;margin:auto}.card{background:white;padding:16px;margin:12px 0;border-radius:9px}
+input,select,textarea{box-sizing:border-box;width:100%;padding:11px;margin:7px 0;border:1px solid #ccd3dd;border-radius:6px}
+button{padding:11px 16px;background:#145da0;color:white;border:0;border-radius:6px}
+.status{font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ የዕረፍት ጥያቄዎች</h2>
+<section class="card">
+<h3>አዲስ የዕረፍት ጥያቄ</h3>
+<select id="type">
+<option value="Annual">ዓመታዊ ፈቃድ / Annual</option>
+<option value="Sick">የሕመም ፈቃድ / Sick</option>
+<option value="Emergency">የአስቸኳይ ጊዜ / Emergency</option>
+<option value="Other">ሌላ / Other</option>
+</select>
+<label>የመጀመሪያ ቀን</label>
+<input type="date" id="start">
+<label>የመጨረሻ ቀን</label>
+<input type="date" id="end">
+<textarea id="reason" rows="3" placeholder="የፈቃድ ምክንያት"></textarea>
+<button onclick="submitRequest()">ጥያቄ ላክ</button>
+</section>
+<div id="status">በመጫን ላይ...</div>
+<section id="list"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+
+async function submitRequest(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){alert("Login ያድርጉ።");return;}
+ const start=document.getElementById("start").value;
+ const end=document.getElementById("end").value;
+ const reason=document.getElementById("reason").value.trim();
+ if(!start||!end||new Date(end)<new Date(start)){
+  alert("ትክክለኛ የፈቃድ ቀን ያስገቡ።");return;
+ }
+
+ const {data:profile,error:pError}=await db.from("mada_staff_profiles")
+  .select("department_id,staff_status")
+  .eq("user_id",user.id).maybeSingle();
+ if(pError||!profile||profile.staff_status!=="active"){
+  alert("የሠራተኛ መለያዎ ንቁ አይደለም።");return;
+ }
+
+ const {error}=await db.from("mada_staff_leave_requests").insert({
+  staff_user_id:user.id,
+  department_id:profile.department_id,
+  leave_type:document.getElementById("type").value,
+  start_date:start,end_date:end,reason:reason,
+  request_status:"pending"
+ });
+ if(error){alert(error.message);return;}
+ alert("የፈቃድ ጥያቄዎ ተልኳል።");
+ document.getElementById("reason").value="";
+ loadRequests();
+}
+
+async function loadRequests(){
+ const status=document.getElementById("status");
+ const list=document.getElementById("list");
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){status.textContent="Login ያድርጉ።";return;}
+
+ const {data,error}=await db.from("mada_staff_leave_requests")
+  .select("id,leave_type,start_date,end_date,reason,request_status,created_at")
+  .eq("staff_user_id",user.id)
+  .order("created_at",{ascending:false});
+ if(error){status.textContent=error.message;return;}
+
+ list.innerHTML="";
+ status.textContent=(data||[]).length+" የፈቃድ ጥያቄዎች";
+ (data||[]).forEach(r=>{
+  const card=document.createElement("article");card.className="card";
+  const h=document.createElement("h3");h.textContent=r.leave_type;
+  const dates=document.createElement("p");
+  dates.textContent=r.start_date+" — "+r.end_date;
+  const state=document.createElement("p");state.className="status";
+  state.textContent="ሁኔታ: "+r.request_status;
+  const reason=document.createElement("p");
+  reason.textContent="ምክንያት: "+(r.reason||"—");
+  card.append(h,dates,state,reason);list.append(card);
+ });
+}
+loadRequests();
+</script>
+</body>
+</html>
