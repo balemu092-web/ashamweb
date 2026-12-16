@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Attendance Report</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f3f5f8;padding:18px;color:#172033}
+main{max-width:950px;margin:auto}.card{background:white;padding:15px;margin:12px 0;border-radius:9px}
+input,button{padding:10px;margin:5px;border-radius:6px;border:1px solid #ccd3dd}
+button{background:#145da0;color:white;border:0}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h2>የመገኘት ሪፖርት / Attendance Report</h2>
+<div class="card">
+<label>ቀን ምረጥ</label>
+<input type="date" id="day">
+<button onclick="loadReport()">ፈልግ</button>
+<button onclick="downloadCSV()">CSV አውርድ</button>
+</div>
+<div id="status">በመጫን ላይ...</div>
+<div class="wrap">
+<table>
+<thead><tr><th>ቀን</th><th>የሠራተኛ ID</th><th>ሁኔታ</th><th>ሰዓት</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</main>
+<script>
+const db=window.madaSupabase;
+let reportRows=[];
+
+async function loadReport(){
+ const status=document.getElementById("status");
+ const body=document.getElementById("rows");
+ status.textContent="በመጫን ላይ...";
+ body.innerHTML="";
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){status.textContent="Login ያድርጉ።";return;}
+
+ let q=db.from("mada_staff_attendance")
+  .select("staff_user_id,attendance_date,attendance_status,recorded_at")
+  .order("recorded_at",{ascending:false}).limit(500);
+
+ const day=document.getElementById("day").value;
+ if(day) q=q.eq("attendance_date",day);
+
+ const {data,error}=await q;
+ if(error){status.textContent=error.message;return;}
+ reportRows=data||[];
+ reportRows.forEach(r=>{
+  const tr=document.createElement("tr");
+  [r.attendance_date,r.staff_user_id,r.attendance_status,
+   new Date(r.recorded_at).toLocaleString()].forEach(v=>{
+    const td=document.createElement("td");
+    td.textContent=v??"";
+    tr.append(td);
+  });
+  body.append(tr);
+ });
+ status.textContent=reportRows.length+" የመገኘት መዝገቦች ተገኝተዋል።";
+}
+
+function downloadCSV(){
+ if(!reportRows.length){alert("ለማውረድ መረጃ የለም።");return;}
+ const lines=[
+  ["Date","Staff User ID","Status","Recorded At"],
+  ...reportRows.map(r=>[r.attendance_date,r.staff_user_id,r.attendance_status,r.recorded_at])
+ ];
+ const csv=lines.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="mada-attendance-report.csv";a.click();
+ URL.revokeObjectURL(a.href);
+}
+loadReport();
+</script>
+</body>
+</html>
