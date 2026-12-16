@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - My Shifts</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5f8;margin:0;padding:20px;color:#172033}
+main{max-width:850px;margin:auto}h2{color:#123b68}
+.card{background:white;padding:18px;margin:12px 0;border-radius:10px;box-shadow:0 2px 8px #0001}
+small{color:#667085}
+</style>
+</head>
+<body>
+<main>
+<h2>የእኔ የሥራ ፈረቃ / My Shifts</h2>
+<div id="status">በመጫን ላይ...</div>
+<section id="shifts"></section>
+</main>
+<script>
+const db=window.madaSupabase;
+
+async function loadShifts(){
+ const status=document.getElementById("status");
+ const root=document.getElementById("shifts");
+ const {data:{user},error:authError}=await db.auth.getUser();
+
+ if(authError||!user){status.textContent="Login ያድርጉ።";return;}
+
+ const {data,error}=await db.from("mada_staff_shifts")
+  .select("id,shift_title,shift_start,shift_end,created_at")
+  .eq("staff_user_id",user.id)
+  .order("shift_start",{ascending:true});
+
+ if(error){status.textContent="መረጃ ማምጣት አልተቻለም: "+error.message;return;}
+
+ root.innerHTML="";
+ status.textContent=data.length+" የተመደቡ ፈረቃዎች";
+
+ if(data.length===0){
+  root.textContent="እስካሁን የተመደበ የሥራ ፈረቃ የለም።";
+  return;
+ }
+
+ data.forEach(s=>{
+  const card=document.createElement("article");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=s.shift_title;
+
+  const start=document.createElement("p");
+  start.textContent="መጀመሪያ: "+new Date(s.shift_start).toLocaleString();
+
+  const end=document.createElement("p");
+  end.textContent="መጨረሻ: "+new Date(s.shift_end).toLocaleString();
+
+  const state=document.createElement("small");
+  const now=new Date();
+  const from=new Date(s.shift_start);
+  const to=new Date(s.shift_end);
+
+  state.textContent=now<from?"ወደፊት የሚጀምር":now>to?"የተጠናቀቀ":"አሁን በሥራ ላይ";
+
+  card.append(title,start,end,state);
+  root.append(card);
+ });
+}
+loadShifts();
+</script>
+</body>
+</html>
