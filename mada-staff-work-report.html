@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Work Report</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f4f8;margin:0;padding:18px;color:#172033}
+main{max-width:700px;margin:auto;background:white;padding:22px;border-radius:12px}
+h2{color:#123b66}
+label{display:block;font-weight:bold;margin-top:15px}
+input,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin-top:7px;border:1px solid #ccd3dc;border-radius:7px;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+button{background:#123b66;color:white;border:0;font-weight:bold;margin-top:20px;cursor:pointer}
+#message{margin-top:15px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h2>የሰራተኛ የሥራ ሪፖርት</h2>
+<p id="staffInfo">መረጃ በመጫን ላይ...</p>
+
+<form id="reportForm">
+<label>የሪፖርት ርዕስ</label>
+<input id="title" maxlength="150" required placeholder="የሥራ ሪፖርት ርዕስ">
+
+<label>የሥራ ዝርዝር</label>
+<textarea id="details" maxlength="10000" required placeholder="የሰሩትን ሥራ፣ የተገኘውን ውጤትና ችግሮች ይግለጹ"></textarea>
+
+<button type="submit">ሪፖርት አስገባ</button>
+</form>
+
+<div id="message"></div>
+</main>
+
+<script>
+const db=window.madaSupabase;
+const msg=document.getElementById("message");
+let currentUser=null;
+let staffProfile=null;
+
+async function initialize(){
+  if(!db){
+    msg.textContent="Supabase ግንኙነት አልተገኘም።";
+    return;
+  }
+
+  const {data:{user},error}=await db.auth.getUser();
+  if(error || !user){
+    msg.textContent="እባክዎ በሰራተኛ Login ይግቡ።";
+    return;
+  }
+
+  currentUser=user;
+
+  const {data:profile,error:profileError}=await db
+    .from("mada_staff_profiles")
+    .select("full_name,username,department_id,staff_status,must_change_password")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(profileError || !profile){
+    msg.textContent="የሰራተኛ መረጃ አልተገኘም።";
+    return;
+  }
+
+  if(profile.staff_status!=="active" || profile.must_change_password){
+    msg.textContent="መለያዎ ንቁ አይደለም ወይም የመጀመሪያ የይለፍ ቃል መቀየር ያስፈልጋል።";
+    return;
+  }
+
+  if(!profile.department_id){
+    msg.textContent="የስራ ክፍልዎ ገና አልተመደበም።";
+    return;
+  }
+
+  staffProfile=profile;
+  document.getElementById("staffInfo").textContent=
+    "ሰራተኛ፦ "+profile.full_name+" | Username፦ "+profile.username;
+  document.getElementById("reportForm").style.display="block";
+}
+
+document.getElementById("reportForm").addEventListener("submit",async(e)=>{
+  e.preventDefault();
+
+  if(!currentUser || !staffProfile)return;
+
+  const title=document.getElementById("title").value.trim();
+  const details=document.getElementById("details").value.trim();
+
+  if(!title || !details){
+    msg.textContent="ሁሉንም ቦታ ይሙሉ።";
+    return;
+  }
+
+  const button=e.target.querySelector("button");
+  button.disabled=true;
+  button.textContent="በመላክ ላይ...";
+
+  const {error}=await db.from("mada_staff_work_reports").insert({
+    staff_user_id:currentUser.id,
+    department_id:staffProfile.department_id,
+    report_title:title,
+    report_details:details
+  });
+
+  button.disabled=false;
+  button.textContent="ሪፖርት አስገባ";
+
+  if(error){
+    msg.textContent="ሪፖርቱ አልተላከም፦ "+error.message;
+    return;
+  }
+
+  msg.textContent="ሪፖርቱ በተሳካ ሁኔታ ተልኳል።";
+  e.target.reset();
+});
+
+document.getElementById("reportForm").style.display="none";
+initialize();
+</script>
+</body>
+</html>
