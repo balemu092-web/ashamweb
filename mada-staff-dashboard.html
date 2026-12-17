@@ -76,5 +76,17 @@ async function logout(){
 
 loadStaffDashboard();
 </script>
+  
+async function testMadaLogin(){
+  const db = window.madaSupabase;
+  if(!db){
+    alert("Cloud connection failed");
+    return;
+  }
+  const {data,error} = await db.auth.getSession();
+  alert(error ? error.message :
+    data.session ? "LOGIN SUCCESS" : "LOGIN REQUIRED");
+}
+
 </body>
 </html>
