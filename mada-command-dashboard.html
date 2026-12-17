@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MADA DIGITAL | የቡታጅራ ከተማ መንገድ ትራንስፖርት የቁጥጥር ማዕከል</title>
+
+<title>MADA DIGITAL | የቡታጅራ ከተማ አስተዳደር መንገድ ትራንስፖርት ፅ/ቤት</title>
 
 <style>
 :root{
@@ -14,15 +15,23 @@
   --gold:#e6b84c;
   --white:#fff;
   --text:#24344d;
+  --green:#087b42;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--text);
 }
-.layout{display:flex;min-height:100vh}
+
+.layout{
+  display:flex;
+  min-height:100vh;
+}
+
 .sidebar{
   width:260px;
   background:var(--navy);
@@ -30,13 +39,26 @@ body{
   padding:22px 16px;
   flex-shrink:0;
 }
+
 .brand{
   padding:8px 10px 22px;
   border-bottom:1px solid #ffffff25;
 }
-.brand h2{margin:0;color:white;font-size:23px}
-.brand p{font-size:12px;line-height:1.7;color:#d5e2f3}
+
+.brand h2{
+  margin:0;
+  color:white;
+  font-size:23px;
+}
+
+.brand p{
+  font-size:12px;
+  line-height:1.7;
+  color:#d5e2f3;
+}
+
 .menu{margin-top:22px}
+
 .menu a{
   display:block;
   padding:13px 14px;
@@ -46,11 +68,18 @@ body{
   border-radius:8px;
   font-size:14px;
 }
-.menu a:hover,.menu a.active{
+
+.menu a:hover,
+.menu a.active{
   background:var(--blue);
   color:white;
 }
-.main{flex:1;min-width:0}
+
+.main{
+  flex:1;
+  min-width:0;
+}
+
 .topbar{
   background:white;
   padding:18px 25px;
@@ -60,7 +89,13 @@ body{
   gap:12px;
   box-shadow:0 2px 10px #142b4610;
 }
-.topbar h2{font-size:18px;margin:0;color:var(--navy)}
+
+.topbar h2{
+  font-size:18px;
+  margin:0;
+  color:var(--navy);
+}
+
 .admin{
   background:#eaf2ff;
   color:#1457a7;
@@ -68,7 +103,76 @@ body{
   border-radius:20px;
   font-size:12px;
 }
+
 .content{padding:25px}
+
+/* OFFICIAL INSTITUTION HEADER */
+
+.official-header{
+  width:100%;
+  display:grid;
+  grid-template-columns:125px 1fr 125px;
+  align-items:center;
+  gap:18px;
+  padding:25px 20px;
+  background:linear-gradient(135deg,#fff,#edf3fa);
+  border:1px solid #dce5ef;
+  border-top:5px solid var(--green);
+  border-bottom:4px solid var(--gold);
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,25,60,.09);
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.official-flag{
+  width:100%;
+  max-width:125px;
+  aspect-ratio:3/2;
+  object-fit:cover;
+  border:2px solid #d5dce5;
+  border-radius:7px;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.official-center{min-width:0}
+
+.official-emblem{
+  width:62px;
+  height:62px;
+  margin:0 auto 8px;
+  display:block;
+}
+
+.official-center h2{
+  color:var(--navy);
+  font-size:clamp(17px,2.5vw,25px);
+  font-weight:900;
+  line-height:1.7;
+  margin:5px 0;
+}
+
+.official-center p{
+  color:var(--green);
+  font-size:clamp(12px,1.8vw,16px);
+  font-weight:800;
+  margin:5px 0;
+  line-height:1.7;
+}
+
+.official-system-name{
+  display:inline-block;
+  margin-top:8px;
+  padding:6px 18px;
+  background:var(--navy);
+  color:white;
+  border-radius:30px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* WELCOME */
+
 .welcome{
   background:linear-gradient(120deg,#102747,#1769d2);
   color:white;
@@ -76,18 +180,31 @@ body{
   padding:25px;
   margin-bottom:23px;
 }
-.welcome h1{font-size:23px;margin:0 0 10px}
-.welcome p{margin:0;color:#e0ebff;line-height:1.8;font-size:14px}
+
+.welcome h1{
+  font-size:23px;
+  margin:0 0 10px;
+}
+
+.welcome p{
+  margin:0;
+  color:#e0ebff;
+  line-height:1.8;
+  font-size:14px;
+}
+
 .section-title{
   font-size:18px;
   color:var(--navy);
   margin:25px 0 15px;
 }
+
 .stats{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:15px;
 }
+
 .stat{
   background:white;
   border-radius:12px;
@@ -95,14 +212,26 @@ body{
   box-shadow:0 3px 12px #1027470c;
   border-left:4px solid var(--blue);
 }
-.stat span{font-size:13px;color:#718096}
-.stat h2{font-size:27px;margin:12px 0 4px;color:var(--navy)}
+
+.stat span{
+  font-size:13px;
+  color:#718096;
+}
+
+.stat h2{
+  font-size:27px;
+  margin:12px 0 4px;
+  color:var(--navy);
+}
+
 .stat small{color:#8a98aa}
+
 .modules{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
 }
+
 .module{
   background:white;
   border-radius:12px;
@@ -110,9 +239,21 @@ body{
   box-shadow:0 3px 12px #1027470c;
   border:1px solid #e7edf5;
 }
+
 .module .symbol{font-size:27px}
-.module h3{font-size:16px;color:var(--navy);margin:12px 0 8px}
-.module p{font-size:13px;color:#748197;line-height:1.7}
+
+.module h3{
+  font-size:16px;
+  color:var(--navy);
+  margin:12px 0 8px;
+}
+
+.module p{
+  font-size:13px;
+  color:#748197;
+  line-height:1.7;
+}
+
 .module a{
   display:inline-block;
   margin-top:8px;
@@ -121,31 +262,84 @@ body{
   font-size:13px;
   font-weight:bold;
 }
+
 .footer{
   text-align:center;
   color:#8491a3;
   font-size:12px;
   padding:25px;
+  line-height:1.8;
 }
+
+/* TABLET */
+
 @media(max-width:900px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .modules{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
+
+/* MOBILE */
+
 @media(max-width:600px){
   .layout{display:block}
-  .sidebar{width:100%;padding:14px}
+
+  .sidebar{
+    width:100%;
+    padding:14px;
+  }
+
   .brand{padding-bottom:10px}
   .brand h2{font-size:20px}
+
   .menu{
     display:flex;
     overflow-x:auto;
     gap:5px;
     margin-top:12px;
   }
-  .menu a{white-space:nowrap;padding:10px;font-size:12px}
+
+  .menu a{
+    white-space:nowrap;
+    padding:10px;
+    font-size:12px;
+  }
+
   .topbar{padding:14px}
   .topbar h2{font-size:14px}
   .content{padding:14px}
+
+  .official-header{
+    grid-template-columns:62px 1fr 62px;
+    gap:7px;
+    padding:15px 8px;
+  }
+
+  .official-flag{
+    width:62px;
+    height:48px;
+  }
+
+  .official-emblem{
+    width:42px;
+    height:42px;
+  }
+
+  .official-center h2{
+    font-size:13px;
+    line-height:1.8;
+  }
+
+  .official-center p{font-size:10px}
+
+  .official-system-name{
+    font-size:10px;
+    padding:5px 9px;
+  }
+
   .welcome{padding:20px}
   .welcome h1{font-size:19px}
   .stats{gap:10px}
@@ -160,11 +354,13 @@ body{
 <div class="layout">
 
 <aside class="sidebar">
+
   <div class="brand">
     <h2>MADA DIGITAL</h2>
-    <p>የቡታጅራ ከተማ<br>
-    መንገድ ትራንስፖርት<br>
-    የቁጥጥር ማዕከል</p>
+    <p>
+      የቡታጅራ ከተማ አስተዳደር<br>
+      መንገድ ትራንስፖርት ፅ/ቤት
+    </p>
   </div>
 
   <nav class="menu">
@@ -176,51 +372,121 @@ body{
     <a href="#reports">📊 ሪፖርቶች</a>
     <a href="#settings">⚙️ ቅንብሮች</a>
   </nav>
+
 </aside>
 
 <main class="main">
 
   <header class="topbar">
-    <h2>የቁጥጥር ማዕከል</h2>
+    <h2>ዋና የቁጥጥር ማዕከል</h2>
     <div class="admin">ዋና አስተዳዳሪ</div>
   </header>
 
   <div class="content" id="overview">
 
+    <!-- OFFICIAL FLAGS AND INSTITUTION NAME -->
+
+    <section class="official-header">
+
+      <img
+        src="./ethiopia-flag.jpg"
+        class="official-flag"
+        alt="የኢትዮጵያ ብሔራዊ ባንዲራ"
+      >
+
+      <div class="official-center">
+
+        <svg class="official-emblem"
+             viewBox="0 0 100 100"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <path d="M10 82 L10 35 L50 8 L90 35 L90 82 Z"
+                fill="#102b50"
+                stroke="#d5a900"
+                stroke-width="3"/>
+
+          <path d="M20 82 V42 H80 V82"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="4"/>
+
+          <path d="M37 82 V50 H63 V82"
+                fill="#087b42"
+                stroke="#ffffff"
+                stroke-width="3"/>
+
+          <path d="M5 87 H95"
+                stroke="#d5a900"
+                stroke-width="5"/>
+
+          <path d="M28 35 H72"
+                stroke="#d5a900"
+                stroke-width="3"/>
+
+        </svg>
+
+        <h2>
+          የቡታጅራ ከተማ አስተዳደር<br>
+          መንገድ ትራንስፖርት ፅ/ቤት
+        </h2>
+
+        <p>
+          ዘመናዊ የዲጂታል መቆጣጠሪያ ዋና ማዕከል
+        </p>
+
+        <span class="official-system-name">
+          MADA DIGITAL
+        </span>
+
+      </div>
+
+      <img
+        src="./central-ethiopia-flag.jpg"
+        class="official-flag"
+        alt="የማዕከላዊ ኢትዮጵያ ክልል ባንዲራ"
+      >
+
+    </section>
+
     <section class="welcome">
       <h1>እንኳን ወደ MADA DIGITAL በደህና መጡ</h1>
       <p>
-        የቡታጅራ ከተማ መንገድ ትራንስፖርት
-        የቁጥጥር ማዕከል።<br>
+        የቡታጅራ ከተማ አስተዳደር
+        መንገድ ትራንስፖርት ፅ/ቤት።<br>
         የተርሚናል፣ የተራ፣ የሰራተኞችና
-        የትራፊክ አገልግሎቶችን በአንድ ማዕከል
-        ለማስተዳደር።
+        የትራፊክ አገልግሎቶችን
+        በአንድ ማዕከል ለማስተዳደር።
       </p>
     </section>
 
     <h3 class="section-title">የስርዓቱ አጠቃላይ ሁኔታ</h3>
 
     <section class="stats">
+
       <div class="stat">
         <span>የተርሚናል አገልግሎት</span>
         <h2>—</h2>
         <small>ከDatabase ይገናኛል</small>
       </div>
+
       <div class="stat">
         <span>የተራ ምዝገባ</span>
         <h2>—</h2>
         <small>ከDatabase ይገናኛል</small>
       </div>
+
       <div class="stat">
         <span>የተመዘገቡ ሰራተኞች</span>
         <h2>—</h2>
         <small>ከDatabase ይገናኛል</small>
       </div>
+
       <div class="stat">
         <span>የትራፊክ ሪፖርቶች</span>
         <h2>—</h2>
         <small>ከDatabase ይገናኛል</small>
       </div>
+
     </section>
 
     <h3 class="section-title">የአስተዳደር ክፍሎች</h3>
@@ -230,48 +496,60 @@ body{
       <div class="module" id="terminal">
         <div class="symbol">🏢</div>
         <h3>የተርሚናል አስተዳደር</h3>
-        <p>የተርሚናል አገልግሎት፣
-        የተሽከርካሪ መግቢያና መውጫ አስተዳደር።</p>
+        <p>
+          የተርሚናል አገልግሎት፣
+          የተሽከርካሪ መግቢያና መውጫ አስተዳደር።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
       <div class="module" id="queue">
         <div class="symbol">🚍</div>
         <h3>የተራ አስተዳደር</h3>
-        <p>የተሽከርካሪ ተራ ምዝገባ፣
-        የተራ ቁጥጥርና የአሽከርካሪ አገልግሎት።</p>
+        <p>
+          የተሽከርካሪ ተራ ምዝገባ፣
+          የተራ ቁጥጥርና የአሽከርካሪ አገልግሎት።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
       <div class="module" id="staff">
         <div class="symbol">👥</div>
         <h3>የሰራተኞች አስተዳደር</h3>
-        <p>የሰራተኞች መለያ፣
-        የስራ ክፍል፣ የመገኘትና የስራ ክትትል።</p>
+        <p>
+          የሰራተኞች መለያ፣
+          የስራ ክፍል፣ የመገኘትና የስራ ክትትል።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
       <div class="module" id="traffic">
         <div class="symbol">🚦</div>
         <h3>የትራፊክ አስተዳደር</h3>
-        <p>የትራፊክ ክስተት ሪፖርት፣
-        የቁጥጥር ሂደትና የስራ ክትትል።</p>
+        <p>
+          የትራፊክ ክስተት ሪፖርት፣
+          የቁጥጥር ሂደትና የስራ ክትትል።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
       <div class="module" id="reports">
         <div class="symbol">📊</div>
         <h3>ሪፖርቶችና ትንተና</h3>
-        <p>የተርሚናል፣ የተራና
-        የሰራተኞች የስራ ሪፖርቶች።</p>
+        <p>
+          የተርሚናል፣ የተራና
+          የሰራተኞች የስራ ሪፖርቶች።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
       <div class="module" id="settings">
         <div class="symbol">⚙️</div>
         <h3>የስርዓት ቅንብሮች</h3>
-        <p>የተጠቃሚ መብቶች፣
-        የክፍል ቅንብርና የስርዓት ቁጥጥር።</p>
+        <p>
+          የተጠቃሚ መብቶች፣
+          የክፍል ቅንብርና የስርዓት ቁጥጥር።
+        </p>
         <a href="mada-digital.html">ወደ ክፍሉ →</a>
       </div>
 
@@ -279,8 +557,9 @@ body{
 
     <div class="footer">
       MADA DIGITAL © 2026<br>
-      የቡታጅራ ከተማ መንገድ ትራንስፖርት
-      የቁጥጥር ማዕከል
+      የቡታጅራ ከተማ አስተዳደር
+      መንገድ ትራንስፖርት ፅ/ቤት<br>
+      ዘመናዊ የዲጂታል መቆጣጠሪያ ዋና ማዕከል
     </div>
 
   </div>
