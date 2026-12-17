@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADA - Supervisor Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f1f4f8;margin:0}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:950px;margin:auto;padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:10px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
+button{background:#12345a;color:white;border:0;padding:12px;border-radius:7px}
+</style>
+</head>
+<body>
+<header>
+<h2>MADA DIGITAL</h2>
+<p>የDepartment Supervisor Dashboard</p>
+</header>
+<main>
+<div class="card">
+<h3>የIncident ሪፖርቶች</h3>
+<div id="incidents">በመጫን ላይ...</div>
+</div>
+<div class="card">
+<h3>አዲስ የሰራተኛ ተግባር</h3>
+<input id="taskTitle" placeholder="የተግባር ርዕስ">
+<textarea id="taskDescription" placeholder="ዝርዝር"></textarea>
+<input id="staffId" placeholder="የሰራተኛ Auth UUID">
+<button onclick="assignTask()">ተግባር መድብ</button>
+<p id="result"></p>
+</div>
+</main>
+<script>
+async function loadSupervisor(){
+ const db=window.madaSupabase;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){
+  incidents.textContent="Login ያስፈልጋል";
+  return;
+ }
+ incidents.textContent="የSupervisor ፈቃድ ማረጋገጫ በመጠባበቅ ላይ";
+}
+async function assignTask(){
+ result.textContent="የDepartment ፈቃድ ማረጋገጫ ያስፈልጋል";
+}
+loadSupervisor();
+</script>
+</body>
+</html>
