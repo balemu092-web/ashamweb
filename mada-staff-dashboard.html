@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Staff Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f5f9;margin:0;color:#172033}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:950px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+h2{color:#12345a}
+button{background:#12345a;color:white;border:0;padding:12px 18px;border-radius:7px}
+</style>
+</head>
+<body>
+<header>
+<h2 style="color:white">MADA DIGITAL</h2>
+<p>የሰራተኞች የስራ ማዕከል</p>
+</header>
+<main>
+<div class="card">
+<h3>የሰራተኛ መረጃ</h3>
+<p id="staffStatus">የመለያ ሁኔታ በመፈተሽ ላይ...</p>
+</div>
+<div class="card">
+<h3>የተመደቡ ስራዎች</h3>
+<div id="tasks">በመጫን ላይ...</div>
+</div>
+<div class="card">
+<h3>የስራ ሪፖርቶች</h3>
+<div id="reports">በመጫን ላይ...</div>
+</div>
+<div class="card">
+<h3>የDepartment ማስታወቂያዎች</h3>
+<div id="announcements">በመጫን ላይ...</div>
+</div>
+<button onclick="logout()">Logout</button>
+</main>
+<script>
+async function loadStaffDashboard(){
+  const db=window.madaSupabase;
+  if(!db){
+    document.getElementById("staffStatus").textContent="Cloud connection አልተገናኘም";
+    return;
+  }
+
+  const {data:{user},error}=await db.auth.getUser();
+
+  if(error || !user){
+    document.getElementById("staffStatus").textContent="እባክዎ Login ያድርጉ";
+    return;
+  }
+
+  document.getElementById("staffStatus").textContent=
+    "የተገባበት መለያ: "+user.email;
+
+  document.getElementById("tasks").textContent=
+    "የስራ መረጃ ለመጫን የDepartment ፈቃድ ያስፈልጋል";
+
+  document.getElementById("reports").textContent=
+    "የሪፖርት ስርዓት ዝግጅት ላይ ነው";
+
+  document.getElementById("announcements").textContent=
+    "የማስታወቂያ ስርዓት ዝግጅት ላይ ነው";
+}
+
+async function logout(){
+  const db=window.madaSupabase;
+  if(db) await db.auth.signOut();
+  window.location.href="mada-digital.html";
+}
+
+loadStaffDashboard();
+</script>
+</body>
+</html>
