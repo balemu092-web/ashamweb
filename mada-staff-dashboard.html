@@ -5,88 +5,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MADA DIGITAL - Staff Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./cloud.js"></script>
+
 <style>
-body{font-family:Arial,sans-serif;background:#f2f5f9;margin:0;color:#172033}
-header{background:#12345a;color:white;padding:20px}
-main{max-width:950px;margin:20px auto;padding:15px}
-.card{background:white;padding:18px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
-h2{color:#12345a}
-button{background:#12345a;color:white;border:0;padding:12px 18px;border-radius:7px}
+*{box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#f2f5f9;
+ margin:0;
+ color:#172033;
+}
+header{
+ background:#12345a;
+ color:white;
+ padding:20px;
+}
+header h2{color:white;margin:0}
+main{
+ max-width:950px;
+ margin:20px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:18px;
+ margin:12px 0;
+ border-radius:12px;
+ box-shadow:0 2px 8px #0001;
+}
+h3{color:#12345a}
+button{
+ background:#12345a;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+ margin:5px;
+ cursor:pointer;
+}
+button:hover{background:#20558a}
+#staffStatus,#testResult{
+ overflow-wrap:anywhere;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2 style="color:white">MADA DIGITAL</h2>
+<h2>MADA DIGITAL</h2>
 <p>የሰራተኞች የስራ ማዕከል</p>
 </header>
+
 <main>
+
 <div class="card">
 <h3>የሰራተኛ መረጃ</h3>
 <p id="staffStatus">የመለያ ሁኔታ በመፈተሽ ላይ...</p>
 </div>
+
 <div class="card">
 <h3>የተመደቡ ስራዎች</h3>
-<div id="tasks">በመጫን ላይ...</div>
+<div id="tasks">የDepartment ፈቃድ ማረጋገጫ ይጠበቃል።</div>
 </div>
+
 <div class="card">
 <h3>የስራ ሪፖርቶች</h3>
-<div id="reports">በመጫን ላይ...</div>
+<div id="reports">ዝግጅት ላይ ነው።</div>
 </div>
+
 <div class="card">
 <h3>የDepartment ማስታወቂያዎች</h3>
-<div id="announcements">በመጫን ላይ...</div>
+<div id="announcements">ዝግጅት ላይ ነው።</div>
 </div>
-<button onclick="logout()">Logout</button>
+
+<div class="card">
+<h3>System Connection Test</h3>
+<button onclick="testMadaLogin()">TEST LOGIN</button>
+<p id="testResult">ሙከራ አልተጀመረም።</p>
+</div>
+
+<div class="card">
+<button onclick="logout()">LOGOUT</button>
+</div>
+
 </main>
+
 <script>
+
 async function loadStaffDashboard(){
-  const db=window.madaSupabase;
-  if(!db){
-    document.getElementById("staffStatus").textContent="Cloud connection አልተገናኘም";
-    return;
-  }
 
-  const {data:{user},error}=await db.auth.getUser();
+ const db=window.madaSupabase;
 
-  if(error || !user){
-    document.getElementById("staffStatus").textContent="እባክዎ Login ያድርጉ";
-    return;
+ if(!db){
+  document.getElementById("staffStatus").textContent=
+  "Cloud connection አልተገናኘም። cloud.js ያረጋግጡ።";
+  return;
+ }
+
+ try{
+
+  const {data,error}=await db.auth.getUser();
+
+  if(error || !data.user){
+   document.getElementById("staffStatus").textContent=
+   "እባክዎ Login ያድርጉ።";
+   return;
   }
 
   document.getElementById("staffStatus").textContent=
-    "የተገባበት መለያ: "+user.email;
+  "Login ተሳክቷል: "+
+  (data.user.email || data.user.phone || data.user.id);
 
-  document.getElementById("tasks").textContent=
-    "የስራ መረጃ ለመጫን የDepartment ፈቃድ ያስፈልጋል";
+ }catch(error){
 
-  document.getElementById("reports").textContent=
-    "የሪፖርት ስርዓት ዝግጅት ላይ ነው";
+  document.getElementById("staffStatus").textContent=
+  "Error: "+error.message;
 
-  document.getElementById("announcements").textContent=
-    "የማስታወቂያ ስርዓት ዝግጅት ላይ ነው";
+ }
+
+}
+
+async function testMadaLogin(){
+
+ const db=window.madaSupabase;
+ const result=document.getElementById("testResult");
+
+ if(!db){
+  result.textContent="Cloud connection failed";
+  return;
+ }
+
+ result.textContent="በመፈተሽ ላይ...";
+
+ try{
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+   result.textContent="ERROR: "+error.message;
+  }
+  else if(data.session){
+   result.textContent="LOGIN SUCCESS";
+  }
+  else{
+   result.textContent="LOGIN REQUIRED";
+  }
+
+ }catch(error){
+
+  result.textContent="ERROR: "+error.message;
+
+ }
+
 }
 
 async function logout(){
-  const db=window.madaSupabase;
-  if(db) await db.auth.signOut();
-  window.location.href="mada-digital.html";
+
+ const db=window.madaSupabase;
+
+ if(!db){
+  alert("Cloud connection failed");
+  return;
+ }
+
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ window.location.href="mada-digital.html";
+
 }
 
 loadStaffDashboard();
+
 </script>
-  
-async function testMadaLogin(){
-  const db = window.madaSupabase;
-  if(!db){
-    alert("Cloud connection failed");
-    return;
-  }
-  const {data,error} = await db.auth.getSession();
-  alert(error ? error.message :
-    data.session ? "LOGIN SUCCESS" : "LOGIN REQUIRED");
-}
 
 </body>
 </html>
