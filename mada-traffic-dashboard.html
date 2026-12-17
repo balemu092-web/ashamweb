@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADA DIGITAL - Traffic Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+<style>
+body{font-family:Arial;background:#f2f5f9;margin:0;color:#172033}
+header{background:#12345a;color:white;padding:20px}
+main{max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:10px}
+input,textarea{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
+button{background:#12345a;color:white;padding:12px;border:0;border-radius:7px}
+</style>
+</head>
+<body>
+<header>
+<h2>TRAFFIC DEPARTMENT</h2>
+<p>MADA DIGITAL — የትራፊክ ክፍል</p>
+</header>
+<main>
+<div class="card">
+<h3>የክስተት ሪፖርት ማቅረቢያ</h3>
+<input id="incidentTitle" placeholder="የክስተቱ ርዕስ">
+<textarea id="incidentDetails" placeholder="የክስተቱ ዝርዝር"></textarea>
+<button onclick="submitIncident()">ሪፖርት ላክ</button>
+<p id="message"></p>
+</div>
+<div class="card">
+<h3>የተመደቡ ስራዎች</h3>
+<div id="tasks">በመጫን ላይ...</div>
+</div>
+<div class="card">
+<h3>የDepartment ማስታወቂያዎች</h3>
+<div id="announcements">በመጫን ላይ...</div>
+</div>
+</main>
+<script>
+async function submitIncident(){
+ const db=window.madaSupabase;
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){message.textContent="Login ያስፈልጋል";return;}
+ const title=incidentTitle.value.trim();
+ const details=incidentDetails.value.trim();
+ if(!title||!details){message.textContent="ሁሉንም ይሙሉ";return;}
+ const {error}=await db.from("mada_staff_work_reports").insert({
+  staff_user_id:user.id,
+  department_id:window.MADA_TRAFFIC_DEPARTMENT_ID,
+  report_title:title,
+  report_details:details
+ });
+ message.textContent=error?error.message:"ሪፖርቱ ተልኳል";
+ if(!error){incidentTitle.value="";incidentDetails.value="";}
+}
+</script>
+</body>
+</html>
