@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ማዳ ዲጂታል | Mada Digital መናኸሪያ ሲስተም</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7FE;
+      --surface: #FFFFFF;
+      --primary: #0B7BFF;
+      --primary-dark: #0056D2;
+      --cyan: #00B4D8;
+      --cyan-light: #90E0EF;
+      --text: #1B2559;
+      --muted: #8F9BBA;
+      --border: #E9EDF7;
+      --success: #05CD99;
+      --success-bg: #E6FAF5;
+      --shadow: 0 10px 30px rgba(11, 123, 255, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      height: 100vh;
+      left: 0;
+      top: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 30px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 6px 15px rgba(11, 123, 255, 0.25);
+    }
+
+    .brand-text h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: #F4F7FE;
+      color: var(--primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(11, 123, 255, 0.25);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 250px;
+      flex: 1;
+      padding: 24px 32px 40px;
+      max-width: calc(100% - 250px);
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 13px 20px 13px 44px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .profile-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      padding: 8px 16px 8px 12px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .notif-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #F4F7FE;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      background: #EE5D50;
+      border-radius: 50%;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    /* Dashboard Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(233, 237, 247, 0.8);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Bar Charts */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      height: 110px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 10px;
+      background: var(--cyan);
+      transition: transform 0.2s;
+    }
+
+    .bar.blue {
+      background: var(--primary);
+    }
+
+    .bar.light {
+      background: var(--cyan-light);
+    }
+
+    .bar:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Heatmap Grid (like NaviGo Active Users) */
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      height: 28px;
+      border-radius: 6px;
+      background: #E0F2FE;
+    }
+
+    .heat-cell.m1 { background: #90E0EF; }
+    .heat-cell.m2 { background: #00B4D8; }
+    .heat-cell.m3 { background: #0B7BFF; }
+
+    /* Line Area Chart */
+    .line-chart-wrap {
+      height: 110px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* Live Transit Map */
+    .map-card {
+      grid-row: span 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-canvas {
+      flex: 1;
+      min-height: 260px;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(11, 123, 255, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 75% 65%, rgba(0, 180, 216, 0.15) 0%, transparent 40%),
+        linear-gradient(to right, #EDF2F9 1px, transparent 1px),
+        linear-gradient(to bottom, #EDF2F9 1px, transparent 1px),
+        #F8FAFF;
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .map-pin {
+      position: absolute;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--primary);
+    }
+
+    .map-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .map-route-box {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(11, 123, 255, 0.12);
+      font-size: 12px;
+      width: 210px;
+      border: 1px solid var(--border);
+    }
+
+    /* Fleet Cards Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 0 16px;
+    }
+
+    .section-head h3 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .bus-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .bus-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(11, 123, 255, 0.12);
+    }
+
+    .bus-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .bus-img {
+      width: 84px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #E6F2FF, #CCF1F9);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+    }
+
+    .bus-info h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .bus-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success);
+      margin-top: 6px;
+    }
+
+    .bus-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-book {
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(11, 123, 255, 0.25);
+    }
+
+    .btn-book:hover {
+      opacity: 0.92;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 37, 89, 0.45);
+      display: none;
+      place-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: grid;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal h3 {
+      margin-bottom: 16px;
+      font-size: 19px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 11px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .analytics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .map-card {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+      .fleet-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .sidebar {
+        display: none;
+      }
+      .main {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 16px;
+      }
+      .analytics-grid, .fleet-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-card {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">ማ</div>
+        <div class="brand-text">
+          <h2>ማዳ ዲጂታል</h2>
+          <span>መናኸሪያ ሲስተም</span>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active">📊 ዳሽቦርድ</li>
+        <li class="nav-item">🚌 ተሽከርካሪዎች</li>
+        <li class="nav-item">🗺️ መስመሮች</li>
+        <li class="nav-item">📍 የቀጥታ ካርታ</li>
+        <li class="nav-item">📈 ትንታኔዎች</li>
+        <li class="nav-item">🎟️ ቲኬት መቁረጫ</li>
+      </ul>
+    </div>
+    <div class="sidebar-footer">
+      <ul class="nav-menu">
+        <li class="nav-item">💬 ድጋፍ እና እርዳታ</li>
+        <li class="nav-item">⚙️ ማስተካከያ</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="መስመር፣ የሰሌዳ ቁጥር ወይም መኪና ፈልግ..." />
+      </div>
+      <div class="profile-area">
+        <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+        <div class="avatar">አ</div>
+        <div>
+          <div style="font-size:13px; font-weight:700;">አስተዳዳሪ</div>
+          <div style="font-size:11px; color:var(--muted);">ዋና መናኸሪያ</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Analytics Grid (NaviGo Style) -->
+    <section class="analytics-grid">
+      <!-- Total Ridership -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">አጠቃላይ ተጓዦች</div>
+            <div class="card-value">214,560</div>
+          </div>
+          <span style="color:var(--success); font-size:12px; font-weight:700;">+12.4%</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar" style="height: 55%;"></div>
+          <div class="bar blue" style="height: 85%;"></div>
+          <div class="bar light" style="height: 45%;"></div>
+          <div class="bar blue" style="height: 95%;"></div>
+          <div class="bar" style="height: 70%;"></div>
+          <div class="bar blue" style="height: 88%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Users Heatmap -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">ንቁ ተጠቃሚዎች</div>
+            <div class="card-value">556,498</div>
+          </div>
+          <span style="color:var(--primary); font-size:12px; font-weight:700;">በቀጥታ</span>
+        </div>
+        <div class="heatmap">
+          <div class="heat-cell m1"></div><div class="heat-cell m3"></div><div class="heat-cell m2"></div><div class="heat-cell"></div><div class="heat-cell m2"></div><div class="heat-cell m3"></div>
+          <div class="heat-cell m3"></div><div class="heat-cell m2"></div><div class="heat-cell m3"></div><div class="heat-cell m1"></div><div class="heat-cell m3"></div><div class="heat-cell m2"></div>
+          <div class="heat-cell m2"></div><div class="heat-cell m3"></div><div class="heat-cell m1"></div><div class="heat-cell m3"></div><div class="heat-cell m1"></div><div class="heat-cell m3"></div>
+        </div>
+      </div>
+
+      <!-- Live Transit Map -->
+      <div class="card map-card">
+        <div class="card-header" style="margin-bottom:0;">
+          <div>
+            <div class="card-title">የቀጥታ መስመር ካርታ (Live Transit Map)</div>
+            <div style="font-size:15px; font-weight:800;">ንቁ መስመሮች በእንቅስቃሴ ላይ</div>
+          </div>
+        </div>
+        <div class="map-canvas">
+          <div class="map-pin" style="top: 22%; left: 16%;"><span class="map-dot"></span> አዲስ አበባ</div>
+          <div class="map-pin" style="top: 52%; left: 28%;"><span class="map-dot" style="background:var(--cyan);"></span> ቡታጅራ</div>
+          <div class="map-pin" style="top: 28%; right: 16%;"><span class="map-dot"></span> አዳማ</div>
+          <div class="map-pin" style="bottom: 24%; left: 18%;"><span class="map-dot" style="background:var(--success);"></span> ሀዋሳ</div>
+
+          <div class="map-route-box">
+            <div style="font-weight:800; color:var(--primary-dark); margin-bottom:4px;">🚌 መስመር፡ አዲስ → ቡታጅራ</div>
+            <div style="color:var(--muted);">ርቀት: 135 ኪ.ሜ • ቀሪ ሰዓት: 45 ደቂቃ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Vehicles -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">ንቁ ተሽከርካሪዎች</div>
+            <div class="card-value">1,205</div>
+          </div>
+        </div>
+        <div class="bar-chart">
+          <div class="bar" style="height: 80%;"></div>
+          <div class="bar blue" style="height: 55%;"></div>
+          <div class="bar" style="height: 45%;"></div>
+          <div class="bar blue" style="height: 92%;"></div>
+          <div class="bar light" style="height: 60%;"></div>
+          <div class="bar blue" style="height: 75%;"></div>
+        </div>
+      </div>
+
+      <!-- Total Trips -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">አጠቃላይ ጉዞዎች</div>
+            <div class="card-value">50,645</div>
+          </div>
+        </div>
+        <div class="line-chart-wrap">
+          <svg viewBox="0 0 300 100" style="width:100%; height:100%;">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B7BFF" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#0B7BFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,75 L40,75 L70,40 L110,55 L150,20 L190,45 L230,70 L270,30 L300,30 L300,100 L0,100 Z" fill="url(#areaGrad)"/>
+            <polyline fill="none" stroke="#0B7BFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="0,75 40,75 70,40 110,55 150,20 190,45 230,70 270,30 300,30"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Cards -->
+    <div class="section-head">
+      <h3>ለጉዞ የተዘጋጁ ተሽከርካሪዎች</h3>
+      <span style="font-size:13px; color:var(--primary); font-weight:700; cursor:pointer;">ሁሉንም እይ →</span>
+    </div>
+
+    <section class="fleet-grid" id="fleetGrid">
+      <!-- Cards injected by JS -->
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <h3 id="modalTitle">ቲኬት መቁረጫ</h3>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label>የተጓዥ ሙሉ ስም</label>
+          <input type="text" id="passengerName" required placeholder="ለምሳሌ፡ አበበ ከበደ" />
+        </div>
+        <div class="form-group">
+          <label>ስልክ ቁጥር</label>
+          <input type="tel" id="passengerPhone" required placeholder="09..." />
+        </div>
+        <div class="form-group">
+          <label>የወንበር ብዛት</label>
+          <select id="seatCount">
+            <option value="1">1 ወንበር</option>
+            <option value="2">2 ወንበሮች</option>
+            <option value="3">3 ወንበሮች</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">ሰርዝ</button>
+          <button type="submit" class="btn-book" style="flex:1;">ቲኬት አረጋግጥ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const vehicles = [
+      { id: 1, name: "ሰላም ባስ (3-4512)", route: "አዲስ አበባ → ሀዋሳ", seats: "23/45", time: "2:00 ጠዋት", price: 650, icon: "🚌" },
+      { id: 2, name: "ስካይ ባስ (3-8821)", route: "አዲስ አበባ → ቡታጅራ", seats: "18/35", time: "3:30 ጠዋት", price: 320, icon: "🚐" },
+      { id: 3, name: "ማዳ ኤክስፕረስ (3-1094)", route: "አዲስ አበባ → አዳማ", seats: "28/40", time: "4:00 ጠዋት", price: 220, icon: "🚍" }
+    ];
+
+    let selectedBus = null;
+
+    function renderFleet(list) {
+      const grid = document.getElementById("fleetGrid");
+      grid.innerHTML = list.map(bus => `
+        <div class="bus-card">
+          <div class="bus-top">
+            <div class="bus-img">${bus.icon}</div>
+            <div class="bus-info">
+              <h4>${bus.name}</h4>
+              <p>${bus.route}</p>
+              <p>መቀመጫ: ${bus.seats} • መነሻ: ${bus.time}</p>
+              <span class="status-badge">ለመነሳት ዝግጁ</span>
+            </div>
+          </div>
+          <div class="bus-bottom">
+            <div class="price">${bus.price} <span>ብር / ሰው</span></div>
+            <button class="btn-book" onclick="openModal(${bus.id})">ቲኬት ቁረጥ</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      selectedBus = vehicles.find(v => v.id === id);
+      document.getElementById("modalTitle").textContent = `ቲኬት መቁረጫ - ${selectedBus.name}`;
+      document.getElementById("bookingModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("bookingModal").classList.remove("open");
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("passengerName").value;
+      const count = document.getElementById("seatCount").value;
+      const total = selectedBus.price * Number(count);
+      alert(`ቲኬት በተሳካ ሁኔታ ተቆርጧል!\n\nተጓዥ፡ ${name}\nመስመር፡ ${selectedBus.route}\nብዛት፡ ${count} ወንበር\nአጠቃላይ ክፍያ፡ ${total} ብር`);
+      this.reset();
+      closeModal();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+      const q = e.target.value.toLowerCase();
+      const filtered = vehicles.filter(v =>
+        v.name.toLowerCase().includes(q) || v.route.toLowerCase().includes(q)
+      );
+      renderFleet(filtered);
+    });
+
+    renderFleet(vehicles);
+  </script>
+</body>
+</html>
