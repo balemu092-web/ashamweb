@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mada Digital - ማዳ ዲጂታል መናኸሪያ ሲስተም</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b5ed7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mada Digital" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./cloud.js"></script>
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --primary-dark: #084298;
+      --success: #198754;
+      --danger: #dc3545;
+      --warning: #d97706;
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --text: #1b2432;
+      --muted: #5c677d;
+      --border: #dde3ec;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+    }
+    .app-header {
+      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #fff; color: var(--primary); font-weight: 800;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .net-pill {
+      font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); white-space: nowrap;
+    }
+    .install-btn {
+      display: none; border: none; background: #fff; color: var(--primary-dark);
+      font-weight: 700; font-size: 12px; padding: 7px 11px; border-radius: 8px; cursor: pointer;
+    }
+    .role-strip {
+      background: #fff; border-bottom: 1px solid var(--border); padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .role-strip select {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 13px; font-weight: 600; color: var(--text);
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-num.red { color: var(--danger); }
+    .stat-num.green { color: var(--success); }
+    .stat-num.amber { color: var(--warning); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .card-title {
+      margin: 0 0 12px; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sub-heading {
+      margin: 12px 0 8px; font-size: 13px; font-weight: 700; color: var(--primary-dark);
+      border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      font-size: 16px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .queue-item {
+      border: 1px solid var(--border); border-left: 5px solid var(--warning); border-radius: 11px;
+      padding: 11px 12px; margin-bottom: 9px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; background: #fffdf7;
+    }
+    .queue-item.flag-green { border-left-color: var(--success); background: #f3fbf6; }
+    .queue-item.flag-red { border-left-color: var(--danger); background: #fff5f5; }
+    .plate-tag { font-weight: 800; font-size: 15px; }
+    .meta-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+    .badge-green { background: #d1e7dd; color: #0f5132; }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #f8d7da; color: #842029; }
+    .badge-blue { background: #cfe2ff; color: #084298; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f8f9fb; font-weight: 700; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    .slip-box {
+      border: 1px dashed var(--primary); border-radius: 12px; padding: 12px;
+      background: #f8fbff; margin-top: 10px; display: none;
+    }
+    .qr-box {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    }
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: #1b2432; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 50; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease; max-width: 92%; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+      z-index: 25; padding: 4px 0;
+    }
+    .nav-btn {
+      border: none; background: transparent; padding: 7px 2px; display: flex;
+      flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px;
+      font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); font-weight: 800; }
+    .nav-icon { font-size: 16px; }
+    .photo-preview { max-width: 140px; max-height: 100px; border-radius: 8px; margin-top: 6px; display: none; border: 1px solid var(--border); }
+    .audit-box { max-height: 220px; overflow-y: auto; font-size: 12px; }
+    .audit-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
+
+    /* =====================================================
+       MADA DIGITAL — MODERN DASHBOARD SHELL
+       Presentation layer only: existing modules and handlers
+       remain in place and retain their original IDs.
+       ===================================================== */
+    :root {
+      --mada-navy: #10243e;
+      --mada-blue: #1769d2;
+      --mada-bg: #f2f5fa;
+      --mada-line: #e4eaf2;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--mada-bg);
+      color: #17263b;
+      padding-bottom: 82px;
+    }
+    .app-header {
+      min-height: 76px;
+      padding: 13px 24px;
+      background: linear-gradient(112deg, #10243e 0%, #174b83 58%, #1769d2 100%);
+      box-shadow: 0 5px 20px rgba(16,36,62,.16);
+    }
+    .brand-box { gap: 13px; }
+    .brand-badge {
+      width: 46px; height: 46px; border-radius: 14px;
+      color: #1769d2; font-size: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+    .brand-title { font-size: 19px; letter-spacing: .35px; }
+    .brand-sub { font-size: 11px; line-height: 1.55; opacity: .94; }
+    .net-pill { padding: 7px 11px; background: rgba(255,255,255,.16); }
+    .role-strip {
+      position: relative;
+      background: #fff;
+      border-bottom: 1px solid var(--mada-line);
+      padding: 11px 24px;
+      min-height: 54px;
+    }
+    .role-strip select {
+      border-radius: 9px;
+      background: #f7f9fc;
+    }
+    .container {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+    }
+    .stats-grid { gap: 14px; margin-bottom: 18px; }
+    .stat-card {
+      min-height: 104px;
+      padding: 18px;
+      text-align: left;
+      border: 1px solid var(--mada-line);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(16,36,62,.045);
+    }
+    .stat-num { font-size: 28px; line-height: 1.2; }
+    .stat-label { margin-top: 7px; font-weight: 600; }
+    .card {
+      padding: 19px;
+      margin-bottom: 17px;
+      border: 1px solid var(--mada-line);
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(16,36,62,.045);
+    }
+    .card-title { font-size: 15px; line-height: 1.5; }
+    .bottom-nav {
+      background: var(--mada-navy);
+      border: 0;
+      box-shadow: 4px 0 22px rgba(16,36,62,.12);
+    }
+    .nav-btn {
+      transition: background .18s ease, color .18s ease;
+    }
+    .nav-btn.active {
+      color: #fff;
+      background: #1b4778;
+      font-weight: 800;
+    }
+    .nav-btn:focus-visible, .btn:focus-visible {
+      outline: 3px solid #f2b84b;
+      outline-offset: 2px;
+    }
+    .nav-icon { font-size: 19px; }
+    .table-wrap { border-radius: 10px; }
+    th { background: #f3f6fb; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #6aa5ed;
+      box-shadow: 0 0 0 3px rgba(23,105,210,.10);
+    }
+    @media (min-width: 900px) {
+      body { padding-bottom: 20px; }
+      .app-header { padding-left: 260px; }
+      .bottom-nav {
+        top: 76px; bottom: 0; left: 0; right: auto;
+        width: 236px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 7px;
+        padding: 22px 12px;
+        overflow-y: auto;
+      }
+      .nav-btn {
+        min-height: 48px;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 13px;
+        padding: 12px 15px;
+        border-radius: 11px;
+        font-size: 13px;
+        color: #d6e2f1;
+      }
+      .nav-btn.active { color: #fff; background: #1b4778; }
+      .nav-icon { width: 25px; font-size: 19px; }
+      .role-strip { margin-left: 236px; padding-left: 24px; }
+      .container {
+        margin-left: 236px;
+        width: calc(100% - 236px);
+        padding: 25px 28px;
+      }
+      .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 641px) and (max-width: 899px) {
+      .container { padding: 18px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .app-header { min-height: 66px; padding: 10px 12px; }
+      .brand-badge { width: 40px; height: 40px; }
+      .brand-title { font-size: 16px; }
+      .brand-sub { max-width: 220px; font-size: 9.5px; }
+      .role-strip { padding: 9px 12px; }
+      .container { padding: 13px; }
+      .stats-grid { gap: 9px; }
+      .stat-card { min-height: 90px; padding: 13px; }
+      .stat-num { font-size: 24px; }
+      .card { padding: 14px; border-radius: 13px; }
+      .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .nav-btn { min-width: 0; font-size: 9.5px; }
+      .nav-icon { font-size: 17px; }
+    }
+    @media print {
+      .app-header, .role-strip, .bottom-nav, .toast, button, input, select, textarea { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, .slip-box { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-box">
+      <div class="brand-badge">M</div>
+      <div>
+        <div class="brand-title">MADA DIGITAL</div>
+        <div class="brand-sub">የቡታጅራ ከተማ አስተዳደር መንገድ ትራንስፖርት ፅ/ቤት • ዘመናዊ የዲጂታል መቆጣጠሪያ ዋና ማዕከል</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="install-btn" type="button">ጫን (Install)</button>
+      <span id="netStatus" class="net-pill">● ኦንላይን / Local</span>
+    </div>
+  </header>
+
+  <div class="role-strip">
+    <span><strong>ሚና (RBAC)፦</strong> <span id="activeRoleLabel">የስምሪት ሰራተኛ</span> <span id="activeStaffMeta" class="meta-line"></span></span>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+      <select id="roleSelect" aria-label="የተጠቃሚ ሚና ይምረጡ">
+        <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
+        <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+          <option value="cashier">ገንዘብ ያዥ (Cashier)</option>
+        <option value="admin">ሲስተም አድሚን (Super Admin)</option>
+        <option value="association">የማህበር ተወካይ (Association Rep)</option>
+        <option value="passenger">ተሳፋሪ / ህዝብ (Public)</option>
+      </select>
+      <select id="assocScopeSelect" aria-label="የማህበር መስክ" style="display:none;padding:5px 8px;font-size:12px;">
+        <option value="ALL_ASSOC">ሁሉም ማህበራት</option>
+      </select>
+      <button id="pinVerifyBtn" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button">2FA / PIN</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. ወረፋ (Queue) -->
+    <section id="tab-queue" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-card"><div id="statQueueCount" class="stat-num">0</div><div class="stat-label">በወረፋ ያሉ</div></div>
+        <div class="stat-card"><div id="statBoardingCount" class="stat-num amber">0</div><div class="stat-label">ቢጫ (የመጫን/ጥበቃ)</div></div>
+        <div class="stat-card"><div id="statDispatchedCount" class="stat-num green">0</div><div class="stat-label">የወጡ (ስምሪት)</div></div>
+        <div class="stat-card"><div id="statUnpaidCount" class="stat-num red">0</div><div class="stat-label">ቀይ (ቅጣት/ፍተሻ/ሰነድ)</div></div>
+      </div>
+
+      <div id="checkinCard" class="card">
+        <h2 class="card-title">
+          <span>የመግቢያ ቼክ-ኢን እና ወረፋ ምዝገባ (FIFO / QR)</span>
+          <button id="qrQuickCheckinBtn" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button">📷 QR ቼክ-ኢን</button>
+        </h2>
+        <form id="queueForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="plateInput">ታርጋ ወይም QR ኮድ (MADA-VEH-...) *</label>
+              <input id="plateInput" list="registeredPlatesList" type="text" placeholder="ለምሳሌ 3-A-10245 ወይም MADA-VEH-3-A-10245" required />
+              <datalist id="registeredPlatesList"></datalist>
+            </div>
+            <div class="field"><label for="routeSelect">የመድረሻ መስመር (ክፍት መስመሮች) *</label><select id="routeSelect" required></select></div>
+            <div class="field"><label for="driverInput">የአሽከርካሪ ስም</label><input id="driverInput" type="text" placeholder="በራስ-ሰር ይሞላል" /></div>
+          </div>
+          <div id="routeStopsPreview" class="meta-line" style="margin-bottom:10px;"></div>
+          <button class="btn btn-primary" type="submit">+ ቼክ-ኢን (ወደ ወረፋ አስገባ)</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>የወረፋ ቅደም ተከተል (FIFO + Anti-Skip & Cancel Audit)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input id="queueSearchInput" type="search" placeholder="ታርጋ ፈልግ..." style="width:140px;padding:5px 8px;font-size:12px;" />
+            <select id="filterRouteSelect" style="width:auto;padding:5px 8px;font-size:12px;"><option value="ALL">ሁሉም መስመሮች</option></select>
+          </div>
+        </h2>
+        <div id="queueList"></div>
+      </div>
+    </section>
+
+    <!-- 2. ተሽከርካሪ እና አሽከርካሪ ምዝገባ (Registry) -->
+    <section id="tab-registry" class="tab-panel">
+      <div id="registryFormCard" class="card">
+        <h2 class="card-title">የተሽከርካሪ እና የአሽከርካሪ ሙሉ ምዝገባ</h2>
+        <form id="vehicleForm">
+          <div class="sub-heading">የተሽከርካሪ መረጃ (Vehicle Details)</div>
+          <div class="form-grid">
+            <div class="field"><label for="regPlate">የታርጋ ቁጥር *</label><input id="regPlate" type="text" placeholder="3-A-55100" required /></div>
+            <div class="field"><label for="regSideNo">የጎን ቁጥር (Side No.)</label><input id="regSideNo" type="text" placeholder="S-042" /></div>
+            <div class="field"><label for="regOwner">የባለቤት ስም</label><input id="regOwner" type="text" placeholder="የባለቤት ሙሉ ስም" /></div>
+            <div class="field"><label for="regAssoc">የትራንስፖርት ማህበር *</label><input id="regAssoc" type="text" placeholder="ለምሳሌ ጉራጌ ትራንስፖርት ማህበር" required /></div>
+            <div class="field"><label for="regCapacity">የመቀመጫ ብዛት *</label><input id="regCapacity" type="number" min="4" max="80" value="12" required /></div>
+            <div class="field"><label for="regYear">የተመረተበት ዘመን</label><input id="regYear" type="number" min="1980" max="2030" placeholder="2018" /></div>
+            <div class="field"><label for="regChassis">የሻሲ ቁጥር (Chassis No.)</label><input id="regChassis" type="text" placeholder="JTF..." /></div>
+            <div class="field"><label for="regEngine">የሞተር ቁጥር (Engine No.)</label><input id="regEngine" type="text" placeholder="ENG..." /></div>
+          </div>
+
+          <div class="sub-heading">የአሽከርካሪ መረጃ (Driver Details)</div>
+          <div class="form-grid">
+            <div class="field"><label for="regDriver">የአሽከርካሪ ሙሉ ስም *</label><input id="regDriver" type="text" placeholder="ሙሉ ስም" required /></div>
+            <div class="field"><label for="regLicense">የመንጃ ፈቃድ ቁጥር</label><input id="regLicense" type="text" placeholder="DL-00123" /></div>
+            <div class="field"><label for="regLicenseLevel">የፈቃድ ደረጃ</label><input id="regLicenseLevel" type="text" placeholder="ደረጃ 3 / ህዝብ ማመላለሻ" /></div>
+            <div class="field"><label for="regLicenseExpiry">የመንጃ ፈቃድ ማብቂያ ቀን</label><input id="regLicenseExpiry" type="date" required /></div>
+            <div class="field">
+              <label for="regDriverStatus">የአሽከርካሪ ሁኔታ</label>
+              <select id="regDriverStatus">
+                <option value="Active">ንቁ / ብቁ (Active)</option>
+                <option value="Suspended">የታገደ (Suspended)</option>
+              </select>
+            </div>
+            <div class="field"><label for="regDriverPhone">የአሽከርካሪ ስልክ</label><input id="regDriverPhone" type="tel" placeholder="09..." /></div>
+            <div class="field"><label for="regDriverAddr">አድራሻ</label><input id="regDriverAddr" type="text" placeholder="ከተማ / ክፍለ ከተማ / ቀበሌ" /></div>
+            <div class="field"><label for="regEmergency">የድንገተኛ አደጋ ተጠሪ (ስም/ስልክ)</label><input id="regEmergency" type="text" placeholder="ስም - 09..." /></div>
+          </div>
+
+          <div class="sub-heading">የሰነድ ማረጋገጫ ቀኖች እና ፎቶ (Bolo, Insurance & Document Photo)</div>
+          <div class="form-grid">
+            <div class="field"><label for="regBoloExpiry">የቦሎ ማብቂያ ቀን *</label><input id="regBoloExpiry" type="date" required /></div>
+            <div class="field"><label for="regInsExpiry">የኢንሹራንስ ማብቂያ ቀን *</label><input id="regInsExpiry" type="date" required /></div>
+            <div class="field">
+              <label for="regDocPhoto">የሰነድ ፎቶ (አማራጭ)</label>
+              <input id="regDocPhoto" type="file" accept="image/*" capture="environment" />
+              <img id="regDocPreview" class="photo-preview" alt="የሰነድ ፎቶ" />
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">+ ተሽከርካሪ እና አሽከርካሪ መዝግብ</button>
+        </form>
+      </div>
+
+      <div id="assocRequestCard" class="card" style="display:none;">
+        <h2 class="card-title">የማህበር አባል ተሽከርካሪ መረጃ ማሻሻያ ጥያቄ</h2>
+        <form id="assocReqForm" class="form-grid">
+          <div class="field"><label for="reqPlate">የተሽከርካሪ ታርጋ *</label><input id="reqPlate" type="text" placeholder="3-A-10245" required /></div>
+          <div class="field"><label for="reqNewDriver">አዲስ አሽከርካሪ ስም (ካለ)</label><input id="reqNewDriver" type="text" placeholder="አዲስ አሽከርካሪ" /></div>
+          <div class="field"><label for="reqNewCap">አዲስ መቀመጫ ብዛት (ካለ)</label><input id="reqNewCap" type="number" min="4" max="80" placeholder="14" /></div>
+          <div class="field"><label for="reqNote">የማሻሻያ ምክንያት *</label><input id="reqNote" type="text" placeholder="የአሽከርካሪ ለውጥ / የመቀመጫ ማስተካከያ" required /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">ጥያቄ ላክ</button></div>
+        </form>
+      </div>
+
+      <div id="assocRequestsListCard" class="card" style="display:none;">
+        <h2 class="card-title">የማህበር ማሻሻያ ጥያቄዎች (Association Update Requests)</h2>
+        <div id="assocRequestsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>የተመዘገቡ ተሽከርካሪዎች፣ ዲጂታል QR እና የሰነድ ሁኔታ</span>
+          <input id="vehicleSearchInput" type="search" placeholder="ታርጋ፣ አሽከርካሪ ወይም ማህበር ፈልግ..." style="width:220px;padding:5px 8px;font-size:12px;" />
+        </h2>
+        <div id="vehicleQrModal" class="slip-box" style="margin-bottom:10px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ታርጋ / ጎን / QR</th>
+                <th>ማህበር / ባለቤት / መቀመጫ</th>
+                <th>አሽከርካሪ / ፈቃድ / ድንገተኛ</th>
+                <th>ቦሎ እና ኢንሹራንስ</th>
+                <th>ሁኔታ / እርምጃ</th>
+              </tr>
+            </thead>
+            <tbody id="vehiclesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ቅጣት እና የቴክኒክ ብቃት ፍተሻ (Violations & Technical Inspection) -->
+    <section id="tab-violations" class="tab-panel">
+      <div id="techInspectCard" class="card">
+        <h2 class="card-title">የተሽከርካሪ ቴክኒክ ብቃት ፍተሻ (Technical Inspection)</h2>
+        <form id="techInspectForm" class="form-grid">
+          <div class="field"><label for="inspPlate">የታርጋ ቁጥር *</label><input id="inspPlate" type="text" placeholder="3-A-10245" required /></div>
+          <div class="field">
+            <label for="inspResult">የፍተሻ ውጤት *</label>
+            <select id="inspResult" required>
+              <option value="Pass">አልፏል (Pass — ብቁ ነው)</option>
+              <option value="Fail">ወድቋል (Fail — አገልግሎት ይታገድ)</option>
+            </select>
+          </div>
+          <div class="field"><label for="inspNotes">የፍተሻ ዝርዝር (ፍሬን፣ ጎማ፣ መብራት)</label><input id="inspNotes" type="text" placeholder="ፍሬን እና ጎማ ተፈትሿል" /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">የፍተሻ ውጤት መዝግብ</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>ታርጋ</th><th>ውጤት</th><th>ዝርዝር / ባለሙያ</th><th>ሰዓት</th></tr></thead>
+            <tbody id="inspectionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="violationFormCard" class="card">
+        <h2 class="card-title">የትራፊክ ጥሰት እና ቅጣት መመዝገቢያ</h2>
+        <form id="violationForm">
+          <div class="form-grid">
+            <div class="field"><label for="violPlate">የታርጋ ቁጥር *</label><input id="violPlate" type="text" placeholder="ለምሳሌ 3-C-50112" required /></div>
+            <div class="field"><label for="violDriver">የአሽከርካሪ ስም / መለያ</label><input id="violDriver" type="text" placeholder="በራስ-ሰር ይሞላል" required /></div>
+            <div class="field">
+              <label for="violType">የጥሰት ዓይነት *</label>
+              <select id="violType" required>
+                <option value="የታሪፍ ጭማሪ">የታሪፍ ጭማሪ</option>
+                <option value="ከተፈቀደው በላይ መጫን">ከተፈቀደው በላይ መጫን</option>
+                <option value="የወረፋ ሥርዓት መጣስ">የወረፋ ሥርዓት መጣስ</option>
+                <option value="የሰነድ ወይም የደንብ ግድፈት">የሰነድ ወይም የደንብ ግድፈት</option>
+              </select>
+            </div>
+            <div class="field"><label for="violLocation">ቦታ / መስመር</label><input id="violLocation" type="text" placeholder="ቡታጅራ መናኸሪያ" required /></div>
+            <div class="field"><label for="violAmount">የቅጣት መጠን (ብር) *</label><input id="violAmount" type="number" min="50" step="10" placeholder="500" required /></div>
+          </div>
+          <div class="field">
+            <label for="violPhoto">የፎቶ ማስረጃ (አማራጭ)</label>
+            <input id="violPhoto" type="file" accept="image/*" capture="environment" />
+            <img id="violPhotoPreview" class="photo-preview" alt="የጥሰት ፎቶ ማስረጃ" />
+          </div>
+          <button class="btn btn-danger" type="submit">ቅጣት መዝግብ እና ወረፋ አግድ (ቀይ)</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">የቅጣት መዝገቦች (ቀይ = ያልተከፈለ / አረንጓዴ = የተከፈለ)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ታርጋ / አሽከርካሪ</th><th>ጥሰት / ቦታ / መኮንን</th><th>ብር</th><th>ሁኔታ / ደረሰኝ</th><th>እርምጃ</th></tr></thead>
+            <tbody id="violationsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ታሪፍ፣ የህዝብ ቅሬታ እና የሰራተኞች መለያ (Tariff, Public & Staff) -->
+    <section id="tab-tariff" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">
+          <span>የመስመሮች፣ የመንገድ ዓይነት፣ ታሪፍ እና የመናኸሪያ ክፍያ</span>
+          <input id="routeSearchInput" type="search" placeholder="መድረሻ ወይም ማቆሚያ ፈልግ..." style="width:200px;padding:5px 8px;font-size:12px;" />
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>መነሻ → መድረሻ / ማቆሚያ</th><th>ርቀት / መንገድ</th><th>ታሪፍ</th><th>መናኸሪያ ክፍያ</th><th>ጠቅላላ</th><th>ሁኔታ</th><th id="tariffActionCol" style="display:none;">ማስተካከል</th></tr>
+            </thead>
+            <tbody id="tariffBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminRouteCard" class="card" style="display:none;">
+        <h2 class="card-title">አዲስ መስመር ጨምር (Super Admin ብቻ)</h2>
+        <form id="addRouteForm" class="form-grid">
+          <div class="field"><label for="newOrigin">መነሻ ከተማ *</label><input id="newOrigin" type="text" value="ቡታጅራ" required /></div>
+          <div class="field"><label for="newDest">መድረሻ ከተማ *</label><input id="newDest" type="text" required /></div>
+          <div class="field"><label for="newStops">መካከለኛ ማቆሚያዎች (በኮማ ይለዩ)</label><input id="newStops" type="text" placeholder="ለምሳሌ ቡኢ፣ ቱሉ ቦሎ" /></div>
+          <div class="field">
+            <label for="newRoadType">የመንገድ ዓይነት *</label>
+            <select id="newRoadType">
+              <option value="አስፋልት">አስፋልት (Asphalt)</option>
+              <option value="ጠጠር">ጠጠር (Gravel)</option>
+            </select>
+          </div>
+          <div class="field"><label for="newDist">ርቀት (ኪ.ሜ) *</label><input id="newDist" type="number" min="1" required /></div>
+          <div class="field"><label for="newTariff">የጸደቀ ታሪፍ (ብር) *</label><input id="newTariff" type="number" min="1" required /></div>
+          <div class="field"><label for="newFee">የመናኸሪያ ክፍያ (ብር)</label><input id="newFee" type="number" min="0" value="25" /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">+ መስመር ጨምር</button></div>
+        </form>
+      </div>
+
+      <div id="adminStaffCard" class="card" style="display:none;">
+        <h2 class="card-title">የሰራተኞች መለያ አስተዳደር (Staff Accounts & PIN)</h2>
+        <form id="addStaffForm" class="form-grid">
+          <div class="field"><label for="staffName">የሰራተኛ ስም *</label><input id="staffName" type="text" placeholder="ሙሉ ስም" required /></div>
+          <div class="field"><label for="staffPhone">ስልክ ቁጥር *</label><input id="staffPhone" type="tel" placeholder="09..." required /></div>
+          <div class="field"><label for="staffAssoc">ማህበር (ለማህበር ተወካይ)</label><input id="staffAssoc" type="text" /></div>
+          <div class="field">
+            <label for="staffRole">ሚና *</label>
+            <select id="staffRole">
+              <option value="dispatcher">የስምሪት ሰራተኛ (Dispatcher)</option>
+              <option value="inspector">የትራፊክ ቁጥጥር ባለሙያ (Inspector)</option>
+          <option value="cashier">ገንዘብ ያዥ (Cashier)</option>
+              <option value="association">የማህበር ተወካይ (Association Rep)</option>
+              <option value="admin">ሲስተም አድሚን (Super Admin)</option>
+            </select>
+          </div>
+          <div class="field"><label for="staffPin">PIN (4-6 አሃዝ) *</label><input id="staffPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{4,6}" placeholder="4-6 አሃዝ" required /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-primary" type="submit">+ መለያ ጨምር</button></div>
+        </form>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>ስም / ስልክ / የተፈጠረበት</th><th>ሚና</th><th>PIN</th><th>ሁኔታ</th><th>እርምጃ</th></tr></thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">የታሪፍ ማስተካከያ ታሪክ (Tariff Versioning)</h2>
+        <div id="tariffHistoryList" class="meta-line">ምንም ለውጥ አልተመዘገበም።</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">የህዝብ ቅሬታ ወይም ጥቆማ ማስተላለፊያ</h2>
+        <div class="field"><label for="trackCode">የቅሬታ መከታተያ ቁጥር</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><input id="trackCode" type="text" placeholder="RPT-XXXXXX" /><input id="trackPhone" type="text" inputmode="numeric" maxlength="4" placeholder="የስልክ የመጨረሻ 4 አሃዝ" /><button class="btn btn-outline" type="button" id="trackBtn">ፈትሽ</button></div>
+          <div id="trackResult" class="meta-line" aria-live="polite"></div></div>
+        <form id="reportForm">
+          <div class="form-grid">
+            <div class="field"><label for="repPlate">የተሽከርካሪ ታርጋ *</label><input id="repPlate" type="text" required /></div>
+            <div class="field"><label for="repRoute">የጉዞ መስመር</label><select id="repRoute"></select></div>
+            <div class="field">
+              <label for="repIssue">የቅሬታ ዓይነት *</label>
+              <select id="repIssue" required>
+                <option value="የታሪፍ ጭማሪ">የታሪፍ ጭማሪ</option>
+                <option value="የመጫን መዘግየት ወይም እንግልት">የመጫን መዘግየት ወይም እንግልት</option>
+                <option value="የአሽከርካሪ ባህሪ ወይም ፍጥነት">የአሽከርካሪ ባህሪ ወይም ፍጥነት</option>
+              </select>
+            </div>
+            <div class="field"><label for="repPhone">ስልክ ቁጥር (አማራጭ)</label><input id="repPhone" type="tel" placeholder="09..." /></div>
+          </div>
+          <div class="field"><label for="repDesc">ዝርዝር መግለጫ *</label><textarea id="repDesc" rows="2" required></textarea></div>
+          <button class="btn btn-primary" type="submit">ቅሬታ ላክ</button>
+        </form>
+        <div id="reportsList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. ሪፖርት፣ የመስመር ፍላጎት/አቅርቦት፣ የስምሪት ታሪክ፣ ክላውድ ማመሳሰል እና ኦዲት ሎግ -->
+    <section id="tab-reports" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">
+          <span>የገቢ እና የስምሪት ማጠቃለያ (Revenue & Dispatch Summary)</span>
+          <select id="reportPeriodSelect" style="width:auto;padding:5px 8px;font-size:12px;">
+            <option value="daily">ዕለታዊ (Daily)</option>
+            <option value="weekly">ሳምንታዊ (Weekly)</option>
+            <option value="monthly">ወርሃዊ (Monthly)</option>
+          </select>
+        </h2>
+        <div id="dailySummaryText" class="meta-line" style="font-size:13px;color:var(--text);"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">በመስመር የተከፋፈለ የፍላጎት እና አቅርቦት ትንተና (Route Demand & Supply)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>መስመር (መድረሻ)</th><th>በወረፋ ያሉ (አቅርቦት)</th><th>የተሰማሩ (ፍላጎት)</th><th>የተጓጓዙ መቀመጫዎች</th></tr></thead>
+            <tbody id="routeAnalyticsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>ዝቅተኛ ዳታ እና የክላውድ ማመሳሰል (Low-Bandwidth Cloud Sync)</span>
+          <span id="pendingSyncBadge" class="badge badge-yellow">0 በማመሳሰል ላይ</span>
+        </h2>
+        <div id="syncStatusMeta" class="meta-line" style="margin-bottom:10px;">የመጨረሻ ማመሳሰል፦ አልተከናወነም</div>
+        <div id="adminSyncConfig" class="form-grid" style="display:none;">
+          <div class="field"><label for="syncEndpointInput">የክላውድ Endpoint URL (አማራጭ)</label><input id="syncEndpointInput" type="url" placeholder="https://your-api.example.com/sync" /></div>
+          <div class="field"><label for="syncTokenInput">API Key / Bearer Token (አማራጭ)</label><input id="syncTokenInput" type="password" placeholder="Token..." /></div>
+          <div class="field" style="justify-content:flex-end;"><button id="saveSyncConfigBtn" class="btn btn-outline" type="button">ቅንብር አስቀምጥ</button></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="syncNowBtn" class="btn btn-primary" type="button">🔄 አሁን አመሳስል (Sync Now)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">ሪፖርት፣ ማተም እና የመረጃ ማስቀመጫ (Backup/Restore)</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="exportCsvBtn" class="btn btn-success" type="button">⬇ ሪፖርት አውርድ (CSV)</button>
+          <button id="exportJsonBtn" class="btn btn-primary" type="button">💾 Backup (JSON)</button>
+          <label class="btn btn-outline" style="margin:0;cursor:pointer;">📂 Restore (JSON)<input id="importJsonInput" type="file" accept="application/json" style="display:none;" /></label>
+          <button id="printBtn" class="btn btn-outline" type="button">🖨 አትም</button>
+          <button id="resetDemoBtn" class="btn btn-outline" type="button">ናሙና አድስ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">የተሰማሩ ተሽከርካሪዎች እና የመውጫ ፍቃድ (Dispatch Clearance & Terminal Receipt)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ታርጋ / ማህበር</th><th>መድረሻ / ማቆሚያ</th><th>መግቢያ → መውጫ ሰዓት / ታሪፍ</th><th>የመውጫ ፍቃድ / ደረሰኝ</th></tr></thead>
+            <tbody id="dispatchedBody"></tbody>
+          </table>
+        </div>
+        <div id="clearanceSlipBox" class="slip-box"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">የኦዲት ክትትል መዝገብ (Audit Trail)</h2>
+        <div id="auditLogList" class="audit-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="ዋና ማውጫ">
+    <button class="nav-btn active" data-tab="tab-queue" type="button"><span class="nav-icon">🚌</span><span>ወረፋ</span></button>
+    <button class="nav-btn" data-tab="tab-registry" type="button"><span class="nav-icon">🚘</span><span>ምዝገባ</span></button>
+    <button class="nav-btn" data-tab="tab-violations" type="button"><span class="nav-icon">🚨</span><span>ቅጣት/ፍተሻ</span></button>
+    <button class="nav-btn" data-tab="tab-tariff" type="button"><span class="nav-icon">🎫</span><span>ታሪፍ/ህዝብ</span></button>
+    <button class="nav-btn" data-tab="tab-reports" type="button"><span class="nav-icon">📊</span><span>ሪፖርት</span></button>
+  </nav>
+
+  <script>
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    const QUEUE_REASONS = ['የተሽከርካሪ ብልሽት', 'የአሽከርካሪ ጉዳይ', 'ድንገተኛ/የአምቡላንስ አገልግሎት', 'የአስተዳደር ውሳኔ', 'ሌላ'];
+    const MAX_LOAD_MIN = 45; // QUE-05: የመጫን ጊዜ ገደብ (ዒላማ)
+    function maskPlate(p) { p = String(p || ''); return p.length > 4 ? p.slice(0, -3) + '***' : p; }
+    function askText(title, o = {}) {
+      return new Promise((resolve) => {
+        const wrap = document.createElement('div');
+        wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+        wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+        const sel = o.options ? `<select id="atSel" style="width:100%;margin-bottom:8px;">${o.options.map((x) => `<option>${esc(x)}</option>`).join('')}</select>` : '';
+        wrap.innerHTML = `<div style="background:#fff;color:#111;border-radius:12px;padding:16px;width:100%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.3);"><p style="margin:0 0 10px;font-weight:600;">${esc(title)}</p>${sel}<input id="atIn" type="${o.type || 'text'}" placeholder="${esc(o.placeholder || '')}" style="width:100%;margin-bottom:10px;"><div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="atNo">ሰርዝ</button><button type="button" class="btn" id="atOk">እሺ</button></div></div>`;
+        document.body.appendChild(wrap);
+        const inp = wrap.querySelector('#atIn'); inp.focus();
+        const done = (v) => { wrap.remove(); resolve(v); };
+        wrap.querySelector('#atNo').onclick = () => done(null);
+        wrap.querySelector('#atOk').onclick = () => { const s = wrap.querySelector('#atSel'); const v = inp.value.trim(); done(s ? s.value + (v ? ': ' + v : '') : v); };
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') wrap.querySelector('#atOk').click(); });
+      });
+    }
+    function scanQr() {
+      return new Promise(async (resolve) => {
+        let stream;
+        try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return resolve(null); }
+        const wrap = document.createElement('div');
+        wrap.setAttribute('role', 'dialog');
+        wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+        wrap.innerHTML = '<video playsinline muted style="width:100%;max-width:420px;border-radius:12px"></video><button type="button" class="btn btn-outline" style="margin-top:12px;background:#fff">ሰርዝ (በእጅ ይጻፉ)</button>';
+        document.body.appendChild(wrap);
+        const v = wrap.querySelector('video'); v.srcObject = stream; try { await v.play(); } catch {}
+        const det = new BarcodeDetector({ formats: ['qr_code'] });
+        let stop = false;
+        const end = (val) => { stop = true; stream.getTracks().forEach((x) => x.stop()); wrap.remove(); resolve(val); };
+        wrap.querySelector('button').onclick = () => end(null);
+        (async function loop() { while (!stop) { try { const r = await det.detect(v); if (r.length) { end(r[0].rawValue); return; } } catch {} await new Promise((z) => setTimeout(z, 250)); } })();
+      });
+    }
+    function csvSafe(c) { let s = String(c); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return s.replace(/"/g, '""'); }
+    function compressImage(file, cb) {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1, 800 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL('image/jpeg', 0.6));
+        };
+        img.onerror = () => showToast('ፎቶው ሊነበብ አልተቻለም።');
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+    function slimState() {
+      return clone({
+        vehicles: state.vehicles.map((v) => ({ ...v, docPhoto: undefined })), routes: state.routes, queue: state.queue,
+        violations: state.violations.map((v) => ({ ...v, photo: undefined })), inspections: state.inspections,
+        reports: state.reports, assocRequests: state.assocRequests, tariffHistory: state.tariffHistory,
+        queueLogs: state.queueLogs || [], staff: state.staff.map(({ pinHash, salt, pin, ...r }) => r)
+      });
+    }
+    async function adminApproval() {
+      if (state.role === 'admin') return true;
+      const pin = await askPin('የአድሚን PIN ማጽደቅ ያስፈልጋል');
+      if (pin === null) return false;
+      for (const a of state.staff.filter((s) => s.role === 'admin' && s.status === 'Active')) { if (await verifyPin(a, pin)) return a; }
+      showToast('የአድሚን PIN ትክክል አይደለም።'); return false;
+    }
+    // ===== v15: ደህንነት፣ ሰዓት እና ረዳት ተግባራት =====
+    // 1) innerHTML ማጽጃ (XSS መከላከያ): ስክሪፕት፣ የክስተት attribute እና አደገኛ ሊንክ ይወገዳሉ።
+    (function installHtmlSanitizer() {
+      const desc = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+      if (!desc || !desc.set) return;
+      const BAD_TAGS = new Set(['SCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'BASE', 'STYLE']);
+      const SAFE_CALL = new RegExp(
+        "^(?:toggleStaffStatus|changeStaffPin|startBoarding|dispatchVehicle|moveUpQueue|cancelQueueItem|resolveAssocRequest|showVehicleQr|toggleVehicleRegStatus|markPaid|editTariff|toggleRouteActive|cycleReportStatus|voidViolation)\\('[^'\"\\\\<>&]*'(?:,\\s*(?:true|false))?\\)$" +
+        "|^openClearanceSlip\\(\\d+\\)$|^window\\.print\\(\\)$" +
+        "|^document\\.getElementById\\('(?:clearanceSlipBox|vehicleQrModal)'\\)\\.style\\.display='none'$"
+      );
+      function clean(html, tag) {
+        let pre = '', post = '', pick = 'body';
+        if (tag === 'TBODY' || tag === 'THEAD' || tag === 'TFOOT') { pre = '<table><tbody>'; post = '</tbody></table>'; pick = 'tbody'; }
+        else if (tag === 'TR') { pre = '<table><tbody><tr>'; post = '</tr></tbody></table>'; pick = 'tr'; }
+        const doc = new DOMParser().parseFromString('<!doctype html><body>' + pre + html + post, 'text/html');
+        const root = pick === 'body' ? doc.body : doc.body.querySelector(pick);
+        if (!root) return '';
+        root.querySelectorAll('*').forEach((el) => {
+          if (BAD_TAGS.has(el.tagName.toUpperCase())) { el.remove(); return; }
+          [...el.attributes].forEach((a) => {
+            const n = a.name.toLowerCase();
+            const v = a.value;
+            if (n.startsWith('on')) {
+              if (!(n === 'onclick' && SAFE_CALL.test(v.trim()))) el.removeAttribute(a.name);
+              return;
+            }
+            if (['href', 'src', 'action', 'formaction', 'xlink:href', 'srcset'].includes(n)) {
+              if (/^\s*(javascript|vbscript):/i.test(v)) { el.removeAttribute(a.name); return; }
+              if (/^\s*data:/i.test(v) && !/^\s*data:image\/(png|jpe?g|gif|webp);/i.test(v)) el.removeAttribute(a.name);
+              return;
+            }
+            if (n === 'style' && /expression\s*\(|javascript:/i.test(v)) el.removeAttribute(a.name);
+          });
+        });
+        return root.innerHTML;
+      }
+      Object.defineProperty(Element.prototype, 'innerHTML', {
+        configurable: true,
+        enumerable: desc.enumerable,
+        get: desc.get,
+        set(v) { desc.set.call(this, clean(String(v == null ? '' : v), this.tagName)); }
+      });
+    })();
+
+    // 2) ጽሑፍ escape
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // 3) ሰዓት: የኢትዮጵያ ሰዓት (UTC+3) ከመሳሪያው ሰዓት ቀጠና ነጻ
+    const EAT_OFFSET_MS = 3 * 60 * 60 * 1000;
+    function eatDate(ms) { return new Date((ms == null ? Date.now() : ms) + EAT_OFFSET_MS); }
+    function todayEat() { return eatDate().toISOString().slice(0, 10); }
+    function nowHM() { return eatDate().toISOString().slice(11, 16); }
+    function nowIso() { return new Date().toISOString(); }
+    function fmtDT(iso) {
+      const d = eatDate(new Date(iso).getTime());
+      return d.toISOString().slice(0, 10) + ' ' + d.toISOString().slice(11, 16);
+    }
+    function inPeriod(rec, period) {
+      if (!rec || !rec.at) return false;
+      const ms = new Date(rec.at).getTime();
+      if (Number.isNaN(ms)) return true;
+      if (period === 'daily') return eatDate(ms).toISOString().slice(0, 10) === todayEat();
+      return Date.now() - ms <= (period === 'weekly' ? 7 : 30) * 86400000;
+    }
+    function uid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    }
+
+    // 4) እውነተኛ QR
+    function renderQr(el, text, size) {
+      if (!el) return;
+      el.textContent = '';
+      if (window.QRCode) {
+        new QRCode(el, { text: String(text), width: size, height: size, correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        el.textContent = 'QR (ኢንተርኔት ሲኖር ይታያል)';
+      }
+    }
+
+    // 5) PIN: hash + የPIN መጠየቂያ መስኮት
+    async function hashPin(pin, salt) {
+      if (!(window.crypto && crypto.subtle)) throw new Error('HTTPS required');
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function verifyPin(member, entered) {
+      if (!member || !member.pinHash || !entered) return false;
+      try { return (await hashPin(entered, member.salt)) === member.pinHash; } catch { return false; }
+    }
+    // ከV14 የመጡ በግልጽ ጽሑፍ የተቀመጡ PINዎችን ወደ hash ይቀይራል
+    async function migrateStaffPins() {
+      let changed = false;
+      for (const s of state.staff) {
+        if (s.pinHash && DEFAULT_STAFF.some((d) => d.pinHash === s.pinHash) && !s.mustChange) { s.mustChange = true; changed = true; }
+        if (s.pin === undefined) continue;
+        if (!s.pinHash) {
+          try { s.salt = uid(); s.pinHash = await hashPin(String(s.pin), s.salt); } catch { continue; }
+        }
+        delete s.pin;
+        changed = true;
+      }
+      if (changed) { saveState(); renderStaffTable(); }
+    }
+    let pinFails = Number(localStorage.getItem('mada_pf') || 0);
+    let pinLockUntil = Number(localStorage.getItem('mada_pl') || 0);
+    function savePinLock() { try { localStorage.setItem('mada_pf', pinFails); localStorage.setItem('mada_pl', pinLockUntil); } catch {} }
+    function askPin(title) {
+      return new Promise((resolve) => {
+        const wrap = document.createElement('div');
+        wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
+        wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;';
+        const box = document.createElement('div');
+        box.style.cssText = 'background:#fff;border-radius:14px;padding:16px;max-width:320px;width:100%;';
+        const h = document.createElement('div');
+        h.style.cssText = 'font-weight:700;margin-bottom:10px;';
+        h.textContent = title;
+        const inp = document.createElement('input');
+        inp.type = 'password'; inp.inputMode = 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 6; inp.placeholder = 'PIN';
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:8px;margin-top:12px;justify-content:flex-end;';
+        const cancel = document.createElement('button');
+        cancel.type = 'button'; cancel.className = 'btn btn-outline'; cancel.textContent = 'ሰርዝ';
+        const ok = document.createElement('button');
+        ok.type = 'button'; ok.className = 'btn btn-primary'; ok.textContent = 'አረጋግጥ';
+        const done = (v) => { wrap.remove(); resolve(v); };
+        ok.onclick = () => done(inp.value.trim());
+        cancel.onclick = () => done(null);
+        inp.onkeydown = (e) => { if (e.key === 'Enter') done(inp.value.trim()); if (e.key === 'Escape') done(null); };
+        row.append(cancel, ok);
+        box.append(h, inp, row);
+        wrap.append(box);
+        document.body.append(wrap);
+        inp.focus();
+      });
+    }
+
+    const STORAGE_KEY = 'mada_digital_app_v14';
+    const FUTURE_DATE = new Date(Date.now() + 1000 * 60 * 60 * 24 * 180).toISOString().slice(0, 10);
+    const PAST_DATE = '2024-01-15';
+
+    // ናሙና እሴቶች — በእውነተኛ የደንብ ሠንጠረዥ ይተኩ
+    const FINE_LIMITS = { 'የታሪፍ ጭማሪ': [200, 2000], 'ከተፈቀደው በላይ መጫን': [200, 3000], 'የወረፋ ሥርዓት መጣስ': [100, 1500], 'የሰነድ ወይም የደንብ ግድፈት': [100, 2000] };
+    const DEFAULT_ROUTES = [
+      { id: 'r1', origin: 'ቡታጅራ', dest: 'አዲስ አበባ', stops: 'ቡኢ፣ ቱሉ ቦሎ፣ ዓለም ገና', roadType: 'አስፋልት', km: 130, tariff: 260, fee: 30, active: true },
+      { id: 'r2', origin: 'ቡታጅራ', dest: 'ወልቂጤ', stops: 'እንሰኖ፣ ጊቤ', roadType: 'አስፋልት', km: 28, tariff: 65, fee: 15, active: true },
+      { id: 'r3', origin: 'ቡታጅራ', dest: 'ሆሳዕና', stops: 'ዳሎቻ፣ ሊሙ', roadType: 'አስፋልት', km: 102, tariff: 210, fee: 25, active: true },
+      { id: 'r4', origin: 'ቡታጅራ', dest: 'ሀዋሳ', stops: 'ዝዋይ፣ ሻሸመኔ', roadType: 'አስፋልት', km: 155, tariff: 320, fee: 30, active: true },
+      { id: 'r5', origin: 'ቡታጅራ', dest: 'ዝዋይ', stops: 'መቂ', roadType: 'አስፋልት', km: 82, tariff: 170, fee: 20, active: true },
+      { id: 'r6', origin: 'ቡታጅራ', dest: 'ሻሸመኔ', stops: 'ዝዋይ፣ ቡልቡላ', roadType: 'አስፋልት', km: 130, tariff: 265, fee: 30, active: true },
+      { id: 'r7', origin: 'ቡታጅራ', dest: 'ወራቤ', stops: 'መንዶ፣ ዳሎቻ', roadType: 'አስፋልት', km: 42, tariff: 90, fee: 15, active: true },
+      { id: 'r8', origin: 'ቡታጅራ', dest: 'አርባ ምንጭ', stops: 'ሶዶ፣ ቦዲቲ', roadType: 'አስፋልት', km: 245, tariff: 490, fee: 35, active: true },
+      { id: 'r9', origin: 'ቡታጅራ', dest: 'ወላይታ ሶዶ', stops: 'ሆሳዕና፣ ዱራሜ', roadType: 'አስፋልት', km: 155, tariff: 315, fee: 30, active: true },
+      { id: 'r10', origin: 'ቡታጅራ', dest: 'ጅማ', stops: 'ወልቂጤ፣ ወንጪ', roadType: 'ጠጠር', km: 240, tariff: 480, fee: 35, active: true },
+      { id: 'r11', origin: 'ቡታጅራ', dest: 'ባህር ዳር', stops: 'አዲስ አበባ፣ ደብረ ማርቆስ', roadType: 'አስፋልት', km: 560, tariff: 1080, fee: 45, active: true },
+      { id: 'r12', origin: 'ቡታጅራ', dest: 'ድሬዳዋ', stops: 'አዲስ አበባ፣ አዳማ፣ አዋሽ', roadType: 'አስፋልት', km: 515, tariff: 990, fee: 45, active: true }
+    ];
+
+    // PIN በhash ነው የሚቀመጠው። ነባሪ PIN: አድሚን 0000 • ስምሪት 1111 • ትራፊክ 2222 • ማህበር 3333
+    // እውነተኛ ስራ ከመጀመርህ በፊት በአድሚን ገጽ "PIN ቀይር" ተጠቅመህ ቀይራቸው።
+    const DEFAULT_STAFF = [
+      { id: 'st1', name: 'አበበ አስተዳዳሪ', phone: '0911000001', role: 'admin', salt: 'mada-st1-v15', pinHash: 'ec35f389f7d1d4272a50ab415839ef14760ecf38718923c6ea12244aab5ac55a', status: 'Active', mustChange: true, createdAt: 'መነሻ' },
+      { id: 'st2', name: 'መኮንን ስምሪት', phone: '0911000002', role: 'dispatcher', salt: 'mada-st2-v15', pinHash: '35bb7c77ebff28339ba628cd55fa5159b350de42c210485b5f310dc016b89217', status: 'Active', mustChange: true, createdAt: 'መነሻ' },
+      { id: 'st3', name: 'ትዕግስት ትራፊክ', phone: '0911000003', role: 'inspector', salt: 'mada-st3-v15', pinHash: 'a26ad426e809618fdf56903031ad04c1e8624694901766d5206645ef0758ffe3', status: 'Active', mustChange: true, createdAt: 'መነሻ' },
+      { id: 'st4', name: 'ብርሃኑ ማህበር', assoc: 'ጉራጌ ትራንስፖርት ማህበር', phone: '0911000004', role: 'association', salt: 'mada-st4-v15', pinHash: 'd2124a111c230701ea19298460319c4b6b2c06c13e1839800ae2b2d001e1c0e0', status: 'Active', mustChange: true, createdAt: 'መነሻ' }
+    ];
+
+    const DEFAULT_DATA = {
+      role: 'passenger',
+      activeStaffId: '',
+      sessionUntil: 0,
+      deviceId: '',
+      outbox: [],
+      assocScope: 'ALL_ASSOC',
+      reportPeriod: 'daily',
+      verifiedSession: false,
+      staff: DEFAULT_STAFF,
+      routes: DEFAULT_ROUTES,
+      tariffHistory: [{ id: 'th1', text: 'የመጀመሪያ የጸደቀ ታሪፍ እና የመናኸሪያ ክፍያ ተመዝግቧል።', time: 'መነሻ' }],
+      vehicles: [
+        { id: 'veh1', plate: '3-A-10245', sideNo: 'S-01', owner: 'ተስፋዬ ኃይሉ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, year: 2019, chassis: 'CHS-10245', engine: 'ENG-8841', driver: 'አበበ ተስፋዬ', driverStatus: 'Active', license: 'DL-4012', licenseLevel: 'ደረጃ 3', phone: '0911223344', address: 'ቡታጅራ 01', emergency: 'መስፍን - 0911998877', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '', regStatus: 'Active' },
+        { id: 'veh2', plate: '3-A-20891', sideNo: 'S-08', owner: 'ካሳ አለሙ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', capacity: 12, year: 2020, chassis: 'CHS-20891', engine: 'ENG-3190', driver: 'ዳዊት ካሳ', driverStatus: 'Active', license: 'DL-5190', licenseLevel: 'ደረጃ 3', phone: '0912334455', address: 'ወልቂጤ 02', emergency: 'አለሙ - 0912776655', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '', regStatus: 'Active' },
+        { id: 'veh3', plate: '3-B-33104', sideNo: 'S-14', owner: 'ታደሰ ገብሬ', assoc: 'ስልጤ አንድነት ማህበር', capacity: 27, year: 2018, chassis: 'CHS-33104', engine: 'ENG-7742', driver: 'ሰላም ታደሰ', driverStatus: 'Active', license: 'DL-2988', licenseLevel: 'ህዝብ ማመላለሻ', phone: '0913445566', address: 'ወራቤ 01', emergency: 'ገብሬ - 0913665544', boloExpiry: FUTURE_DATE, insExpiry: FUTURE_DATE, docPhoto: '', regStatus: 'Active' },
+        { id: 'veh4', plate: '3-D-77810', sideNo: 'S-22', owner: 'በቀለ መኮንን', assoc: 'ስልጤ አንድነት ማህበር', capacity: 12, year: 2015, chassis: 'CHS-77810', engine: 'ENG-2219', driver: 'ካሳሁን በቀለ', driverStatus: 'Active', license: 'DL-8821', licenseLevel: 'ደረጃ 3', phone: '0914556677', address: 'ቡታጅራ 02', emergency: 'መኮንን - 0914554433', boloExpiry: PAST_DATE, insExpiry: FUTURE_DATE, docPhoto: '', regStatus: 'Active' }
+      ],
+      queue: [
+        { id: 'q1', plate: '3-A-10245', dest: 'አዲስ አበባ', driver: 'አበበ ተስፋዬ', checkInTime: '06:15', time: '06:15', boarding: true, status: 'Loading' },
+        { id: 'q2', plate: '3-A-20891', dest: 'አዲስ አበባ', driver: 'ዳዊት ካሳ', checkInTime: '06:30', time: '06:30', boarding: false, status: 'Waiting' },
+        { id: 'q3', plate: '3-B-33104', dest: 'ወልቂጤ', driver: 'ሰላም ታደሰ', checkInTime: '06:40', time: '06:40', boarding: false, status: 'Waiting' }
+      ],
+      dispatched: [
+        { id: 'd1', at: '2026-01-01T05:50:00.000Z', plate: '3-A-09112', driver: 'አበበ ተስፋዬ', assoc: 'ጉራጌ ትራንስፖርት ማህበር', dest: 'ሀዋሳ', stops: 'ሻሸመኔ፣ ዝዋይ', checkInTime: '05:25', dispatchTime: '05:50', time: '05:50', capacity: 12, farePerSeat: 350, terminalFee: 30, terminalReceipt: 'TF-0550', detail: '12 መቀመጫ • 350 ብር', clearance: 'CLR-0550 (ስምሪት ሰራተኛ)' }
+      ],
+      inspections: [
+        { id: 'in1', plate: '3-A-10245', result: 'Pass', notes: 'ፍሬን፣ ጎማ እና መብራት ብቁ ናቸው', inspector: 'ትዕግስት ትራፊክ', time: '06:05' }
+      ],
+      assocRequests: [
+        { id: 'ar1', plate: '3-A-20891', newDriver: 'ተክሌ ካሳ', newCap: 14, note: 'የረዳት/አሽከርካሪ መረጃ ማሻሻያ', status: 'Pending', time: 'ዛሬ' }
+      ],
+      violations: [{ id: 'v1', plate: '3-C-50112', driver: '—', officer: 'ትዕግስት ትራፊክ', type: 'የታሪፍ ጭማሪ', location: 'ቡታጅራ መናኸሪያ', amount: 500, paid: false, receipt: '', photo: '', time: '06:10' }],
+      reports: [{ id: 'rep1', plate: '3-C-50112', route: 'አዲስ አበባ', issue: 'የታሪፍ ጭማሪ', phone: '', desc: 'ከተወሰነው ታሪፍ በላይ ተጠይቋል።', status: 'Pending', time: 'ዛሬ' }],
+      auditLogs: [{ id: 'al1', actor: 'ሲስተም', action: 'Mada Digital V15 ተጀምሯል', time: 'መነሻ', at: '2026-01-01T00:00:00.000Z' }],
+      syncConfig: { endpoint: '', token: '', lastSync: '' },
+      pendingSyncCount: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return clone(DEFAULT_DATA);
+        const merged = { ...clone(DEFAULT_DATA), ...JSON.parse(raw) };
+        merged.syncConfig = { ...clone(DEFAULT_DATA.syncConfig), ...(merged.syncConfig || {}) };
+        return merged;
+      } catch {
+        return clone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadState();
+    if (state.role !== 'passenger' && (!state.verifiedSession || !state.sessionUntil || Date.now() > state.sessionUntil)) {
+      state.role = 'passenger'; state.verifiedSession = false;
+    }
+    let pendingViolationPhoto = '';
+    let pendingDocPhoto = '';
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { showToast('ማከማቻ ሞልቷል! ለውጡ አልተቀመጠም — Backup አውርደው ያጽዱ።'); }
+    }
+
+    // እያንዳንዱ ለውጥ በoutbox ውስጥ እንደ አንድ ስራ (operation) ይመዘገባል፤ ወደ ሰርቨር የሚላኩትና ከተላኩ በኋላ የሚወገዱት እነዚህ ብቻ ናቸው።
+    function markDirtyForSync(type, payload) {
+      if (!Array.isArray(state.outbox)) state.outbox = [];
+      if (!state.deviceId) state.deviceId = uid();
+      const st = getActiveStaffMember();
+      state.outbox.push({
+        opId: uid(),
+        type: type || 'CHANGE',
+        payload: payload || { audit: (state.auditLogs[0] || {}).action || '' },
+        at: nowIso(),
+        by: st ? st.id : null
+      });
+      state.pendingSyncCount = state.outbox.length;
+      renderSyncUI();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
+    function normPlate(p) {
+      const raw = (p || '').trim().toUpperCase();
+      const r2 = raw.startsWith('MADA-VEH-') ? raw.replace('MADA-VEH-', '') : raw; return r2.replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+    }
+
+    function isValidPlate(p) {
+      const clean = normPlate(p);
+      return clean.length >= 4 && clean.length <= 20;
+    }
+
+    function findVehicle(plate) { return state.vehicles.find((v) => normPlate(v.plate) === normPlate(plate)); }
+    function findRoute(dest) { return state.routes.find((r) => r.dest === dest); }
+    function isDocExpired(vehicle) {
+      if (!vehicle) return false;
+      const today = todayEat();
+      const boloExp = !vehicle.boloExpiry || vehicle.boloExpiry < today;
+      const insExp = !vehicle.insExpiry || vehicle.insExpiry < today;
+      return Boolean(boloExp || insExp);
+    }
+    function isVehicleInactive(vehicle) {
+      return Boolean(vehicle && vehicle.regStatus && vehicle.regStatus !== 'Active');
+    }
+    function isLicenseExpired(vehicle) {
+      return Boolean(vehicle && vehicle.licenseExpiry && vehicle.licenseExpiry < todayEat());
+    }
+    function isDriverSuspended(vehicle) {
+      if (!vehicle) return false;
+      const statusBad = vehicle.driverStatus && vehicle.driverStatus !== 'Active';
+      return Boolean(statusBad || isLicenseExpired(vehicle));
+    }
+    function hasUnpaidViolation(plate) {
+      const target = normPlate(plate);
+      const lic = (findVehicle(plate) || {}).license;
+      return state.violations.some((v) => !v.paid && (normPlate(v.plate) === target || (lic && String(v.driver || '').includes('(' + lic + ')'))));
+    }
+    function hasFailedInspection(plate) {
+      const target = normPlate(plate);
+      const latest = state.inspections.find((i) => normPlate(i.plate) === target);
+      return Boolean(latest && latest.result === 'Fail');
+    }
+
+    const TAB_ACCESS = {
+      passenger: ['tab-queue', 'tab-tariff'],
+      association: ['tab-queue', 'tab-registry', 'tab-tariff'],
+      dispatcher: ['tab-queue', 'tab-registry', 'tab-tariff', 'tab-reports'],
+      inspector: ['tab-queue', 'tab-registry', 'tab-violations', 'tab-tariff', 'tab-reports'],
+      cashier: ['tab-queue', 'tab-violations', 'tab-tariff', 'tab-reports'],
+      admin: ['tab-queue', 'tab-registry', 'tab-violations', 'tab-tariff', 'tab-reports']
+    };
+    function isStaffRole() { return state.role !== 'passenger'; }
+    const ROLE_NAMES = {
+      admin: 'ሲስተም አድሚን (Super Admin)',
+      dispatcher: 'የስምሪት ሰራተኛ (Dispatcher)',
+      inspector: 'የትራፊክ ቁጥጥር ባለሙያ (Inspector)',
+      cashier: 'ገንዘብ ያዥ (Cashier)',
+      association: 'የማህበር ተወካይ (Association Rep)',
+      passenger: 'ተሳፋሪ / ህዝብ (Public)'
+    };
+
+    function getActiveStaffMember() {
+      return state.staff.find((s) => s.id === state.activeStaffId && s.role === state.role)
+        || state.staff.find((s) => s.role === state.role);
+    }
+
+    function addAudit(actionText) {
+      const st = getActiveStaffMember();
+      const actorLabel = st ? `${st.name} (${ROLE_NAMES[state.role] || state.role})` : (ROLE_NAMES[state.role] || state.role);
+      state.auditLogs.unshift({
+        id: 'al_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        actor: actorLabel,
+        action: actionText,
+        time: nowHM(),
+        at: nowIso()
+      });
+      if (state.auditLogs.length > 5000) state.auditLogs.length = 5000;
+    }
+
+    function renderSyncUI() {
+      const cnt = Number(state.pendingSyncCount || 0);
+      const badge = document.getElementById('pendingSyncBadge');
+      badge.textContent = `${cnt} በማመሳሰል ላይ`;
+      badge.className = `badge ${cnt > 0 ? 'badge-yellow' : 'badge-green'}`;
+      const last = state.syncConfig && state.syncConfig.lastSync ? state.syncConfig.lastSync : 'አልተከናወነም';
+      const mode = state.syncConfig && state.syncConfig.endpoint ? 'Cloud Endpoint' : 'Local Snapshot';
+      document.getElementById('syncStatusMeta').textContent = `ሁነታ፦ ${mode} • የመጨረሻ ማመሳሰል፦ ${last}`;
+    }
+
+    function renderAssocScopeOptions() {
+      const sel = document.getElementById('assocScopeSelect');
+      if (!sel) return;
+      const assocs = [...new Set(state.vehicles.map((v) => v.assoc).filter(Boolean))];
+      const curr = state.assocScope || 'ALL_ASSOC';
+      sel.innerHTML = `<option value="ALL_ASSOC">ሁሉም ማህበራት</option>` + assocs.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      if ([...sel.options].some((o) => o.value === curr)) sel.value = curr;
+      else sel.value = 'ALL_ASSOC';
+    }
+
+    function applyRoleUI() {
+      document.getElementById('roleSelect').value = state.role;
+      document.getElementById('activeRoleLabel').textContent = ROLE_NAMES[state.role] || state.role;
+      const st = getActiveStaffMember();
+      document.getElementById('activeStaffMeta').textContent = st
+        ? `• ${st.name} [${st.status}]${state.verifiedSession ? ' ✓ 2FA/PIN' : ''}`
+        : '';
+
+      const isAdmin = state.role === 'admin';
+      const canQueue = state.role === 'admin' || state.role === 'dispatcher';
+      const canRegister = state.role === 'admin' || state.role === 'dispatcher';
+      const canInspect = state.role === 'admin' || state.role === 'inspector';
+      const isAssoc = state.role === 'association';
+
+      renderAssocScopeOptions();
+      document.getElementById('assocScopeSelect').style.display = 'none';
+      if (isAssoc) { const me = getActiveStaffMember(); state.assocScope = (me && me.assoc) || '__NONE__'; }
+      document.getElementById('checkinCard').style.display = canQueue ? '' : 'none';
+      document.getElementById('registryFormCard').style.display = canRegister ? '' : 'none';
+      document.getElementById('assocRequestCard').style.display = isAssoc ? '' : 'none';
+      document.getElementById('assocRequestsListCard').style.display = (isAssoc || isAdmin) ? '' : 'none';
+      document.getElementById('techInspectCard').style.display = canInspect ? '' : 'none';
+      document.getElementById('violationFormCard').style.display = canInspect ? '' : 'none';
+      document.getElementById('tariffActionCol').style.display = isAdmin ? '' : 'none';
+      document.getElementById('adminRouteCard').style.display = isAdmin ? '' : 'none';
+      document.getElementById('adminStaffCard').style.display = isAdmin ? '' : 'none';
+      document.getElementById('adminSyncConfig').style.display = isAdmin ? '' : 'none';
+      if (isAdmin && state.syncConfig) {
+        document.getElementById('syncEndpointInput').value = state.syncConfig.endpoint || '';
+        document.getElementById('syncTokenInput').value = state.syncConfig.token || '';
+      }
+      document.querySelectorAll('.nav-btn').forEach((b) => { b.style.display = TAB_ACCESS[state.role].includes(b.dataset.tab) ? '' : 'none'; });
+      const actBtn = document.querySelector('.nav-btn.active');
+      if (actBtn && !TAB_ACCESS[state.role].includes(actBtn.dataset.tab)) switchToTab('tab-queue');
+      renderAll();
+    }
+
+    function renderStaffTable() {
+      const tbody = document.getElementById('staffBody');
+      if (!tbody) return;
+      tbody.innerHTML = state.staff.map((s) => {
+        const isAct = s.status === 'Active';
+        return `
+          <tr>
+            <td><strong>${esc(s.name)}</strong><div class="meta-line">${esc(s.phone)} • ተፈጠረ፦ ${esc(s.createdAt || 'መነሻ')}</div></td>
+            <td>${esc(ROLE_NAMES[s.role] || s.role)}</td>
+            <td>••••</td>
+            <td><span class="badge ${isAct ? 'badge-green' : 'badge-red'}">${esc(s.status)}</span></td>
+            <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="toggleStaffStatus('${s.id}')">${isAct ? 'አግድ' : 'አንቃ'}</button> <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="changeStaffPin('${s.id}')">PIN ቀይር</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.changeStaffPin = async function (id) {
+      if (state.role !== 'admin') return;
+      const s = state.staff.find((x) => x.id === id);
+      if (!s) return;
+      const pin = await askPin(`ለ "${s.name}" አዲስ PIN (4-6 አሃዝ)`);
+      if (pin === null) return;
+      if (!/^\d{4,6}$/.test(pin)) { showToast('PIN 4-6 አሃዝ መሆን አለበት።'); return; }
+      try {
+        s.salt = uid();
+        s.pinHash = await hashPin(pin, s.salt);
+      } catch { showToast('ደህንነቱ የተጠበቀ (HTTPS) ግንኙነት ያስፈልጋል።'); return; }
+      addAudit(`የ"${s.name}" PIN ተቀይሯል።`);
+      markDirtyForSync('STAFF_PIN', { staffId: s.id });
+      saveState(); renderStaffTable();
+      showToast('PIN ተቀይሯል።');
+    };
+
+    window.toggleStaffStatus = function (id) {
+      if (state.role !== 'admin') return;
+      const s = state.staff.find((x) => x.id === id);
+      if (!s) return;
+      if (s.status === 'Active' && s.role === 'admin' && state.staff.filter((x) => x.role === 'admin' && x.status === 'Active').length < 2) { showToast('የመጨረሻውን አድሚን ማገድ አይቻልም።'); return; }
+      s.status = s.status === 'Active' ? 'Suspended' : 'Active';
+      addAudit(`የሰራተኛ መለያ (${s.name}) ሁኔታ ወደ "${s.status}" ተቀይሯል።`);
+      markDirtyForSync(); saveState(); applyRoleUI();
+      showToast(`${s.name} ሁኔታ ${s.status} ሆኗል።`);
+    };
+
+    function updateRouteStopsPreview() {
+      const dest = document.getElementById('routeSelect').value;
+      const r = findRoute(dest);
+      const preview = document.getElementById('routeStopsPreview');
+      if (!r) { preview.textContent = ''; return; }
+      const total = Number(r.tariff) + Number(r.fee || 0);
+      preview.textContent = `መነሻ፦ ${r.origin || 'ቡታጅራ'} • ማቆሚያዎች፦ ${r.stops || 'ቀጥታ'} • መንገድ፦ ${r.roadType || 'አስፋልት'} (${r.km} ኪ.ሜ) • ታሪፍ + ክፍያ፦ ${total} ብር`;
+    }
+
+    function renderRouteOptions() {
+      const routeSelect = document.getElementById('routeSelect');
+      const filterSelect = document.getElementById('filterRouteSelect');
+      const repRouteSelect = document.getElementById('repRoute');
+      const currentRoute = routeSelect.value;
+      const currentFilter = filterSelect.value || 'ALL';
+      const currentRepRoute = repRouteSelect ? repRouteSelect.value : '';
+
+      const activeRoutes = state.routes.filter((r) => r.active !== false);
+      routeSelect.innerHTML = activeRoutes.map((r) => {
+        const total = Number(r.tariff) + Number(r.fee || 0);
+        return `<option value="${esc(r.dest)}">${esc(r.dest)} — ታሪፍ ${r.tariff} + ክፍያ ${r.fee || 0} = ${total} ብር</option>`;
+      }).join('');
+      if ([...routeSelect.options].some((o) => o.value === currentRoute)) routeSelect.value = currentRoute;
+
+      filterSelect.innerHTML = `<option value="ALL">ሁሉም መስመሮች</option>` + state.routes.map((r) => `<option value="${esc(r.dest)}">${esc(r.dest)}</option>`).join('');
+      if ([...filterSelect.options].some((o) => o.value === currentFilter)) filterSelect.value = currentFilter;
+
+      if (repRouteSelect) {
+        repRouteSelect.innerHTML = `<option value="">መስመር ይምረጡ (አማራጭ)</option>` + state.routes.map((r) => `<option value="${esc(r.dest)}">${esc(r.origin || 'ቡታጅራ')} → ${esc(r.dest)}</option>`).join('');
+        if ([...repRouteSelect.options].some((o) => o.value === currentRepRoute)) repRouteSelect.value = currentRepRoute;
+      }
+
+      document.getElementById('registeredPlatesList').innerHTML = state.vehicles.map((v) => `<option value="${esc(v.plate)}">${esc(v.driver)} (${esc(v.assoc)})</option>`).join('');
+      updateRouteStopsPreview();
+    }
+
+    function renderStats() {
+      let boarding = 0;
+      const redPlates = new Set(state.violations.filter((v) => !v.paid).map((v) => normPlate(v.plate)));
+      let blocked = 0;
+      state.queue.forEach((q) => {
+        const veh = findVehicle(q.plate);
+        if (hasUnpaidViolation(q.plate) || isDocExpired(veh) || hasFailedInspection(q.plate) || isVehicleInactive(veh) || isDriverSuspended(veh)) redPlates.add(normPlate(q.plate));
+        else boarding++;
+      });
+      blocked = redPlates.size;
+      document.getElementById('statQueueCount').textContent = state.queue.length;
+      document.getElementById('statBoardingCount').textContent = boarding;
+      document.getElementById('statDispatchedCount').textContent = state.dispatched.length;
+      document.getElementById('statUnpaidCount').textContent = blocked;
+    }
+
+    function renderQueue() {
+      const filter = document.getElementById('filterRouteSelect').value;
+      const qSearch = (document.getElementById('queueSearchInput').value || '').trim().toUpperCase();
+      const listEl = document.getElementById('queueList');
+      let items = filter === 'ALL' ? state.queue : state.queue.filter((q) => q.dest === filter);
+      if (state.role === 'association') items = items.filter((q) => { const v = findVehicle(q.plate); return v && v.assoc === state.assocScope; });
+      if (qSearch) {
+        items = items.filter((q) => normPlate(q.plate).includes(qSearch) || (q.driver || '').toUpperCase().includes(qSearch));
+      }
+      if (!items.length) {
+        listEl.innerHTML = `<p class="meta-line">በዚህ ማጣሪያ በወረፋ ያለ ተሽከርካሪ የለም።</p>`;
+        return;
+      }
+      const firstByDest = {};
+      state.queue.forEach((q) => { if (!firstByDest[q.dest]) firstByDest[q.dest] = q.id; });
+      const canDispatch = state.role === 'dispatcher' || state.role === 'admin';
+
+      listEl.innerHTML = items.map((q, idx) => {
+        const isFirst = firstByDest[q.dest] === q.id;
+        const veh = findVehicle(q.plate);
+        const routeObj = findRoute(q.dest);
+        const unpaid = hasUnpaidViolation(q.plate);
+        const expired = isDocExpired(veh);
+        const failedInsp = hasFailedInspection(q.plate);
+        const inactiveVeh = isVehicleInactive(veh);
+        const driverSusp = isDriverSuspended(veh);
+        const isRed = unpaid || expired || failedInsp || inactiveVeh || driverSusp;
+        const isGreen = !isRed && isFirst && q.boarding;
+
+        const redReason = unpaid
+          ? 'ያልተከፈለ ቅጣት'
+          : failedInsp
+            ? 'ቴክኒክ ፍተሻ ወድቋል'
+            : driverSusp
+              ? (isLicenseExpired(veh) ? 'የመንጃ ፈቃድ አብቅቷል' : 'አሽከርካሪ ታግዷል')
+              : inactiveVeh
+                ? `ሁኔታ፦ ${veh.regStatus}`
+                : 'ሰነድ ያበቃበት';
+        const flagClass = isRed ? 'flag-red' : isGreen ? 'flag-green' : '';
+        const statusBadge = isRed
+          ? `<span class="badge badge-red">ቀይ • ${redReason}</span>`
+          : isGreen
+            ? `<span class="badge badge-green">አረንጓዴ • ለስምሪት ዝግጁ</span>`
+            : `<span class="badge badge-yellow">ቢጫ • ${q.boarding ? 'በመጫን ላይ (Loading)' : 'በወረፋ ጠባቂ (Waiting)'}</span>`;
+
+        const inTime = q.checkInTime || q.time || '—';
+        const actionBtns = canDispatch ? `
+          <div style="display:flex;flex-direction:column;gap:5px;min-width:108px;">
+            ${!isRed && isFirst && !q.boarding ? `<button class="btn btn-warning" style="padding:6px 9px;font-size:11.5px;" type="button" onclick="startBoarding('${q.id}')">መጫን ጀምር</button>` : ''}
+            <button class="btn btn-success" style="padding:6px 9px;font-size:11.5px;" type="button" ${!isFirst || isRed || !q.boarding ? 'disabled' : ''} onclick="dispatchVehicle('${q.id}')">ስምሪት አጽድቅ</button>
+            ${!isFirst ? `<button class="btn btn-outline" style="padding:5px 8px;font-size:11px;" type="button" onclick="moveUpQueue('${q.id}')">ወደ ፊት አምጣ</button>` : ''}
+            <button class="btn btn-outline" style="padding:5px 8px;font-size:11px;color:var(--danger);" type="button" onclick="cancelQueueItem('${q.id}')">ወረፋ ሰርዝ</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="queue-item ${flagClass}">
+            <div>
+              <div class="plate-tag">#${state.queue.filter((x) => x.dest === q.dest).indexOf(q) + 1} • ${esc(isStaffRole() ? q.plate : maskPlate(q.plate))}${veh && veh.sideNo ? ' (' + esc(veh.sideNo) + ')' : ''}</div>
+              <div class="meta-line">መድረሻ፦ <strong>${esc(q.dest)}</strong> • መግቢያ ሰዓት፦ ${inTime}${q.driver && isStaffRole() ? ' • ' + esc(q.driver) : ''}${veh ? ' • ' + esc(veh.assoc) + ' (' + veh.capacity + ' መቀመጫ)' : ''}</div>
+              ${routeObj && routeObj.stops ? `<div class="meta-line">ማቆሚያዎች፦ ${esc(routeObj.stops)}</div>` : ''}
+              <div style="margin-top:4px;">${statusBadge}</div>
+            </div>
+            ${actionBtns}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function canOperate() { return state.role === 'dispatcher' || state.role === 'admin'; }
+
+    function isFirstInRoute(item) {
+      const first = state.queue.find((q) => q.dest === item.dest && !blockReasonFor(q));
+      return Boolean(first && first.id === item.id);
+    }
+
+    function blockReasonFor(item) {
+      const veh = findVehicle(item.plate);
+      if (hasUnpaidViolation(item.plate)) return 'ያልተከፈለ ቅጣት አለ';
+      if (isDocExpired(veh)) return 'የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል';
+      if (hasFailedInspection(item.plate)) return 'የቴክኒክ ብቃት ፍተሻ ወድቋል';
+      if (isVehicleInactive(veh)) return `የተሽከርካሪ ሁኔታ ${veh.regStatus} ነው`;
+      if (isLicenseExpired(veh)) return 'የመንጃ ፈቃድ ጊዜው አልፏል';
+      if (isDriverSuspended(veh)) return 'የተመደበው አሽከርካሪ ታግዷል';
+      return '';
+    }
+
+    window.startBoarding = function (id) {
+      if (!canOperate()) { showToast('ይህን ለማድረግ ፍቃድ የለዎትም።'); return; }
+      const item = state.queue.find((q) => q.id === id);
+      if (!item) return;
+      if (!isFirstInRoute(item)) {
+        addAudit(`ወረፋ ለመዝለል ተሞከረ (መጫን)፦ ${item.plate} ወደ ${item.dest}።`);
+        saveState(); renderAll();
+        showToast('ወረፋው አልደረሰም፤ ቅደም ተከተል መዝለል አይፈቀድም።');
+        return;
+      }
+      const why = blockReasonFor(item);
+      if (why) { showToast(`ቀይ እገዳ! ${why}።`); return; }
+      item.boarding = true;
+      item.status = 'Loading';
+      item.boardingAt = nowIso();
+      addAudit(`${item.plate} (${item.dest}) ወደ መጫን (Loading) ተሸጋግሯል።`);
+      markDirtyForSync('BOARDING', { queueId: item.id, plate: item.plate, dest: item.dest });
+      saveState(); renderAll();
+      showToast(`${item.plate} ወደ መጫን ተሸጋግሯል።`);
+    };
+
+    window.cancelQueueItem = async function (id) {
+      if (!canOperate()) return;
+      const idx = state.queue.findIndex((q) => q.id === id);
+      if (idx === -1) return;
+      const reason = await askText(`የ "${state.queue[idx].plate}" ወረፋ የመሰረዝ ምክንያት`, { options: QUEUE_REASONS, placeholder: 'ማብራሪያ (ግዴታ)' });
+      if (!reason || !reason.includes(': ')) { showToast('ምክንያት እና ማብራሪያ በግዴታ ይመዘገባል።'); return; }
+      const appr = await adminApproval(); if (!appr) return;
+      const j = state.queue.findIndex((q) => q.id === id); if (j === -1) return;
+      const [removed] = state.queue.splice(j, 1);
+      (state.queueLogs = state.queueLogs || []).unshift({ ...removed, queue_status: 'Cancelled', reason: reason.trim(), by: (getActiveStaffMember() || {}).id || null, approvedBy: appr === true ? null : appr.id, at: nowIso() });
+      addAudit(`ወረፋ ተሰረዘ (Cancelled)፦ ${removed.plate} ወደ ${removed.dest}። ምክንያት፦ ${reason.trim()}`);
+      markDirtyForSync('CANCEL', { queueId: removed.id, plate: removed.plate, dest: removed.dest, reason: reason.trim() });
+      saveState(); renderAll();
+      showToast(`${removed.plate} ከወረፋ ተሰርዟል።`);
+    };
+
+    window.moveUpQueue = async function (id) {
+      if (!canOperate()) return;
+      const idx = state.queue.findIndex((q) => q.id === id);
+      if (idx < 0) return;
+      const item = state.queue[idx];
+      let prevIdx = -1;
+      for (let i = idx - 1; i >= 0; i--) {
+        if (state.queue[i].dest === item.dest) { prevIdx = i; break; }
+      }
+      if (prevIdx < 0) return;
+      if (state.queue[prevIdx].boarding) { showToast('በመጫን ላይ ያለን ተሽከርካሪ ማለፍ አይቻልም።'); return; }
+      const reason = await askText(`የ "${item.plate}" ወረፋ የማስተካከል ምክንያት`, { options: QUEUE_REASONS, placeholder: 'ማብራሪያ (ግዴታ)' });
+      if (!reason || !reason.includes(': ')) { showToast('ምክንያት እና ማብራሪያ በግዴታ ይመዘገባል።'); return; }
+      const prevItem = state.queue[prevIdx];
+      const appr = await adminApproval(); if (!appr) return;
+      const a = state.queue.indexOf(item), b = state.queue.indexOf(prevItem); if (a < 0 || b < 0 || b > a) return;
+      state.queue.splice(a, 1); state.queue.splice(b, 0, item);
+      addAudit(`ወረፋ ተቀየረ፦ ${item.plate} ወደፊት መጣ። ምክንያት፦ ${reason.trim()}`);
+      markDirtyForSync('MOVE_UP', { queueId: item.id, plate: item.plate, dest: item.dest, reason: reason.trim() });
+      saveState(); renderAll();
+      showToast(`${item.plate} ወረፋ በኦዲት ምክንያት ተስተካክሏል።`);
+    };
+
+    window.dispatchVehicle = async function (id) {
+      if (!canOperate()) { showToast('ይህን ለማድረግ ፍቃድ የለዎትም።'); return; }
+      const idx = state.queue.findIndex((q) => q.id === id);
+      if (idx === -1) return;
+      const item = state.queue[idx];
+      const veh = findVehicle(item.plate);
+      if (!isFirstInRoute(item)) {
+        addAudit(`ወረፋ ሳይደርስ ለማስወጣት ተሞከረ፦ ${item.plate} ወደ ${item.dest}።`);
+        saveState(); renderAll();
+        showToast('ወረፋው አልደረሰም፤ ማስወጣት አይቻልም።');
+        return;
+      }
+      if (!item.boarding) { showToast('መጀመሪያ "መጫን ጀምር" ይጫኑ።'); return; }
+      const why = blockReasonFor(item);
+      if (why) { showToast(`ቀይ እገዳ! ${why}።`); return; }
+
+      const routeObj = findRoute(item.dest);
+      const tFee = routeObj ? Number(routeObj.fee || 0) : 0;
+      const totalFare = routeObj ? Number(routeObj.tariff) + tFee : 0;
+      const capNum = veh && veh.capacity ? Number(veh.capacity) : 0;
+      const capText = capNum ? `${capNum} መቀመጫ` : 'መቀመጫ አልተጠቀሰም';
+      const paxIn = await askText(`የተሳፈሩ ተሳፋሪዎች ብዛት (ከፍተኛ ${capNum || '—'})`, { type: 'number', placeholder: 'ለምሳሌ 12' });
+      if (paxIn === null) return;
+      const pax = Number(paxIn);
+      if (!Number.isInteger(pax) || pax < 1 || (capNum && pax > capNum)) { showToast('የተሳፋሪ ብዛት ከ1 እስከ የመቀመጫ ብዛት መሆን አለበት።'); return; }
+      let feeRc = '';
+      if (tFee > 0) {
+        feeRc = await askText(`የመናኸሪያ ክፍያ (${tFee} ብር) ደረሰኝ ቁጥር`, { placeholder: 'ግዴታ' });
+        if (!feeRc || feeRc.length < 4) { showToast('የክፍያ ደረሰኝ ቁጥር ያስፈልጋል።'); return; }
+        if (state.dispatched.some((d) => d.terminalReceipt === feeRc)) { showToast('ይህ ደረሰኝ ቁጥር ቀድሞ ጥቅም ላይ ውሏል።'); return; }
+      }
+      const outTime = nowHM();
+      const inTime = item.checkInTime || item.time || outTime;
+      const rand4 = Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 5).toUpperCase();
+      const code = 'CLR-' + rand4;
+      const tfReceipt = feeRc || '—';
+
+      const ix = state.queue.findIndex((q) => q.id === id); if (ix === -1) return;
+      state.queue.splice(ix, 1);
+      const rec = {
+        id: 'd_' + Date.now(),
+        plate: item.plate,
+        driver: item.driver || (veh ? veh.driver : '—'),
+        assoc: veh ? veh.assoc : '—',
+        dest: item.dest,
+        stops: routeObj && routeObj.stops ? routeObj.stops : '—',
+        checkInTime: inTime,
+        dispatchTime: outTime,
+        time: outTime,
+        at: nowIso(),
+        checkInAt: item.at || '',
+        capacity: capNum,
+        farePerSeat: totalFare,
+        terminalFee: tFee,
+        terminalReceipt: tfReceipt,
+        passengers: pax,
+        detail: `${pax} ተሳፋሪ / ${capText}${totalFare ? ' • ' + totalFare + ' ብር' : ''}`,
+        clearance: `${code} (${ROLE_NAMES[state.role]})`
+      };
+      state.dispatched.unshift(rec);
+      addAudit(`ስምሪት ተጠናቀቀ (Dispatched) • ፍቃድ (${code}) እና ደረሰኝ (${tfReceipt} - ${tFee} ብር)፦ ${item.plate} ወደ ${item.dest}።`);
+      markDirtyForSync('DISPATCH', rec);
+      saveState(); renderAll();
+      showToast(`${item.plate} የመውጫ ፍቃድ (${code}) አግኝቶ ወጥቷል።`);
+    };
+
+    window.openClearanceSlip = function (idx) {
+      const d = state.dispatched[idx];
+      if (!d) return;
+      const seats = Number(d.passengers ?? 0);
+      const fare = Number(d.farePerSeat || 0);
+      const estTotal = seats && fare ? seats * fare : 0;
+      const qrToken = `MADA-PASS-${d.plate}-${d.clearance ? d.clearance.split(' ')[0] : 'CLR'}`;
+      const box = document.getElementById('clearanceSlipBox');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>የመውጫ ፍቃድ እና የመናኸሪያ ክፍያ ደረሰኝ (Dispatch Gate Pass)</strong>
+            <div class="meta-line" style="margin-top:6px;">
+              <strong>ፍቃድ፦</strong> ${esc(d.clearance || '—')} • <strong>የመናኸሪያ ክፍያ ደረሰኝ፦</strong> ${esc(d.terminalReceipt || '—')} (${d.terminalFee || 0} ብር)<br/>
+              <strong>ታርጋ፦</strong> ${esc(d.plate)} • <strong>አሽከርካሪ፦</strong> ${esc(d.driver || '—')}<br/>
+              <strong>ማህበር፦</strong> ${esc(d.assoc || '—')} • <strong>መድረሻ፦</strong> ${esc(d.dest)} (${esc(d.stops || '—')})<br/>
+              <strong>መግቢያ → መውጫ ሰዓት፦</strong> ${d.checkInTime || '—'} → ${d.dispatchTime || d.time} • <strong>አቅም/ታሪፍ፦</strong> ${esc(d.detail || '—')}${estTotal ? ` • <strong>ሙሉ መጫን ግምት፦</strong> ${estTotal} ብር` : ''}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="window.print()">🖨 አትም</button>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="document.getElementById('clearanceSlipBox').style.display='none'">ዝጋ</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            <div class="qr-slot"></div>
+            <span style="font-size:9.5px;font-weight:700;margin-top:3px;">${qrToken}</span>
+          </div>
+        </div>
+      `;
+      renderQr(box.querySelector('.qr-slot'), qrToken, 78);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.showVehicleQr = function (plate) {
+      const v = findVehicle(plate);
+      if (!v) return;
+      const qrCodeStr = `MADA-VEH-${v.plate}`;
+      const box = document.getElementById('vehicleQrModal');
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>የተሽከርካሪ ዲጂታል መለያ QR (Vehicle Check-in QR)</strong>
+            <div class="meta-line" style="margin-top:4px;">
+              <strong>ታርጋ፦</strong> ${esc(v.plate)} (${esc(v.sideNo || '—')}) • <strong>ማህበር፦</strong> ${esc(v.assoc)}<br/>
+              <strong>አሽከርካሪ፦</strong> ${esc(v.driver)} • <strong>QR መለያ፦</strong> <code>${qrCodeStr}</code>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="window.print()">🖨 QR አትም</button>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" type="button" onclick="document.getElementById('vehicleQrModal').style.display='none'">ዝጋ</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            <div class="qr-slot"></div>
+            <span style="font-size:10px;font-weight:700;margin-top:3px;">${qrCodeStr}</span>
+          </div>
+        </div>
+      `;
+      renderQr(box.querySelector('.qr-slot'), qrCodeStr, 86);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.toggleVehicleRegStatus = function (id) {
+      if (state.role !== 'admin' && state.role !== 'dispatcher' && state.role !== 'inspector') return;
+      const v = state.vehicles.find((x) => x.id === id);
+      if (!v) return;
+      const curr = v.regStatus || 'Active';
+      v.regStatus = curr === 'Active' ? 'Inactive' : 'Active';
+      addAudit(`የተሽከርካሪ (${v.plate}) የስራ ሁኔታ ወደ "${v.regStatus}" ተቀይሯል።`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`${v.plate} ሁኔታ ${v.regStatus} ሆኗል።`);
+    };
+
+    function renderAssocRequests() {
+      const container = document.getElementById('assocRequestsList');
+      if (!container) return;
+      if (!state.assocRequests.length) {
+        container.innerHTML = `<p class="meta-line">ምንም የማሻሻያ ጥያቄ የለም።</p>`;
+        return;
+      }
+      const isAdmin = state.role === 'admin';
+      container.innerHTML = state.assocRequests.map((req) => {
+        const badgeCls = req.status === 'Approved' ? 'badge-green' : req.status === 'Rejected' ? 'badge-red' : 'badge-yellow';
+        return `
+          <div class="queue-item" style="border-left-color:var(--primary);margin-bottom:7px;">
+            <div>
+              <div class="plate-tag">${esc(req.plate)} <span class="badge ${badgeCls}">${esc(req.status)}</span></div>
+              <div class="meta-line">${req.newDriver ? 'አዲስ አሽከርካሪ፦ ' + esc(req.newDriver) + ' • ' : ''}${req.newCap ? 'አዲስ መቀመጫ፦ ' + req.newCap + ' • ' : ''}ምክንያት፦ ${esc(req.note)} (${req.time})</div>
+            </div>
+            ${isAdmin && req.status === 'Pending' ? `
+              <div style="display:flex;gap:5px;">
+                <button class="btn btn-success" style="padding:5px 8px;font-size:11px;" type="button" onclick="resolveAssocRequest('${req.id}', true)">አጽድቅ</button>
+                <button class="btn btn-danger" style="padding:5px 8px;font-size:11px;" type="button" onclick="resolveAssocRequest('${req.id}', false)">ውድቅ</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.resolveAssocRequest = function (id, approve) {
+      if (state.role !== 'admin') return;
+      const req = state.assocRequests.find((r) => r.id === id);
+      if (!req) return;
+      req.status = approve ? 'Approved' : 'Rejected';
+      if (approve) {
+        const v = findVehicle(req.plate);
+        if (v) {
+          if (req.newDriver) v.driver = req.newDriver;
+          if (req.newCap) v.capacity = Number(req.newCap);
+        }
+      }
+      addAudit(`የማህበር ማሻሻያ ጥያቄ (${req.plate}) ${approve ? 'ጸድቋል' : 'ውድቅ ተደርጓል'}።`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`ጥያቄው ${approve ? 'ጸድቋል' : 'ውድቅ ተደርጓል'}።`);
+    };
+
+    function renderVehicles() {
+      const tbody = document.getElementById('vehiclesBody');
+      const vSearch = (document.getElementById('vehicleSearchInput').value || '').trim().toUpperCase();
+      let list = state.vehicles;
+      if (state.role === 'association' && state.assocScope && state.assocScope !== 'ALL_ASSOC') {
+        list = list.filter((v) => v.assoc === state.assocScope);
+      }
+      if (vSearch) {
+        list = list.filter((v) =>
+          normPlate(v.plate).includes(vSearch) ||
+          (v.driver || '').toUpperCase().includes(vSearch) ||
+          (v.assoc || '').toUpperCase().includes(vSearch) ||
+          (v.sideNo || '').toUpperCase().includes(vSearch)
+        );
+      }
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ተሽከርካሪ አልተገኘም።</td></tr>`;
+        return;
+      }
+      const today = todayEat();
+      const canToggleReg = state.role === 'admin' || state.role === 'dispatcher' || state.role === 'inspector';
+      tbody.innerHTML = list.map((v) => {
+        const boloBad = v.boloExpiry && v.boloExpiry < today;
+        const insBad = v.insExpiry && v.insExpiry < today;
+        const expired = boloBad || insBad;
+        const unpaid = hasUnpaidViolation(v.plate);
+        const failedInsp = hasFailedInspection(v.plate);
+        const regSt = v.regStatus || 'Active';
+        const inactive = regSt !== 'Active';
+        const driverBad = isDriverSuspended(v);
+        const red = expired || unpaid || failedInsp || inactive || driverBad;
+        const statusLabel = driverBad ? 'አሽከርካሪ ታግዷል (Red)' : inactive ? `${regSt} (Red)` : red ? 'ታግዷል (Red)' : 'Active (ዝግጁ)';
+        return `
+          <tr>
+            <td>
+              <strong>${esc(v.plate)}</strong> • <span class="meta-line">${esc(v.sideNo || '—')}</span>
+              <div class="meta-line">ሻሲ፦ ${esc(v.chassis || '—')} • ሞተር፦ ${esc(v.engine || '—')}</div>
+              <button class="btn btn-outline" style="padding:3px 7px;font-size:10.5px;margin-top:4px;" type="button" onclick="showVehicleQr('${esc(v.plate)}')">QR ኮድ</button>
+            </td>
+            <td>
+              <strong>${esc(v.assoc)}</strong>
+              <div class="meta-line">ባለቤት፦ ${esc(v.owner || '—')} • ${v.capacity} መቀመጫ</div>
+            </td>
+            <td>
+              <strong>${esc(v.driver)}</strong> <span class="badge ${driverBad ? 'badge-red' : 'badge-green'}">${esc(v.driverStatus || 'Active')}</span>
+              <div class="meta-line">ፈቃድ፦ ${esc(v.license || '—')} (${esc(v.licenseLevel || '—')}) • ማብቂያ፦ ${v.licenseExpiry || '—'}</div>
+              <div class="meta-line">ስልክ፦ ${esc(v.phone || '—')} • ድንገተኛ፦ ${esc(v.emergency || '—')}</div>
+            </td>
+            <td>
+              <div class="meta-line">ቦሎ፦ ${v.boloExpiry || '—'} ${boloBad ? `<span class="badge badge-red">አልፏል</span>` : ''}</div>
+              <div class="meta-line">ኢንሹራንስ፦ ${v.insExpiry || '—'} ${insBad ? `<span class="badge badge-red">አልፏል</span>` : ''}</div>
+              ${v.docPhoto ? `<div><img src="${v.docPhoto}" alt="ሰነድ" style="width:48px;height:36px;object-fit:cover;border-radius:4px;margin-top:3px;" /></div>` : ''}
+            </td>
+            <td>
+              <div><span class="badge ${red ? 'badge-red' : 'badge-green'}">${statusLabel}</span></div>
+              ${canToggleReg ? `<button class="btn btn-outline" style="padding:3px 7px;font-size:10.5px;margin-top:4px;" type="button" onclick="toggleVehicleRegStatus('${v.id}')">${regSt === 'Active' ? 'Inactive አድርግ' : 'Active አድርግ'}</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderInspections() {
+      const tbody = document.getElementById('inspectionsBody');
+      if (!tbody) return;
+      tbody.innerHTML = state.inspections.length
+        ? state.inspections.map((i) => `
+          <tr>
+            <td><strong>${esc(i.plate)}</strong></td>
+            <td><span class="badge ${i.result === 'Pass' ? 'badge-green' : 'badge-red'}">${i.result === 'Pass' ? 'አልፏል (Pass)' : 'ወድቋል (Fail)'}</span></td>
+            <td>${esc(i.notes || '—')}<div class="meta-line">ባለሙያ፦ ${esc(i.inspector || '—')}</div></td>
+            <td>${i.time}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="4" class="meta-line">የተመዘገበ ፍተሻ የለም።</td></tr>`;
+    }
+
+    function renderViolations() {
+      const tbody = document.getElementById('violationsBody');
+      if (!state.violations.length) { tbody.innerHTML = `<tr><td colspan="5" class="meta-line">የተመዘገበ ቅጣት የለም።</td></tr>`; return; }
+      const canClear = state.role === 'cashier' || state.role === 'admin';
+      tbody.innerHTML = state.violations.map((v) => `
+        <tr>
+          <td>
+            <strong>${esc(v.plate)}</strong>
+            <div class="meta-line">አሽከርካሪ፦ ${esc(v.driver || '—')}</div>
+          </td>
+          <td>
+            ${esc(v.type)}
+            <div class="meta-line">${esc(v.location || '—')}${v.time ? ' • ሰዓት ' + v.time : ''}</div>
+            <div class="meta-line">መኮንን፦ ${esc(v.officer || '—')}</div>
+            ${v.photo ? `<div><img src="${v.photo}" alt="ማስረጃ" style="width:52px;height:38px;object-fit:cover;border-radius:5px;margin-top:3px;" /></div>` : ''}
+          </td>
+          <td>${v.amount}</td>
+          <td>${v.paid
+            ? `<span class="badge badge-green">አረንጓዴ (ተከፍሏል)</span><div class="meta-line">ደረሰኝ፦ ${esc(v.receipt || '—')}</div>`
+            : `<span class="badge badge-red">ቀይ (አልተከፈለም)</span>`}</td>
+          <td>${v.paid ? '—' : `<button class="btn btn-success" style="padding:6px 10px;font-size:12px;" ${!canClear ? 'disabled' : ''} onclick="markPaid('${v.id}')">ክፍያ አረጋግጥ</button>` + (state.role === 'admin' ? ` <button class="btn btn-outline" style="padding:6px 8px;font-size:11px;" type="button" onclick="voidViolation('${v.id}')">ሻር</button>` : '')}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.voidViolation = async function (id) {
+      if (state.role !== 'admin') return;
+      const i = state.violations.findIndex((x) => x.id === id);
+      if (i < 0) return;
+      const r = await askText('ቅጣት ለመሻር ምክንያት (ግዴታ)', { placeholder: 'ምክንያት' });
+      if (!r || r.trim().length < 5) { showToast('የመሻር ምክንያት ያስፈልጋል።'); return; }
+      const [v] = state.violations.splice(i, 1);
+      (state.voidedViolations = state.voidedViolations || []).unshift({ ...v, voidedAt: nowIso(), reason: r.trim() });
+      addAudit(`ቅጣት ተሻረ፦ ${v.plate} (${v.amount} ብር)። ምክንያት፦ ${r.trim()}`);
+      markDirtyForSync('VIOLATION_VOID', { violationId: id, reason: r.trim() });
+      saveState(); renderAll();
+    };
+
+    window.markPaid = async function (id) {
+      if (state.role !== 'cashier' && state.role !== 'admin') return;
+      const v = state.violations.find((x) => x.id === id);
+      if (!v) return;
+      const me = getActiveStaffMember();
+      if (state.role !== 'admin' && me && v.officer === me.name) { showToast('ቅጣቱን የጣለ መኮንን ክፍያ ማረጋገጥ አይችልም።'); return; }
+      const receipt = await askText(`የ "${v.plate}" የቅጣት ክፍያ ደረሰኝ ቁጥር`, { placeholder: 'ቢያንስ 4 ቁምፊ' });
+      if (!receipt || receipt.trim().length < 4) { showToast('ትክክለኛ የደረሰኝ ቁጥር ያስፈልጋል።'); return; }
+      if (state.violations.some((x) => x.paid && x.receipt === receipt.trim())) { showToast('ይህ ደረሰኝ ቁጥር ቀድሞ ጥቅም ላይ ውሏል።'); return; }
+      v.paidAt = nowIso();
+      v.paid = true;
+      v.receipt = receipt.trim();
+      addAudit(`ቅጣት ተከፍሏል (ደረሰኝ ${v.receipt})፦ ${v.plate} (${v.amount} ብር)።`);
+      markDirtyForSync('VIOLATION_PAID', { violationId: v.id, receipt: v.receipt }); saveState(); renderAll();
+      showToast(`${v.plate} ቅጣት ተከፍሏል።`);
+    };
+
+    function renderTariffs() {
+      const isAdmin = state.role === 'admin';
+      const rSearch = (document.getElementById('routeSearchInput').value || '').trim().toUpperCase();
+      const filteredRoutes = rSearch
+        ? state.routes.filter((r) => (r.dest || '').toUpperCase().includes(rSearch) || (r.stops || '').toUpperCase().includes(rSearch))
+        : state.routes;
+      const tbody = document.getElementById('tariffBody');
+      tbody.innerHTML = filteredRoutes.length
+        ? filteredRoutes.map((r) => {
+          const fee = Number(r.fee || 0);
+          const total = Number(r.tariff) + fee;
+          const isAct = r.active !== false;
+          return `
+            <tr>
+              <td>
+                <strong>${esc(r.origin || 'ቡታጅራ')} → ${esc(r.dest)}</strong>
+                <div class="meta-line">ማቆሚያዎች፦ ${esc(r.stops || 'ቀጥታ')}</div>
+              </td>
+              <td>${r.km} ኪ.ሜ<div class="meta-line">${esc(r.roadType || 'አስፋልት')}</div></td>
+              <td>${r.tariff} ብር</td>
+              <td>${fee} ብር</td>
+              <td><strong>${total} ብር</strong></td>
+              <td><span class="badge ${isAct ? 'badge-green' : 'badge-red'}">${isAct ? 'ክፍት' : 'ዝግ'}</span></td>
+              ${isAdmin ? `
+                <td>
+                  <button class="btn btn-outline" style="padding:4px 7px;font-size:11px;" onclick="editTariff('${r.id}')">ታሪፍ</button>
+                  <button class="btn btn-outline" style="padding:4px 7px;font-size:11px;margin-top:3px;" onclick="toggleRouteActive('${r.id}')">${isAct ? 'ዝጋ' : 'ክፈት'}</button>
+                </td>
+              ` : ''}
+            </tr>
+          `;
+        }).join('')
+        : `<tr><td colspan="${isAdmin ? 7 : 6}" class="meta-line">የተገኘ መስመር የለም።</td></tr>`;
+
+      document.getElementById('tariffHistoryList').innerHTML = state.tariffHistory
+        .map((h) => `<div style="margin-bottom:4px;">• ${esc(h.text)} <span style="opacity:0.75;">(${h.time})</span></div>`).join('');
+    }
+
+    window.toggleRouteActive = function (id) {
+      if (state.role !== 'admin') return;
+      const r = state.routes.find((x) => x.id === id);
+      if (!r) return;
+      r.active = r.active === false;
+      addAudit(`የመስመር ሁኔታ (${r.dest}) ወደ "${r.active ? 'ክፍት (Active)' : 'ዝግ (Inactive)'}" ተቀይሯል።`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`${r.dest} መስመር ${r.active ? 'ተከፍቷል' : 'ተዘግቷል'}።`);
+    };
+
+    window.editTariff = async function (id) {
+      if (state.role !== 'admin') return;
+      const r = state.routes.find((x) => x.id === id);
+      if (!r) return;
+      const next = await askText(`ለ "${r.dest}" አዲስ ታሪፍ (ብር)`, { type: 'number', placeholder: String(r.tariff) });
+      const val = Number(next);
+      if (!next || Number.isNaN(val) || val <= 0) return;
+      const auth = await askText('ያጸደቀ አካል እና የውሳኔ ቁጥር (ግዴታ)', { placeholder: 'ለምሳሌ ትራንስፖርት ቢሮ / ደ-123' });
+      if (!auth || auth.length < 5) { showToast('የአጽዳቂ አካል እና የውሳኔ ቁጥር ያስፈልጋል።'); return; }
+      const why = await askText('የለውጥ ምክንያት (ግዴታ)', { options: ['የነዳጅ ዋጋ ለውጥ', 'የመንግስት ውሳኔ', 'ሌላ'], placeholder: 'ማብራሪያ' });
+      if (!why) return;
+      const oldVal = r.tariff;
+      r.tariff = val;
+      const now = todayEat() + ' ' + nowHM();
+      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር (ተፈጻሚ፦ ${todayEat()})። አጽዳቂ፦ ${auth}። ምክንያት፦ ${why}`, time: now });
+      addAudit(`${r.dest} ታሪፍ ከ ${oldVal} ወደ ${val} ብር ተቀይሯል። አጽዳቂ፦ ${auth}`);
+      markDirtyForSync(); saveState(); renderAll();
+      showToast(`${r.dest} ታሪፍ ወደ ${val} ብር ተቀይሯል።`);
+    };
+
+    window.cycleReportStatus = function (id) {
+      if (state.role !== 'admin' && state.role !== 'dispatcher' && state.role !== 'inspector') return;
+      const rep = state.reports.find((x) => x.id === id);
+      if (!rep) return;
+      const nextMap = { Pending: 'Reviewed', Reviewed: 'Resolved', Resolved: 'Pending' };
+      rep.status = nextMap[rep.status || 'Pending'];
+      addAudit(`የህዝብ ቅሬታ (${rep.plate}) ሁኔታ ወደ "${rep.status}" ተቀይሯል።`);
+      markDirtyForSync(); saveState(); renderReportsAndHistory();
+      showToast(`ቅሬታ ወደ ${rep.status} ተሸጋግሯል።`);
+    };
+
+    function renderReportsAndHistory() {
+      const periodSel = document.getElementById('reportPeriodSelect');
+      const period = (periodSel && periodSel.value) || state.reportPeriod || 'daily';
+      const mult = 1;
+      const periodLabel = period === 'weekly' ? 'ሳምንታዊ (ያለፉት 7 ቀናት)' : period === 'monthly' ? 'ወርሃዊ (ያለፉት 30 ቀናት)' : 'ዕለታዊ (ዛሬ)';
+      const dispInPeriod = state.dispatched.filter((d) => inPeriod(d, period));
+
+      const dispCount = dispInPeriod.length * mult;
+      const estFareSum = dispInPeriod.reduce((acc, d) => acc + (Number(d.passengers ?? 0) * Number(d.farePerSeat || 0)), 0) * mult;
+      const terminalFeeSum = dispInPeriod.reduce((acc, d) => acc + Number(d.terminalFee || 0), 0) * mult;
+      const paidFineSum = state.violations.filter((v) => v.paid && inPeriod({ at: v.paidAt }, period)).reduce((acc, v) => acc + Number(v.amount || 0), 0);
+      const unpaidFineSum = state.violations.filter((v) => !v.paid).reduce((acc, v) => acc + Number(v.amount || 0), 0);
+      const openReports = state.reports.filter((r) => (r.status || 'Pending') !== 'Resolved').length;
+      document.getElementById('dailySummaryText').innerHTML =
+        `[${periodLabel}] የወጡ ተሽከርካሪዎች፦ <strong>${dispCount}</strong> • የመናኸሪያ ክፍያ ገቢ፦ <strong>${terminalFeeSum.toLocaleString()} ብር</strong> • ` +
+        `የተሰበሰበ የቅጣት ገቢ፦ <strong>${paidFineSum.toLocaleString()} ብር</strong> • ያልተከፈለ ቅጣት (ጠቅላላ)፦ <strong>${unpaidFineSum.toLocaleString()} ብር</strong> • ` +
+        `በተሳፋሪ ብዛት የተሰላ የታሪፍ ገቢ፦ <strong>${estFareSum.toLocaleString()} ብር</strong> • ክፍት ቅሬታዎች፦ <strong>${openReports}</strong>`;
+
+      const analyticsBody = document.getElementById('routeAnalyticsBody');
+      analyticsBody.innerHTML = state.routes.map((r) => {
+        const inQueue = state.queue.filter((q) => q.dest === r.dest).length;
+        const dispList = dispInPeriod.filter((d) => d.dest === r.dest);
+        const seatsMoved = dispList.reduce((acc, d) => acc + Number(d.passengers ?? 0), 0) * mult;
+        return `
+          <tr>
+            <td><strong>${esc(r.dest)}</strong></td>
+            <td>${inQueue}</td>
+            <td>${dispList.length * mult}</td>
+            <td>${seatsMoved} መቀመጫ</td>
+          </tr>
+        `;
+      }).join('');
+
+      const dispBody = document.getElementById('dispatchedBody');
+      dispBody.innerHTML = state.dispatched.length
+        ? state.dispatched.map((d, idx) => `
+          <tr>
+            <td><strong>${esc(d.plate)}</strong><div class="meta-line">${esc(d.assoc || '—')} • ${esc(d.driver || '—')}</div></td>
+            <td><strong>${esc(d.dest)}</strong><div class="meta-line">ማቆሚያ፦ ${esc(d.stops || '—')}</div></td>
+            <td>
+              <div>መግቢያ፦ <strong>${d.checkInTime || '—'}</strong> → መውጫ፦ <strong>${d.dispatchTime || d.time}</strong></div>
+              <div class="meta-line">${esc(d.detail || '')}</div>
+            </td>
+            <td>
+              <div>${esc(d.clearance || '—')}</div>
+              <div class="meta-line">ደረሰኝ፦ ${esc(d.terminalReceipt || '—')} (${d.terminalFee || 0} ብር)</div>
+              <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;margin-top:4px;" type="button" onclick="openClearanceSlip(${idx})">ደረሰኝ / QR ፍቃድ</button>
+            </td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="4" class="meta-line">ዛሬ የወጣ ተሽከርካሪ የለም።</td></tr>`;
+
+      const canManageReports = state.role === 'admin' || state.role === 'dispatcher' || state.role === 'inspector';
+      const repEl = document.getElementById('reportsList');
+      repEl.innerHTML = (isStaffRole() ? '' : '<p class="meta-line">ቅሬታ ሲልኩ የሚሰጥዎትን የክትትል ቁጥር ይያዙ። ዝርዝሩ ለሰራተኞች ብቻ ይታያል።</p>') + (isStaffRole() ? state.reports : []).map((rep) => {
+        const st = rep.status || 'Pending';
+        const badgeCls = st === 'Resolved' ? 'badge-green' : st === 'Reviewed' ? 'badge-blue' : 'badge-yellow';
+        return `
+          <div class="queue-item" style="border-left-color:var(--warning);margin-bottom:7px;">
+            <div>
+              <div class="plate-tag">${esc(rep.code || '')} ${esc(rep.plate)}${rep.route ? ' • <span style="font-size:12px;color:var(--primary-dark);">መስመር፦ ' + esc(rep.route) + '</span>' : ''} • <span style="font-size:12px;font-weight:600;">${esc(rep.issue)}</span> <span class="badge ${badgeCls}">${st}</span></div>
+              <div class="meta-line">${esc(rep.desc)}${rep.phone ? ' • ስልክ፦ ' + esc(rep.phone) : ''} (${rep.time})</div>
+            </div>
+            ${canManageReports ? `<button class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;" type="button" onclick="cycleReportStatus('${rep.id}')">ሁኔታ ቀይር</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('auditLogList').innerHTML = state.auditLogs.map((a) => `
+        <div class="audit-row">
+          <strong>${esc(a.action)}</strong>
+          <div class="meta-line">ሚና፦ ${esc(a.actor)} • ሰዓት፦ ${a.at ? fmtDT(a.at) : a.time}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderRouteOptions();
+      renderStaffTable();
+      renderSyncUI();
+      renderStats();
+      renderQueue();
+      renderAssocRequests();
+      renderVehicles();
+      renderInspections();
+      renderViolations();
+      renderTariffs();
+      renderReportsAndHistory();
+    }
+
+    document.getElementById('queueSearchInput').addEventListener('input', renderQueue);
+    document.getElementById('vehicleSearchInput').addEventListener('input', renderVehicles);
+    document.getElementById('routeSearchInput').addEventListener('input', renderTariffs);
+    document.getElementById('reportPeriodSelect').addEventListener('change', (e) => {
+      state.reportPeriod = e.target.value;
+      saveState(); renderReportsAndHistory();
+    });
+    document.getElementById('assocScopeSelect').addEventListener('change', (e) => {
+      state.assocScope = e.target.value;
+      saveState(); renderVehicles();
+    });
+
+    document.getElementById('qrQuickCheckinBtn').addEventListener('click', async () => {
+      let code = null;
+      if ('BarcodeDetector' in window && navigator.mediaDevices) code = await scanQr();
+      if (!code) code = await askText('የተሽከርካሪ QR ኮድ ወይም ታርጋ ያስገቡ', { placeholder: 'MADA-VEH-3-A-10245' });
+      if (!code || !code.trim()) return;
+      const plate = normPlate(code);
+      if (!isValidPlate(plate)) { showToast('የታርጋ ወይም የQR መለያ ቅርጸት ትክክል አይደለም።'); return; }
+      document.getElementById('plateInput').value = plate;
+      const veh = findVehicle(plate);
+      if (veh && veh.driver) document.getElementById('driverInput').value = veh.driver;
+      showToast(`QR ተነቧል፦ ${plate}`);
+    });
+
+    document.getElementById('techInspectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('inspPlate').value);
+      const result = document.getElementById('inspResult').value;
+      const notes = document.getElementById('inspNotes').value.trim();
+      if (!isValidPlate(plate)) { showToast('እባክዎ ትክክለኛ የታርጋ ቁጥር ያስገቡ።'); return; }
+      const st = getActiveStaffMember();
+      const now = todayEat() + ' ' + nowHM();
+      state.inspections.unshift({
+        id: 'in_' + Date.now(),
+        plate,
+        result,
+        notes: notes || (result === 'Pass' ? 'ቴክኒክ ብቁ ነው' : 'የቴክኒክ ጉድለት ተገኝቷል'),
+        inspector: st ? st.name : ROLE_NAMES[state.role],
+        time: now,
+        at: nowIso()
+      });
+      if (result === 'Fail') {
+        state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
+      }
+      addAudit(`የቴክኒክ ፍተሻ (${result})፦ ${plate}${notes ? ' — ' + notes : ''}።`);
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
+      showToast(`${plate} የፍተሻ ውጤት (${result}) ተመዝግቧል።`);
+    });
+
+    document.getElementById('assocReqForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('reqPlate').value);
+      const newDriver = document.getElementById('reqNewDriver').value.trim();
+      const newCap = document.getElementById('reqNewCap').value.trim();
+      const note = document.getElementById('reqNote').value.trim();
+      if (!isValidPlate(plate) || !note) { showToast('ታርጋ እና የማሻሻያ ምክንያት በትክክል ያስገቡ።'); return; }
+      state.assocRequests.unshift({
+        id: 'ar_' + Date.now(),
+        plate,
+        newDriver,
+        newCap: newCap ? Number(newCap) : 0,
+        note,
+        status: 'Pending',
+        time: nowHM()
+      });
+      addAudit(`የማህበር ማሻሻያ ጥያቄ ቀረበ፦ ${plate} (${note})።`);
+      markDirtyForSync(); saveState(); renderAssocRequests(); e.target.reset();
+      showToast('የማሻሻያ ጥያቄ ለአድሚን ተልኳል።');
+    });
+
+    document.getElementById('saveSyncConfigBtn').addEventListener('click', () => {
+      if (state.role !== 'admin') return;
+      const ep = document.getElementById('syncEndpointInput').value.trim();
+      if (ep && !/^https:\/\//i.test(ep)) { showToast('Endpoint በhttps:// መጀመር አለበት።'); return; }
+      state.syncConfig.endpoint = ep;
+      state.syncConfig.token = document.getElementById('syncTokenInput').value.trim();
+      addAudit('የክላውድ ማመሳሰል ቅንብር ተዘምኗል።');
+      saveState(); renderSyncUI();
+      showToast('የማመሳሰል ቅንብር ተቀምጧል።');
+    });
+
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      if (!navigator.onLine) {
+        showToast('ኢንተርኔት የለም፤ ለውጦች በPending Queue ተጠብቀዋል።');
+        return;
+      }
+      if (!Array.isArray(state.outbox)) state.outbox = [];
+      if (!state.deviceId) state.deviceId = uid();
+      const batch = state.outbox.slice();
+
+      if (state.syncConfig && state.syncConfig.endpoint) {
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (state.syncConfig.token) headers['Authorization'] = `Bearer ${state.syncConfig.token}`;
+          const res = await fetch(state.syncConfig.endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              deviceId: state.deviceId,
+              syncedAt: nowIso(),
+              ops: batch,
+              snapshot: slimState(),
+              audit: state.auditLogs.slice(0, 30)
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json().catch(() => null);
+
+          // የተላኩትን ብቻ አስወግድ፤ በሚላኩበት ጊዜ የተጨመሩ አዳዲስ ለውጦች ይቀራሉ
+          const sent = new Set(batch.map((o) => o.opId));
+          state.outbox = state.outbox.filter((o) => !sent.has(o.opId));
+
+          // የሰርቨሩን ዳታ የምንቀበለው ያልተላከ የአካባቢ ለውጥ ከሌለ ብቻ ነው (የአካባቢ ስራ እንዳይጠፋ)
+          if (state.outbox.length === 0 && remote) {
+            if (Array.isArray(remote.routes)) state.routes = remote.routes;
+            if (Array.isArray(remote.queue)) state.queue = remote.queue;
+            const mergeById = (loc, rem) => { const m = new Map(loc.map((x) => [x.id, x])); rem.forEach((x) => { const o = m.get(x.id); m.set(x.id, { ...o, ...x, docPhoto: (o && o.docPhoto) || x.docPhoto, photo: (o && o.photo) || x.photo }); }); return [...m.values()]; };
+            ['vehicles', 'violations', 'inspections', 'reports'].forEach((k) => { if (Array.isArray(remote[k])) state[k] = mergeById(state[k] || [], remote[k]); });
+          }
+        } catch {
+          showToast('ከክላውድ ጋር ማገናኘት አልተቻለም፤ ለውጦች በስልኩ ላይ ተቀምጠዋል።');
+          return;
+        }
+      } else {
+        showToast('የክላውድ Endpoint አልተቀናበረም፤ ለውጦች በስልኩ ላይ ተቀምጠዋል (አልተላኩም)።');
+        return;
+      }
+
+      state.pendingSyncCount = state.outbox.length;
+      state.syncConfig.lastSync = nowHM();
+      addAudit('ዝቅተኛ ዳታ ማመሳሰል (Low-Bandwidth Sync) ተጠናቋል።');
+      saveState(); renderAll();
+      showToast('መረጃዎች በስኬት ተመሳስለዋል።');
+    });
+
+
+    async function forcePinChange(m) {
+      if (!m.mustChange) return m;
+      for (;;) {
+        const np = await askPin('ነባሪ PIN መቀየር አለበት — አዲስ PIN (4-6 አሃዝ)');
+        if (np === null) return null;
+        if (!/^\d{4,6}$/.test(np) || /^(\d)\1+$/.test(np) || np === '1234' || np === '123456') { showToast('ደካማ PIN ነው፤ ሌላ ይምረጡ።'); continue; }
+        m.salt = uid(); m.pinHash = await hashPin(np, m.salt); delete m.mustChange;
+        addAudit(`የ"${m.name}" ነባሪ PIN ተቀይሯል።`); saveState(); return m;
+      }
+    }
+    async function loginAs(nextRole) {
+      if (!(window.crypto && crypto.subtle)) { showToast('ደህንነቱ የተጠበቀ (HTTPS ወይም localhost) ግንኙነት ያስፈልጋል።'); return null; }
+      await migrateStaffPins();
+      const candidates = state.staff.filter((s) => s.role === nextRole);
+      if (!candidates.length) { showToast('ለዚህ ሚና የተመዘገበ መለያ የለም።'); return null; }
+      const active = candidates.filter((s) => s.status !== 'Suspended');
+      if (!active.length) { showToast('የዚህ ሚና መለያ ታግዷል (Suspended)።'); return null; }
+      if (Date.now() < pinLockUntil) { showToast('ብዙ ጊዜ ተሳስተዋል፤ ከ5 ደቂቃ በኋላ ይሞክሩ።'); return null; }
+      const entered = await askPin(`${ROLE_NAMES[nextRole]} — PIN ያስገቡ`);
+      if (entered === null) return null;
+      for (const m of active) {
+        if (await verifyPin(m, entered)) { pinFails = 0; savePinLock(); return await forcePinChange(m); }
+      }
+      pinFails++;
+      if (pinFails >= 5) { pinLockUntil = Date.now() + 300000; pinFails = 0; }
+      savePinLock();
+      showToast('የተሳሳተ PIN ነው።');
+      return null;
+    }
+
+    document.getElementById('roleSelect').addEventListener('change', async (e) => {
+      const nextRole = e.target.value;
+      if (nextRole === state.role) return;
+      if (nextRole !== 'passenger') {
+        const member = await loginAs(nextRole);
+        if (!member) { e.target.value = state.role; return; }
+        state.activeStaffId = member.id;
+        state.verifiedSession = true;
+        state.sessionUntil = Date.now() + 8 * 60 * 60 * 1000;
+      } else {
+        state.activeStaffId = '';
+        state.verifiedSession = false;
+        state.sessionUntil = 0;
+      }
+      state.role = nextRole;
+      addAudit(`ሚና ወደ "${ROLE_NAMES[state.role]}" ተቀይሯል።`);
+      saveState(); applyRoleUI();
+      if (nextRole === 'passenger') switchToTab('tab-queue');
+    });
+
+    function switchToTab(tabId) {
+      if (!(TAB_ACCESS[state.role] || []).includes(tabId)) tabId = 'tab-queue';
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
+    }
+
+    document.getElementById('pinVerifyBtn').addEventListener('click', async () => {
+      if (state.role === 'passenger') { showToast('መጀመሪያ ሚና ይምረጡ።'); return; }
+      const member = await loginAs(state.role);
+      if (!member) return;
+      state.activeStaffId = member.id;
+      state.verifiedSession = true;
+      state.sessionUntil = Date.now() + 8 * 60 * 60 * 1000;
+      addAudit(`2FA/PIN ተረጋግጧል፦ ${member.name}።`);
+      saveState(); applyRoleUI();
+      showToast('2FA/PIN በትክክል ተረጋግጧል።');
+    });
+
+    document.getElementById('addStaffForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.role !== 'admin') return;
+      const name = document.getElementById('staffName').value.trim();
+      const phone = document.getElementById('staffPhone').value.trim();
+      const role = document.getElementById('staffRole').value;
+      const pin = document.getElementById('staffPin').value.trim();
+      const assoc = document.getElementById('staffAssoc').value.trim();
+      if (!name || !phone || !/^\d{4,6}$/.test(pin)) { showToast('ስም፣ ስልክ እና 4-6 አሃዝ PIN ያስገቡ።'); return; }
+      const createdAt = `${todayEat()} ${nowHM()}`;
+      if (role === 'association' && !assoc) { showToast('ለማህበር ተወካይ ማህበር ያስገቡ።'); return; }
+      if (state.staff.some((x) => x.phone === phone)) { showToast('ይህ ስልክ አስቀድሞ ተመዝግቧል።'); return; }
+      for (const x of state.staff) { if (await verifyPin(x, pin)) { showToast('ይህ PIN ተይዟል፤ ሌላ ይምረጡ።'); return; } }
+      let salt, pinHash;
+      try { salt = uid(); pinHash = await hashPin(pin, salt); }
+      catch { showToast('ደህንነቱ የተጠበቀ (HTTPS) ግንኙነት ያስፈልጋል።'); return; }
+      state.staff.unshift({ id: 'st_' + Date.now(), name, phone, role, assoc, salt, pinHash, status: 'Active', mustChange: true, createdAt });
+      addAudit(`አዲስ የሰራተኛ መለያ ተጨመረ፦ ${name} (${ROLE_NAMES[role]})።`);
+      markDirtyForSync('STAFF_ADD', { name, role }); saveState(); renderStaffTable(); e.target.reset();
+      document.getElementById('staffPin').value = '';
+      showToast(`${name} መለያ ተመዝግቧል።`);
+    });
+
+    document.getElementById('routeSelect').addEventListener('change', updateRouteStopsPreview);
+    document.getElementById('filterRouteSelect').addEventListener('change', renderQueue);
+
+    document.getElementById('plateInput').addEventListener('input', (e) => {
+      const veh = findVehicle(e.target.value);
+      if (veh && veh.driver) document.getElementById('driverInput').value = veh.driver;
+    });
+
+    document.getElementById('violPlate').addEventListener('input', (e) => {
+      const veh = findVehicle(e.target.value);
+      if (veh && veh.driver) document.getElementById('violDriver').value = `${veh.driver}${veh.license ? ' (' + veh.license + ')' : ''}`;
+    });
+
+    document.getElementById('queueForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('plateInput').value);
+      const dest = document.getElementById('routeSelect').value;
+      const driver = document.getElementById('driverInput').value.trim();
+      if (!isValidPlate(plate) || !dest) { showToast('እባክዎ ትክክለኛ ታርጋ እና መስመር ይምረጡ።'); return; }
+      if (!findVehicle(plate)) { showToast(`${plate} አልተመዘገበም፤ መጀመሪያ በምዝገባ ገጽ ያስመዝግቡ።`); return; }
+      if (state.queue.some((q) => normPlate(q.plate) === plate)) { showToast(`${plate} አስቀድሞ በወረፋ ውስጥ አለ።`); return; }
+      if (hasUnpaidViolation(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} ያልተከፈለ ቅጣት አለበት።`); return; }
+      if (hasFailedInspection(plate)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቴክኒክ ብቃት ፍተሻ ወድቋል።`); return; }
+      const veh = findVehicle(plate);
+      if (isVehicleInactive(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የስራ ሁኔታ ${veh.regStatus} ነው።`); return; }
+      if (isDriverSuspended(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የተመደበው አሽከርካሪ ታግዷል።`); return; }
+      if (isDocExpired(veh)) { showToast(`ተከልክሏል (ቀይ)! ${plate} የቦሎ ወይም የኢንሹራንስ ሰነድ ጊዜው አልፏል።`); return; }
+      if (veh.license && state.queue.some((q) => { const o = findVehicle(q.plate); return o && o.license === veh.license; })) { showToast('ይህ አሽከርካሪ በሌላ ተሽከርካሪ ወረፋ ላይ ነው።'); return; }
+
+      const nowTime = nowHM();
+      const newItem = { id: 'q_' + Date.now(), plate, dest, driver: driver || (veh ? veh.driver : ''), checkInTime: nowTime, time: nowTime, at: nowIso(), boarding: false, status: 'Waiting' };
+      state.queue.push(newItem);
+      addAudit(`ቼክ-ኢን (Waiting • ${nowTime})፦ ${plate} ወደ ${dest} ወረፋ ገባ።`);
+      markDirtyForSync('CHECKIN', newItem); saveState(); renderAll(); e.target.reset();
+      showToast(`${plate} ወደ ${dest} ወረፋ ገብቷል።`);
+    });
+
+    document.getElementById('regDocPhoto').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      const preview = document.getElementById('regDocPreview');
+      if (!file) { pendingDocPhoto = ''; preview.style.display = 'none'; return; }
+      compressImage(file, (d) => { pendingDocPhoto = d; preview.src = d; preview.style.display = 'block'; });
+    });
+
+    document.getElementById('vehicleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('regPlate').value);
+      const sideNo = document.getElementById('regSideNo').value.trim();
+      const owner = document.getElementById('regOwner').value.trim();
+      const assoc = document.getElementById('regAssoc').value.trim();
+      const capacity = Number(document.getElementById('regCapacity').value);
+      const year = document.getElementById('regYear').value.trim();
+      const chassis = document.getElementById('regChassis').value.trim();
+      const engine = document.getElementById('regEngine').value.trim();
+      const driver = document.getElementById('regDriver').value.trim();
+      const license = document.getElementById('regLicense').value.trim();
+      const licenseLevel = document.getElementById('regLicenseLevel').value.trim();
+      const licenseExpiry = document.getElementById('regLicenseExpiry').value;
+      const driverStatus = document.getElementById('regDriverStatus').value;
+      const phone = document.getElementById('regDriverPhone').value.trim();
+      const address = document.getElementById('regDriverAddr').value.trim();
+      const emergency = document.getElementById('regEmergency').value.trim();
+      const boloExpiry = document.getElementById('regBoloExpiry').value;
+      const insExpiry = document.getElementById('regInsExpiry').value;
+      if (!isValidPlate(plate) || !assoc || !driver || capacity < 4) {
+        showToast('ታርጋ፣ ማህበር፣ አሽከርካሪ እና ትክክለኛ የመቀመጫ ብዛት ያስፈልጋል።');
+        return;
+      }
+
+      const existingIdx = state.vehicles.findIndex((v) => normPlate(v.plate) === plate);
+      if (state.role !== 'admin' && state.role !== 'dispatcher') return;
+      if (existingIdx >= 0 && !confirm(`${plate} አስቀድሞ ተመዝግቧል። መረጃውን ልተካ?`)) return;
+      if (state.vehicles.some((v, i) => i !== existingIdx && ((chassis && v.chassis === chassis) || (license && v.license === license)))) { showToast('የሻሲ ወይም የመንጃ ፈቃድ ቁጥር በሌላ ተሽከርካሪ ተመዝግቧል።'); return; }
+      const rec = {
+        id: existingIdx >= 0 ? state.vehicles[existingIdx].id : 'veh_' + Date.now(),
+        plate, sideNo, owner, assoc, capacity, year, chassis, engine,
+        driver, driverStatus, license, licenseLevel, licenseExpiry, phone, address, emergency,
+        boloExpiry, insExpiry,
+        regStatus: existingIdx >= 0 ? (state.vehicles[existingIdx].regStatus || 'Active') : 'Active',
+        docPhoto: pendingDocPhoto || (existingIdx >= 0 ? state.vehicles[existingIdx].docPhoto : '')
+      };
+      if (existingIdx >= 0) state.vehicles[existingIdx] = rec;
+      else state.vehicles.unshift(rec);
+
+      pendingDocPhoto = '';
+      document.getElementById('regDocPreview').style.display = 'none';
+      addAudit(`ተሽከርካሪ እና አሽከርካሪ ተመዘገበ/ታደሰ፦ ${plate} (${assoc})።`);
+      markDirtyForSync('VEHICLE_UPSERT', { ...rec, docPhoto: undefined }); saveState(); renderAll(); e.target.reset();
+      showToast(`${plate} በተሽከርካሪ መዝገብ ተቀምጧል።`);
+    });
+
+    document.getElementById('violPhoto').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      const preview = document.getElementById('violPhotoPreview');
+      if (!file) { pendingViolationPhoto = ''; preview.style.display = 'none'; return; }
+      compressImage(file, (d) => { pendingViolationPhoto = d; preview.src = d; preview.style.display = 'block'; });
+    });
+
+    document.getElementById('violationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('violPlate').value);
+      const veh = findVehicle(plate);
+      const driverVal = document.getElementById('violDriver').value.trim() || (veh ? `${veh.driver}${veh.license ? ' (' + veh.license + ')' : ''}` : '—');
+      const type = document.getElementById('violType').value;
+      const location = document.getElementById('violLocation').value.trim();
+      const amount = Number(document.getElementById('violAmount').value);
+      const lim = FINE_LIMITS[type]; if (lim && (amount < lim[0] || amount > lim[1])) { showToast(`ለዚህ ጥሰት ቅጣት ከ${lim[0]} እስከ ${lim[1]} ብር መሆን አለበት።`); return; }
+      if (!isValidPlate(plate) || Number.isNaN(amount) || amount < 50) {
+        showToast('ትክክለኛ ታርጋ እና ቢያንስ 50 ብር የቅጣት መጠን ያስገቡ።');
+        return;
+      }
+      const st = getActiveStaffMember();
+      const nowTime = nowHM();
+      state.queue = state.queue.filter((q) => normPlate(q.plate) !== plate);
+      state.violations.unshift({
+        id: 'v_' + Date.now(),
+        plate,
+        driver: driverVal,
+        officer: st ? st.name : ROLE_NAMES[state.role],
+        type,
+        location,
+        amount,
+        paid: false,
+        receipt: '',
+        photo: pendingViolationPhoto,
+        time: nowTime,
+        at: nowIso()
+      });
+      pendingViolationPhoto = '';
+      document.getElementById('violPhotoPreview').style.display = 'none';
+      addAudit(`ቅጣት ተመዘገበ እና ታገደ፦ ${plate} (${type} - ${amount} ብር)።`);
+      markDirtyForSync('VIOLATION_ADD', { plate, type, amount, location }); saveState(); renderAll(); e.target.reset();
+      showToast(`${plate} በቅጣት ተመዝግቦ ከወረፋ ታግዷል።`);
+    });
+
+    document.getElementById('addRouteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.role !== 'admin') return;
+      const origin = document.getElementById('newOrigin').value.trim() || 'ቡታጅራ';
+      const dest = document.getElementById('newDest').value.trim();
+      const stops = document.getElementById('newStops').value.trim() || 'ቀጥታ';
+      const roadType = document.getElementById('newRoadType').value;
+      const km = Number(document.getElementById('newDist').value);
+      const tariff = Number(document.getElementById('newTariff').value);
+      const fee = Number(document.getElementById('newFee').value || 0);
+      if (state.routes.some((r) => r.dest === dest)) { showToast('ይህ መድረሻ አስቀድሞ አለ።'); return; }
+      if (!dest || km <= 0 || tariff <= 0) { showToast('መድረሻ፣ ርቀት እና ታሪፍ በትክክል ያስገቡ።'); return; }
+      state.routes.push({ id: 'r_' + Date.now(), origin, dest, stops, roadType, km, tariff, fee, active: true });
+      const now = todayEat() + ' ' + nowHM();
+      state.tariffHistory.unshift({ id: 'th_' + Date.now(), text: `አዲስ መስመር "${origin} → ${dest}" (${roadType}፣ ታሪፍ ${tariff} + ክፍያ ${fee} ብር) ተጨምሯል።`, time: now });
+      addAudit(`አዲስ መስመር ተጨመረ፦ ${origin} → ${dest} (${tariff + fee} ብር)።`);
+      markDirtyForSync(); saveState(); renderAll(); e.target.reset();
+      document.getElementById('newOrigin').value = 'ቡታጅራ';
+      showToast(`${dest} መስመር ተጨምሯል።`);
+    });
+
+    document.getElementById('reportForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plate = normPlate(document.getElementById('repPlate').value);
+      const route = document.getElementById('repRoute').value;
+      const issue = document.getElementById('repIssue').value;
+      const phone = document.getElementById('repPhone').value.trim();
+      const desc = document.getElementById('repDesc').value.trim();
+      if (!isValidPlate(plate) || !desc) { showToast('እባክዎ ትክክለኛ ታርጋ እና የቅሬታ መግለጫ ያስገቡ።'); return; }
+      const code = 'RPT-' + Date.now().toString(36).toUpperCase().slice(-6);
+      state.reports.unshift({ id: 'rep_' + Date.now(), code, plate, route, issue, phone, desc, status: 'Pending', time: nowHM(), at: nowIso() });
+      addAudit(`የህዝብ ቅሬታ ቀረበ፦ ${plate}${route ? ' (' + route + ')' : ''} - ${issue}።`);
+      markDirtyForSync(); saveState(); renderReportsAndHistory(); e.target.reset();
+      showToast(`ቅሬታዎ ተመዝግቧል። የክትትል ቁጥር፦ ${code}`);
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [
+        ['ዓይነት', 'ታርጋ', 'መስመር/ጥሰት', 'ዝርዝር/ሁኔታ'],
+        ...state.queue.map((q) => ['በወረፋ', q.plate, q.dest, `መግቢያ ${q.checkInTime || q.time} • ${q.driver || ''}`]),
+        ...state.dispatched.map((d) => ['የወጣ', d.plate, d.dest, `መግቢያ ${d.checkInTime || '—'} → መውጫ ${d.dispatchTime || d.time} • ${d.detail || ''} • ${d.clearance || ''} • ደረሰኝ ${d.terminalReceipt || ''}`]),
+        ...state.violations.map((v) => ['ቅጣት', v.plate, v.type, `${v.amount} ብር (${v.paid ? 'ተከፍሏል - ደረሰኝ ' + v.receipt : 'ያልተከፈለ'})`])
+      ];
+      const csv = rows.map((r) => r.map((c) => `"${csvSafe(c)}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mada-digital-report.csv'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      addAudit('CSV ሪፖርት ወርዷል።');
+      saveState(); renderReportsAndHistory();
+      showToast('CSV ሪፖርት ወርዷል።');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ ...state, syncConfig: { ...state.syncConfig, token: '' } }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mada-digital-backup-${todayEat()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      addAudit('JSON Backup ወርዷል።');
+      saveState(); renderReportsAndHistory();
+      showToast('JSON Backup ተቀምጧል።');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      if (state.role !== 'admin') { showToast('ይህን ለማድረግ የአድሚን ፍቃድ ያስፈልጋል።'); e.target.value = ''; return; }
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !['routes', 'queue', 'vehicles', 'violations', 'inspections', 'reports', 'staff', 'auditLogs'].every((k) => Array.isArray(parsed[k]))) {
+            showToast('የJSON ፋይል መዋቅር ትክክል አይደለም።');
+            return;
+          }
+          state = { ...clone(DEFAULT_DATA), ...parsed, role: state.role, activeStaffId: state.activeStaffId, verifiedSession: state.verifiedSession, sessionUntil: state.sessionUntil };
+          addAudit('JSON Backup በስኬት ተመልሷል።');
+          saveState(); applyRoleUI(); migrateStaffPins();
+          showToast('መረጃዎች በስኬት ተመልሰዋል።');
+        } catch {
+          showToast('JSON ፋይል ማንበብ አልተቻለም።');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      if (state.role !== 'admin') { showToast('ይህን ለማድረግ የአድሚን ፍቃድ ያስፈልጋል።'); return; }
+      if (prompt('ሁሉም ኦፕሬሽናል መረጃ ይጠፋል። ለማረጋገጥ "RESET" ብለው ይተይቡ፦') !== 'RESET') return;
+      const keep = { role: state.role, activeStaffId: state.activeStaffId, verifiedSession: state.verifiedSession, sessionUntil: state.sessionUntil, auditLogs: state.auditLogs, staff: state.staff };
+      state = Object.assign(clone(DEFAULT_DATA), keep);
+      addAudit('ናሙና መረጃ ታድሷል (ኦዲትና ሰራተኞች ተጠብቀዋል)።');
+      saveState(); applyRoleUI();
+      showToast('ናሙና መረጃ ታድሷል።');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchToTab(btn.dataset.tab));
+    });
+
+    function updateNetStatus() {
+      const el = document.getElementById('netStatus');
+      el.textContent = navigator.onLine ? '● ኦንላይን / Local' : '○ ከመስመር ውጭ (Offline)';
+    }
+    window.addEventListener('online', () => {
+      updateNetStatus();
+      if (Number(state.pendingSyncCount || 0) > 0) {
+        showToast('ኢንተርኔት ተመልሷል፤ በሪፖርት ታብ "አሁን አመሳስል" ይጫኑ።');
+      }
+    });
+    window.addEventListener('offline', updateNetStatus);
+    updateNetStatus();
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e; installBtn.style.display = 'inline-block';
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt(); await deferredPrompt.userChoice;
+      deferredPrompt = null; installBtn.style.display = 'none';
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+
+    document.getElementById('trackBtn').addEventListener('click', () => {
+      const code = document.getElementById('trackCode').value.trim().toUpperCase();
+      const last4 = document.getElementById('trackPhone').value.trim();
+      const rep = state.reports.find((x) => (x.code || '').toUpperCase() === code && last4 && String(x.phone || '').slice(-4) === last4);
+      const map = { Pending: 'በመጠባበቅ ላይ', Reviewed: 'ታይቷል', Resolved: 'ተፈትቷል' };
+      document.getElementById('trackResult').textContent = rep ? `ሁኔታ፦ ${map[rep.status || 'Pending']}` : 'ቅሬታ አልተገኘም። ቁጥሩንና የስልክ 4 አሃዝ ያረጋግጡ።';
+    });
+    setInterval(() => {
+      state.queue.forEach((q) => {
+        if (q.boarding && q.boardingAt && !q.overTime && Date.now() - Date.parse(q.boardingAt) > MAX_LOAD_MIN * 60000) {
+          q.overTime = true; addAudit(`የመጫን ጊዜ ገደብ አልፏል፦ ${q.plate}`); saveState();
+          if (state.role === 'admin' || state.role === 'dispatcher') showToast(`⚠️ ${q.plate} ከ${MAX_LOAD_MIN} ደቂቃ በላይ እየጫነ ነው።`);
+        }
+      });
+    }, 60000);
+    let lastActive = Date.now();
+    ['click', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+    setInterval(() => {
+      if (state.role === 'passenger') return;
+      const st = state.staff.find((s) => s.id === state.activeStaffId);
+      if (!st || st.status === 'Suspended' || Date.now() > state.sessionUntil || Date.now() - lastActive > 30 * 60000) {
+        state.role = 'passenger'; state.activeStaffId = ''; state.verifiedSession = false; state.sessionUntil = 0;
+        saveState(); applyRoleUI(); switchToTab('tab-queue'); showToast('ክፍለ ጊዜው አብቅቷል ወይም መለያው ታግዷል።');
+      }
+    }, 30000);
+    applyRoleUI();
+    migrateStaffPins();
+  </script>
+  
+<!-- MADA DIGITAL - DRIVER PORTAL -->
+<section id="madaDriverPortal" style="max-width:450px;margin:25px auto;padding:20px;border:1px solid #ddd;border-radius:12px;font-family:Arial,sans-serif">
+  <h2 style="text-align:center">የአሽከርካሪ መግቢያ</h2>
+
+  <div id="driverRegister">
+    <h3>አዲስ ምዝገባ</h3>
+    <input id="driverName" placeholder="ሙሉ ስም" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverPhone" placeholder="ስልክ ቁጥር" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverEmail" type="email" placeholder="Email" required style="width:100%;padding:12px;margin:5px 0">
+    <input id="driverPassword" type="password" placeholder="Password (ቢያንስ 6 ፊደል)" required style="width:100%;padding:12px;margin:5px 0">
+    <button onclick="madaRegister()" style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">ተመዝገብ</button>
+  </div>
+
+  <hr>
+
+  <div id="driverLogin">
+    <h3>ወደ መለያዬ ግባ</h3>
+    <input id="loginEmail" type="email" placeholder="Email" style="width:100%;padding:12px;margin:5px 0">
+    <input id="loginPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:5px 0">
+    <button onclick="madaLogin()" style="width:100%;padding:12px;background:#123d70;color:white;border:0;border-radius:6px">ግባ</button>
+  </div>
+
+  <div id="driverAccount" hidden>
+    <h3>የአሽከርካሪ መለያ</h3>
+    <p id="driverWelcome"></p>
+    <button onclick="madaLogout()" style="padding:12px;background:#b3261e;color:white;border:0;border-radius:6px">ውጣ</button>
+  </div>
+
+  <p id="driverMessage" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+async function madaRegister() {
+  const msg = document.getElementById("driverMessage");
+  msg.textContent = "በመመዝገብ ላይ...";
+  try {
+    const result = await window.madaDriverAuth.register(
+      document.getElementById("driverName").value.trim(),
+      document.getElementById("driverPhone").value.trim(),
+      document.getElementById("driverEmail").value.trim(),
+      document.getElementById("driverPassword").value
+    );
+    msg.textContent = result.session
+      ? "ምዝገባው ተሳክቷል። አሁን ግባ።"
+      : "ምዝገባው ተሳክቷል። Emailህን አረጋግጥና ግባ።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLogin() {
+  const msg = document.getElementById("driverMessage");
+  msg.textContent = "በመግባት ላይ...";
+  try {
+    const result = await window.madaDriverAuth.login(
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value
+    );
+    document.getElementById("driverRegister").hidden = true;
+    document.getElementById("driverLogin").hidden = true;
+    document.getElementById("driverAccount").hidden = false;
+    document.getElementById("driverWelcome").textContent =
+      "እንኳን ደህና መጡ፣ " +
+      (result.user.user_metadata.full_name || result.user.email);
+    msg.textContent = "በተሳካ ሁኔታ ገብተዋል።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLogout() {
+  try {
+    await window.madaDriverAuth.logout();
+    location.reload();
+  } catch (e) {
+    document.getElementById("driverMessage").textContent = e.message;
+  }
+}
+</script>
+
+<section id="madaVehiclePortal" style="max-width:450px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የተሽከርካሪ ምዝገባ</h2>
+
+  <input id="vehiclePlate" placeholder="የታርጋ ቁጥር"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <select id="vehicleType" style="width:100%;padding:12px;margin:6px 0">
+    <option value="">የተሽከርካሪ ዓይነት ምረጥ</option>
+    <option value="Bus">Bus</option>
+    <option value="Minibus">Minibus</option>
+    <option value="Taxi">Taxi</option>
+    <option value="Truck">Truck</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input id="vehicleLicense" placeholder="የፈቃድ ማጣቀሻ ቁጥር"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <button onclick="madaAddVehicle()"
+    style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">
+    ተሽከርካሪ መዝግብ
+  </button>
+
+  <p id="vehicleMessage"></p>
+  <h3>የእኔ ተሽከርካሪዎች</h3>
+  <div id="myVehicles">መረጃ በመጫን ላይ...</div>
+</section>
+
+<script>
+async function madaAddVehicle() {
+  const msg = document.getElementById("vehicleMessage");
+  try {
+    const { data: { user }, error: authError } =
+      await window.madaSupabase.auth.getUser();
+    if (authError || !user) throw new Error("መጀመሪያ Login አድርግ።");
+
+    const plate = document.getElementById("vehiclePlate").value.trim();
+    const type = document.getElementById("vehicleType").value;
+    const license = document.getElementById("vehicleLicense").value.trim();
+
+    if (!plate || !type || !license)
+      throw new Error("ሁሉንም ቦታ ሙላ።");
+
+    const { error } = await window.madaSupabase
+      .from("mada_registered_vehicles")
+      .insert({
+        owner_id: user.id,
+        plate_number: plate,
+        vehicle_type: type,
+        license_reference: license,
+        verification_status: "pending"
+      });
+
+    if (error) throw error;
+
+    msg.textContent = "ምዝገባው ተሳክቷል። ማረጋገጫ በመጠባበቅ ላይ ነው።";
+    await madaLoadVehicles();
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLoadVehicles() {
+  const box = document.getElementById("myVehicles");
+  try {
+    const { data: { user } } = await window.madaSupabase.auth.getUser();
+    if (!user) {
+      box.textContent = "የተመዘገቡ ተሽከርካሪዎችን ለማየት Login አድርግ።";
+      return;
+    }
+
+    const { data, error } = await window.madaSupabase
+      .from("mada_registered_vehicles")
+      .select("plate_number, vehicle_type, verification_status")
+      .eq("owner_id", user.id);
+
+    if (error) throw error;
+
+    box.innerHTML = "";
+    (data || []).forEach(v => {
+      const item = document.createElement("p");
+      item.textContent = v.plate_number + " | " +
+        v.vehicle_type + " | " + v.verification_status;
+      box.appendChild(item);
+    });
+
+    if (!data || !data.length) box.textContent = "ገና ተሽከርካሪ አልተመዘገበም።";
+  } catch (e) {
+    box.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+madaLoadVehicles();
+</script>
+
+<section id="madaOnlineBooking" style="max-width:450px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የOnline ወረፋ ምዝገባ</h2>
+
+  <label>ተሽከርካሪ ምረጥ</label>
+  <select id="bookingVehicle" style="width:100%;padding:12px;margin:8px 0">
+    <option value="">ተሽከርካሪ በመጫን ላይ...</option>
+  </select>
+
+  <label>ተርሚናል</label>
+  <input id="bookingTerminal" placeholder="Terminal Code"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <label>የጉዞ ቀን</label>
+  <input id="bookingDate" type="date"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <button onclick="madaBookQueue()"
+    style="width:100%;padding:12px;background:#087b45;color:white;border:0;border-radius:6px">
+    ወረፋ አስይዝ
+  </button>
+
+  <p id="bookingMessage"></p>
+  <h3>የእኔ የወረፋ ታሪክ</h3>
+  <div id="myBookings"></div>
+</section>
+
+<script>
+async function madaLoadBookingVehicles() {
+  const select = document.getElementById("bookingVehicle");
+  select.innerHTML = '<option value="">ተሽከርካሪ ምረጥ</option>';
+
+  const { data: { user } } = await window.madaSupabase.auth.getUser();
+  if (!user) return;
+
+  const { data, error } = await window.madaSupabase
+    .from("mada_registered_vehicles")
+    .select("id, plate_number")
+    .eq("owner_id", user.id)
+    .eq("verification_status", "verified");
+
+  if (error) {
+    document.getElementById("bookingMessage").textContent = error.message;
+    return;
+  }
+
+  (data || []).forEach(v => {
+    const option = document.createElement("option");
+    option.value = v.id;
+    option.textContent = v.plate_number;
+    select.appendChild(option);
+  });
+}
+
+async function madaBookQueue() {
+  const msg = document.getElementById("bookingMessage");
+  msg.textContent = "በመመዝገብ ላይ...";
+
+  try {
+    const { data: { user } } = await window.madaSupabase.auth.getUser();
+    if (!user) throw new Error("መጀመሪያ Login አድርግ።");
+
+    const vehicle = document.getElementById("bookingVehicle").value;
+    const terminal = document.getElementById("bookingTerminal").value.trim();
+    const date = document.getElementById("bookingDate").value;
+
+    if (!vehicle || !terminal || !date)
+      throw new Error("ሁሉንም ቦታ ሙላ።");
+
+    if (date < new Date().toLocaleDateString("en-CA"))
+      throw new Error("ያለፈ ቀን መምረጥ አይቻልም።");
+
+    const { error } = await window.madaSupabase
+      .from("mada_online_reservations")
+      .insert({
+        owner_id: user.id,
+        vehicle_id: vehicle,
+        terminal_code: terminal,
+        reservation_date: date,
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    msg.textContent = "የወረፋ ጥያቄዎ ተልኳል። የተርሚናሉን ማረጋገጫ ይጠብቁ።";
+    await madaLoadMyBookings();
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaLoadMyBookings() {
+  const box = document.getElementById("myBookings");
+  const { data: { user } } = await window.madaSupabase.auth.getUser();
+  if (!user) {
+    box.textContent = "Login አድርግ።";
+    return;
+  }
+
+  const { data, error } = await window.madaSupabase
+    .from("mada_online_reservations")
+    .select("terminal_code, reservation_date, queue_number, status")
+    .eq("owner_id", user.id)
+    .order("reservation_date", { ascending: false });
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+  (data || []).forEach(r => {
+    const p = document.createElement("p");
+    p.textContent = r.terminal_code + " | " + r.reservation_date +
+      " | ወረፋ: " + (r.queue_number || "ገና አልተመደበም") +
+      " | " + r.status;
+    box.appendChild(p);
+  });
+
+  if (!data || !data.length) box.textContent = "ገና የወረፋ ጥያቄ የለም።";
+}
+
+madaLoadBookingVehicles();
+madaLoadMyBookings();
+</script>
+
+<!-- MADA DIGITAL - OPERATOR DASHBOARD -->
+<section id="madaOperatorDashboard" style="max-width:650px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የተርሚናል Operator Dashboard</h2>
+
+  <input id="operatorTerminal" placeholder="Terminal Code"
+    style="width:100%;padding:12px;margin:8px 0">
+
+  <button onclick="madaRefreshOperatorQueue()"
+    style="width:100%;padding:12px;background:#123d70;color:white;border:0;border-radius:6px">
+    የወረፋ ጥያቄዎችን አሳይ
+  </button>
+
+  <p id="operatorMessage"></p>
+  <div id="operatorQueueList"></div>
+</section>
+
+<script>
+async function madaRefreshOperatorQueue() {
+  const box = document.getElementById("operatorQueueList");
+  const msg = document.getElementById("operatorMessage");
+  const terminal = document.getElementById("operatorTerminal").value.trim();
+
+  if (!terminal) {
+    msg.textContent = "Terminal Code አስገባ።";
+    return;
+  }
+
+  box.textContent = "በመጫን ላይ...";
+  try {
+    const rows = await window.madaOperator.getPendingReservations(terminal);
+    box.innerHTML = "";
+
+    if (!rows.length) {
+      box.textContent = "የተጠባባቂ ጥያቄ የለም።";
+      return;
+    }
+
+    rows.forEach(r => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px";
+
+      const info = document.createElement("p");
+      info.textContent = "የጥያቄ መለያ: " + r.id +
+        " | ቀን: " + r.reservation_date;
+      card.appendChild(info);
+
+      const btn = document.createElement("button");
+      btn.textContent = "ወረፋ መድብ";
+      btn.style.cssText =
+        "padding:10px;background:#087b45;color:white;border:0;border-radius:6px";
+
+      btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          const result = await window.madaOperator.assignQueue(r.id);
+          info.textContent += " | የወረፋ ቁጥር: " + result.queueNumber;
+          btn.textContent = "ተመድቧል";
+          msg.textContent = "ወረፋ ቁጥር " +
+            result.queueNumber + " ተመድቧል።";
+        } catch (e) {
+          btn.disabled = false;
+          msg.textContent = "ስህተት: " + e.message;
+        }
+      };
+
+      card.appendChild(btn);
+      box.appendChild(card);
+    });
+
+    msg.textContent = rows.length + " ጥያቄዎች ተገኝተዋል።";
+  } catch (e) {
+    box.textContent = "";
+    msg.textContent = "ስህተት: " + e.message;
+  }
+}
+</script>
+
+<section style="max-width:450px;margin:25px auto;padding:20px;border:1px solid #ddd;border-radius:12px">
+  <h2>የControl Officer መግቢያ</h2>
+
+  <input id="officerEmail" type="email"
+    placeholder="Officer Email"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <input id="officerPassword" type="password"
+    placeholder="Password"
+    style="width:100%;padding:12px;margin:6px 0">
+
+  <button onclick="madaOfficerLogin()"
+    style="width:100%;padding:12px;background:#123d70;color:white">
+    Login
+  </button>
+
+  <div id="officerTools" hidden>
+    <hr>
+    <h3>Password Recovery</h3>
+
+    <input id="recoveryDriverId"
+      placeholder="Driver Auth User UUID"
+      style="width:100%;padding:12px;margin:6px 0">
+
+    <input id="recoveryReason"
+      placeholder="የRecovery ምክንያት"
+      style="width:100%;padding:12px;margin:6px 0">
+
+    <button onclick="madaOfficerReset()"
+      style="width:100%;padding:12px;background:#087b45;color:white">
+      Reset Driver Password
+    </button>
+  </div>
+
+  <p id="officerMessage"></p>
+  <pre id="temporaryPassword"></pre>
+</section>
+
+<script>
+async function madaOfficerLogin() {
+  const msg = document.getElementById("officerMessage");
+  msg.textContent = "በመግባት ላይ...";
+
+  try {
+    await window.madaOfficerAuth.login(
+      document.getElementById("officerEmail").value.trim(),
+      document.getElementById("officerPassword").value
+    );
+
+    document.getElementById("officerTools").hidden = false;
+    msg.textContent = "የOfficer Login ተሳክቷል።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+
+async function madaOfficerReset() {
+  const msg = document.getElementById("officerMessage");
+  const output = document.getElementById("temporaryPassword");
+  output.textContent = "";
+
+  try {
+    const driverId =
+      document.getElementById("recoveryDriverId").value.trim();
+    const reason =
+      document.getElementById("recoveryReason").value.trim();
+
+    if (!driverId || reason.length < 5)
+      throw new Error("Driver UUID እና ትክክለኛ ምክንያት አስገባ።");
+
+    const result =
+      await window.madaOfficerAuth.resetDriverPassword(
+        driverId, reason
+      );
+
+    output.textContent =
+      "Temporary Password: " +
+      (result.temporary_password || "Response field not found");
+
+    msg.textContent =
+      "Password Recovery ተሳክቷል። Password አንድ ጊዜ ብቻ አስተላልፍ።";
+  } catch (e) {
+    msg.textContent = "ስህተት፦ " + e.message;
+  }
+}
+</script>
+</body>
+</html>
